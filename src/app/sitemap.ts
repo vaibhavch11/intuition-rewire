@@ -4,6 +4,7 @@ import { listLessonDates } from "@/lib/dsa/content";
 import authoredLessons from "@/lib/dsa/authored-lessons.json";
 import { isComingSoon } from "@/lib/dsa/types";
 import { absoluteUrl } from "@/lib/seo";
+import { getPosts } from "@/lib/blog/posts";
 
 // Built on each request from the live course list, so a new course or lesson —
 // including one added from /admin — appears without a redeploy.
@@ -39,11 +40,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     );
   }
 
+  const posts = getPosts();
   const latest = newest ? new Date(newest) : undefined;
   return [
     { url: absoluteUrl("/"), lastModified: latest },
     { url: absoluteUrl("/dsa"), lastModified: latest },
     ...courses,
+    { url: absoluteUrl("/blog"), lastModified: posts[0] ? new Date(posts[0].updated ?? posts[0].published) : undefined },
+    ...posts.map((p) => ({ url: absoluteUrl(`/blog/${p.slug}`), lastModified: new Date(p.updated ?? p.published) })),
     ...OTHER_PAGES.map((page) => ({ url: absoluteUrl(page) })),
   ];
 }

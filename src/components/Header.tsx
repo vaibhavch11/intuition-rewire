@@ -13,8 +13,12 @@ import ThemeToggle from "@/components/ThemeToggle";
 
 const NAV_LINKS = [
   { href: "/#learning-path", label: "Roadmap" },
+  { href: "/blog", label: "Blog" },
   { href: "/pricing", label: "Pricing" },
 ];
+
+/** What signed-out visitors see: the blog is public reading, like the open lessons. */
+const PUBLIC_LINKS = [{ href: "/blog", label: "Blog" }];
 
 const LEARNING_PATH = "/#learning-path";
 
@@ -65,6 +69,7 @@ function activeHref(pathname: string, inView: Set<string>): string | null {
   }
   if (pathname === "/dsa" || pathname.startsWith("/dsa/")) return "/dsa";
   if (pathname.startsWith("/pricing")) return "/pricing";
+  if (pathname === "/blog" || pathname.startsWith("/blog/")) return "/blog";
   return null;
 }
 
@@ -76,6 +81,7 @@ export default function Header() {
   // search and the sign-in buttons, and the links arrive with an account.
   const user = useUser();
   const signedIn = Boolean(user);
+  const links = signedIn ? NAV_LINKS : PUBLIC_LINKS;
 
   useEffect(() => {
     if (!open) return;
@@ -101,9 +107,8 @@ export default function Header() {
         </div>
 
         <div className="flex min-w-0 flex-1 items-center justify-end gap-space-md">
-          {signedIn && (
-          <nav className="hidden lg:flex shrink-0 items-center gap-space-xs motion-safe:animate-fade-in">
-            {NAV_LINKS.map((link) => {
+          <nav className="hidden lg:flex shrink-0 items-center gap-space-xs">
+            {links.map((link) => {
               const active = link.href === current;
               return (
                 <HashLink
@@ -121,7 +126,6 @@ export default function Header() {
               );
             })}
           </nav>
-          )}
 
           <SearchPalette />
 
@@ -216,9 +220,9 @@ export default function Header() {
                 Sign in
               </Link>
             )}
-            {signedIn && [...NAV_LINKS, { href: LEARNING_PATH, label: "Learning Path" }].map(
+            {(signedIn ? [...links, { href: LEARNING_PATH, label: "Learning Path" }] : links).map(
               (link, i) => {
-                const isCta = i === NAV_LINKS.length;
+                const isCta = signedIn && i === links.length;
                 const active = !isCta && link.href === current;
                 return (
                   <HashLink
