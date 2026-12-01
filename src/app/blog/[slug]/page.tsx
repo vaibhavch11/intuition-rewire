@@ -9,10 +9,10 @@ import RichText from "@/components/dsa/RichText";
 import { AUTHOR, coverUrl, formatDate, getPost, getPosts, readMinutes, type BlogBlock } from "@/lib/blog/posts";
 import { absoluteUrl, fitTitle, pageMetadata, plainText, SITE_NAME, SITE_URL } from "@/lib/seo";
 
-export function generateStaticParams() {
-  return getPosts().map((p) => ({ slug: p.slug }));
-}
-export const dynamicParams = false;
+// Rendered per request like the lessons: this deployment has no cache for
+// prerendered pages, so a build-time-only page would 404 in production.
+// Unknown slugs still 404 through notFound().
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
