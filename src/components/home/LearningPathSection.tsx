@@ -3,6 +3,8 @@ import { ArrowRight } from "lucide-react";
 import Link from "@/components/Link";
 import type { CourseSummary } from "@/lib/dsa/types";
 import { buildPath } from "@/lib/dsa/path";
+import TrackCarousel from "./TrackCarousel";
+import { deStats } from "@/lib/de/curriculum";
 
 type Track = {
   id: string;
@@ -12,6 +14,8 @@ type Track = {
   art: ReactNode;
   /** Where the card goes; tracks without one are still being built. */
   href?: string;
+  /** Lessons aren't out yet, but the card opens the planned syllabus. */
+  preview?: boolean;
 };
 
 const TRACKS: Track[] = [
@@ -109,9 +113,42 @@ const TRACKS: Track[] = [
       </svg>
     ),
   },
+  {
+    id: "data-engineering",
+    title: "Data Engineering",
+    points: ["SQL, Python and data modeling", "Batch and streaming pipelines", "Warehouses, lakes and Spark"],
+    tint: "#fbe9ef",
+    href: "/data-engineering",
+    preview: true,
+    art: (
+      <svg viewBox="0 0 120 70" className="h-full w-full" aria-hidden>
+        {/* a source database feeding a pipeline into a warehouse */}
+        <g fill="#fff" stroke="#993556" strokeWidth="1.5">
+          <ellipse cx="22" cy="20" rx="11" ry="4" />
+          <path d="M11 20 v26 a11 4 0 0 0 22 0 v-26" />
+          <path d="M11 33 a11 4 0 0 0 22 0" fill="none" />
+        </g>
+        <g stroke="#993556" strokeWidth="1.3" fill="none">
+          <line x1="36" y1="35" x2="50" y2="35" />
+          <path d="M47 31 l4 4 l-4 4" />
+          <line x1="72" y1="35" x2="86" y2="35" />
+          <path d="M83 31 l4 4 l-4 4" />
+        </g>
+        <g fill="#fff" stroke="#993556" strokeWidth="1.5">
+          <rect x="53" y="25" width="16" height="20" rx="3" fill="#F4C0D1" />
+          <rect x="90" y="16" width="22" height="38" rx="3" />
+        </g>
+        <g stroke="#993556" strokeWidth="1.2">
+          <line x1="95" y1="26" x2="107" y2="26" />
+          <line x1="95" y1="35" x2="107" y2="35" />
+          <line x1="95" y1="44" x2="107" y2="44" />
+        </g>
+      </svg>
+    ),
+  },
 ];
 
-function CardBody({ track, live, meta }: { track: Track; live: boolean; meta: string }) {
+function CardBody({ track, live, meta, linked = live }: { track: Track; live: boolean; meta: string; linked?: boolean }) {
   return (
     <>
       <span
@@ -135,7 +172,7 @@ function CardBody({ track, live, meta }: { track: Track; live: boolean; meta: st
       </span>
       <span className="mt-auto flex items-center justify-between gap-2 pt-3">
         <span className="font-code-sm text-[10.5px] uppercase tracking-[0.08em] text-on-surface-variant sm:text-[11px]">{meta}</span>
-        {live && <ArrowRight size={16} aria-hidden className="shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />}
+        {linked && <ArrowRight size={16} aria-hidden className="shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />}
       </span>
     </>
   );
@@ -161,9 +198,19 @@ export default function LearningPathSection({ courses }: { courses: CourseSummar
           One track is live today and more are on the way. Every track runs in order, from your first lesson to interview-ready.
         </p>
 
-        <div className="mt-space-xl grid grid-cols-2 gap-space-sm sm:gap-space-md lg:grid-cols-4">
+        <div className="mt-space-xl">
+          <TrackCarousel>
           {TRACKS.map((track) =>
-            track.href ? (
+            track.href && track.preview ? (
+              <Link
+                key={track.id}
+                href={track.href}
+                aria-label={`${track.title}: see the planned syllabus`}
+                className="group flex flex-col rounded-2xl border border-outline-variant/60 bg-surface-container-lowest p-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 sm:p-3"
+              >
+                <CardBody track={track} live={false} linked meta={`${deStats().courses} courses · See the plan`} />
+              </Link>
+            ) : track.href ? (
               <Link
                 key={track.id}
                 href={track.href}
@@ -181,6 +228,7 @@ export default function LearningPathSection({ courses }: { courses: CourseSummar
               </div>
             )
           )}
+          </TrackCarousel>
         </div>
       </div>
     </section>
