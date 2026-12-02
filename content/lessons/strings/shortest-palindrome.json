@@ -3098,23 +3098,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function shortestPalindrome(s) {\n  const isPal = (end) => {                       // is s[0..end) a palindrome?\n    for (let i = 0, j = end - 1; i < j; i++, j--) if (s[i] !== s[j]) return false;\n    return true;\n  };\n  let end = s.length;\n  while (!isPal(end)) end--;                     // the longest palindrome prefix\n  return [...s.slice(end)].reverse().join(\"\") + s;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def shortest_palindrome(s):\n    end = len(s)\n    while s[:end] != s[:end][::-1]:      # the longest palindrome prefix\n        end -= 1\n    return s[end:][::-1] + s"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "String shortestPalindrome(String s) {\n    int end = s.length();\n    while (!isPal(s, end)) end--;                // the longest palindrome prefix\n    return new StringBuilder(s.substring(end)).reverse() + s;\n}\n\nboolean isPal(String s, int end) {               // is s[0..end) a palindrome?\n    for (int i = 0, j = end - 1; i < j; i++, j--) if (s.charAt(i) != s.charAt(j)) return false;\n    return true;\n}"
+      "code": "class Solution {\n    public String shortestPalindrome(String s) {\n        // The longest palindrome at the start of s.\n        int end = s.length();\n        while (!isPal(s, end)) {\n            end--;\n        }\n\n        // Mirror the rest onto the front.\n        String rest = new StringBuilder(s.substring(end)).reverse().toString();\n        return rest + s;\n    }\n\n    // Is s[0..end) a palindrome?\n    private boolean isPal(String s, int end) {\n        int i = 0;\n        int j = end - 1;\n        while (i < j) {\n            if (s.charAt(i) != s.charAt(j)) {\n                return false;\n            }\n            i++;\n            j--;\n        }\n        return true;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool isPal(const string& s, int end) {           // is s[0..end) a palindrome?\n    for (int i = 0, j = end - 1; i < j; i++, j--) if (s[i] != s[j]) return false;\n    return true;\n}\n\nstring shortestPalindrome(string s) {\n    int end = s.size();\n    while (!isPal(s, end)) end--;                // the longest palindrome prefix\n    string rest = s.substr(end);\n    reverse(rest.begin(), rest.end());\n    return rest + s;\n}"
+      "code": "class Solution {\npublic:\n    string shortestPalindrome(string s) {\n        // The longest palindrome at the start of s.\n        int end = s.size();\n        while (!isPal(s, end)) {\n            end--;\n        }\n\n        // Mirror the rest onto the front.\n        string rest = s.substr(end);\n        reverse(rest.begin(), rest.end());\n        return rest + s;\n    }\n\nprivate:\n    // Is s[0..end) a palindrome?\n    bool isPal(const string& s, int end) {\n        int i = 0;\n        int j = end - 1;\n        while (i < j) {\n            if (s[i] != s[j]) {\n                return false;\n            }\n            i++;\n            j--;\n        }\n        return true;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def shortest_palindrome(s):\n    # The longest palindrome at the start of s.\n    end = len(s)\n    while s[:end] != s[:end][::-1]:\n        end -= 1\n\n    # Mirror the rest onto the front.\n    return s[end:][::-1] + s"
     },
     {
       "type": "paragraph",
@@ -3131,23 +3126,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function shortestPalindrome(s) {\n  const rev = [...s].reverse().join(\"\");\n  const t = s + \"#\" + rev;                     // '#' stops a border from running past s\n  const lps = new Array(t.length).fill(0);\n  for (let i = 1, len = 0; i < t.length; ) {\n    if (t[i] === t[len]) lps[i++] = ++len;\n    else if (len > 0) len = lps[len - 1];\n    else lps[i++] = 0;\n  }\n  const keep = lps[t.length - 1];              // the longest prefix of s that is a palindrome\n  return rev.slice(0, s.length - keep) + s;    // mirror the rest onto the front\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def shortest_palindrome(s):\n    rev = s[::-1]\n    t = s + \"#\" + rev                     # '#' stops a border from running past s\n    lps = [0] * len(t)\n    length, i = 0, 1\n    while i < len(t):\n        if t[i] == t[length]:\n            length += 1\n            lps[i] = length\n            i += 1\n        elif length > 0:\n            length = lps[length - 1]\n        else:\n            i += 1\n    keep = lps[-1]                        # the longest prefix of s that is a palindrome\n    return rev[:len(s) - keep] + s        # mirror the rest onto the front"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "String shortestPalindrome(String s) {\n    String rev = new StringBuilder(s).reverse().toString();\n    String t = s + \"#\" + rev;                        // '#' stops a border from running past s\n    int[] lps = new int[t.length()];\n    for (int i = 1, len = 0; i < t.length(); ) {\n        if (t.charAt(i) == t.charAt(len)) lps[i++] = ++len;\n        else if (len > 0) len = lps[len - 1];\n        else lps[i++] = 0;\n    }\n    int keep = lps[t.length() - 1];                  // the longest prefix of s that is a palindrome\n    return rev.substring(0, s.length() - keep) + s;  // mirror the rest onto the front\n}"
+      "code": "class Solution {\n    public String shortestPalindrome(String s) {\n        String rev = new StringBuilder(s).reverse().toString();\n\n        // '#' stops a border from running past s.\n        String t = s + \"#\" + rev;\n        int m = t.length();\n\n        // lps[i]: length of the longest proper prefix of t[0..i] that is also a suffix of it.\n        int[] lps = new int[m];\n        int len = 0;\n        int i = 1;\n        while (i < m) {\n            if (t.charAt(i) == t.charAt(len)) {\n                len++;\n                lps[i] = len;\n                i++;\n            } else if (len > 0) {\n                len = lps[len - 1];\n            } else {\n                i++;\n            }\n        }\n\n        // The longest prefix of s that is a palindrome.\n        int keep = lps[m - 1];\n\n        // Mirror the rest onto the front.\n        return rev.substring(0, s.length() - keep) + s;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "string shortestPalindrome(string s) {\n    string rev(s.rbegin(), s.rend());\n    string t = s + \"#\" + rev;                        // '#' stops a border from running past s\n    vector<int> lps(t.size(), 0);\n    for (int i = 1, len = 0; i < (int)t.size(); ) {\n        if (t[i] == t[len]) lps[i++] = ++len;\n        else if (len > 0) len = lps[len - 1];\n        else lps[i++] = 0;\n    }\n    int keep = lps.back();                           // the longest prefix of s that is a palindrome\n    return rev.substr(0, s.size() - keep) + s;       // mirror the rest onto the front\n}"
+      "code": "class Solution {\npublic:\n    string shortestPalindrome(string s) {\n        string rev(s.rbegin(), s.rend());\n\n        // '#' stops a border from running past s.\n        string t = s + \"#\" + rev;\n        int m = t.size();\n\n        // lps[i]: length of the longest proper prefix of t[0..i] that is also a suffix of it.\n        vector<int> lps(m, 0);\n        int len = 0;\n        int i = 1;\n        while (i < m) {\n            if (t[i] == t[len]) {\n                len++;\n                lps[i] = len;\n                i++;\n            } else if (len > 0) {\n                len = lps[len - 1];\n            } else {\n                i++;\n            }\n        }\n\n        // The longest prefix of s that is a palindrome.\n        int keep = lps[m - 1];\n\n        // Mirror the rest onto the front.\n        return rev.substr(0, s.size() - keep) + s;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def shortest_palindrome(s):\n    rev = s[::-1]\n\n    # '#' stops a border from running past s.\n    t = s + \"#\" + rev\n    m = len(t)\n\n    # lps[i]: length of the longest proper prefix of t[:i + 1] that is also a suffix of it.\n    lps = [0] * m\n    length = 0\n    i = 1\n    while i < m:\n        if t[i] == t[length]:\n            length += 1\n            lps[i] = length\n            i += 1\n        elif length > 0:\n            length = lps[length - 1]\n        else:\n            i += 1\n\n    # The longest prefix of s that is a palindrome.\n    keep = lps[-1]\n\n    # Mirror the rest onto the front.\n    return rev[:len(s) - keep] + s"
     },
     {
       "type": "paragraph",
@@ -3208,5 +3198,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:04:15.381Z"
 }

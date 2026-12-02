@@ -4159,7 +4159,7 @@
       "items": [
         "**Never change a key after putting it.** Its bucket was chosen from its old value, so the map would look in the wrong place.",
         "**Java:** if you use your own class as a key, override **both** `equals` and `hashCode` — equal objects must have equal hash codes.",
-        "**Python:** keys must be hashable — tuples yes, lists no. **JavaScript:** a `Map` compares object keys by identity, so two arrays `[1, 2]` are two different keys; turn pairs into a string like `\"1,2\"` (you'll do this in *Equal Number of 0's, 1's and 2's*)."
+        "**Python:** keys must be hashable — tuples yes, lists no. **Java:** an `int[]` key is compared by identity, so two arrays `{1, 2}` are two different keys; turn pairs into a string like `\"1,2\"` (you'll do this in *Equal Number of 0's, 1's and 2's*)."
       ]
     },
     {
@@ -4177,5 +4177,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-10-05T08:57:29.453Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

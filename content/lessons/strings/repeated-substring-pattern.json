@@ -2571,23 +2571,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function repeatedSubstringPattern(s) {\n  const n = s.length;\n  for (let len = 1; len <= n / 2; len++) {\n    if (n % len !== 0) continue;                       // blocks must fit exactly\n    if (s.slice(0, len).repeat(n / len) === s) return true;\n  }\n  return false;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def repeated_substring_pattern(s):\n    n = len(s)\n    for length in range(1, n // 2 + 1):\n        if n % length == 0 and s[:length] * (n // length) == s:   # blocks must fit exactly\n            return True\n    return False"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean repeatedSubstringPattern(String s) {\n    int n = s.length();\n    for (int len = 1; len <= n / 2; len++) {\n        if (n % len != 0) continue;                      // blocks must fit exactly\n        if (s.substring(0, len).repeat(n / len).equals(s)) return true;\n    }\n    return false;\n}"
+      "code": "class Solution {\n    public boolean repeatedSubstringPattern(String s) {\n        int n = s.length();\n\n        // Try every block length up to half the string.\n        for (int len = 1; len <= n / 2; len++) {\n            // Blocks must fit exactly.\n            if (n % len != 0) {\n                continue;\n            }\n\n            // Repeat the first block and compare.\n            String block = s.substring(0, len);\n            if (block.repeat(n / len).equals(s)) {\n                return true;\n            }\n        }\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool repeatedSubstringPattern(string s) {\n    int n = s.size();\n    for (int len = 1; len <= n / 2; len++) {\n        if (n % len != 0) continue;                      // blocks must fit exactly\n        bool ok = true;\n        for (int i = len; i < n && ok; i++) ok = s[i] == s[i - len];   // each letter repeats the one a block back\n        if (ok) return true;\n    }\n    return false;\n}"
+      "code": "class Solution {\npublic:\n    bool repeatedSubstringPattern(string s) {\n        int n = s.size();\n\n        // Try every block length up to half the string.\n        for (int len = 1; len <= n / 2; len++) {\n            // Blocks must fit exactly.\n            if (n % len != 0) {\n                continue;\n            }\n\n            // Each letter must repeat the one a block back.\n            bool ok = true;\n            for (int i = len; i < n; i++) {\n                if (s[i] != s[i - len]) {\n                    ok = false;\n                    break;\n                }\n            }\n            if (ok) {\n                return true;\n            }\n        }\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def repeated_substring_pattern(s):\n    n = len(s)\n\n    # Try every block length up to half the string.\n    for length in range(1, n // 2 + 1):\n        # Blocks must fit exactly.\n        if n % length != 0:\n            continue\n\n        # Repeat the first block and compare.\n        if s[:length] * (n // length) == s:\n            return True\n    return False"
     },
     {
       "type": "paragraph",
@@ -2603,23 +2598,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function repeatedSubstringPattern(s) {\n  return (s + s).slice(1, -1).includes(s);   // s must appear somewhere in the middle\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def repeated_substring_pattern(s):\n    return s in (s + s)[1:-1]             # s must appear somewhere in the middle"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean repeatedSubstringPattern(String s) {\n    String doubled = s + s;\n    return doubled.substring(1, doubled.length() - 1).contains(s);   // s must appear somewhere in the middle\n}"
+      "code": "class Solution {\n    public boolean repeatedSubstringPattern(String s) {\n        // s is made of repeated blocks exactly when it appears\n        // somewhere in the middle of s + s (not at the very start or end).\n        String doubled = s + s;\n        String middle = doubled.substring(1, doubled.length() - 1);\n        return middle.contains(s);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool repeatedSubstringPattern(string s) {\n    string doubled = s + s;\n    return doubled.substr(1, doubled.size() - 2).find(s) != string::npos;   // s must appear somewhere in the middle\n}"
+      "code": "class Solution {\npublic:\n    bool repeatedSubstringPattern(string s) {\n        // s is made of repeated blocks exactly when it appears\n        // somewhere in the middle of s + s (not at the very start or end).\n        string doubled = s + s;\n        string middle = doubled.substr(1, doubled.size() - 2);\n        return middle.find(s) != string::npos;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def repeated_substring_pattern(s):\n    # s is made of repeated blocks exactly when it appears\n    # somewhere in the middle of s + s (not at the very start or end).\n    doubled = s + s\n    middle = doubled[1:-1]\n    return s in middle"
     },
     {
       "type": "paragraph",
@@ -2636,23 +2626,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function repeatedSubstringPattern(s) {\n  const n = s.length;\n  const lps = new Array(n).fill(0);\n  for (let i = 1, len = 0; i < n; ) {\n    if (s[i] === s[len]) lps[i++] = ++len;\n    else if (len > 0) len = lps[len - 1];\n    else lps[i++] = 0;\n  }\n  const border = lps[n - 1];                   // the longest prefix that is also a suffix\n  const period = n - border;                   // s shifted by period lines up with itself\n  return border > 0 && n % period === 0;       // the shift must cut s into whole blocks\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def repeated_substring_pattern(s):\n    n = len(s)\n    lps = [0] * n\n    length, i = 0, 1\n    while i < n:\n        if s[i] == s[length]:\n            length += 1\n            lps[i] = length\n            i += 1\n        elif length > 0:\n            length = lps[length - 1]\n        else:\n            i += 1\n    border = lps[-1]                      # the longest prefix that is also a suffix\n    period = n - border                   # s shifted by period lines up with itself\n    return border > 0 and n % period == 0   # the shift must cut s into whole blocks"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean repeatedSubstringPattern(String s) {\n    int n = s.length();\n    int[] lps = new int[n];\n    for (int i = 1, len = 0; i < n; ) {\n        if (s.charAt(i) == s.charAt(len)) lps[i++] = ++len;\n        else if (len > 0) len = lps[len - 1];\n        else lps[i++] = 0;\n    }\n    int border = lps[n - 1];                     // the longest prefix that is also a suffix\n    int period = n - border;                     // s shifted by period lines up with itself\n    return border > 0 && n % period == 0;        // the shift must cut s into whole blocks\n}"
+      "code": "class Solution {\n    public boolean repeatedSubstringPattern(String s) {\n        int n = s.length();\n\n        // lps[i]: length of the longest proper prefix of s[0..i] that is also a suffix of it.\n        int[] lps = new int[n];\n        int len = 0;\n        int i = 1;\n        while (i < n) {\n            if (s.charAt(i) == s.charAt(len)) {\n                len++;\n                lps[i] = len;\n                i++;\n            } else if (len > 0) {\n                len = lps[len - 1];\n            } else {\n                i++;\n            }\n        }\n\n        // The longest prefix that is also a suffix.\n        int border = lps[n - 1];\n\n        // s shifted by period lines up with itself...\n        int period = n - border;\n\n        // ...and the shift must cut s into whole blocks.\n        return border > 0 && n % period == 0;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool repeatedSubstringPattern(string s) {\n    int n = s.size();\n    vector<int> lps(n, 0);\n    for (int i = 1, len = 0; i < n; ) {\n        if (s[i] == s[len]) lps[i++] = ++len;\n        else if (len > 0) len = lps[len - 1];\n        else lps[i++] = 0;\n    }\n    int border = lps[n - 1];                     // the longest prefix that is also a suffix\n    int period = n - border;                     // s shifted by period lines up with itself\n    return border > 0 && n % period == 0;        // the shift must cut s into whole blocks\n}"
+      "code": "class Solution {\npublic:\n    bool repeatedSubstringPattern(string s) {\n        int n = s.size();\n\n        // lps[i]: length of the longest proper prefix of s[0..i] that is also a suffix of it.\n        vector<int> lps(n, 0);\n        int len = 0;\n        int i = 1;\n        while (i < n) {\n            if (s[i] == s[len]) {\n                len++;\n                lps[i] = len;\n                i++;\n            } else if (len > 0) {\n                len = lps[len - 1];\n            } else {\n                i++;\n            }\n        }\n\n        // The longest prefix that is also a suffix.\n        int border = lps[n - 1];\n\n        // s shifted by period lines up with itself...\n        int period = n - border;\n\n        // ...and the shift must cut s into whole blocks.\n        return border > 0 && n % period == 0;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def repeated_substring_pattern(s):\n    n = len(s)\n\n    # lps[i]: length of the longest proper prefix of s[:i + 1] that is also a suffix of it.\n    lps = [0] * n\n    length = 0\n    i = 1\n    while i < n:\n        if s[i] == s[length]:\n            length += 1\n            lps[i] = length\n            i += 1\n        elif length > 0:\n            length = lps[length - 1]\n        else:\n            i += 1\n\n    # The longest prefix that is also a suffix.\n    border = lps[-1]\n\n    # s shifted by period lines up with itself...\n    period = n - border\n\n    # ...and the shift must cut s into whole blocks.\n    return border > 0 and n % period == 0"
     },
     {
       "type": "paragraph",
@@ -2721,5 +2706,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:04:15.364Z"
 }

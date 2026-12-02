@@ -1017,23 +1017,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findCheapestPrice(n, flights, src, dst, k) {\n  const adj = Array.from({ length: n }, () => []);\n  for (const [u, v, price] of flights) adj[u].push([v, price]);\n  let best = Infinity;\n  const fly = (city, spent, flightsLeft) => {\n    if (spent >= best) return;              // already no cheaper than the best route\n    if (city === dst) {\n      best = spent;\n      return;\n    }\n    if (flightsLeft === 0) return;\n    for (const [next, price] of adj[city]) fly(next, spent + price, flightsLeft - 1);\n  };\n  fly(src, 0, k + 1);                       // k stops = at most k + 1 flights\n  return best === Infinity ? -1 : best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_cheapest_price(n, flights, src, dst, k):\n    adj = [[] for _ in range(n)]\n    for u, v, price in flights:\n        adj[u].append((v, price))\n    best = float(\"inf\")\n\n    def fly(city, spent, flights_left):\n        nonlocal best\n        if spent >= best:\n            return                        # already no cheaper than the best route\n        if city == dst:\n            best = spent\n            return\n        if flights_left == 0:\n            return\n        for nxt, price in adj[city]:\n            fly(nxt, spent + price, flights_left - 1)\n\n    fly(src, 0, k + 1)                    # k stops = at most k + 1 flights\n    return -1 if best == float(\"inf\") else best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<List<int[]>> adj;\nint best, dst;\n\nint findCheapestPrice(int n, int[][] flights, int src, int dst, int k) {\n    adj = new ArrayList<>();\n    for (int i = 0; i < n; i++) adj.add(new ArrayList<>());\n    for (int[] f : flights) adj.get(f[0]).add(new int[]{f[1], f[2]});\n    this.dst = dst;\n    best = Integer.MAX_VALUE;\n    fly(src, 0, k + 1);                          // k stops = at most k + 1 flights\n    return best == Integer.MAX_VALUE ? -1 : best;\n}\n\nvoid fly(int city, int spent, int flightsLeft) {\n    if (spent >= best) return;                   // already no cheaper than the best route\n    if (city == dst) {\n        best = spent;\n        return;\n    }\n    if (flightsLeft == 0) return;\n    for (int[] f : adj.get(city)) fly(f[0], spent + f[1], flightsLeft - 1);\n}"
+      "code": "class Solution {\n    // adj[city]: {next city, price} for each flight out.\n    private List<List<int[]>> adj;\n    private int best;\n    private int dst;\n\n    public int findCheapestPrice(int n, int[][] flights, int src, int dst, int k) {\n        adj = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            adj.add(new ArrayList<>());\n        }\n        for (int[] f : flights) {\n            adj.get(f[0]).add(new int[]{f[1], f[2]});\n        }\n        this.dst = dst;\n        best = Integer.MAX_VALUE;\n\n        // k stops = at most k + 1 flights.\n        fly(src, 0, k + 1);\n        return best == Integer.MAX_VALUE ? -1 : best;\n    }\n\n    // Try every route from city.\n    private void fly(int city, int spent, int flightsLeft) {\n        // Already no cheaper than the best route found.\n        if (spent >= best) {\n            return;\n        }\n        if (city == dst) {\n            best = spent;\n            return;\n        }\n        if (flightsLeft == 0) {\n            return;\n        }\n        for (int[] f : adj.get(city)) {\n            fly(f[0], spent + f[1], flightsLeft - 1);\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void fly(vector<vector<pair<int, int>>>& adj, int city, int dst, int spent, int flightsLeft, int& best) {\n    if (spent >= best) return;                   // already no cheaper than the best route\n    if (city == dst) {\n        best = spent;\n        return;\n    }\n    if (flightsLeft == 0) return;\n    for (auto [next, price] : adj[city]) fly(adj, next, dst, spent + price, flightsLeft - 1, best);\n}\n\nint findCheapestPrice(int n, vector<vector<int>>& flights, int src, int dst, int k) {\n    vector<vector<pair<int, int>>> adj(n);\n    for (auto& f : flights) adj[f[0]].push_back({f[1], f[2]});\n    int best = INT_MAX;\n    fly(adj, src, dst, 0, k + 1, best);          // k stops = at most k + 1 flights\n    return best == INT_MAX ? -1 : best;\n}"
+      "code": "class Solution {\npublic:\n    int findCheapestPrice(int n, vector<vector<int>>& flights, int src, int dst, int k) {\n        adj.assign(n, {});\n        for (auto& f : flights) {\n            adj[f[0]].push_back({f[1], f[2]});\n        }\n        this->dst = dst;\n        best = INT_MAX;\n\n        // k stops = at most k + 1 flights.\n        fly(src, 0, k + 1);\n        return best == INT_MAX ? -1 : best;\n    }\n\nprivate:\n    // adj[city]: (next city, price) for each flight out.\n    vector<vector<pair<int, int>>> adj;\n    int best;\n    int dst;\n\n    // Try every route from city.\n    void fly(int city, int spent, int flightsLeft) {\n        // Already no cheaper than the best route found.\n        if (spent >= best) {\n            return;\n        }\n        if (city == dst) {\n            best = spent;\n            return;\n        }\n        if (flightsLeft == 0) {\n            return;\n        }\n        for (auto [next, price] : adj[city]) {\n            fly(next, spent + price, flightsLeft - 1);\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_cheapest_price(n, flights, src, dst, k):\n    # adj[city]: (next city, price) for each flight out.\n    adj = [[] for _ in range(n)]\n    for u, v, price in flights:\n        adj[u].append((v, price))\n    best = float(\"inf\")\n\n    # Try every route from city.\n    def fly(city, spent, flights_left):\n        nonlocal best\n\n        # Already no cheaper than the best route found.\n        if spent >= best:\n            return\n        if city == dst:\n            best = spent\n            return\n        if flights_left == 0:\n            return\n        for nxt, price in adj[city]:\n            fly(nxt, spent + price, flights_left - 1)\n\n    # k stops = at most k + 1 flights.\n    fly(src, 0, k + 1)\n    return -1 if best == float(\"inf\") else best"
     },
     {
       "type": "paragraph",
@@ -1054,23 +1049,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findCheapestPrice(n, flights, src, dst, k) {\n  let cost = new Array(n).fill(Infinity);\n  cost[src] = 0;\n  for (let round = 0; round <= k; round++) {   // k stops = at most k + 1 flights\n    const next = [...cost];                 // relax from LAST round's prices only\n    for (const [u, v, price] of flights) {\n      if (cost[u] + price < next[v]) next[v] = cost[u] + price;\n    }\n    cost = next;                            // now: cheapest using at most round + 1 flights\n  }\n  return cost[dst] === Infinity ? -1 : cost[dst];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_cheapest_price(n, flights, src, dst, k):\n    cost = [float(\"inf\")] * n\n    cost[src] = 0\n    for _ in range(k + 1):                # k stops = at most k + 1 flights\n        nxt = cost[:]                     # relax from LAST round's prices only\n        for u, v, price in flights:\n            if cost[u] + price < nxt[v]:\n                nxt[v] = cost[u] + price\n        cost = nxt                        # now: cheapest using one more flight\n    return -1 if cost[dst] == float(\"inf\") else cost[dst]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findCheapestPrice(int n, int[][] flights, int src, int dst, int k) {\n    final int INF = Integer.MAX_VALUE;\n    int[] cost = new int[n];\n    Arrays.fill(cost, INF);\n    cost[src] = 0;\n    for (int round = 0; round <= k; round++) {       // k stops = at most k + 1 flights\n        int[] next = cost.clone();                   // relax from LAST round's prices only\n        for (int[] f : flights) {\n            int u = f[0], v = f[1], price = f[2];\n            if (cost[u] != INF && cost[u] + price < next[v]) next[v] = cost[u] + price;\n        }\n        cost = next;                                 // now: cheapest using one more flight\n    }\n    return cost[dst] == INF ? -1 : cost[dst];\n}"
+      "code": "class Solution {\n    public int findCheapestPrice(int n, int[][] flights, int src, int dst, int k) {\n        final int INF = Integer.MAX_VALUE;\n\n        // cost[c]: the cheapest price to c using the flights so far.\n        int[] cost = new int[n];\n        Arrays.fill(cost, INF);\n        cost[src] = 0;\n\n        // k stops = at most k + 1 flights: one round per flight.\n        for (int round = 0; round <= k; round++) {\n            // Relax from LAST round's prices only, so each round adds just one flight.\n            int[] next = cost.clone();\n            for (int[] f : flights) {\n                int u = f[0];\n                int v = f[1];\n                int price = f[2];\n                if (cost[u] != INF && cost[u] + price < next[v]) {\n                    next[v] = cost[u] + price;\n                }\n            }\n            cost = next;\n        }\n        return cost[dst] == INF ? -1 : cost[dst];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int findCheapestPrice(int n, vector<vector<int>>& flights, int src, int dst, int k) {\n    const int INF = INT_MAX;\n    vector<int> cost(n, INF);\n    cost[src] = 0;\n    for (int round = 0; round <= k; round++) {       // k stops = at most k + 1 flights\n        vector<int> next = cost;                     // relax from LAST round's prices only\n        for (auto& f : flights) {\n            int u = f[0], v = f[1], price = f[2];\n            if (cost[u] != INF && cost[u] + price < next[v]) next[v] = cost[u] + price;\n        }\n        cost = next;                                 // now: cheapest using one more flight\n    }\n    return cost[dst] == INF ? -1 : cost[dst];\n}"
+      "code": "class Solution {\npublic:\n    int findCheapestPrice(int n, vector<vector<int>>& flights, int src, int dst, int k) {\n        const int INF = INT_MAX;\n\n        // cost[c]: the cheapest price to c using the flights so far.\n        vector<int> cost(n, INF);\n        cost[src] = 0;\n\n        // k stops = at most k + 1 flights: one round per flight.\n        for (int round = 0; round <= k; round++) {\n            // Relax from LAST round's prices only, so each round adds just one flight.\n            vector<int> next = cost;\n            for (auto& f : flights) {\n                int u = f[0];\n                int v = f[1];\n                int price = f[2];\n                if (cost[u] != INF && cost[u] + price < next[v]) {\n                    next[v] = cost[u] + price;\n                }\n            }\n            cost = next;\n        }\n        return cost[dst] == INF ? -1 : cost[dst];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_cheapest_price(n, flights, src, dst, k):\n    # cost[c]: the cheapest price to c using the flights so far.\n    cost = [float(\"inf\")] * n\n    cost[src] = 0\n\n    # k stops = at most k + 1 flights: one round per flight.\n    for _ in range(k + 1):\n        # Relax from LAST round's prices only, so each round adds just one flight.\n        nxt = cost[:]\n        for u, v, price in flights:\n            if cost[u] + price < nxt[v]:\n                nxt[v] = cost[u] + price\n        cost = nxt\n    return -1 if cost[dst] == float(\"inf\") else cost[dst]"
     },
     {
       "type": "paragraph",
@@ -1086,23 +1076,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findCheapestPrice(n, flights, src, dst, k) {\n  const adj = Array.from({ length: n }, () => []);\n  for (const [u, v, price] of flights) adj[u].push([v, price]);\n  const fewest = new Array(n).fill(Infinity);    // fewest flights of any earlier pop of each city\n  const heap = new Heap((a, b) => a[0] - b[0]);  // [cost, city, flights used], cheapest first\n  heap.push([0, src, 0]);\n  while (heap.size() > 0) {\n    const [cost, city, used] = heap.pop();\n    if (city === dst) return cost;          // the cheapest route within the limit\n    if (used >= fewest[city] || used === k + 1) continue;   // dominated, or out of flights\n    fewest[city] = used;\n    for (const [next, price] of adj[city]) heap.push([cost + price, next, used + 1]);\n  }\n  return -1;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\n\ndef find_cheapest_price(n, flights, src, dst, k):\n    adj = [[] for _ in range(n)]\n    for u, v, price in flights:\n        adj[u].append((v, price))\n    fewest = [float(\"inf\")] * n           # fewest flights of any earlier pop of each city\n    heap = [(0, src, 0)]                  # (cost, city, flights used), cheapest first\n    while heap:\n        cost, city, used = heapq.heappop(heap)\n        if city == dst:\n            return cost                   # the cheapest route within the limit\n        if used >= fewest[city] or used == k + 1:\n            continue                      # dominated, or out of flights\n        fewest[city] = used\n        for nxt, price in adj[city]:\n            heapq.heappush(heap, (cost + price, nxt, used + 1))\n    return -1"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findCheapestPrice(int n, int[][] flights, int src, int dst, int k) {\n    List<List<int[]>> adj = new ArrayList<>();\n    for (int i = 0; i < n; i++) adj.add(new ArrayList<>());\n    for (int[] f : flights) adj.get(f[0]).add(new int[]{f[1], f[2]});\n    int[] fewest = new int[n];                           // fewest flights of any earlier pop of each city\n    Arrays.fill(fewest, Integer.MAX_VALUE);\n    PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));   // [cost, city, used]\n    heap.add(new int[]{0, src, 0});\n    while (!heap.isEmpty()) {\n        int[] top = heap.poll();\n        int cost = top[0], city = top[1], used = top[2];\n        if (city == dst) return cost;                    // the cheapest route within the limit\n        if (used >= fewest[city] || used == k + 1) continue;   // dominated, or out of flights\n        fewest[city] = used;\n        for (int[] f : adj.get(city)) heap.add(new int[]{cost + f[1], f[0], used + 1});\n    }\n    return -1;\n}"
+      "code": "class Solution {\n    public int findCheapestPrice(int n, int[][] flights, int src, int dst, int k) {\n        List<List<int[]>> adj = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            adj.add(new ArrayList<>());\n        }\n        for (int[] f : flights) {\n            adj.get(f[0]).add(new int[]{f[1], f[2]});\n        }\n\n        // fewest[c]: the fewest flights of any earlier visit to c.\n        int[] fewest = new int[n];\n        Arrays.fill(fewest, Integer.MAX_VALUE);\n\n        // A min-heap of {cost, city, flights used}: the cheapest comes out first.\n        PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));\n        heap.add(new int[]{0, src, 0});\n\n        while (!heap.isEmpty()) {\n            int[] top = heap.poll();\n            int cost = top[0];\n            int city = top[1];\n            int used = top[2];\n\n            // The cheapest route within the limit.\n            if (city == dst) {\n                return cost;\n            }\n\n            // A cheaper visit already used fewer flights, or we're out of flights.\n            if (used >= fewest[city] || used == k + 1) {\n                continue;\n            }\n            fewest[city] = used;\n\n            for (int[] f : adj.get(city)) {\n                heap.add(new int[]{cost + f[1], f[0], used + 1});\n            }\n        }\n        return -1;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int findCheapestPrice(int n, vector<vector<int>>& flights, int src, int dst, int k) {\n    vector<vector<pair<int, int>>> adj(n);\n    for (auto& f : flights) adj[f[0]].push_back({f[1], f[2]});\n    vector<int> fewest(n, INT_MAX);                      // fewest flights of any earlier pop of each city\n    priority_queue<array<int, 3>, vector<array<int, 3>>, greater<>> heap;   // {cost, city, used}, cheapest first\n    heap.push({0, src, 0});\n    while (!heap.empty()) {\n        auto [cost, city, used] = heap.top(); heap.pop();\n        if (city == dst) return cost;                    // the cheapest route within the limit\n        if (used >= fewest[city] || used == k + 1) continue;   // dominated, or out of flights\n        fewest[city] = used;\n        for (auto [next, price] : adj[city]) heap.push({cost + price, next, used + 1});\n    }\n    return -1;\n}"
+      "code": "class Solution {\npublic:\n    int findCheapestPrice(int n, vector<vector<int>>& flights, int src, int dst, int k) {\n        vector<vector<pair<int, int>>> adj(n);\n        for (auto& f : flights) {\n            adj[f[0]].push_back({f[1], f[2]});\n        }\n\n        // fewest[c]: the fewest flights of any earlier visit to c.\n        vector<int> fewest(n, INT_MAX);\n\n        // A min-heap of {cost, city, flights used}: the cheapest comes out first.\n        priority_queue<array<int, 3>, vector<array<int, 3>>, greater<>> heap;\n        heap.push({0, src, 0});\n\n        while (!heap.empty()) {\n            auto [cost, city, used] = heap.top();\n            heap.pop();\n\n            // The cheapest route within the limit.\n            if (city == dst) {\n                return cost;\n            }\n\n            // A cheaper visit already used fewer flights, or we're out of flights.\n            if (used >= fewest[city] || used == k + 1) {\n                continue;\n            }\n            fewest[city] = used;\n\n            for (auto [next, price] : adj[city]) {\n                heap.push({cost + price, next, used + 1});\n            }\n        }\n        return -1;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\ndef find_cheapest_price(n, flights, src, dst, k):\n    adj = [[] for _ in range(n)]\n    for u, v, price in flights:\n        adj[u].append((v, price))\n\n    # fewest[c]: the fewest flights of any earlier visit to c.\n    fewest = [float(\"inf\")] * n\n\n    # A min-heap of (cost, city, flights used): the cheapest comes out first.\n    heap = [(0, src, 0)]\n\n    while heap:\n        cost, city, used = heapq.heappop(heap)\n\n        # The cheapest route within the limit.\n        if city == dst:\n            return cost\n\n        # A cheaper visit already used fewer flights, or we're out of flights.\n        if used >= fewest[city] or used == k + 1:\n            continue\n        fewest[city] = used\n\n        for nxt, price in adj[city]:\n            heapq.heappush(heap, (cost + price, nxt, used + 1))\n    return -1"
     },
     {
       "type": "paragraph",
@@ -1170,5 +1155,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T19:03:24.326Z"
 }

@@ -738,23 +738,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function kClosest(points, k) {\n  const dist = ([x, y]) => x * x + y * y;    // squared distance: no square root needed\n  return [...points].sort((a, b) => dist(a) - dist(b)).slice(0, k);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def k_closest(points, k):\n    return sorted(points, key=lambda p: p[0] * p[0] + p[1] * p[1])[:k]   # closest first"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[][] kClosest(int[][] points, int k) {\n    int[][] sorted = points.clone();\n    Arrays.sort(sorted, (a, b) -> Integer.compare(dist(a), dist(b)));    // closest first\n    return Arrays.copyOf(sorted, k);\n}\n\nint dist(int[] p) {\n    return p[0] * p[0] + p[1] * p[1];        // squared distance: no square root needed\n}"
+      "code": "class Solution {\n    public int[][] kClosest(int[][] points, int k) {\n        // Sort a copy, closest first.\n        int[][] sorted = points.clone();\n        Arrays.sort(sorted, (a, b) -> Integer.compare(dist(a), dist(b)));\n\n        // Keep the first k.\n        return Arrays.copyOf(sorted, k);\n    }\n\n    // Squared distance from the origin: no square root needed to compare.\n    private int dist(int[] p) {\n        return p[0] * p[0] + p[1] * p[1];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<vector<int>> kClosest(vector<vector<int>>& points, int k) {\n    auto dist = [](const vector<int>& p) { return p[0] * p[0] + p[1] * p[1]; };\n    vector<vector<int>> sorted = points;\n    sort(sorted.begin(), sorted.end(), [&](const auto& a, const auto& b) { return dist(a) < dist(b); });\n    return vector<vector<int>>(sorted.begin(), sorted.begin() + k);   // the k closest\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> kClosest(vector<vector<int>>& points, int k) {\n        // Sort a copy, closest first.\n        vector<vector<int>> sorted = points;\n        sort(sorted.begin(), sorted.end(), [&](const vector<int>& a, const vector<int>& b) {\n            return dist(a) < dist(b);\n        });\n\n        // Keep the first k.\n        return vector<vector<int>>(sorted.begin(), sorted.begin() + k);\n    }\n\nprivate:\n    // Squared distance from the origin: no square root needed to compare.\n    int dist(const vector<int>& p) {\n        return p[0] * p[0] + p[1] * p[1];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def k_closest(points, k):\n    # Squared distance from the origin: no square root needed to compare.\n    def dist(p):\n        return p[0] * p[0] + p[1] * p[1]\n\n    # Sort closest first and keep the first k.\n    return sorted(points, key=dist)[:k]"
     },
     {
       "type": "paragraph",
@@ -770,23 +765,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function kClosest(points, k) {\n  const dist = ([x, y]) => x * x + y * y;\n  const heap = Heap.from(points, (a, b) => dist(a) - dist(b));   // closest on top, built in O(n)\n  const out = [];\n  for (let i = 0; i < k; i++) out.push(heap.pop());               // the k closest, in order\n  return out;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\n\ndef k_closest(points, k):\n    heap = [(x * x + y * y, x, y) for x, y in points]   # (distance, x, y): closest first\n    heapq.heapify(heap)                                  # O(n)\n    return [[x, y] for _, x, y in (heapq.heappop(heap) for _ in range(k))]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[][] kClosest(int[][] points, int k) {\n    PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> Integer.compare(dist(a), dist(b)));\n    for (int[] p : points) heap.offer(p);          // closest on top\n    int[][] out = new int[k][];\n    for (int i = 0; i < k; i++) out[i] = heap.poll();\n    return out;\n}\n\nint dist(int[] p) {\n    return p[0] * p[0] + p[1] * p[1];\n}"
+      "code": "class Solution {\n    public int[][] kClosest(int[][] points, int k) {\n        // A min-heap by distance: the closest point on top.\n        PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> Integer.compare(dist(a), dist(b)));\n        for (int[] p : points) {\n            heap.offer(p);\n        }\n\n        // Pop the k closest.\n        int[][] out = new int[k][];\n        for (int i = 0; i < k; i++) {\n            out[i] = heap.poll();\n        }\n        return out;\n    }\n\n    // Squared distance from the origin.\n    private int dist(int[] p) {\n        return p[0] * p[0] + p[1] * p[1];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<vector<int>> kClosest(vector<vector<int>>& points, int k) {\n    // (squared distance, index) with greater<>: a min-heap, closest on top\n    vector<pair<int, int>> items;\n    for (int i = 0; i < (int)points.size(); i++)\n        items.push_back({points[i][0] * points[i][0] + points[i][1] * points[i][1], i});\n    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<>> heap(items.begin(), items.end());\n    vector<vector<int>> out;\n    for (int i = 0; i < k; i++) {\n        out.push_back(points[heap.top().second]);\n        heap.pop();\n    }\n    return out;\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> kClosest(vector<vector<int>>& points, int k) {\n        // (squared distance, index) pairs; greater<> makes a min-heap, closest on top.\n        priority_queue<pair<int, int>, vector<pair<int, int>>, greater<>> heap;\n        for (int i = 0; i < points.size(); i++) {\n            int d = points[i][0] * points[i][0] + points[i][1] * points[i][1];\n            heap.push({d, i});\n        }\n\n        // Pop the k closest.\n        vector<vector<int>> out;\n        for (int i = 0; i < k; i++) {\n            out.push_back(points[heap.top().second]);\n            heap.pop();\n        }\n        return out;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\ndef k_closest(points, k):\n    # (squared distance, x, y) tuples: a min-heap, closest first.\n    heap = []\n    for x, y in points:\n        heap.append((x * x + y * y, x, y))\n    heapq.heapify(heap)\n\n    # Pop the k closest.\n    out = []\n    for _ in range(k):\n        d, x, y = heapq.heappop(heap)\n        out.append([x, y])\n    return out"
     },
     {
       "type": "paragraph",
@@ -2060,23 +2050,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function kClosest(points, k) {\n  const dist = ([x, y]) => x * x + y * y;            // squared distance: no square root needed\n  const heap = new Heap((a, b) => dist(b) - dist(a)); // a max-heap: the farthest kept point on top\n  for (const p of points) {\n    heap.push(p);\n    if (heap.size() > k) heap.pop();                 // drop the farthest: not among the k closest\n  }\n  return heap.items;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\n\ndef k_closest(points, k):\n    heap = []                                   # (-distance, x, y): a max-heap by distance\n    for x, y in points:\n        heapq.heappush(heap, (-(x * x + y * y), x, y))\n        if len(heap) > k:\n            heapq.heappop(heap)                 # drop the farthest: not among the k closest\n    return [[x, y] for _, x, y in heap]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[][] kClosest(int[][] points, int k) {\n    // a max-heap by squared distance: the farthest kept point on top\n    PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> Integer.compare(dist(b), dist(a)));\n    for (int[] p : points) {\n        heap.offer(p);\n        if (heap.size() > k) heap.poll();       // drop the farthest: not among the k closest\n    }\n    return heap.toArray(new int[0][]);\n}\n\nint dist(int[] p) {\n    return p[0] * p[0] + p[1] * p[1];           // squared distance: no square root needed\n}"
+      "code": "class Solution {\n    public int[][] kClosest(int[][] points, int k) {\n        // A max-heap by distance: the farthest kept point on top.\n        PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> Integer.compare(dist(b), dist(a)));\n\n        for (int[] p : points) {\n            heap.offer(p);\n\n            // Too many: drop the farthest, it isn't among the k closest.\n            if (heap.size() > k) {\n                heap.poll();\n            }\n        }\n\n        return heap.toArray(new int[0][]);\n    }\n\n    // Squared distance from the origin: no square root needed to compare.\n    private int dist(int[] p) {\n        return p[0] * p[0] + p[1] * p[1];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<vector<int>> kClosest(vector<vector<int>>& points, int k) {\n    priority_queue<pair<int, int>> heap;        // (squared distance, index): a max-heap\n    for (int i = 0; i < (int)points.size(); i++) {\n        int d = points[i][0] * points[i][0] + points[i][1] * points[i][1];\n        heap.push({d, i});\n        if ((int)heap.size() > k) heap.pop();   // drop the farthest: not among the k closest\n    }\n    vector<vector<int>> out;\n    while (!heap.empty()) {\n        out.push_back(points[heap.top().second]);\n        heap.pop();\n    }\n    return out;\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> kClosest(vector<vector<int>>& points, int k) {\n        // Squared distance from the origin: no square root needed to compare.\n        auto dist = [](const vector<int>& p) { return p[0] * p[0] + p[1] * p[1]; };\n\n        // A max-heap by distance: the farthest kept point on top.\n        auto closer = [&](const vector<int>& a, const vector<int>& b) { return dist(a) < dist(b); };\n        priority_queue<vector<int>, vector<vector<int>>, decltype(closer)> heap(closer);\n\n        for (const vector<int>& p : points) {\n            heap.push(p);\n\n            // Too many: drop the farthest, it isn't among the k closest.\n            if (heap.size() > k) {\n                heap.pop();\n            }\n        }\n\n        vector<vector<int>> out;\n        while (!heap.empty()) {\n            out.push_back(heap.top());\n            heap.pop();\n        }\n        return out;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\ndef k_closest(points, k):\n    # (-distance, x, y) tuples: negating makes heapq a max-heap by distance.\n    heap = []\n\n    for x, y in points:\n        heapq.heappush(heap, (-(x * x + y * y), x, y))\n\n        # Too many: drop the farthest, it isn't among the k closest.\n        if len(heap) > k:\n            heapq.heappop(heap)\n\n    return [[x, y] for d, x, y in heap]"
     },
     {
       "type": "paragraph",
@@ -2141,5 +2126,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:48:18.397Z"
 }

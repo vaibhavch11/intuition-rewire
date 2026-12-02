@@ -1130,23 +1130,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class BSTIterator {\n  constructor(root) {\n    this.values = [];\n    this.i = 0;\n    const inorder = (node) => {\n      if (node === null) return;\n      inorder(node.left);\n      this.values.push(node.val);\n      inorder(node.right);\n    };\n    inorder(root);\n  }\n\n  next() {\n    return this.values[this.i++];\n  }\n\n  hasNext() {\n    return this.i < this.values.length;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "class BSTIterator:\n    def __init__(self, root):\n        self.values = []\n        self.i = 0\n\n        def inorder(node):\n            if node is None:\n                return\n            inorder(node.left)\n            self.values.append(node.val)\n            inorder(node.right)\n\n        inorder(root)\n\n    def next(self):\n        self.i += 1\n        return self.values[self.i - 1]\n\n    def hasNext(self):\n        return self.i < len(self.values)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class BSTIterator {\n    private final List<Integer> values = new ArrayList<>();\n    private int i = 0;\n\n    BSTIterator(TreeNode root) {\n        inorder(root);\n    }\n\n    private void inorder(TreeNode node) {\n        if (node == null) return;\n        inorder(node.left);\n        values.add(node.val);\n        inorder(node.right);\n    }\n\n    int next() {\n        return values.get(i++);\n    }\n\n    boolean hasNext() {\n        return i < values.size();\n    }\n}"
+      "code": "class BSTIterator {\n    // Every value, sorted, worked out up front.\n    private List<Integer> values = new ArrayList<>();\n    private int i = 0;\n\n    public BSTIterator(TreeNode root) {\n        inorder(root);\n    }\n\n    private void inorder(TreeNode node) {\n        if (node == null) {\n            return;\n        }\n        inorder(node.left);\n        values.add(node.val);\n        inorder(node.right);\n    }\n\n    public int next() {\n        int value = values.get(i);\n        i++;\n        return value;\n    }\n\n    public boolean hasNext() {\n        return i < values.size();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class BSTIterator {\n    vector<int> values;\n    size_t i = 0;\n\n    void inorder(TreeNode* node) {\n        if (node == nullptr) return;\n        inorder(node->left);\n        values.push_back(node->val);\n        inorder(node->right);\n    }\n\npublic:\n    BSTIterator(TreeNode* root) {\n        inorder(root);\n    }\n\n    int next() {\n        return values[i++];\n    }\n\n    bool hasNext() {\n        return i < values.size();\n    }\n};"
+      "code": "class BSTIterator {\n    // Every value, sorted, worked out up front.\n    vector<int> values;\n    int i = 0;\n\n    void inorder(TreeNode* node) {\n        if (node == nullptr) {\n            return;\n        }\n        inorder(node->left);\n        values.push_back(node->val);\n        inorder(node->right);\n    }\n\npublic:\n    BSTIterator(TreeNode* root) {\n        inorder(root);\n    }\n\n    int next() {\n        int value = values[i];\n        i++;\n        return value;\n    }\n\n    bool hasNext() {\n        return i < values.size();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "class BSTIterator:\n    def __init__(self, root):\n        # Every value, sorted, worked out up front.\n        self.values = []\n        self.i = 0\n        self.inorder(root)\n\n    def inorder(self, node):\n        if node is None:\n            return\n        self.inorder(node.left)\n        self.values.append(node.val)\n        self.inorder(node.right)\n\n    def next(self):\n        value = self.values[self.i]\n        self.i += 1\n        return value\n\n    def hasNext(self):\n        return self.i < len(self.values)"
     },
     {
       "type": "paragraph",
@@ -1167,23 +1162,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class BSTIterator {\n  constructor(root) {\n    this.stack = [];\n    this.pushLeft(root);\n  }\n\n  pushLeft(node) {                         // the node and its whole left spine\n    while (node !== null) {\n      this.stack.push(node);\n      node = node.left;\n    }\n  }\n\n  next() {\n    const node = this.stack.pop();         // the smallest value not yet returned\n    this.pushLeft(node.right);             // its right subtree comes next\n    return node.val;\n  }\n\n  hasNext() {\n    return this.stack.length > 0;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "class BSTIterator:\n    def __init__(self, root):\n        self.stack = []\n        self.push_left(root)\n\n    def push_left(self, node):            # the node and its whole left spine\n        while node is not None:\n            self.stack.append(node)\n            node = node.left\n\n    def next(self):\n        node = self.stack.pop()           # the smallest value not yet returned\n        self.push_left(node.right)        # its right subtree comes next\n        return node.val\n\n    def hasNext(self):\n        return len(self.stack) > 0"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class BSTIterator {\n    private final Deque<TreeNode> stack = new ArrayDeque<>();\n\n    BSTIterator(TreeNode root) {\n        pushLeft(root);\n    }\n\n    private void pushLeft(TreeNode node) {           // the node and its whole left spine\n        while (node != null) {\n            stack.push(node);\n            node = node.left;\n        }\n    }\n\n    int next() {\n        TreeNode node = stack.pop();                 // the smallest value not yet returned\n        pushLeft(node.right);                        // its right subtree comes next\n        return node.val;\n    }\n\n    boolean hasNext() {\n        return !stack.isEmpty();\n    }\n}"
+      "code": "class BSTIterator {\n    // The nodes still waiting to be returned, smallest on top.\n    private Deque<TreeNode> stack = new ArrayDeque<>();\n\n    public BSTIterator(TreeNode root) {\n        pushLeft(root);\n    }\n\n    // Push the node and its whole left spine.\n    private void pushLeft(TreeNode node) {\n        while (node != null) {\n            stack.push(node);\n            node = node.left;\n        }\n    }\n\n    public int next() {\n        // The smallest value not yet returned...\n        TreeNode node = stack.pop();\n\n        // ...and its right subtree comes next.\n        pushLeft(node.right);\n        return node.val;\n    }\n\n    public boolean hasNext() {\n        return !stack.isEmpty();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class BSTIterator {\n    stack<TreeNode*> st;\n\n    void pushLeft(TreeNode* node) {                  // the node and its whole left spine\n        while (node != nullptr) {\n            st.push(node);\n            node = node->left;\n        }\n    }\n\npublic:\n    BSTIterator(TreeNode* root) {\n        pushLeft(root);\n    }\n\n    int next() {\n        TreeNode* node = st.top();                   // the smallest value not yet returned\n        st.pop();\n        pushLeft(node->right);                       // its right subtree comes next\n        return node->val;\n    }\n\n    bool hasNext() {\n        return !st.empty();\n    }\n};"
+      "code": "class BSTIterator {\n    // The nodes still waiting to be returned, smallest on top.\n    stack<TreeNode*> st;\n\n    // Push the node and its whole left spine.\n    void pushLeft(TreeNode* node) {\n        while (node != nullptr) {\n            st.push(node);\n            node = node->left;\n        }\n    }\n\npublic:\n    BSTIterator(TreeNode* root) {\n        pushLeft(root);\n    }\n\n    int next() {\n        // The smallest value not yet returned...\n        TreeNode* node = st.top();\n        st.pop();\n\n        // ...and its right subtree comes next.\n        pushLeft(node->right);\n        return node->val;\n    }\n\n    bool hasNext() {\n        return !st.empty();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "class BSTIterator:\n    def __init__(self, root):\n        # The nodes still waiting to be returned, smallest on top.\n        self.stack = []\n        self.push_left(root)\n\n    def push_left(self, node):\n        # Push the node and its whole left spine.\n        while node is not None:\n            self.stack.append(node)\n            node = node.left\n\n    def next(self):\n        # The smallest value not yet returned...\n        node = self.stack.pop()\n\n        # ...and its right subtree comes next.\n        self.push_left(node.right)\n        return node.val\n\n    def hasNext(self):\n        return len(self.stack) > 0"
     },
     {
       "type": "paragraph",
@@ -1241,5 +1231,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:43:13.979Z"
 }

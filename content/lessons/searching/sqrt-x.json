@@ -2206,23 +2206,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function mySqrt(x) {\n  let k = 0;\n  while ((k + 1) * (k + 1) <= x) k++;   // grow k while the next square still fits\n  return k;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def my_sqrt(x):\n    k = 0\n    while (k + 1) * (k + 1) <= x:         # grow k while the next square still fits\n        k += 1\n    return k"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int mySqrt(int x) {\n    long k = 0;                           // (k + 1) * (k + 1) needs 64 bits near 2^31\n    while ((k + 1) * (k + 1) <= x) k++;   // grow k while the next square still fits\n    return (int) k;\n}"
+      "code": "class Solution {\n    public int mySqrt(int x) {\n        // long, because (k + 1) * (k + 1) needs 64 bits near 2^31.\n        long k = 0;\n\n        // Grow k while the next square still fits.\n        while ((k + 1) * (k + 1) <= x) {\n            k++;\n        }\n        return (int) k;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int mySqrt(int x) {\n    long long k = 0;                      // (k + 1) * (k + 1) needs 64 bits near 2^31\n    while ((k + 1) * (k + 1) <= x) k++;   // grow k while the next square still fits\n    return (int)k;\n}"
+      "code": "class Solution {\npublic:\n    int mySqrt(int x) {\n        // long long, because (k + 1) * (k + 1) needs 64 bits near 2^31.\n        long long k = 0;\n\n        // Grow k while the next square still fits.\n        while ((k + 1) * (k + 1) <= x) {\n            k++;\n        }\n        return (int)k;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def my_sqrt(x):\n    k = 0\n\n    # Grow k while the next square still fits.\n    while (k + 1) * (k + 1) <= x:\n        k += 1\n    return k"
     },
     {
       "type": "paragraph",
@@ -2239,23 +2234,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function mySqrt(x) {\n  let low = 0;\n  let high = x;\n  let answer = 0;\n  while (low <= high) {\n    const mid = low + Math.floor((high - low) / 2);\n    if (mid * mid <= x) {\n      answer = mid;                          // mid fits: remember it, then look for a bigger one\n      low = mid + 1;\n    } else {\n      high = mid - 1;                        // mid is too big\n    }\n  }\n  return answer;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def my_sqrt(x):\n    low, high, answer = 0, x, 0\n    while low <= high:\n        mid = (low + high) // 2\n        if mid * mid <= x:\n            answer = mid                  # mid fits: remember it, then look for a bigger one\n            low = mid + 1\n        else:\n            high = mid - 1                # mid is too big\n    return answer"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int mySqrt(int x) {\n    int low = 0, high = x, answer = 0;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if ((long) mid * mid <= x) {      // mid * mid overflows an int\n            answer = mid;                 // mid fits: remember it, then look for a bigger one\n            low = mid + 1;\n        } else {\n            high = mid - 1;               // mid is too big\n        }\n    }\n    return answer;\n}"
+      "code": "class Solution {\n    public int mySqrt(int x) {\n        int low = 0;\n        int high = x;\n        int answer = 0;\n\n        // Find the last m with m * m <= x.\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n\n            // (long) because mid * mid can overflow an int.\n            if ((long) mid * mid <= x) {\n                // mid fits: remember it, then look for a bigger one.\n                answer = mid;\n                low = mid + 1;\n            } else {\n                // mid is too big.\n                high = mid - 1;\n            }\n        }\n        return answer;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int mySqrt(int x) {\n    int low = 0, high = x, answer = 0;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if ((long long)mid * mid <= x) {  // mid * mid overflows an int\n            answer = mid;                 // mid fits: remember it, then look for a bigger one\n            low = mid + 1;\n        } else {\n            high = mid - 1;               // mid is too big\n        }\n    }\n    return answer;\n}"
+      "code": "class Solution {\npublic:\n    int mySqrt(int x) {\n        int low = 0;\n        int high = x;\n        int answer = 0;\n\n        // Find the last m with m * m <= x.\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n\n            // (long long) because mid * mid can overflow an int.\n            if ((long long)mid * mid <= x) {\n                // mid fits: remember it, then look for a bigger one.\n                answer = mid;\n                low = mid + 1;\n            } else {\n                // mid is too big.\n                high = mid - 1;\n            }\n        }\n        return answer;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def my_sqrt(x):\n    low = 0\n    high = x\n    answer = 0\n\n    # Find the last m with m * m <= x.\n    while low <= high:\n        mid = (low + high) // 2\n\n        if mid * mid <= x:\n            # mid fits: remember it, then look for a bigger one.\n            answer = mid\n            low = mid + 1\n        else:\n            # mid is too big.\n            high = mid - 1\n    return answer"
     },
     {
       "type": "paragraph",
@@ -2271,23 +2261,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function mySqrt(x) {\n  let r = x;\n  while (r * r > x) r = Math.floor((r + Math.floor(x / r)) / 2);   // average r and x / r\n  return r;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def my_sqrt(x):\n    r = x\n    while r * r > x:\n        r = (r + x // r) // 2             # average r and x / r\n    return r"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int mySqrt(int x) {\n    long r = x;\n    while (r * r > x) r = (r + x / r) / 2;   // average r and x / r\n    return (int) r;\n}"
+      "code": "class Solution {\n    public int mySqrt(int x) {\n        // Newton's method: average r and x / r until r * r fits.\n        long r = x;\n        while (r * r > x) {\n            r = (r + x / r) / 2;\n        }\n        return (int) r;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int mySqrt(int x) {\n    long long r = x;\n    while (r * r > x) r = (r + x / r) / 2;   // average r and x / r\n    return (int)r;\n}"
+      "code": "class Solution {\npublic:\n    int mySqrt(int x) {\n        // Newton's method: average r and x / r until r * r fits.\n        long long r = x;\n        while (r * r > x) {\n            r = (r + x / r) / 2;\n        }\n        return (int)r;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def my_sqrt(x):\n    # Newton's method: average r and x / r until r * r fits.\n    r = x\n    while r * r > x:\n        r = (r + x // r) // 2\n    return r"
     },
     {
       "type": "paragraph",
@@ -2351,5 +2336,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:15:51.158Z"
 }

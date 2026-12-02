@@ -699,23 +699,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function largestNumber(nums) {\n  const strs = nums.map(String);\n  let best = \"\";\n  const used = new Array(strs.length).fill(false);\n  const build = (cur, count) => {\n    if (count === strs.length) {\n      if (cur > best) best = cur;               // same length, so string order is number order\n      return;\n    }\n    for (let i = 0; i < strs.length; i++) {\n      if (used[i]) continue;\n      used[i] = true;\n      build(cur + strs[i], count + 1);\n      used[i] = false;\n    }\n  };\n  build(\"\", 0);\n  return best[0] === \"0\" ? \"0\" : best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from itertools import permutations\n\ndef largest_number(nums):\n    strs = [str(x) for x in nums]\n    best = max(\"\".join(p) for p in permutations(strs))   # same length, so string order is number order\n    return \"0\" if best[0] == \"0\" else best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "String best;\n\nString largestNumber(int[] nums) {\n    String[] strs = Arrays.stream(nums).mapToObj(String::valueOf).toArray(String[]::new);\n    best = \"\";\n    build(strs, new boolean[strs.length], \"\", 0);\n    return best.charAt(0) == '0' ? \"0\" : best;\n}\n\nvoid build(String[] strs, boolean[] used, String cur, int count) {\n    if (count == strs.length) {\n        if (cur.compareTo(best) > 0) best = cur;      // same length, so string order is number order\n        return;\n    }\n    for (int i = 0; i < strs.length; i++) {\n        if (used[i]) continue;\n        used[i] = true;\n        build(strs, used, cur + strs[i], count + 1);\n        used[i] = false;\n    }\n}"
+      "code": "class Solution {\n    private String best;\n\n    public String largestNumber(int[] nums) {\n        String[] strs = new String[nums.length];\n        for (int i = 0; i < nums.length; i++) {\n            strs[i] = String.valueOf(nums[i]);\n        }\n\n        best = \"\";\n        build(strs, new boolean[strs.length], \"\", 0);\n\n        // Every value was 0.\n        if (best.charAt(0) == '0') {\n            return \"0\";\n        }\n        return best;\n    }\n\n    // Try every order, one number at a time.\n    private void build(String[] strs, boolean[] used, String cur, int count) {\n        if (count == strs.length) {\n            // All the results have the same length, so string order is number order.\n            if (cur.compareTo(best) > 0) {\n                best = cur;\n            }\n            return;\n        }\n\n        for (int i = 0; i < strs.length; i++) {\n            if (used[i]) {\n                continue;\n            }\n            used[i] = true;\n            build(strs, used, cur + strs[i], count + 1);\n            used[i] = false;\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "string best;\n\nvoid build(vector<string>& strs, vector<bool>& used, const string& cur, size_t count) {\n    if (count == strs.size()) {\n        if (cur > best) best = cur;                   // same length, so string order is number order\n        return;\n    }\n    for (size_t i = 0; i < strs.size(); i++) {\n        if (used[i]) continue;\n        used[i] = true;\n        build(strs, used, cur + strs[i], count + 1);\n        used[i] = false;\n    }\n}\n\nstring largestNumber(vector<int>& nums) {\n    vector<string> strs;\n    for (int x : nums) strs.push_back(to_string(x));\n    best = \"\";\n    vector<bool> used(strs.size(), false);\n    build(strs, used, \"\", 0);\n    return best[0] == '0' ? \"0\" : best;\n}"
+      "code": "class Solution {\npublic:\n    string largestNumber(vector<int>& nums) {\n        vector<string> strs;\n        for (int x : nums) {\n            strs.push_back(to_string(x));\n        }\n\n        best = \"\";\n        vector<bool> used(strs.size(), false);\n        build(strs, used, \"\", 0);\n\n        // Every value was 0.\n        if (best[0] == '0') {\n            return \"0\";\n        }\n        return best;\n    }\n\nprivate:\n    string best;\n\n    // Try every order, one number at a time.\n    void build(vector<string>& strs, vector<bool>& used, const string& cur, int count) {\n        if (count == strs.size()) {\n            // All the results have the same length, so string order is number order.\n            if (cur > best) {\n                best = cur;\n            }\n            return;\n        }\n\n        for (int i = 0; i < strs.size(); i++) {\n            if (used[i]) {\n                continue;\n            }\n            used[i] = true;\n            build(strs, used, cur + strs[i], count + 1);\n            used[i] = false;\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from itertools import permutations\n\ndef largest_number(nums):\n    strs = [str(x) for x in nums]\n\n    # Try every order. All the results have the same length,\n    # so string order is number order.\n    best = \"\"\n    for order in permutations(strs):\n        joined = \"\".join(order)\n        if joined > best:\n            best = joined\n\n    # Every value was 0.\n    if best[0] == \"0\":\n        return \"0\"\n    return best"
     },
     {
       "type": "paragraph",
@@ -732,23 +727,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function largestNumber(nums) {\n  const strs = nums.map(String);\n  strs.sort((a, b) => (b + a > a + b ? 1 : b + a < a + b ? -1 : 0));   // a first if a+b is the bigger number\n  if (strs[0] === \"0\") return \"0\";                                     // every value was 0\n  return strs.join(\"\");\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from functools import cmp_to_key\n\ndef largest_number(nums):\n    strs = [str(x) for x in nums]\n    strs.sort(key=cmp_to_key(lambda a, b: (b + a > a + b) - (b + a < a + b)))   # a first if a+b is bigger\n    if strs[0] == \"0\":\n        return \"0\"                        # every value was 0\n    return \"\".join(strs)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "String largestNumber(int[] nums) {\n    String[] strs = Arrays.stream(nums).mapToObj(String::valueOf).toArray(String[]::new);\n    Arrays.sort(strs, (a, b) -> (b + a).compareTo(a + b));   // a first if a+b is the bigger number\n    if (strs[0].equals(\"0\")) return \"0\";                     // every value was 0\n    return String.join(\"\", strs);\n}"
+      "code": "class Solution {\n    public String largestNumber(int[] nums) {\n        String[] strs = new String[nums.length];\n        for (int i = 0; i < nums.length; i++) {\n            strs[i] = String.valueOf(nums[i]);\n        }\n\n        // a goes first if a+b is the bigger number.\n        Arrays.sort(strs, (a, b) -> (b + a).compareTo(a + b));\n\n        // Every value was 0.\n        if (strs[0].equals(\"0\")) {\n            return \"0\";\n        }\n        return String.join(\"\", strs);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "string largestNumber(vector<int>& nums) {\n    vector<string> strs;\n    for (int x : nums) strs.push_back(to_string(x));\n    sort(strs.begin(), strs.end(), [](const string& a, const string& b) { return a + b > b + a; });   // a first if a+b is bigger\n    if (strs[0] == \"0\") return \"0\";                          // every value was 0\n    string out;\n    for (auto& s : strs) out += s;\n    return out;\n}"
+      "code": "class Solution {\npublic:\n    string largestNumber(vector<int>& nums) {\n        vector<string> strs;\n        for (int x : nums) {\n            strs.push_back(to_string(x));\n        }\n\n        // a goes first if a+b is the bigger number.\n        sort(strs.begin(), strs.end(), [](const string& a, const string& b) {\n            return a + b > b + a;\n        });\n\n        // Every value was 0.\n        if (strs[0] == \"0\") {\n            return \"0\";\n        }\n\n        string out;\n        for (string& s : strs) {\n            out += s;\n        }\n        return out;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from functools import cmp_to_key\n\ndef largest_number(nums):\n    strs = [str(x) for x in nums]\n\n    # a goes first if a+b is the bigger number.\n    def compare(a, b):\n        if a + b > b + a:\n            return -1\n        if a + b < b + a:\n            return 1\n        return 0\n\n    strs.sort(key=cmp_to_key(compare))\n\n    # Every value was 0.\n    if strs[0] == \"0\":\n        return \"0\"\n    return \"\".join(strs)"
     },
     {
       "type": "paragraph",
@@ -805,5 +795,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:57:08.713Z"
 }

@@ -340,11 +340,10 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**Popping or peeking an empty stack.** JavaScript quietly returns `undefined`, Python raises `IndexError`, Java's `pop()` throws, and C++ is undefined behaviour. Check `isEmpty` first whenever the stack might be empty — in loops, write `while (stack is not empty && …)` with the empty check **first**.",
+        "**Popping or peeking an empty stack.** Java's `pop()` throws, C++ is undefined behaviour, and Python raises `IndexError`. Check `isEmpty` first whenever the stack might be empty — in loops, write `while (stack is not empty && …)` with the empty check **first**.",
         "**C++ `pop()` returns nothing.** Read `top()` before you call `pop()`.",
         "**Java: prefer `ArrayDeque` over `Stack`.** `java.util.Stack` is an old class built on a synchronised `Vector`; it is slower and lets you reach into the middle. `Deque<Integer> stack = new ArrayDeque<>()` with `push`, `pop` and `peek` is the modern choice.",
-        "**Python: `pop()`, not `pop(0)`.** `pop(0)` removes from the **front** — that is queue behaviour, and it costs O(n).",
-        "**JavaScript: `pop()`, not `shift()`.** `shift()` also removes from the front."
+        "**Python: `pop()`, not `pop(0)`.** `pop(0)` removes from the **front** — that is queue behaviour, and it costs O(n)."
       ]
     },
     {
@@ -2009,7 +2008,7 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Use the built-in: JavaScript array, Python list, Java `ArrayDeque`, C++ `std::stack`.",
+        "Use the built-in: Java `ArrayDeque`, C++ `std::stack`, Python list.",
         "Always check for **empty** before pop or peek.",
         "C++ `pop()` returns nothing — read `top()` first. Avoid `java.util.Stack`, `pop(0)` and `shift()`.",
         "A linked list is a stack if its **head is the top**: push and pop only move head.",
@@ -2017,5 +2016,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-10-03T17:27:27.085Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

@@ -2525,23 +2525,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxProfit(prices) {\n  const best = (day, holding) => {               // the most profit from day on\n    if (day >= prices.length) return 0;\n    const wait = best(day + 1, holding);         // do nothing today\n    if (holding) return Math.max(wait, prices[day] + best(day + 2, false));   // sell; tomorrow is cooldown\n    return Math.max(wait, -prices[day] + best(day + 1, true));               // buy\n  };\n  return best(0, false);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_profit(prices):\n    def best(day, holding):               # the most profit from day on\n        if day >= len(prices):\n            return 0\n        wait = best(day + 1, holding)     # do nothing today\n        if holding:\n            return max(wait, prices[day] + best(day + 2, False))   # sell; tomorrow is cooldown\n        return max(wait, -prices[day] + best(day + 1, True))       # buy\n\n    return best(0, False)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int maxProfit(int[] prices) {\n    return best(prices, 0, false);\n}\n\nint best(int[] prices, int day, boolean holding) {   // the most profit from day on\n    if (day >= prices.length) return 0;\n    int wait = best(prices, day + 1, holding);   // do nothing today\n    if (holding) return Math.max(wait, prices[day] + best(prices, day + 2, false));   // sell; tomorrow is cooldown\n    return Math.max(wait, -prices[day] + best(prices, day + 1, true));               // buy\n}"
+      "code": "class Solution {\n    public int maxProfit(int[] prices) {\n        return best(prices, 0, false);\n    }\n\n    // The most profit from this day on.\n    private int best(int[] prices, int day, boolean holding) {\n        if (day >= prices.length) {\n            return 0;\n        }\n\n        // Do nothing today.\n        int wait = best(prices, day + 1, holding);\n\n        if (holding) {\n            // Sell; tomorrow is a cooldown, so jump two days.\n            return Math.max(wait, prices[day] + best(prices, day + 2, false));\n        }\n\n        // Buy.\n        return Math.max(wait, -prices[day] + best(prices, day + 1, true));\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int best(vector<int>& prices, int day, bool holding) {   // the most profit from day on\n    if (day >= (int)prices.size()) return 0;\n    int wait = best(prices, day + 1, holding);   // do nothing today\n    if (holding) return max(wait, prices[day] + best(prices, day + 2, false));   // sell; tomorrow is cooldown\n    return max(wait, -prices[day] + best(prices, day + 1, true));               // buy\n}\n\nint maxProfit(vector<int>& prices) {\n    return best(prices, 0, false);\n}"
+      "code": "class Solution {\npublic:\n    int maxProfit(vector<int>& prices) {\n        return best(prices, 0, false);\n    }\n\nprivate:\n    // The most profit from this day on.\n    int best(vector<int>& prices, int day, bool holding) {\n        if (day >= prices.size()) {\n            return 0;\n        }\n\n        // Do nothing today.\n        int wait = best(prices, day + 1, holding);\n\n        if (holding) {\n            // Sell; tomorrow is a cooldown, so jump two days.\n            return max(wait, prices[day] + best(prices, day + 2, false));\n        }\n\n        // Buy.\n        return max(wait, -prices[day] + best(prices, day + 1, true));\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_profit(prices):\n    return best(prices, 0, False)\n\n\ndef best(prices, day, holding):\n    # The most profit from this day on.\n    if day >= len(prices):\n        return 0\n\n    # Do nothing today.\n    wait = best(prices, day + 1, holding)\n\n    if holding:\n        # Sell; tomorrow is a cooldown, so jump two days.\n        return max(wait, prices[day] + best(prices, day + 2, False))\n\n    # Buy.\n    return max(wait, -prices[day] + best(prices, day + 1, True))"
     },
     {
       "type": "paragraph",
@@ -2553,23 +2548,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxProfit(prices) {\n  const memo = new Map();                        // day * 2 + holding -> best profit\n  const best = (day, holding) => {\n    if (day >= prices.length) return 0;\n    const key = day * 2 + (holding ? 1 : 0);\n    if (memo.has(key)) return memo.get(key);\n    let result = best(day + 1, holding);         // do nothing today\n    if (holding) result = Math.max(result, prices[day] + best(day + 2, false));   // sell; tomorrow is cooldown\n    else result = Math.max(result, -prices[day] + best(day + 1, true));          // buy\n    memo.set(key, result);\n    return result;\n  };\n  return best(0, false);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from functools import cache\n\ndef max_profit(prices):\n    @cache\n    def best(day, holding):               # the most profit from day on\n        if day >= len(prices):\n            return 0\n        wait = best(day + 1, holding)     # do nothing today\n        if holding:\n            return max(wait, prices[day] + best(day + 2, False))   # sell; tomorrow is cooldown\n        return max(wait, -prices[day] + best(day + 1, True))       # buy\n\n    return best(0, False)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Integer[][] memo;\n\nint maxProfit(int[] prices) {\n    memo = new Integer[prices.length][2];\n    return best(prices, 0, 0);\n}\n\nint best(int[] prices, int day, int holding) {   // the most profit from day on\n    if (day >= prices.length) return 0;\n    if (memo[day][holding] != null) return memo[day][holding];\n    int result = best(prices, day + 1, holding); // do nothing today\n    if (holding == 1) result = Math.max(result, prices[day] + best(prices, day + 2, 0));   // sell; tomorrow is cooldown\n    else result = Math.max(result, -prices[day] + best(prices, day + 1, 1));             // buy\n    memo[day][holding] = result;\n    return result;\n}"
+      "code": "class Solution {\n    // memo[day][holding]: the most profit from this day on (null = not worked out yet).\n    private Integer[][] memo;\n\n    public int maxProfit(int[] prices) {\n        memo = new Integer[prices.length][2];\n        return best(prices, 0, 0);\n    }\n\n    private int best(int[] prices, int day, int holding) {\n        if (day >= prices.length) {\n            return 0;\n        }\n        if (memo[day][holding] != null) {\n            return memo[day][holding];\n        }\n\n        // Do nothing today.\n        int result = best(prices, day + 1, holding);\n\n        if (holding == 1) {\n            // Sell; tomorrow is a cooldown.\n            result = Math.max(result, prices[day] + best(prices, day + 2, 0));\n        } else {\n            // Buy.\n            result = Math.max(result, -prices[day] + best(prices, day + 1, 1));\n        }\n\n        memo[day][holding] = result;\n        return result;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<vector<int>> memo;                        // -1 = not solved yet (profits are never negative)\n\nint best(vector<int>& prices, int day, int holding) {   // the most profit from day on\n    if (day >= (int)prices.size()) return 0;\n    int& m = memo[day][holding];\n    if (m != -1) return m;\n    int result = best(prices, day + 1, holding); // do nothing today\n    if (holding) result = max(result, prices[day] + best(prices, day + 2, 0));   // sell; tomorrow is cooldown\n    else result = max(result, -prices[day] + best(prices, day + 1, 1));         // buy\n    return m = result;\n}\n\nint maxProfit(vector<int>& prices) {\n    memo.assign(prices.size(), vector<int>(2, -1));\n    return best(prices, 0, 0);\n}"
+      "code": "class Solution {\npublic:\n    int maxProfit(vector<int>& prices) {\n        memo.assign(prices.size(), vector<int>(2, -1));\n        return best(prices, 0, 0);\n    }\n\nprivate:\n    // memo[day][holding]: the most profit from this day on (-1 = not worked out yet).\n    vector<vector<int>> memo;\n\n    int best(vector<int>& prices, int day, int holding) {\n        if (day >= prices.size()) {\n            return 0;\n        }\n        if (memo[day][holding] != -1) {\n            return memo[day][holding];\n        }\n\n        // Do nothing today.\n        int result = best(prices, day + 1, holding);\n\n        if (holding == 1) {\n            // Sell; tomorrow is a cooldown.\n            result = max(result, prices[day] + best(prices, day + 2, 0));\n        } else {\n            // Buy.\n            result = max(result, -prices[day] + best(prices, day + 1, 1));\n        }\n\n        memo[day][holding] = result;\n        return result;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from functools import cache\n\ndef max_profit(prices):\n    # The most profit from this day on. @cache remembers each answer.\n    @cache\n    def best(day, holding):\n        if day >= len(prices):\n            return 0\n\n        # Do nothing today.\n        wait = best(day + 1, holding)\n\n        if holding:\n            # Sell; tomorrow is a cooldown.\n            return max(wait, prices[day] + best(day + 2, False))\n\n        # Buy.\n        return max(wait, -prices[day] + best(day + 1, True))\n\n    return best(0, False)"
     },
     {
       "type": "paragraph",
@@ -2586,23 +2576,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxProfit(prices) {\n  let hold = -prices[0], sold = 0, rest = 0;     // best profit ending the day holding / having just sold / resting\n  for (const p of prices) {\n    const prevSold = sold;\n    sold = hold + p;                             // sell the share we held\n    hold = Math.max(hold, rest - p);             // keep it, or buy: only from rest, never right after a sale\n    rest = Math.max(rest, prevSold);             // yesterday's sale makes today a cooldown\n  }\n  return Math.max(sold, rest);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_profit(prices):\n    hold, sold, rest = -prices[0], 0, 0   # best profit ending the day holding / having just sold / resting\n    for p in prices:\n        # every right-hand side uses yesterday's values\n        hold, sold, rest = max(hold, rest - p), hold + p, max(rest, sold)\n    return max(sold, rest)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int maxProfit(int[] prices) {\n    int hold = -prices[0], sold = 0, rest = 0;   // best profit ending the day holding / having just sold / resting\n    for (int p : prices) {\n        int prevSold = sold;\n        sold = hold + p;                         // sell the share we held\n        hold = Math.max(hold, rest - p);         // keep it, or buy: only from rest, never right after a sale\n        rest = Math.max(rest, prevSold);         // yesterday's sale makes today a cooldown\n    }\n    return Math.max(sold, rest);\n}"
+      "code": "class Solution {\n    public int maxProfit(int[] prices) {\n        // The best profit ending the day: holding a share / having just sold / resting.\n        int hold = -prices[0];\n        int sold = 0;\n        int rest = 0;\n\n        for (int p : prices) {\n            int prevSold = sold;\n\n            // Sell the share we held.\n            sold = hold + p;\n\n            // Keep it, or buy (only from rest: never the day right after a sale).\n            hold = Math.max(hold, rest - p);\n\n            // Yesterday's sale makes today a cooldown.\n            rest = Math.max(rest, prevSold);\n        }\n        return Math.max(sold, rest);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int maxProfit(vector<int>& prices) {\n    int hold = -prices[0], sold = 0, rest = 0;   // best profit ending the day holding / having just sold / resting\n    for (int p : prices) {\n        int prevSold = sold;\n        sold = hold + p;                         // sell the share we held\n        hold = max(hold, rest - p);              // keep it, or buy: only from rest, never right after a sale\n        rest = max(rest, prevSold);              // yesterday's sale makes today a cooldown\n    }\n    return max(sold, rest);\n}"
+      "code": "class Solution {\npublic:\n    int maxProfit(vector<int>& prices) {\n        // The best profit ending the day: holding a share / having just sold / resting.\n        int hold = -prices[0];\n        int sold = 0;\n        int rest = 0;\n\n        for (int p : prices) {\n            int prevSold = sold;\n\n            // Sell the share we held.\n            sold = hold + p;\n\n            // Keep it, or buy (only from rest: never the day right after a sale).\n            hold = max(hold, rest - p);\n\n            // Yesterday's sale makes today a cooldown.\n            rest = max(rest, prevSold);\n        }\n        return max(sold, rest);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_profit(prices):\n    # The best profit ending the day: holding a share / having just sold / resting.\n    hold = -prices[0]\n    sold = 0\n    rest = 0\n\n    for p in prices:\n        prev_sold = sold\n\n        # Sell the share we held.\n        sold = hold + p\n\n        # Keep it, or buy (only from rest: never the day right after a sale).\n        hold = max(hold, rest - p)\n\n        # Yesterday's sale makes today a cooldown.\n        rest = max(rest, prev_sold)\n    return max(sold, rest)"
     },
     {
       "type": "paragraph",
@@ -2666,5 +2651,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:52:00.733Z"
 }

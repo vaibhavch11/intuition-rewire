@@ -1045,23 +1045,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isPalindrome(head) {\n  let n = 0;\n  for (let c = head; c !== null; c = c.next) n++;\n  let left = head;\n  for (let i = 0; i < Math.floor(n / 2); i++) {\n    let right = head;\n    for (let j = 0; j < n - 1 - i; j++) right = right.next;   // walk to the mirror node\n    if (left.val !== right.val) return false;\n    left = left.next;\n  }\n  return true;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_palindrome(head):\n    n = 0\n    c = head\n    while c is not None:\n        n += 1\n        c = c.next\n    left = head\n    for i in range(n // 2):\n        right = head\n        for _ in range(n - 1 - i):    # walk to the mirror node\n            right = right.next\n        if left.val != right.val:\n            return False\n        left = left.next\n    return True"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public boolean isPalindrome(ListNode head) {\n        int n = 0;\n        for (ListNode c = head; c != null; c = c.next) n++;\n        ListNode left = head;\n        for (int i = 0; i < n / 2; i++) {\n            ListNode right = head;\n            for (int j = 0; j < n - 1 - i; j++) right = right.next;   // walk to the mirror node\n            if (left.val != right.val) return false;\n            left = left.next;\n        }\n        return true;\n    }\n}"
+      "code": "class Solution {\n    public boolean isPalindrome(ListNode head) {\n        // Count the nodes.\n        int n = 0;\n        for (ListNode c = head; c != null; c = c.next) {\n            n++;\n        }\n\n        ListNode left = head;\n        for (int i = 0; i < n / 2; i++) {\n            // Walk from the head to the mirror node of left.\n            ListNode right = head;\n            for (int j = 0; j < n - 1 - i; j++) {\n                right = right.next;\n            }\n\n            if (left.val != right.val) {\n                return false;\n            }\n            left = left.next;\n        }\n        return true;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    bool isPalindrome(ListNode* head) {\n        int n = 0;\n        for (ListNode* c = head; c != nullptr; c = c->next) n++;\n        ListNode* left = head;\n        for (int i = 0; i < n / 2; i++) {\n            ListNode* right = head;\n            for (int j = 0; j < n - 1 - i; j++) right = right->next;   // walk to the mirror node\n            if (left->val != right->val) return false;\n            left = left->next;\n        }\n        return true;\n    }\n};"
+      "code": "class Solution {\npublic:\n    bool isPalindrome(ListNode* head) {\n        // Count the nodes.\n        int n = 0;\n        for (ListNode* c = head; c != nullptr; c = c->next) {\n            n++;\n        }\n\n        ListNode* left = head;\n        for (int i = 0; i < n / 2; i++) {\n            // Walk from the head to the mirror node of left.\n            ListNode* right = head;\n            for (int j = 0; j < n - 1 - i; j++) {\n                right = right->next;\n            }\n\n            if (left->val != right->val) {\n                return false;\n            }\n            left = left->next;\n        }\n        return true;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_palindrome(head):\n    # Count the nodes.\n    n = 0\n    c = head\n    while c is not None:\n        n += 1\n        c = c.next\n\n    left = head\n    for i in range(n // 2):\n        # Walk from the head to the mirror node of left.\n        right = head\n        for _ in range(n - 1 - i):\n            right = right.next\n\n        if left.val != right.val:\n            return False\n        left = left.next\n    return True"
     },
     {
       "type": "paragraph",
@@ -1077,23 +1072,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isPalindrome(head) {\n  const values = [];\n  for (let c = head; c !== null; c = c.next) values.push(c.val);\n  for (let i = 0, j = values.length - 1; i < j; i++, j--) {\n    if (values[i] !== values[j]) return false;\n  }\n  return true;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_palindrome(head):\n    values = []\n    while head is not None:\n        values.append(head.val)\n        head = head.next\n    return values == values[::-1]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public boolean isPalindrome(ListNode head) {\n        List<Integer> values = new ArrayList<>();\n        for (ListNode c = head; c != null; c = c.next) values.add(c.val);\n        for (int i = 0, j = values.size() - 1; i < j; i++, j--) {\n            if (!values.get(i).equals(values.get(j))) return false;\n        }\n        return true;\n    }\n}"
+      "code": "class Solution {\n    public boolean isPalindrome(ListNode head) {\n        // Copy the values into a list...\n        List<Integer> values = new ArrayList<>();\n        for (ListNode c = head; c != null; c = c.next) {\n            values.add(c.val);\n        }\n\n        // ...and compare it from both ends.\n        int i = 0;\n        int j = values.size() - 1;\n        while (i < j) {\n            if (!values.get(i).equals(values.get(j))) {\n                return false;\n            }\n            i++;\n            j--;\n        }\n        return true;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    bool isPalindrome(ListNode* head) {\n        vector<int> values;\n        for (ListNode* c = head; c != nullptr; c = c->next) values.push_back(c->val);\n        for (int i = 0, j = (int)values.size() - 1; i < j; i++, j--) {\n            if (values[i] != values[j]) return false;\n        }\n        return true;\n    }\n};"
+      "code": "class Solution {\npublic:\n    bool isPalindrome(ListNode* head) {\n        // Copy the values into an array...\n        vector<int> values;\n        for (ListNode* c = head; c != nullptr; c = c->next) {\n            values.push_back(c->val);\n        }\n\n        // ...and compare it from both ends.\n        int i = 0;\n        int j = values.size() - 1;\n        while (i < j) {\n            if (values[i] != values[j]) {\n                return false;\n            }\n            i++;\n            j--;\n        }\n        return true;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_palindrome(head):\n    # Copy the values into a list...\n    values = []\n    while head is not None:\n        values.append(head.val)\n        head = head.next\n\n    # ...and compare it with its reverse.\n    return values == values[::-1]"
     },
     {
       "type": "paragraph",
@@ -2033,23 +2023,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isPalindrome(head) {\n  // 1. find the middle\n  let slow = head, fast = head;\n  while (fast !== null && fast.next !== null) {\n    slow = slow.next;\n    fast = fast.next.next;\n  }\n  // 2. reverse the second half\n  let prev = null;\n  while (slow !== null) {\n    const next = slow.next;\n    slow.next = prev;\n    prev = slow;\n    slow = next;\n  }\n  // 3. compare the halves\n  let left = head, right = prev;\n  while (right !== null) {\n    if (left.val !== right.val) return false;\n    left = left.next;\n    right = right.next;\n  }\n  return true;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_palindrome(head):\n    # 1. find the middle\n    slow = fast = head\n    while fast is not None and fast.next is not None:\n        slow = slow.next\n        fast = fast.next.next\n    # 2. reverse the second half\n    prev = None\n    while slow is not None:\n        nxt = slow.next\n        slow.next = prev\n        prev = slow\n        slow = nxt\n    # 3. compare the halves\n    left, right = head, prev\n    while right is not None:\n        if left.val != right.val:\n            return False\n        left = left.next\n        right = right.next\n    return True"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public boolean isPalindrome(ListNode head) {\n        // 1. find the middle\n        ListNode slow = head, fast = head;\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n        }\n        // 2. reverse the second half\n        ListNode prev = null;\n        while (slow != null) {\n            ListNode next = slow.next;\n            slow.next = prev;\n            prev = slow;\n            slow = next;\n        }\n        // 3. compare the halves\n        ListNode left = head, right = prev;\n        while (right != null) {\n            if (left.val != right.val) return false;\n            left = left.next;\n            right = right.next;\n        }\n        return true;\n    }\n}"
+      "code": "class Solution {\n    public boolean isPalindrome(ListNode head) {\n        // 1. Find the middle: fast moves two steps for each step of slow.\n        ListNode slow = head;\n        ListNode fast = head;\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n        }\n\n        // 2. Reverse the second half.\n        ListNode prev = null;\n        while (slow != null) {\n            ListNode next = slow.next;\n            slow.next = prev;\n            prev = slow;\n            slow = next;\n        }\n\n        // 3. Compare the first half with the reversed second half.\n        ListNode left = head;\n        ListNode right = prev;\n        while (right != null) {\n            if (left.val != right.val) {\n                return false;\n            }\n            left = left.next;\n            right = right.next;\n        }\n        return true;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    bool isPalindrome(ListNode* head) {\n        // 1. find the middle\n        ListNode* slow = head;\n        ListNode* fast = head;\n        while (fast != nullptr && fast->next != nullptr) {\n            slow = slow->next;\n            fast = fast->next->next;\n        }\n        // 2. reverse the second half\n        ListNode* prev = nullptr;\n        while (slow != nullptr) {\n            ListNode* next = slow->next;\n            slow->next = prev;\n            prev = slow;\n            slow = next;\n        }\n        // 3. compare the halves\n        ListNode* left = head;\n        ListNode* right = prev;\n        while (right != nullptr) {\n            if (left->val != right->val) return false;\n            left = left->next;\n            right = right->next;\n        }\n        return true;\n    }\n};"
+      "code": "class Solution {\npublic:\n    bool isPalindrome(ListNode* head) {\n        // 1. Find the middle: fast moves two steps for each step of slow.\n        ListNode* slow = head;\n        ListNode* fast = head;\n        while (fast != nullptr && fast->next != nullptr) {\n            slow = slow->next;\n            fast = fast->next->next;\n        }\n\n        // 2. Reverse the second half.\n        ListNode* prev = nullptr;\n        while (slow != nullptr) {\n            ListNode* next = slow->next;\n            slow->next = prev;\n            prev = slow;\n            slow = next;\n        }\n\n        // 3. Compare the first half with the reversed second half.\n        ListNode* left = head;\n        ListNode* right = prev;\n        while (right != nullptr) {\n            if (left->val != right->val) {\n                return false;\n            }\n            left = left->next;\n            right = right->next;\n        }\n        return true;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_palindrome(head):\n    # 1. Find the middle: fast moves two steps for each step of slow.\n    slow = head\n    fast = head\n    while fast is not None and fast.next is not None:\n        slow = slow.next\n        fast = fast.next.next\n\n    # 2. Reverse the second half.\n    prev = None\n    while slow is not None:\n        nxt = slow.next\n        slow.next = prev\n        prev = slow\n        slow = nxt\n\n    # 3. Compare the first half with the reversed second half.\n    left = head\n    right = prev\n    while right is not None:\n        if left.val != right.val:\n            return False\n        left = left.next\n        right = right.next\n    return True"
     },
     {
       "type": "paragraph",
@@ -2100,5 +2085,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:36:04.182Z"
 }

@@ -1302,23 +1302,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxSumBST(root) {\n  const isBst = (node, low, high) =>\n    node === null || (node.val > low && node.val < high && isBst(node.left, low, node.val) && isBst(node.right, node.val, high));\n  const sum = (node) => (node === null ? 0 : node.val + sum(node.left) + sum(node.right));\n  let best = 0;\n  const visit = (node) => {\n    if (node === null) return;\n    if (isBst(node, -Infinity, Infinity)) best = Math.max(best, sum(node));\n    visit(node.left);\n    visit(node.right);\n  };\n  visit(root);\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_sum_bst(root):\n    def is_bst(node, low, high):\n        return node is None or (low < node.val < high and is_bst(node.left, low, node.val) and is_bst(node.right, node.val, high))\n\n    def total(node):\n        return 0 if node is None else node.val + total(node.left) + total(node.right)\n\n    best = 0\n\n    def visit(node):\n        nonlocal best\n        if node is None:\n            return\n        if is_bst(node, float(\"-inf\"), float(\"inf\")):\n            best = max(best, total(node))\n        visit(node.left)\n        visit(node.right)\n\n    visit(root)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int best;\n\nint maxSumBST(TreeNode root) {\n    best = 0;\n    visit(root);\n    return best;\n}\n\nvoid visit(TreeNode node) {\n    if (node == null) return;\n    if (isBst(node, Long.MIN_VALUE, Long.MAX_VALUE)) best = Math.max(best, sum(node));\n    visit(node.left);\n    visit(node.right);\n}\n\nboolean isBst(TreeNode node, long low, long high) {\n    return node == null || (node.val > low && node.val < high && isBst(node.left, low, node.val) && isBst(node.right, node.val, high));\n}\n\nint sum(TreeNode node) {\n    return node == null ? 0 : node.val + sum(node.left) + sum(node.right);\n}"
+      "code": "class Solution {\n    private int best;\n\n    public int maxSumBST(TreeNode root) {\n        best = 0;\n        visit(root);\n        return best;\n    }\n\n    // Check every subtree from scratch.\n    private void visit(TreeNode node) {\n        if (node == null) {\n            return;\n        }\n        if (isBst(node, Long.MIN_VALUE, Long.MAX_VALUE)) {\n            best = Math.max(best, sum(node));\n        }\n        visit(node.left);\n        visit(node.right);\n    }\n\n    // Every value must lie strictly between low and high.\n    private boolean isBst(TreeNode node, long low, long high) {\n        if (node == null) {\n            return true;\n        }\n        if (node.val <= low || node.val >= high) {\n            return false;\n        }\n        return isBst(node.left, low, node.val) && isBst(node.right, node.val, high);\n    }\n\n    private int sum(TreeNode node) {\n        if (node == null) {\n            return 0;\n        }\n        return node.val + sum(node.left) + sum(node.right);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool isBst(TreeNode* node, long long low, long long high) {\n    return node == nullptr || (node->val > low && node->val < high && isBst(node->left, low, node->val) && isBst(node->right, node->val, high));\n}\n\nint sum(TreeNode* node) {\n    return node == nullptr ? 0 : node->val + sum(node->left) + sum(node->right);\n}\n\nvoid visit(TreeNode* node, int& best) {\n    if (node == nullptr) return;\n    if (isBst(node, LLONG_MIN, LLONG_MAX)) best = max(best, sum(node));\n    visit(node->left, best);\n    visit(node->right, best);\n}\n\nint maxSumBST(TreeNode* root) {\n    int best = 0;\n    visit(root, best);\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int maxSumBST(TreeNode* root) {\n        best = 0;\n        visit(root);\n        return best;\n    }\n\nprivate:\n    int best;\n\n    // Check every subtree from scratch.\n    void visit(TreeNode* node) {\n        if (node == nullptr) {\n            return;\n        }\n        if (isBst(node, LLONG_MIN, LLONG_MAX)) {\n            best = max(best, sum(node));\n        }\n        visit(node->left);\n        visit(node->right);\n    }\n\n    // Every value must lie strictly between low and high.\n    bool isBst(TreeNode* node, long long low, long long high) {\n        if (node == nullptr) {\n            return true;\n        }\n        if (node->val <= low || node->val >= high) {\n            return false;\n        }\n        return isBst(node->left, low, node->val) && isBst(node->right, node->val, high);\n    }\n\n    int sum(TreeNode* node) {\n        if (node == nullptr) {\n            return 0;\n        }\n        return node->val + sum(node->left) + sum(node->right);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_sum_bst(root):\n    best = 0\n\n    # Check every subtree from scratch.\n    def visit(node):\n        nonlocal best\n        if node is None:\n            return\n        if is_bst(node, float(\"-inf\"), float(\"inf\")):\n            best = max(best, total(node))\n        visit(node.left)\n        visit(node.right)\n\n    visit(root)\n    return best\n\n\ndef is_bst(node, low, high):\n    # Every value must lie strictly between low and high.\n    if node is None:\n        return True\n    if not low < node.val < high:\n        return False\n    return is_bst(node.left, low, node.val) and is_bst(node.right, node.val, high)\n\n\ndef total(node):\n    if node is None:\n        return 0\n    return node.val + total(node.left) + total(node.right)"
     },
     {
       "type": "paragraph",
@@ -1339,23 +1334,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxSumBST(root) {\n  let best = 0;\n  const post = (node) => {                 // [isBst, min, max, sum] of this subtree\n    if (node === null) return [true, Infinity, -Infinity, 0];\n    const [lb, lmin, lmax, lsum] = post(node.left);\n    const [rb, rmin, rmax, rsum] = post(node.right);\n    if (lb && rb && lmax < node.val && node.val < rmin) {\n      const sum = lsum + node.val + rsum;\n      best = Math.max(best, sum);\n      return [true, Math.min(lmin, node.val), Math.max(rmax, node.val), sum];\n    }\n    return [false, 0, 0, 0];               // not a BST: no ancestor can be one either\n  };\n  post(root);\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_sum_bst(root):\n    best = 0\n\n    def post(node):                       # (is_bst, min, max, sum) of this subtree\n        nonlocal best\n        if node is None:\n            return True, float(\"inf\"), float(\"-inf\"), 0\n        lb, lmin, lmax, lsum = post(node.left)\n        rb, rmin, rmax, rsum = post(node.right)\n        if lb and rb and lmax < node.val < rmin:\n            s = lsum + node.val + rsum\n            best = max(best, s)\n            return True, min(lmin, node.val), max(rmax, node.val), s\n        return False, 0, 0, 0             # not a BST: no ancestor can be one either\n\n    post(root)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int best;\n\nint maxSumBST(TreeNode root) {\n    best = 0;\n    post(root);\n    return best;\n}\n\nlong[] post(TreeNode node) {                         // {isBst, min, max, sum}\n    if (node == null) return new long[] {1, Long.MAX_VALUE, Long.MIN_VALUE, 0};\n    long[] l = post(node.left), r = post(node.right);\n    if (l[0] == 1 && r[0] == 1 && l[2] < node.val && node.val < r[1]) {\n        long sum = l[3] + node.val + r[3];\n        best = (int) Math.max(best, sum);\n        return new long[] {1, Math.min(l[1], node.val), Math.max(r[2], node.val), sum};\n    }\n    return new long[] {0, 0, 0, 0};                  // not a BST: no ancestor can be one either\n}"
+      "code": "class Solution {\n    private int best;\n\n    public int maxSumBST(TreeNode root) {\n        best = 0;\n        post(root);\n        return best;\n    }\n\n    // Four facts about a subtree: {is it a BST (1/0), its min, its max, its sum}.\n    private long[] post(TreeNode node) {\n        if (node == null) {\n            return new long[]{1, Long.MAX_VALUE, Long.MIN_VALUE, 0};\n        }\n        long[] l = post(node.left);\n        long[] r = post(node.right);\n\n        // Both sides are BSTs, and node fits between them.\n        if (l[0] == 1 && r[0] == 1 && l[2] < node.val && node.val < r[1]) {\n            long sum = l[3] + node.val + r[3];\n            best = (int) Math.max(best, sum);\n            return new long[]{1, Math.min(l[1], node.val), Math.max(r[2], node.val), sum};\n        }\n\n        // Not a BST, so no ancestor can be one either.\n        return new long[]{0, 0, 0, 0};\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "struct Info { bool bst; long long lo, hi, sum; };\n\nInfo post(TreeNode* node, long long& best) {\n    if (node == nullptr) return {true, LLONG_MAX, LLONG_MIN, 0};\n    Info l = post(node->left, best), r = post(node->right, best);\n    if (l.bst && r.bst && l.hi < node->val && node->val < r.lo) {\n        long long sum = l.sum + node->val + r.sum;\n        best = max(best, sum);\n        return {true, min(l.lo, (long long)node->val), max(r.hi, (long long)node->val), sum};\n    }\n    return {false, 0, 0, 0};                         // not a BST: no ancestor can be one either\n}\n\nint maxSumBST(TreeNode* root) {\n    long long best = 0;\n    post(root, best);\n    return (int)best;\n}"
+      "code": "class Solution {\npublic:\n    int maxSumBST(TreeNode* root) {\n        best = 0;\n        post(root);\n        return (int)best;\n    }\n\nprivate:\n    // Four facts about a subtree.\n    struct Info {\n        bool bst;\n        long long lo;\n        long long hi;\n        long long sum;\n    };\n\n    long long best;\n\n    Info post(TreeNode* node) {\n        if (node == nullptr) {\n            return {true, LLONG_MAX, LLONG_MIN, 0};\n        }\n        Info l = post(node->left);\n        Info r = post(node->right);\n\n        // Both sides are BSTs, and node fits between them.\n        if (l.bst && r.bst && l.hi < node->val && node->val < r.lo) {\n            long long sum = l.sum + node->val + r.sum;\n            best = max(best, sum);\n            return {true, min(l.lo, (long long)node->val), max(r.hi, (long long)node->val), sum};\n        }\n\n        // Not a BST, so no ancestor can be one either.\n        return {false, 0, 0, 0};\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_sum_bst(root):\n    best = 0\n\n    # Four facts about a subtree: (is it a BST, its min, its max, its sum).\n    def post(node):\n        nonlocal best\n        if node is None:\n            return True, float(\"inf\"), float(\"-inf\"), 0\n        lb, lmin, lmax, lsum = post(node.left)\n        rb, rmin, rmax, rsum = post(node.right)\n\n        # Both sides are BSTs, and node fits between them.\n        if lb and rb and lmax < node.val < rmin:\n            s = lsum + node.val + rsum\n            best = max(best, s)\n            return True, min(lmin, node.val), max(rmax, node.val), s\n\n        # Not a BST, so no ancestor can be one either.\n        return False, 0, 0, 0\n\n    post(root)\n    return best"
     },
     {
       "type": "paragraph",
@@ -1412,5 +1402,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:43:14.248Z"
 }

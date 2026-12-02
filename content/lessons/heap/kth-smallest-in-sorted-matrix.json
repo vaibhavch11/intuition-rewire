@@ -1223,23 +1223,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function kthSmallest(matrix, k) {\n  const all = matrix.flat().sort((a, b) => a - b);   // every value, smallest first\n  return all[k - 1];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def kth_smallest(matrix, k):\n    return sorted(v for row in matrix for v in row)[k - 1]   # every value, smallest first"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int kthSmallest(int[][] matrix, int k) {\n    int n = matrix.length;\n    int[] all = new int[n * n];\n    for (int r = 0; r < n; r++)\n        for (int c = 0; c < n; c++) all[r * n + c] = matrix[r][c];\n    Arrays.sort(all);                                    // every value, smallest first\n    return all[k - 1];\n}"
+      "code": "class Solution {\n    public int kthSmallest(int[][] matrix, int k) {\n        int n = matrix.length;\n\n        // Copy every value into one array.\n        int[] all = new int[n * n];\n        for (int r = 0; r < n; r++) {\n            for (int c = 0; c < n; c++) {\n                all[r * n + c] = matrix[r][c];\n            }\n        }\n\n        // Smallest first: the answer is at position k - 1.\n        Arrays.sort(all);\n        return all[k - 1];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int kthSmallest(vector<vector<int>>& matrix, int k) {\n    vector<int> all;\n    for (auto& row : matrix) all.insert(all.end(), row.begin(), row.end());\n    sort(all.begin(), all.end());                        // every value, smallest first\n    return all[k - 1];\n}"
+      "code": "class Solution {\npublic:\n    int kthSmallest(vector<vector<int>>& matrix, int k) {\n        // Copy every value into one array.\n        vector<int> all;\n        for (auto& row : matrix) {\n            for (int v : row) {\n                all.push_back(v);\n            }\n        }\n\n        // Smallest first: the answer is at position k - 1.\n        sort(all.begin(), all.end());\n        return all[k - 1];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def kth_smallest(matrix, k):\n    # Copy every value into one list.\n    values = []\n    for row in matrix:\n        for v in row:\n            values.append(v)\n\n    # Smallest first: the answer is at position k - 1.\n    values.sort()\n    return values[k - 1]"
     },
     {
       "type": "paragraph",
@@ -2712,23 +2707,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function kthSmallest(matrix, k) {\n  const n = matrix.length;\n  const heap = new Heap((a, b) => a[0] - b[0]);      // [value, row, col]: the smallest front on top\n  for (let r = 0; r < Math.min(n, k); r++) heap.push([matrix[r][0], r, 0]);   // each row's first value\n  for (let i = 1; i < k; i++) {\n    const [, r, c] = heap.pop();                     // the next smallest overall\n    if (c + 1 < n) heap.push([matrix[r][c + 1], r, c + 1]);   // its row moves forward\n  }\n  return heap.peek()[0];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\n\ndef kth_smallest(matrix, k):\n    n = len(matrix)\n    heap = [(matrix[r][0], r, 0) for r in range(min(n, k))]   # each row's first value\n    heapq.heapify(heap)\n    for _ in range(k - 1):\n        _, r, c = heapq.heappop(heap)                # the next smallest overall\n        if c + 1 < n:\n            heapq.heappush(heap, (matrix[r][c + 1], r, c + 1))   # its row moves forward\n    return heap[0][0]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int kthSmallest(int[][] matrix, int k) {\n    int n = matrix.length;\n    PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));   // {value, row, col}\n    for (int r = 0; r < Math.min(n, k); r++) heap.offer(new int[]{matrix[r][0], r, 0});\n    for (int i = 1; i < k; i++) {\n        int[] top = heap.poll();                     // the next smallest overall\n        int r = top[1], c = top[2];\n        if (c + 1 < n) heap.offer(new int[]{matrix[r][c + 1], r, c + 1});   // its row moves forward\n    }\n    return heap.peek()[0];\n}"
+      "code": "class Solution {\n    public int kthSmallest(int[][] matrix, int k) {\n        int n = matrix.length;\n\n        // A min-heap of {value, row, col}: the smallest row front on top.\n        PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));\n\n        // Start with each row's first value.\n        for (int r = 0; r < Math.min(n, k); r++) {\n            heap.offer(new int[]{matrix[r][0], r, 0});\n        }\n\n        // Pop k - 1 values; the kth smallest is then on top.\n        for (int i = 1; i < k; i++) {\n            int[] top = heap.poll();\n            int r = top[1];\n            int c = top[2];\n\n            // Its row moves forward one place.\n            if (c + 1 < n) {\n                heap.offer(new int[]{matrix[r][c + 1], r, c + 1});\n            }\n        }\n\n        return heap.peek()[0];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int kthSmallest(vector<vector<int>>& matrix, int k) {\n    int n = matrix.size();\n    // (value, row, col) with greater<>: a min-heap, the smallest front on top\n    priority_queue<tuple<int, int, int>, vector<tuple<int, int, int>>, greater<>> heap;\n    for (int r = 0; r < min(n, k); r++) heap.push({matrix[r][0], r, 0});\n    for (int i = 1; i < k; i++) {\n        auto [v, r, c] = heap.top();                 // the next smallest overall\n        heap.pop();\n        if (c + 1 < n) heap.push({matrix[r][c + 1], r, c + 1});   // its row moves forward\n    }\n    return get<0>(heap.top());\n}"
+      "code": "class Solution {\npublic:\n    int kthSmallest(vector<vector<int>>& matrix, int k) {\n        int n = matrix.size();\n\n        // A min-heap of (value, row, col): the smallest row front on top.\n        priority_queue<tuple<int, int, int>, vector<tuple<int, int, int>>, greater<>> heap;\n\n        // Start with each row's first value.\n        for (int r = 0; r < min(n, k); r++) {\n            heap.push({matrix[r][0], r, 0});\n        }\n\n        // Pop k - 1 values; the kth smallest is then on top.\n        for (int i = 1; i < k; i++) {\n            auto [v, r, c] = heap.top();\n            heap.pop();\n\n            // Its row moves forward one place.\n            if (c + 1 < n) {\n                heap.push({matrix[r][c + 1], r, c + 1});\n            }\n        }\n\n        return get<0>(heap.top());\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\ndef kth_smallest(matrix, k):\n    n = len(matrix)\n\n    # A min-heap of (value, row, col): start with each row's first value.\n    heap = []\n    for r in range(min(n, k)):\n        heap.append((matrix[r][0], r, 0))\n    heapq.heapify(heap)\n\n    # Pop k - 1 values; the kth smallest is then on top.\n    for _ in range(k - 1):\n        v, r, c = heapq.heappop(heap)\n\n        # Its row moves forward one place.\n        if c + 1 < n:\n            heapq.heappush(heap, (matrix[r][c + 1], r, c + 1))\n\n    return heap[0][0]"
     },
     {
       "type": "paragraph",
@@ -3877,23 +3867,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function kthSmallest(matrix, k) {\n  const n = matrix.length;\n  let lo = matrix[0][0], hi = matrix[n - 1][n - 1];\n  while (lo < hi) {\n    const mid = lo + Math.floor((hi - lo) / 2);\n    let count = 0, c = n - 1;                        // count entries <= mid, walking a staircase\n    for (let r = 0; r < n; r++) {\n      while (c >= 0 && matrix[r][c] > mid) c--;\n      count += c + 1;\n    }\n    if (count >= k) hi = mid; else lo = mid + 1;     // the answer is the smallest value with count >= k\n  }\n  return lo;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def kth_smallest(matrix, k):\n    n = len(matrix)\n    lo, hi = matrix[0][0], matrix[n - 1][n - 1]\n    while lo < hi:\n        mid = (lo + hi) // 2\n        count, c = 0, n - 1                         # count entries <= mid, walking a staircase\n        for r in range(n):\n            while c >= 0 and matrix[r][c] > mid:\n                c -= 1\n            count += c + 1\n        if count >= k:                              # the answer is the smallest value with count >= k\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int kthSmallest(int[][] matrix, int k) {\n    int n = matrix.length;\n    int lo = matrix[0][0], hi = matrix[n - 1][n - 1];\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;\n        int count = 0, c = n - 1;                    // count entries <= mid, walking a staircase\n        for (int r = 0; r < n; r++) {\n            while (c >= 0 && matrix[r][c] > mid) c--;\n            count += c + 1;\n        }\n        if (count >= k) hi = mid; else lo = mid + 1; // the answer is the smallest value with count >= k\n    }\n    return lo;\n}"
+      "code": "class Solution {\n    public int kthSmallest(int[][] matrix, int k) {\n        int n = matrix.length;\n\n        // The answer lies between the smallest and the largest value.\n        int lo = matrix[0][0];\n        int hi = matrix[n - 1][n - 1];\n\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;\n\n            // Count the entries <= mid, walking a staircase from the top-right.\n            int count = 0;\n            int c = n - 1;\n            for (int r = 0; r < n; r++) {\n                while (c >= 0 && matrix[r][c] > mid) {\n                    c--;\n                }\n                count += c + 1;\n            }\n\n            // The answer is the smallest value with count >= k.\n            if (count >= k) {\n                hi = mid;\n            } else {\n                lo = mid + 1;\n            }\n        }\n\n        return lo;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int kthSmallest(vector<vector<int>>& matrix, int k) {\n    int n = matrix.size();\n    int lo = matrix[0][0], hi = matrix[n - 1][n - 1];\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;\n        int count = 0, c = n - 1;                    // count entries <= mid, walking a staircase\n        for (int r = 0; r < n; r++) {\n            while (c >= 0 && matrix[r][c] > mid) c--;\n            count += c + 1;\n        }\n        if (count >= k) hi = mid; else lo = mid + 1; // the answer is the smallest value with count >= k\n    }\n    return lo;\n}"
+      "code": "class Solution {\npublic:\n    int kthSmallest(vector<vector<int>>& matrix, int k) {\n        int n = matrix.size();\n\n        // The answer lies between the smallest and the largest value.\n        int lo = matrix[0][0];\n        int hi = matrix[n - 1][n - 1];\n\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;\n\n            // Count the entries <= mid, walking a staircase from the top-right.\n            int count = 0;\n            int c = n - 1;\n            for (int r = 0; r < n; r++) {\n                while (c >= 0 && matrix[r][c] > mid) {\n                    c--;\n                }\n                count += c + 1;\n            }\n\n            // The answer is the smallest value with count >= k.\n            if (count >= k) {\n                hi = mid;\n            } else {\n                lo = mid + 1;\n            }\n        }\n\n        return lo;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def kth_smallest(matrix, k):\n    n = len(matrix)\n\n    # The answer lies between the smallest and the largest value.\n    lo = matrix[0][0]\n    hi = matrix[n - 1][n - 1]\n\n    while lo < hi:\n        mid = (lo + hi) // 2\n\n        # Count the entries <= mid, walking a staircase from the top-right.\n        count = 0\n        c = n - 1\n        for r in range(n):\n            while c >= 0 and matrix[r][c] > mid:\n                c -= 1\n            count += c + 1\n\n        # The answer is the smallest value with count >= k.\n        if count >= k:\n            hi = mid\n        else:\n            lo = mid + 1\n\n    return lo"
     },
     {
       "type": "paragraph",
@@ -3962,5 +3947,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:48:18.628Z"
 }

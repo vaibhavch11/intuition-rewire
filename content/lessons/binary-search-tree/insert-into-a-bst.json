@@ -1429,23 +1429,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function insertIntoBST(root, val) {\n  if (root === null) return new TreeNode(val);             // the empty spot: the new leaf\n  if (val < root.val) root.left = insertIntoBST(root.left, val);\n  else root.right = insertIntoBST(root.right, val);\n  return root;                                             // this subtree's root is unchanged\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def insert_into_bst(root, val):\n    if root is None:\n        return TreeNode(val)              # the empty spot: the new leaf\n    if val < root.val:\n        root.left = insert_into_bst(root.left, val)\n    else:\n        root.right = insert_into_bst(root.right, val)\n    return root                           # this subtree's root is unchanged"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "TreeNode insertIntoBST(TreeNode root, int val) {\n    if (root == null) return new TreeNode(val);            // the empty spot: the new leaf\n    if (val < root.val) root.left = insertIntoBST(root.left, val);\n    else root.right = insertIntoBST(root.right, val);\n    return root;                                           // this subtree's root is unchanged\n}"
+      "code": "class Solution {\n    public TreeNode insertIntoBST(TreeNode root, int val) {\n        // The empty spot: the new leaf goes here.\n        if (root == null) {\n            return new TreeNode(val);\n        }\n\n        if (val < root.val) {\n            root.left = insertIntoBST(root.left, val);\n        } else {\n            root.right = insertIntoBST(root.right, val);\n        }\n\n        // This subtree's root is unchanged.\n        return root;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* insertIntoBST(TreeNode* root, int val) {\n    if (root == nullptr) return new TreeNode(val);         // the empty spot: the new leaf\n    if (val < root->val) root->left = insertIntoBST(root->left, val);\n    else root->right = insertIntoBST(root->right, val);\n    return root;                                           // this subtree's root is unchanged\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* insertIntoBST(TreeNode* root, int val) {\n        // The empty spot: the new leaf goes here.\n        if (root == nullptr) {\n            return new TreeNode(val);\n        }\n\n        if (val < root->val) {\n            root->left = insertIntoBST(root->left, val);\n        } else {\n            root->right = insertIntoBST(root->right, val);\n        }\n\n        // This subtree's root is unchanged.\n        return root;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def insert_into_bst(root, val):\n    # The empty spot: the new leaf goes here.\n    if root is None:\n        return TreeNode(val)\n\n    if val < root.val:\n        root.left = insert_into_bst(root.left, val)\n    else:\n        root.right = insert_into_bst(root.right, val)\n\n    # This subtree's root is unchanged.\n    return root"
     },
     {
       "type": "paragraph",
@@ -1457,23 +1452,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function insertIntoBST(root, val) {\n  const fresh = new TreeNode(val);\n  if (root === null) return fresh;\n  let node = root;\n  for (;;) {\n    const side = val < node.val ? \"left\" : \"right\";\n    if (node[side] === null) {\n      node[side] = fresh;                                  // attach to the empty side\n      return root;\n    }\n    node = node[side];\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def insert_into_bst(root, val):\n    fresh = TreeNode(val)\n    if root is None:\n        return fresh\n    node = root\n    while True:\n        if val < node.val:\n            if node.left is None:\n                node.left = fresh         # attach to the empty side\n                return root\n            node = node.left\n        else:\n            if node.right is None:\n                node.right = fresh\n                return root\n            node = node.right"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "TreeNode insertIntoBST(TreeNode root, int val) {\n    TreeNode fresh = new TreeNode(val);\n    if (root == null) return fresh;\n    TreeNode node = root;\n    while (true) {\n        if (val < node.val) {\n            if (node.left == null) { node.left = fresh; return root; }    // attach to the empty side\n            node = node.left;\n        } else {\n            if (node.right == null) { node.right = fresh; return root; }\n            node = node.right;\n        }\n    }\n}"
+      "code": "class Solution {\n    public TreeNode insertIntoBST(TreeNode root, int val) {\n        TreeNode fresh = new TreeNode(val);\n        if (root == null) {\n            return fresh;\n        }\n\n        // Walk down until the side we need is empty, then attach there.\n        TreeNode node = root;\n        while (true) {\n            if (val < node.val) {\n                if (node.left == null) {\n                    node.left = fresh;\n                    return root;\n                }\n                node = node.left;\n            } else {\n                if (node.right == null) {\n                    node.right = fresh;\n                    return root;\n                }\n                node = node.right;\n            }\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* insertIntoBST(TreeNode* root, int val) {\n    TreeNode* fresh = new TreeNode(val);\n    if (root == nullptr) return fresh;\n    TreeNode* node = root;\n    while (true) {\n        if (val < node->val) {\n            if (node->left == nullptr) { node->left = fresh; return root; }    // attach to the empty side\n            node = node->left;\n        } else {\n            if (node->right == nullptr) { node->right = fresh; return root; }\n            node = node->right;\n        }\n    }\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* insertIntoBST(TreeNode* root, int val) {\n        TreeNode* fresh = new TreeNode(val);\n        if (root == nullptr) {\n            return fresh;\n        }\n\n        // Walk down until the side we need is empty, then attach there.\n        TreeNode* node = root;\n        while (true) {\n            if (val < node->val) {\n                if (node->left == nullptr) {\n                    node->left = fresh;\n                    return root;\n                }\n                node = node->left;\n            } else {\n                if (node->right == nullptr) {\n                    node->right = fresh;\n                    return root;\n                }\n                node = node->right;\n            }\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def insert_into_bst(root, val):\n    fresh = TreeNode(val)\n    if root is None:\n        return fresh\n\n    # Walk down until the side we need is empty, then attach there.\n    node = root\n    while True:\n        if val < node.val:\n            if node.left is None:\n                node.left = fresh\n                return root\n            node = node.left\n        else:\n            if node.right is None:\n                node.right = fresh\n                return root\n            node = node.right"
     },
     {
       "type": "paragraph",
@@ -1530,5 +1520,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:43:13.668Z"
 }

@@ -1669,23 +1669,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isCousins(root, x, y) {\n  const depth = new Map(), parent = new Map();\n  function dfs(node, d, p) {\n    if (node === null) return;\n    depth.set(node.val, d);                 // record every node's depth and parent\n    parent.set(node.val, p);\n    dfs(node.left, d + 1, node.val);\n    dfs(node.right, d + 1, node.val);\n  }\n  dfs(root, 0, null);\n  return depth.get(x) === depth.get(y) && parent.get(x) !== parent.get(y);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_cousins(root, x, y):\n    depth, parent = {}, {}\n    def dfs(node, d, p):\n        if node is None:\n            return\n        depth[node.val] = d                 # record every node's depth and parent\n        parent[node.val] = p\n        dfs(node.left, d + 1, node.val)\n        dfs(node.right, d + 1, node.val)\n    dfs(root, 0, None)\n    return depth[x] == depth[y] and parent[x] != parent[y]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public boolean isCousins(TreeNode root, int x, int y) {\n    Map<Integer, Integer> depth = new HashMap<>();\n    Map<Integer, Integer> parent = new HashMap<>();\n    dfs(root, 0, -1, depth, parent);\n    return depth.get(x).equals(depth.get(y)) && !parent.get(x).equals(parent.get(y));\n}\n\nvoid dfs(TreeNode node, int d, int p, Map<Integer, Integer> depth, Map<Integer, Integer> parent) {\n    if (node == null) return;\n    depth.put(node.val, d);                 // record every node's depth and parent\n    parent.put(node.val, p);                // -1 stands for \"no parent\"\n    dfs(node.left, d + 1, node.val, depth, parent);\n    dfs(node.right, d + 1, node.val, depth, parent);\n}"
+      "code": "class Solution {\n    public boolean isCousins(TreeNode root, int x, int y) {\n        // Record every node's depth and parent value (-1 = no parent).\n        Map<Integer, Integer> depth = new HashMap<>();\n        Map<Integer, Integer> parent = new HashMap<>();\n        dfs(root, 0, -1, depth, parent);\n\n        // Cousins: same depth, different parents.\n        return depth.get(x).equals(depth.get(y)) && !parent.get(x).equals(parent.get(y));\n    }\n\n    private void dfs(TreeNode node, int d, int p, Map<Integer, Integer> depth, Map<Integer, Integer> parent) {\n        if (node == null) {\n            return;\n        }\n        depth.put(node.val, d);\n        parent.put(node.val, p);\n        dfs(node.left, d + 1, node.val, depth, parent);\n        dfs(node.right, d + 1, node.val, depth, parent);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void dfs(TreeNode* node, int d, int p, unordered_map<int, int>& depth, unordered_map<int, int>& parent) {\n    if (node == nullptr) return;\n    depth[node->val] = d;                   // record every node's depth and parent\n    parent[node->val] = p;                  // -1 stands for \"no parent\"\n    dfs(node->left, d + 1, node->val, depth, parent);\n    dfs(node->right, d + 1, node->val, depth, parent);\n}\n\nbool isCousins(TreeNode* root, int x, int y) {\n    unordered_map<int, int> depth, parent;\n    dfs(root, 0, -1, depth, parent);\n    return depth[x] == depth[y] && parent[x] != parent[y];\n}"
+      "code": "class Solution {\npublic:\n    bool isCousins(TreeNode* root, int x, int y) {\n        // Record every node's depth and parent value (-1 = no parent).\n        unordered_map<int, int> depth;\n        unordered_map<int, int> parent;\n        dfs(root, 0, -1, depth, parent);\n\n        // Cousins: same depth, different parents.\n        return depth[x] == depth[y] && parent[x] != parent[y];\n    }\n\nprivate:\n    void dfs(TreeNode* node, int d, int p, unordered_map<int, int>& depth, unordered_map<int, int>& parent) {\n        if (node == nullptr) {\n            return;\n        }\n        depth[node->val] = d;\n        parent[node->val] = p;\n        dfs(node->left, d + 1, node->val, depth, parent);\n        dfs(node->right, d + 1, node->val, depth, parent);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_cousins(root, x, y):\n    # Record every node's depth and parent value (None = no parent).\n    depth = {}\n    parent = {}\n    dfs(root, 0, None, depth, parent)\n\n    # Cousins: same depth, different parents.\n    return depth[x] == depth[y] and parent[x] != parent[y]\n\n\ndef dfs(node, d, p, depth, parent):\n    if node is None:\n        return\n    depth[node.val] = d\n    parent[node.val] = p\n    dfs(node.left, d + 1, node.val, depth, parent)\n    dfs(node.right, d + 1, node.val, depth, parent)"
     },
     {
       "type": "paragraph",
@@ -1701,23 +1696,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isCousins(root, x, y) {\n  let xInfo = null, yInfo = null;           // [depth, parent] once found\n  function dfs(node, d, p) {\n    if (node === null || (xInfo && yInfo)) return;   // stop once both are found\n    if (node.val === x) xInfo = [d, p];\n    if (node.val === y) yInfo = [d, p];\n    dfs(node.left, d + 1, node);\n    dfs(node.right, d + 1, node);\n  }\n  dfs(root, 0, null);\n  return xInfo[0] === yInfo[0] && xInfo[1] !== yInfo[1];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_cousins(root, x, y):\n    info = {}                               # value -> (depth, parent), only for x and y\n    def dfs(node, d, p):\n        if node is None or len(info) == 2:  # stop once both are found\n            return\n        if node.val in (x, y):\n            info[node.val] = (d, p)\n        dfs(node.left, d + 1, node)\n        dfs(node.right, d + 1, node)\n    dfs(root, 0, None)\n    (dx, px), (dy, py) = info[x], info[y]\n    return dx == dy and px is not py"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "private int xDepth = -1, yDepth = -1;\nprivate TreeNode xParent, yParent;\n\npublic boolean isCousins(TreeNode root, int x, int y) {\n    xDepth = yDepth = -1;\n    dfs(root, 0, null, x, y);\n    return xDepth == yDepth && xParent != yParent;\n}\n\nvoid dfs(TreeNode node, int d, TreeNode p, int x, int y) {\n    if (node == null || (xDepth >= 0 && yDepth >= 0)) return;   // stop once both are found\n    if (node.val == x) { xDepth = d; xParent = p; }\n    if (node.val == y) { yDepth = d; yParent = p; }\n    dfs(node.left, d + 1, node, x, y);\n    dfs(node.right, d + 1, node, x, y);\n}"
+      "code": "class Solution {\n    // What we know about x and y once found: depth (-1 = not yet) and parent.\n    private int xDepth;\n    private int yDepth;\n    private TreeNode xParent;\n    private TreeNode yParent;\n\n    public boolean isCousins(TreeNode root, int x, int y) {\n        xDepth = -1;\n        yDepth = -1;\n        xParent = null;\n        yParent = null;\n        dfs(root, 0, null, x, y);\n        return xDepth == yDepth && xParent != yParent;\n    }\n\n    private void dfs(TreeNode node, int d, TreeNode p, int x, int y) {\n        // Stop once both are found.\n        if (node == null || (xDepth >= 0 && yDepth >= 0)) {\n            return;\n        }\n        if (node.val == x) {\n            xDepth = d;\n            xParent = p;\n        }\n        if (node.val == y) {\n            yDepth = d;\n            yParent = p;\n        }\n        dfs(node.left, d + 1, node, x, y);\n        dfs(node.right, d + 1, node, x, y);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "struct Found {\n    int depth = -1;\n    TreeNode* parent = nullptr;\n};\n\nvoid dfs(TreeNode* node, int d, TreeNode* p, int x, int y, Found& fx, Found& fy) {\n    if (node == nullptr || (fx.depth >= 0 && fy.depth >= 0)) return;   // stop once both are found\n    if (node->val == x) fx = {d, p};\n    if (node->val == y) fy = {d, p};\n    dfs(node->left, d + 1, node, x, y, fx, fy);\n    dfs(node->right, d + 1, node, x, y, fx, fy);\n}\n\nbool isCousins(TreeNode* root, int x, int y) {\n    Found fx, fy;\n    dfs(root, 0, nullptr, x, y, fx, fy);\n    return fx.depth == fy.depth && fx.parent != fy.parent;\n}"
+      "code": "class Solution {\npublic:\n    bool isCousins(TreeNode* root, int x, int y) {\n        xDepth = -1;\n        yDepth = -1;\n        xParent = nullptr;\n        yParent = nullptr;\n        dfs(root, 0, nullptr, x, y);\n        return xDepth == yDepth && xParent != yParent;\n    }\n\nprivate:\n    // What we know about x and y once found: depth (-1 = not yet) and parent.\n    int xDepth;\n    int yDepth;\n    TreeNode* xParent;\n    TreeNode* yParent;\n\n    void dfs(TreeNode* node, int d, TreeNode* p, int x, int y) {\n        // Stop once both are found.\n        if (node == nullptr || (xDepth >= 0 && yDepth >= 0)) {\n            return;\n        }\n        if (node->val == x) {\n            xDepth = d;\n            xParent = p;\n        }\n        if (node->val == y) {\n            yDepth = d;\n            yParent = p;\n        }\n        dfs(node->left, d + 1, node, x, y);\n        dfs(node->right, d + 1, node, x, y);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_cousins(root, x, y):\n    # value -> (depth, parent node), only for x and y.\n    info = {}\n    dfs(root, 0, None, x, y, info)\n    dx, px = info[x]\n    dy, py = info[y]\n    return dx == dy and px is not py\n\n\ndef dfs(node, d, p, x, y, info):\n    # Stop once both are found.\n    if node is None or len(info) == 2:\n        return\n    if node.val == x or node.val == y:\n        info[node.val] = (d, p)\n    dfs(node.left, d + 1, node, x, y, info)\n    dfs(node.right, d + 1, node, x, y, info)"
     },
     {
       "type": "paragraph",
@@ -2464,23 +2454,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isCousins(root, x, y) {\n  const queue = [root];\n  while (queue.length > 0) {\n    const size = queue.length;\n    let foundX = false, foundY = false;\n    for (let i = 0; i < size; i++) {\n      const node = queue.shift();\n      if (node.val === x) foundX = true;\n      if (node.val === y) foundY = true;\n      if (node.left && node.right) {         // are x and y this node's two children?\n        const a = node.left.val, b = node.right.val;\n        if ((a === x && b === y) || (a === y && b === x)) return false;   // siblings\n      }\n      if (node.left) queue.push(node.left);\n      if (node.right) queue.push(node.right);\n    }\n    if (foundX && foundY) return true;         // same level, different parents\n    if (foundX || foundY) return false;        // only one of them on this level\n  }\n  return false;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import deque\n\ndef is_cousins(root, x, y):\n    queue = deque([root])\n    while queue:\n        found_x = found_y = False\n        for _ in range(len(queue)):\n            node = queue.popleft()\n            if node.val == x:\n                found_x = True\n            if node.val == y:\n                found_y = True\n            if node.left and node.right:    # are x and y this node's two children?\n                if {node.left.val, node.right.val} == {x, y}:\n                    return False            # siblings\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n        if found_x and found_y:\n            return True                     # same level, different parents\n        if found_x or found_y:\n            return False                    # only one of them on this level\n    return False"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public boolean isCousins(TreeNode root, int x, int y) {\n    Queue<TreeNode> queue = new ArrayDeque<>();\n    queue.offer(root);\n    while (!queue.isEmpty()) {\n        boolean foundX = false, foundY = false;\n        for (int size = queue.size(); size > 0; size--) {\n            TreeNode node = queue.poll();\n            if (node.val == x) foundX = true;\n            if (node.val == y) foundY = true;\n            if (node.left != null && node.right != null) {   // are x and y this node's two children?\n                int a = node.left.val, b = node.right.val;\n                if ((a == x && b == y) || (a == y && b == x)) return false;   // siblings\n            }\n            if (node.left != null) queue.offer(node.left);\n            if (node.right != null) queue.offer(node.right);\n        }\n        if (foundX && foundY) return true;     // same level, different parents\n        if (foundX || foundY) return false;    // only one of them on this level\n    }\n    return false;\n}"
+      "code": "class Solution {\n    public boolean isCousins(TreeNode root, int x, int y) {\n        Queue<TreeNode> queue = new ArrayDeque<>();\n        queue.offer(root);\n\n        while (!queue.isEmpty()) {\n            boolean foundX = false;\n            boolean foundY = false;\n\n            // One whole level.\n            int size = queue.size();\n            for (int i = 0; i < size; i++) {\n                TreeNode node = queue.poll();\n                if (node.val == x) {\n                    foundX = true;\n                }\n                if (node.val == y) {\n                    foundY = true;\n                }\n\n                // Are x and y this node's two children? Then they're siblings.\n                if (node.left != null && node.right != null) {\n                    int a = node.left.val;\n                    int b = node.right.val;\n                    if ((a == x && b == y) || (a == y && b == x)) {\n                        return false;\n                    }\n                }\n\n                if (node.left != null) {\n                    queue.offer(node.left);\n                }\n                if (node.right != null) {\n                    queue.offer(node.right);\n                }\n            }\n\n            // Same level, different parents.\n            if (foundX && foundY) {\n                return true;\n            }\n\n            // Only one of them on this level.\n            if (foundX || foundY) {\n                return false;\n            }\n        }\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool isCousins(TreeNode* root, int x, int y) {\n    queue<TreeNode*> q;\n    q.push(root);\n    while (!q.empty()) {\n        bool foundX = false, foundY = false;\n        for (int size = q.size(); size > 0; size--) {\n            TreeNode* node = q.front();\n            q.pop();\n            if (node->val == x) foundX = true;\n            if (node->val == y) foundY = true;\n            if (node->left && node->right) {   // are x and y this node's two children?\n                int a = node->left->val, b = node->right->val;\n                if ((a == x && b == y) || (a == y && b == x)) return false;   // siblings\n            }\n            if (node->left) q.push(node->left);\n            if (node->right) q.push(node->right);\n        }\n        if (foundX && foundY) return true;     // same level, different parents\n        if (foundX || foundY) return false;    // only one of them on this level\n    }\n    return false;\n}"
+      "code": "class Solution {\npublic:\n    bool isCousins(TreeNode* root, int x, int y) {\n        queue<TreeNode*> q;\n        q.push(root);\n\n        while (!q.empty()) {\n            bool foundX = false;\n            bool foundY = false;\n\n            // One whole level.\n            int size = q.size();\n            for (int i = 0; i < size; i++) {\n                TreeNode* node = q.front();\n                q.pop();\n                if (node->val == x) {\n                    foundX = true;\n                }\n                if (node->val == y) {\n                    foundY = true;\n                }\n\n                // Are x and y this node's two children? Then they're siblings.\n                if (node->left != nullptr && node->right != nullptr) {\n                    int a = node->left->val;\n                    int b = node->right->val;\n                    if ((a == x && b == y) || (a == y && b == x)) {\n                        return false;\n                    }\n                }\n\n                if (node->left != nullptr) {\n                    q.push(node->left);\n                }\n                if (node->right != nullptr) {\n                    q.push(node->right);\n                }\n            }\n\n            // Same level, different parents.\n            if (foundX && foundY) {\n                return true;\n            }\n\n            // Only one of them on this level.\n            if (foundX || foundY) {\n                return false;\n            }\n        }\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from collections import deque\n\ndef is_cousins(root, x, y):\n    queue = deque([root])\n\n    while queue:\n        found_x = False\n        found_y = False\n\n        # One whole level.\n        for _ in range(len(queue)):\n            node = queue.popleft()\n            if node.val == x:\n                found_x = True\n            if node.val == y:\n                found_y = True\n\n            # Are x and y this node's two children? Then they're siblings.\n            if node.left and node.right:\n                a = node.left.val\n                b = node.right.val\n                if (a == x and b == y) or (a == y and b == x):\n                    return False\n\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n\n        # Same level, different parents.\n        if found_x and found_y:\n            return True\n\n        # Only one of them on this level.\n        if found_x or found_y:\n            return False\n    return False"
     },
     {
       "type": "paragraph",
@@ -2544,5 +2529,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:48:44.253Z"
 }

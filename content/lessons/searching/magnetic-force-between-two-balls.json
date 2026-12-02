@@ -737,23 +737,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxDistance(position, m) {\n  const pos = [...position].sort((a, b) => a - b);\n  const fits = (gap) => {                        // can m balls be placed at least gap apart?\n    let count = 1, last = pos[0];\n    for (const p of pos) {\n      if (p - last >= gap) { count++; last = p; }   // greedy: the first basket far enough away\n    }\n    return count >= m;\n  };\n  let gap = 1;\n  while (fits(gap + 1)) gap++;                   // widen until the next gap fails\n  return gap;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_distance(position, m):\n    pos = sorted(position)\n    def fits(gap):                        # can m balls be placed at least gap apart?\n        count, last = 1, pos[0]\n        for p in pos:\n            if p - last >= gap:\n                count, last = count + 1, p     # greedy: the first basket far enough away\n        return count >= m\n    gap = 1\n    while fits(gap + 1):                  # widen until the next gap fails\n        gap += 1\n    return gap"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int maxDistance(int[] position, int m) {\n    int[] pos = position.clone();\n    Arrays.sort(pos);\n    int gap = 1;\n    while (fits(pos, m, gap + 1)) gap++;      // widen until the next gap fails\n    return gap;\n}\n\nboolean fits(int[] pos, int m, int gap) {     // can m balls be placed at least gap apart?\n    int count = 1, last = pos[0];\n    for (int p : pos) {\n        if (p - last >= gap) { count++; last = p; }   // greedy: the first basket far enough away\n    }\n    return count >= m;\n}"
+      "code": "class Solution {\n    public int maxDistance(int[] position, int m) {\n        int[] pos = position.clone();\n        Arrays.sort(pos);\n\n        // Widen the gap until the next one fails.\n        int gap = 1;\n        while (fits(pos, m, gap + 1)) {\n            gap++;\n        }\n        return gap;\n    }\n\n    // Can m balls be placed at least gap apart? Greedy: use the first basket far enough away.\n    private boolean fits(int[] pos, int m, int gap) {\n        int count = 1;\n        int last = pos[0];\n        for (int p : pos) {\n            if (p - last >= gap) {\n                count++;\n                last = p;\n            }\n        }\n        return count >= m;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool fits(vector<int>& pos, int m, int gap) { // can m balls be placed at least gap apart?\n    int count = 1, last = pos[0];\n    for (int p : pos) {\n        if (p - last >= gap) { count++; last = p; }   // greedy: the first basket far enough away\n    }\n    return count >= m;\n}\n\nint maxDistance(vector<int>& position, int m) {\n    vector<int> pos = position;\n    sort(pos.begin(), pos.end());\n    int gap = 1;\n    while (fits(pos, m, gap + 1)) gap++;      // widen until the next gap fails\n    return gap;\n}"
+      "code": "class Solution {\npublic:\n    int maxDistance(vector<int>& position, int m) {\n        vector<int> pos = position;\n        sort(pos.begin(), pos.end());\n\n        // Widen the gap until the next one fails.\n        int gap = 1;\n        while (fits(pos, m, gap + 1)) {\n            gap++;\n        }\n        return gap;\n    }\n\nprivate:\n    // Can m balls be placed at least gap apart? Greedy: use the first basket far enough away.\n    bool fits(vector<int>& pos, int m, int gap) {\n        int count = 1;\n        int last = pos[0];\n        for (int p : pos) {\n            if (p - last >= gap) {\n                count++;\n                last = p;\n            }\n        }\n        return count >= m;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_distance(position, m):\n    pos = sorted(position)\n\n    # Widen the gap until the next one fails.\n    gap = 1\n    while fits(pos, m, gap + 1):\n        gap += 1\n    return gap\n\n\ndef fits(pos, m, gap):\n    # Can m balls be placed at least gap apart? Greedy: use the first basket far enough away.\n    count = 1\n    last = pos[0]\n    for p in pos:\n        if p - last >= gap:\n            count += 1\n            last = p\n    return count >= m"
     },
     {
       "type": "paragraph",
@@ -770,23 +765,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxDistance(position, m) {\n  const pos = [...position].sort((a, b) => a - b);\n  const fits = (gap) => {                        // can m balls be placed at least gap apart?\n    let count = 1, last = pos[0];\n    for (const p of pos) {\n      if (p - last >= gap) { count++; last = p; }   // greedy: the first basket far enough away\n    }\n    return count >= m;\n  };\n  let low = 1;\n  let high = pos[pos.length - 1] - pos[0];       // the widest any gap could be\n  while (low < high) {\n    const mid = low + Math.ceil((high - low) / 2);   // round up: low = mid must make progress\n    if (fits(mid)) low = mid;                    // possible: try a bigger gap\n    else high = mid - 1;                         // impossible: the answer is smaller\n  }\n  return low;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_distance(position, m):\n    pos = sorted(position)\n    def fits(gap):                        # can m balls be placed at least gap apart?\n        count, last = 1, pos[0]\n        for p in pos:\n            if p - last >= gap:\n                count, last = count + 1, p     # greedy: the first basket far enough away\n        return count >= m\n    low, high = 1, pos[-1] - pos[0]       # the widest any gap could be\n    while low < high:\n        mid = (low + high + 1) // 2       # round up: low = mid must make progress\n        if fits(mid):\n            low = mid                     # possible: try a bigger gap\n        else:\n            high = mid - 1                # impossible: the answer is smaller\n    return low"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int maxDistance(int[] position, int m) {\n    int[] pos = position.clone();\n    Arrays.sort(pos);\n    int low = 1, high = pos[pos.length - 1] - pos[0];   // the widest any gap could be\n    while (low < high) {\n        int mid = low + (high - low + 1) / 2;   // round up: low = mid must make progress\n        if (fits(pos, m, mid)) low = mid;       // possible: try a bigger gap\n        else high = mid - 1;                    // impossible: the answer is smaller\n    }\n    return low;\n}\n\nboolean fits(int[] pos, int m, int gap) {     // can m balls be placed at least gap apart?\n    int count = 1, last = pos[0];\n    for (int p : pos) {\n        if (p - last >= gap) { count++; last = p; }   // greedy: the first basket far enough away\n    }\n    return count >= m;\n}"
+      "code": "class Solution {\n    public int maxDistance(int[] position, int m) {\n        int[] pos = position.clone();\n        Arrays.sort(pos);\n\n        // The widest any gap could be.\n        int low = 1;\n        int high = pos[pos.length - 1] - pos[0];\n\n        // Find the last gap that still fits.\n        while (low < high) {\n            // Round up, so that low = mid always makes progress.\n            int mid = low + (high - low + 1) / 2;\n            if (fits(pos, m, mid)) {\n                // Possible: try a bigger gap.\n                low = mid;\n            } else {\n                // Impossible: the answer is smaller.\n                high = mid - 1;\n            }\n        }\n        return low;\n    }\n\n    // Can m balls be placed at least gap apart? Greedy: use the first basket far enough away.\n    private boolean fits(int[] pos, int m, int gap) {\n        int count = 1;\n        int last = pos[0];\n        for (int p : pos) {\n            if (p - last >= gap) {\n                count++;\n                last = p;\n            }\n        }\n        return count >= m;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool fits(vector<int>& pos, int m, int gap) { // can m balls be placed at least gap apart?\n    int count = 1, last = pos[0];\n    for (int p : pos) {\n        if (p - last >= gap) { count++; last = p; }   // greedy: the first basket far enough away\n    }\n    return count >= m;\n}\n\nint maxDistance(vector<int>& position, int m) {\n    vector<int> pos = position;\n    sort(pos.begin(), pos.end());\n    int low = 1, high = pos.back() - pos[0];  // the widest any gap could be\n    while (low < high) {\n        int mid = low + (high - low + 1) / 2; // round up: low = mid must make progress\n        if (fits(pos, m, mid)) low = mid;     // possible: try a bigger gap\n        else high = mid - 1;                  // impossible: the answer is smaller\n    }\n    return low;\n}"
+      "code": "class Solution {\npublic:\n    int maxDistance(vector<int>& position, int m) {\n        vector<int> pos = position;\n        sort(pos.begin(), pos.end());\n\n        // The widest any gap could be.\n        int low = 1;\n        int high = pos.back() - pos[0];\n\n        // Find the last gap that still fits.\n        while (low < high) {\n            // Round up, so that low = mid always makes progress.\n            int mid = low + (high - low + 1) / 2;\n            if (fits(pos, m, mid)) {\n                // Possible: try a bigger gap.\n                low = mid;\n            } else {\n                // Impossible: the answer is smaller.\n                high = mid - 1;\n            }\n        }\n        return low;\n    }\n\nprivate:\n    // Can m balls be placed at least gap apart? Greedy: use the first basket far enough away.\n    bool fits(vector<int>& pos, int m, int gap) {\n        int count = 1;\n        int last = pos[0];\n        for (int p : pos) {\n            if (p - last >= gap) {\n                count++;\n                last = p;\n            }\n        }\n        return count >= m;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_distance(position, m):\n    pos = sorted(position)\n\n    # The widest any gap could be.\n    low = 1\n    high = pos[-1] - pos[0]\n\n    # Find the last gap that still fits.\n    while low < high:\n        # Round up, so that low = mid always makes progress.\n        mid = (low + high + 1) // 2\n        if fits(pos, m, mid):\n            # Possible: try a bigger gap.\n            low = mid\n        else:\n            # Impossible: the answer is smaller.\n            high = mid - 1\n    return low\n\n\ndef fits(pos, m, gap):\n    # Can m balls be placed at least gap apart? Greedy: use the first basket far enough away.\n    count = 1\n    last = pos[0]\n    for p in pos:\n        if p - last >= gap:\n            count += 1\n            last = p\n    return count >= m"
     },
     {
       "type": "paragraph",
@@ -843,5 +833,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:15:52.200Z"
 }

@@ -710,23 +710,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function subarraySum(nums, k) {\n  let count = 0;\n  for (let i = 0; i < nums.length; i++) {\n    for (let j = i; j < nums.length; j++) {\n      let sum = 0;\n      for (let t = i; t <= j; t++) sum += nums[t];   // nums[i..j], from scratch\n      if (sum === k) count++;\n    }\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def subarray_sum(nums, k):\n    count = 0\n    for i in range(len(nums)):\n        for j in range(i, len(nums)):\n            if sum(nums[i:j + 1]) == k:   # nums[i..j], from scratch\n                count += 1\n    return count"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int subarraySum(int[] nums, int k) {\n        int count = 0;\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = i; j < nums.length; j++) {\n                int sum = 0;\n                for (int t = i; t <= j; t++) sum += nums[t];   // nums[i..j], from scratch\n                if (sum == k) count++;\n            }\n        }\n        return count;\n    }\n}"
+      "code": "class Solution {\n    public int subarraySum(int[] nums, int k) {\n        int count = 0;\n\n        // Every subarray nums[i..j].\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = i; j < nums.length; j++) {\n\n                // Add up nums[i..j] from scratch.\n                int sum = 0;\n                for (int t = i; t <= j; t++) {\n                    sum += nums[t];\n                }\n\n                if (sum == k) {\n                    count++;\n                }\n            }\n        }\n\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    int subarraySum(vector<int>& nums, int k) {\n        int n = nums.size(), count = 0;\n        for (int i = 0; i < n; i++) {\n            for (int j = i; j < n; j++) {\n                int sum = 0;\n                for (int t = i; t <= j; t++) sum += nums[t];   // nums[i..j], from scratch\n                if (sum == k) count++;\n            }\n        }\n        return count;\n    }\n};"
+      "code": "class Solution {\npublic:\n    int subarraySum(vector<int>& nums, int k) {\n        int n = nums.size();\n        int count = 0;\n\n        // Every subarray nums[i..j].\n        for (int i = 0; i < n; i++) {\n            for (int j = i; j < n; j++) {\n\n                // Add up nums[i..j] from scratch.\n                int sum = 0;\n                for (int t = i; t <= j; t++) {\n                    sum += nums[t];\n                }\n\n                if (sum == k) {\n                    count++;\n                }\n            }\n        }\n\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def subarray_sum(nums, k):\n    count = 0\n\n    # Every subarray nums[i..j].\n    for i in range(len(nums)):\n        for j in range(i, len(nums)):\n\n            # Add up nums[i..j] from scratch.\n            total = 0\n            for t in range(i, j + 1):\n                total += nums[t]\n\n            if total == k:\n                count += 1\n\n    return count"
     },
     {
       "type": "paragraph",
@@ -742,23 +737,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function subarraySum(nums, k) {\n  let count = 0;\n  for (let i = 0; i < nums.length; i++) {\n    let sum = 0;\n    for (let j = i; j < nums.length; j++) {\n      sum += nums[j];   // sum of nums[i..j]\n      if (sum === k) count++;\n    }\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def subarray_sum(nums, k):\n    count = 0\n    for i in range(len(nums)):\n        total = 0\n        for j in range(i, len(nums)):\n            total += nums[j]   # sum of nums[i..j]\n            if total == k:\n                count += 1\n    return count"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int subarraySum(int[] nums, int k) {\n        int count = 0;\n        for (int i = 0; i < nums.length; i++) {\n            int sum = 0;\n            for (int j = i; j < nums.length; j++) {\n                sum += nums[j];   // sum of nums[i..j]\n                if (sum == k) count++;\n            }\n        }\n        return count;\n    }\n}"
+      "code": "class Solution {\n    public int subarraySum(int[] nums, int k) {\n        int count = 0;\n\n        for (int i = 0; i < nums.length; i++) {\n            // The sum of nums[i..j], grown one number at a time.\n            int sum = 0;\n\n            for (int j = i; j < nums.length; j++) {\n                sum += nums[j];\n                if (sum == k) {\n                    count++;\n                }\n            }\n        }\n\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    int subarraySum(vector<int>& nums, int k) {\n        int n = nums.size(), count = 0;\n        for (int i = 0; i < n; i++) {\n            int sum = 0;\n            for (int j = i; j < n; j++) {\n                sum += nums[j];   // sum of nums[i..j]\n                if (sum == k) count++;\n            }\n        }\n        return count;\n    }\n};"
+      "code": "class Solution {\npublic:\n    int subarraySum(vector<int>& nums, int k) {\n        int n = nums.size();\n        int count = 0;\n\n        for (int i = 0; i < n; i++) {\n            // The sum of nums[i..j], grown one number at a time.\n            int sum = 0;\n\n            for (int j = i; j < n; j++) {\n                sum += nums[j];\n                if (sum == k) {\n                    count++;\n                }\n            }\n        }\n\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def subarray_sum(nums, k):\n    count = 0\n\n    for i in range(len(nums)):\n        # The sum of nums[i..j], grown one number at a time.\n        total = 0\n\n        for j in range(i, len(nums)):\n            total += nums[j]\n            if total == k:\n                count += 1\n\n    return count"
     },
     {
       "type": "paragraph",
@@ -2063,23 +2053,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function subarraySum(nums, k) {\n  const seen = new Map([[0, 1]]);   // prefix sum -> how many times it occurred\n  let prefix = 0, count = 0;\n  for (const x of nums) {\n    prefix += x;\n    count += seen.get(prefix - k) ?? 0;   // earlier prefixes that leave exactly k\n    seen.set(prefix, (seen.get(prefix) ?? 0) + 1);\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def subarray_sum(nums, k):\n    seen = {0: 1}   # prefix sum -> how many times it occurred\n    prefix = count = 0\n    for x in nums:\n        prefix += x\n        count += seen.get(prefix - k, 0)   # earlier prefixes that leave exactly k\n        seen[prefix] = seen.get(prefix, 0) + 1\n    return count"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int subarraySum(int[] nums, int k) {\n        Map<Integer, Integer> seen = new HashMap<>();   // prefix sum -> how many times it occurred\n        seen.put(0, 1);\n        int prefix = 0, count = 0;\n        for (int x : nums) {\n            prefix += x;\n            count += seen.getOrDefault(prefix - k, 0);   // earlier prefixes that leave exactly k\n            seen.merge(prefix, 1, Integer::sum);\n        }\n        return count;\n    }\n}"
+      "code": "class Solution {\n    public int subarraySum(int[] nums, int k) {\n        // How many times each running total (prefix sum) has appeared so far.\n        // The empty prefix has total 0, once.\n        Map<Integer, Integer> seen = new HashMap<>();\n        seen.put(0, 1);\n\n        int prefix = 0;\n        int count = 0;\n\n        for (int x : nums) {\n            prefix += x;\n\n            // An earlier prefix of (prefix - k) leaves exactly k after it.\n            count += seen.getOrDefault(prefix - k, 0);\n\n            // Record this running total.\n            seen.put(prefix, seen.getOrDefault(prefix, 0) + 1);\n        }\n\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    int subarraySum(vector<int>& nums, int k) {\n        unordered_map<int, int> seen{{0, 1}};   // prefix sum -> how many times it occurred\n        int prefix = 0, count = 0;\n        for (int x : nums) {\n            prefix += x;\n            auto it = seen.find(prefix - k);     // earlier prefixes that leave exactly k\n            if (it != seen.end()) count += it->second;\n            seen[prefix]++;\n        }\n        return count;\n    }\n};"
+      "code": "class Solution {\npublic:\n    int subarraySum(vector<int>& nums, int k) {\n        // How many times each running total (prefix sum) has appeared so far.\n        // The empty prefix has total 0, once.\n        unordered_map<int, int> seen;\n        seen[0] = 1;\n\n        int prefix = 0;\n        int count = 0;\n\n        for (int x : nums) {\n            prefix += x;\n\n            // An earlier prefix of (prefix - k) leaves exactly k after it.\n            if (seen.count(prefix - k)) {\n                count += seen[prefix - k];\n            }\n\n            // Record this running total.\n            seen[prefix]++;\n        }\n\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def subarray_sum(nums, k):\n    # How many times each running total (prefix sum) has appeared so far.\n    # The empty prefix has total 0, once.\n    seen = {0: 1}\n\n    prefix = 0\n    count = 0\n\n    for x in nums:\n        prefix += x\n\n        # An earlier prefix of (prefix - k) leaves exactly k after it.\n        count += seen.get(prefix - k, 0)\n\n        # Record this running total.\n        seen[prefix] = seen.get(prefix, 0) + 1\n\n    return count"
     },
     {
       "type": "paragraph",
@@ -2134,5 +2119,5 @@
       "text": "\"Prefix sum + hash map\" is a reusable recipe: the longest subarray with sum k, subarrays divisible by k, and counting subarrays with equal 0s and 1s (turn 0s into −1s, then look for sum 0) all follow it."
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:14:57.591Z"
 }

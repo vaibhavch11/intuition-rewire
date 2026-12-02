@@ -1053,23 +1053,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function splitArray(nums, k) {\n  const n = nums.length;\n  const prefix = [0];\n  for (const x of nums) prefix.push(prefix[prefix.length - 1] + x);\n  const best = Array.from({ length: k + 1 }, () => Array(n + 1).fill(Infinity));\n  best[0][0] = 0;                                  // zero values in zero pieces\n  for (let j = 1; j <= k; j++) {\n    for (let i = 1; i <= n; i++) {\n      for (let p = j - 1; p < i; p++) {            // the last piece is nums[p..i-1]\n        best[j][i] = Math.min(best[j][i], Math.max(best[j - 1][p], prefix[i] - prefix[p]));\n      }\n    }\n  }\n  return best[k][n];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def split_array(nums, k):\n    n = len(nums)\n    prefix = [0]\n    for x in nums:\n        prefix.append(prefix[-1] + x)\n    INF = float(\"inf\")\n    best = [[INF] * (n + 1) for _ in range(k + 1)]\n    best[0][0] = 0                        # zero values in zero pieces\n    for j in range(1, k + 1):\n        for i in range(1, n + 1):\n            for p in range(j - 1, i):     # the last piece is nums[p:i]\n                best[j][i] = min(best[j][i], max(best[j - 1][p], prefix[i] - prefix[p]))\n    return best[k][n]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int splitArray(int[] nums, int k) {\n    int n = nums.length;\n    long[] prefix = new long[n + 1];\n    for (int i = 0; i < n; i++) prefix[i + 1] = prefix[i] + nums[i];\n    long[][] best = new long[k + 1][n + 1];\n    for (long[] row : best) Arrays.fill(row, Long.MAX_VALUE);\n    best[0][0] = 0;                               // zero values in zero pieces\n    for (int j = 1; j <= k; j++) {\n        for (int i = 1; i <= n; i++) {\n            for (int p = j - 1; p < i; p++) {     // the last piece is nums[p..i-1]\n                best[j][i] = Math.min(best[j][i], Math.max(best[j - 1][p], prefix[i] - prefix[p]));\n            }\n        }\n    }\n    return (int) best[k][n];\n}"
+      "code": "class Solution {\n    public int splitArray(int[] nums, int k) {\n        int n = nums.length;\n\n        // prefix[i] = nums[0] + ... + nums[i-1], so any piece's sum is one subtraction.\n        long[] prefix = new long[n + 1];\n        for (int i = 0; i < n; i++) {\n            prefix[i + 1] = prefix[i] + nums[i];\n        }\n\n        // best[j][i]: the smallest possible largest sum when nums[0..i) is cut into j pieces.\n        long[][] best = new long[k + 1][n + 1];\n        for (long[] row : best) {\n            Arrays.fill(row, Long.MAX_VALUE);\n        }\n\n        // Zero values in zero pieces.\n        best[0][0] = 0;\n\n        for (int j = 1; j <= k; j++) {\n            for (int i = 1; i <= n; i++) {\n                // The last piece is nums[p..i-1].\n                for (int p = j - 1; p < i; p++) {\n                    long largest = Math.max(best[j - 1][p], prefix[i] - prefix[p]);\n                    best[j][i] = Math.min(best[j][i], largest);\n                }\n            }\n        }\n        return (int) best[k][n];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int splitArray(vector<int>& nums, int k) {\n    int n = nums.size();\n    vector<long long> prefix(n + 1, 0);\n    for (int i = 0; i < n; i++) prefix[i + 1] = prefix[i] + nums[i];\n    vector<vector<long long>> best(k + 1, vector<long long>(n + 1, LLONG_MAX));\n    best[0][0] = 0;                               // zero values in zero pieces\n    for (int j = 1; j <= k; j++) {\n        for (int i = 1; i <= n; i++) {\n            for (int p = j - 1; p < i; p++) {     // the last piece is nums[p..i-1]\n                best[j][i] = min(best[j][i], max(best[j - 1][p], prefix[i] - prefix[p]));\n            }\n        }\n    }\n    return (int)best[k][n];\n}"
+      "code": "class Solution {\npublic:\n    int splitArray(vector<int>& nums, int k) {\n        int n = nums.size();\n\n        // prefix[i] = nums[0] + ... + nums[i-1], so any piece's sum is one subtraction.\n        vector<long long> prefix(n + 1, 0);\n        for (int i = 0; i < n; i++) {\n            prefix[i + 1] = prefix[i] + nums[i];\n        }\n\n        // best[j][i]: the smallest possible largest sum when nums[0..i) is cut into j pieces.\n        vector<vector<long long>> best(k + 1, vector<long long>(n + 1, LLONG_MAX));\n\n        // Zero values in zero pieces.\n        best[0][0] = 0;\n\n        for (int j = 1; j <= k; j++) {\n            for (int i = 1; i <= n; i++) {\n                // The last piece is nums[p..i-1].\n                for (int p = j - 1; p < i; p++) {\n                    long long largest = max(best[j - 1][p], prefix[i] - prefix[p]);\n                    best[j][i] = min(best[j][i], largest);\n                }\n            }\n        }\n        return (int)best[k][n];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def split_array(nums, k):\n    n = len(nums)\n\n    # prefix[i] = nums[0] + ... + nums[i-1], so any piece's sum is one subtraction.\n    prefix = [0]\n    for x in nums:\n        prefix.append(prefix[-1] + x)\n\n    # best[j][i]: the smallest possible largest sum when nums[:i] is cut into j pieces.\n    INF = float(\"inf\")\n    best = [[INF] * (n + 1) for _ in range(k + 1)]\n\n    # Zero values in zero pieces.\n    best[0][0] = 0\n\n    for j in range(1, k + 1):\n        for i in range(1, n + 1):\n            # The last piece is nums[p:i].\n            for p in range(j - 1, i):\n                largest = max(best[j - 1][p], prefix[i] - prefix[p])\n                best[j][i] = min(best[j][i], largest)\n    return best[k][n]"
     },
     {
       "type": "paragraph",
@@ -1086,23 +1081,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function splitArray(nums, k) {\n  const pieces = (limit) => {                      // pieces needed if none may sum past limit\n    let count = 1, sum = 0;\n    for (const x of nums) {\n      if (sum + x > limit) { count++; sum = 0; }   // start a new piece\n      sum += x;\n    }\n    return count;\n  };\n  let low = Math.max(...nums);                     // a piece holds at least the biggest value\n  let high = nums.reduce((a, b) => a + b, 0);      // one piece holds everything\n  while (low < high) {\n    const mid = low + Math.floor((high - low) / 2);\n    if (pieces(mid) <= k) high = mid;              // possible: try a smaller limit\n    else low = mid + 1;                            // needs more than k pieces: raise the limit\n  }\n  return low;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def split_array(nums, k):\n    def pieces(limit):                    # pieces needed if none may sum past limit\n        count, total = 1, 0\n        for x in nums:\n            if total + x > limit:\n                count, total = count + 1, 0   # start a new piece\n            total += x\n        return count\n    low, high = max(nums), sum(nums)      # the biggest value .. everything in one piece\n    while low < high:\n        mid = (low + high) // 2\n        if pieces(mid) <= k:\n            high = mid                    # possible: try a smaller limit\n        else:\n            low = mid + 1                 # needs more than k pieces: raise the limit\n    return low"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int splitArray(int[] nums, int k) {\n    long low = 0, high = 0;\n    for (int x : nums) { low = Math.max(low, x); high += x; }   // biggest value .. total\n    while (low < high) {\n        long mid = low + (high - low) / 2;\n        if (pieces(nums, mid) <= k) high = mid;   // possible: try a smaller limit\n        else low = mid + 1;                       // needs more than k pieces: raise the limit\n    }\n    return (int) low;\n}\n\nint pieces(int[] nums, long limit) {             // pieces needed if none may sum past limit\n    int count = 1;\n    long sum = 0;\n    for (int x : nums) {\n        if (sum + x > limit) { count++; sum = 0; }   // start a new piece\n        sum += x;\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public int splitArray(int[] nums, int k) {\n        // The limit lies between the biggest value and everything in one piece.\n        long low = 0;\n        long high = 0;\n        for (int x : nums) {\n            low = Math.max(low, x);\n            high += x;\n        }\n\n        while (low < high) {\n            long mid = low + (high - low) / 2;\n            if (pieces(nums, mid) <= k) {\n                // Possible: try a smaller limit.\n                high = mid;\n            } else {\n                // Needs more than k pieces: raise the limit.\n                low = mid + 1;\n            }\n        }\n        return (int) low;\n    }\n\n    // Pieces needed if no piece may sum past limit.\n    private int pieces(int[] nums, long limit) {\n        int count = 1;\n        long sum = 0;\n        for (int x : nums) {\n            // x doesn't fit: start a new piece.\n            if (sum + x > limit) {\n                count++;\n                sum = 0;\n            }\n            sum += x;\n        }\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int pieces(vector<int>& nums, long long limit) { // pieces needed if none may sum past limit\n    int count = 1;\n    long long sum = 0;\n    for (int x : nums) {\n        if (sum + x > limit) { count++; sum = 0; }   // start a new piece\n        sum += x;\n    }\n    return count;\n}\n\nint splitArray(vector<int>& nums, int k) {\n    long long low = *max_element(nums.begin(), nums.end());\n    long long high = accumulate(nums.begin(), nums.end(), 0LL);   // biggest value .. total\n    while (low < high) {\n        long long mid = low + (high - low) / 2;\n        if (pieces(nums, mid) <= k) high = mid;   // possible: try a smaller limit\n        else low = mid + 1;                       // needs more than k pieces: raise the limit\n    }\n    return (int)low;\n}"
+      "code": "class Solution {\npublic:\n    int splitArray(vector<int>& nums, int k) {\n        // The limit lies between the biggest value and everything in one piece.\n        long long low = *max_element(nums.begin(), nums.end());\n        long long high = accumulate(nums.begin(), nums.end(), 0LL);\n\n        while (low < high) {\n            long long mid = low + (high - low) / 2;\n            if (pieces(nums, mid) <= k) {\n                // Possible: try a smaller limit.\n                high = mid;\n            } else {\n                // Needs more than k pieces: raise the limit.\n                low = mid + 1;\n            }\n        }\n        return (int)low;\n    }\n\nprivate:\n    // Pieces needed if no piece may sum past limit.\n    int pieces(vector<int>& nums, long long limit) {\n        int count = 1;\n        long long sum = 0;\n        for (int x : nums) {\n            // x doesn't fit: start a new piece.\n            if (sum + x > limit) {\n                count++;\n                sum = 0;\n            }\n            sum += x;\n        }\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def split_array(nums, k):\n    # The limit lies between the biggest value and everything in one piece.\n    low = max(nums)\n    high = sum(nums)\n\n    while low < high:\n        mid = (low + high) // 2\n        if pieces(nums, mid) <= k:\n            # Possible: try a smaller limit.\n            high = mid\n        else:\n            # Needs more than k pieces: raise the limit.\n            low = mid + 1\n    return low\n\n\ndef pieces(nums, limit):\n    # Pieces needed if no piece may sum past limit.\n    count = 1\n    total = 0\n    for x in nums:\n        # x doesn't fit: start a new piece.\n        if total + x > limit:\n            count += 1\n            total = 0\n        total += x\n    return count"
     },
     {
       "type": "paragraph",
@@ -1159,5 +1149,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:15:52.205Z"
 }

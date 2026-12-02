@@ -865,23 +865,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class KthLargest {\n  constructor(k, nums) {\n    this.k = k;\n    this.values = [...nums];\n  }\n  add(val) {\n    this.values.push(val);\n    this.values.sort((a, b) => b - a);       // largest first: O(n log n) on every add\n    return this.values[this.k - 1];\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "class KthLargest:\n    def __init__(self, k, nums):\n        self.k = k\n        self.values = list(nums)\n\n    def add(self, val):\n        self.values.append(val)\n        self.values.sort(reverse=True)       # largest first: O(n log n) on every add\n        return self.values[self.k - 1]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class KthLargest {\n    private final int k;\n    private final List<Integer> values = new ArrayList<>();\n\n    KthLargest(int k, int[] nums) {\n        this.k = k;\n        for (int x : nums) values.add(x);\n    }\n\n    int add(int val) {\n        values.add(val);\n        values.sort(Collections.reverseOrder());   // largest first: O(n log n) on every add\n        return values.get(k - 1);\n    }\n}"
+      "code": "class KthLargest {\n    private int k;\n    private List<Integer> values = new ArrayList<>();\n\n    public KthLargest(int k, int[] nums) {\n        this.k = k;\n        for (int x : nums) {\n            values.add(x);\n        }\n    }\n\n    public int add(int val) {\n        values.add(val);\n\n        // Largest first: O(n log n) on every add.\n        values.sort(Collections.reverseOrder());\n\n        return values.get(k - 1);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class KthLargest {\n    int k;\n    vector<int> values;\n\npublic:\n    KthLargest(int k, vector<int>& nums) : k(k), values(nums) {}\n\n    int add(int val) {\n        values.push_back(val);\n        sort(values.rbegin(), values.rend());      // largest first: O(n log n) on every add\n        return values[k - 1];\n    }\n};"
+      "code": "class KthLargest {\n    int k;\n    vector<int> values;\n\npublic:\n    KthLargest(int k, vector<int>& nums) {\n        this->k = k;\n        values = nums;\n    }\n\n    int add(int val) {\n        values.push_back(val);\n\n        // Largest first: O(n log n) on every add.\n        sort(values.rbegin(), values.rend());\n\n        return values[k - 1];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "class KthLargest:\n    def __init__(self, k, nums):\n        self.k = k\n        self.values = list(nums)\n\n    def add(self, val):\n        self.values.append(val)\n\n        # Largest first: O(n log n) on every add.\n        self.values.sort(reverse=True)\n\n        return self.values[self.k - 1]"
     },
     {
       "type": "paragraph",
@@ -897,23 +892,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class KthLargest {\n  constructor(k, nums) {\n    this.k = k;\n    this.sorted = [...nums].sort((a, b) => a - b);   // smallest first, sorted once\n  }\n  add(val) {\n    let lo = 0, hi = this.sorted.length;     // binary search for where val belongs\n    while (lo < hi) {\n      const mid = (lo + hi) >> 1;\n      if (this.sorted[mid] < val) lo = mid + 1; else hi = mid;\n    }\n    this.sorted.splice(lo, 0, val);          // insert: shifts up to n values\n    return this.sorted[this.sorted.length - this.k];\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import bisect\n\nclass KthLargest:\n    def __init__(self, k, nums):\n        self.k = k\n        self.sorted = sorted(nums)               # smallest first, sorted once\n\n    def add(self, val):\n        bisect.insort(self.sorted, val)          # binary search + insert: shifts up to n values\n        return self.sorted[-self.k]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class KthLargest {\n    private final int k;\n    private final List<Integer> sorted = new ArrayList<>();\n\n    KthLargest(int k, int[] nums) {\n        this.k = k;\n        for (int x : nums) sorted.add(x);\n        Collections.sort(sorted);                    // smallest first, sorted once\n    }\n\n    int add(int val) {\n        int lo = 0, hi = sorted.size();              // binary search for where val belongs\n        while (lo < hi) {\n            int mid = (lo + hi) >>> 1;\n            if (sorted.get(mid) < val) lo = mid + 1; else hi = mid;\n        }\n        sorted.add(lo, val);                         // insert: shifts up to n values\n        return sorted.get(sorted.size() - k);\n    }\n}"
+      "code": "class KthLargest {\n    private int k;\n    private List<Integer> sorted = new ArrayList<>();\n\n    public KthLargest(int k, int[] nums) {\n        this.k = k;\n        for (int x : nums) {\n            sorted.add(x);\n        }\n\n        // Smallest first, sorted once.\n        Collections.sort(sorted);\n    }\n\n    public int add(int val) {\n        // Binary search for where val belongs.\n        int lo = 0;\n        int hi = sorted.size();\n        while (lo < hi) {\n            int mid = (lo + hi) / 2;\n            if (sorted.get(mid) < val) {\n                lo = mid + 1;\n            } else {\n                hi = mid;\n            }\n        }\n\n        // Insert it there: shifts up to n values.\n        sorted.add(lo, val);\n\n        // The kth from the end is the kth largest.\n        return sorted.get(sorted.size() - k);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class KthLargest {\n    int k;\n    vector<int> sorted;\n\npublic:\n    KthLargest(int k, vector<int>& nums) : k(k), sorted(nums) {\n        sort(sorted.begin(), sorted.end());          // smallest first, sorted once\n    }\n\n    int add(int val) {\n        sorted.insert(lower_bound(sorted.begin(), sorted.end(), val), val);   // shifts up to n values\n        return sorted[sorted.size() - k];\n    }\n};"
+      "code": "class KthLargest {\n    int k;\n    vector<int> sorted;\n\npublic:\n    KthLargest(int k, vector<int>& nums) {\n        this->k = k;\n        sorted = nums;\n\n        // Smallest first, sorted once.\n        sort(sorted.begin(), sorted.end());\n    }\n\n    int add(int val) {\n        // Binary search for where val belongs, and insert it: shifts up to n values.\n        auto where = lower_bound(sorted.begin(), sorted.end(), val);\n        sorted.insert(where, val);\n\n        // The kth from the end is the kth largest.\n        return sorted[sorted.size() - k];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import bisect\n\nclass KthLargest:\n    def __init__(self, k, nums):\n        self.k = k\n\n        # Smallest first, sorted once.\n        self.values = sorted(nums)\n\n    def add(self, val):\n        # Binary search for where val belongs, and insert it: shifts up to n values.\n        bisect.insort(self.values, val)\n\n        # The kth from the end is the kth largest.\n        return self.values[-self.k]"
     },
     {
       "type": "paragraph",
@@ -2593,23 +2583,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class KthLargest {\n  constructor(k, nums) {\n    this.k = k;\n    this.heap = new Heap();                  // a min-heap of the k largest so far\n    for (const x of nums) this.add(x);\n  }\n  add(val) {\n    this.heap.push(val);\n    if (this.heap.size() > this.k) this.heap.pop();   // drop the smallest: it left the top k\n    return this.heap.peek();                 // the smallest of the k largest = the kth largest\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\n\nclass KthLargest:\n    def __init__(self, k, nums):\n        self.k = k\n        self.heap = []                       # a min-heap of the k largest so far\n        for x in nums:\n            self.add(x)\n\n    def add(self, val):\n        heapq.heappush(self.heap, val)\n        if len(self.heap) > self.k:\n            heapq.heappop(self.heap)         # drop the smallest: it left the top k\n        return self.heap[0]                  # the smallest of the k largest = the kth largest"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class KthLargest {\n    private final int k;\n    private final PriorityQueue<Integer> heap = new PriorityQueue<>();   // the k largest so far\n\n    KthLargest(int k, int[] nums) {\n        this.k = k;\n        for (int x : nums) add(x);\n    }\n\n    int add(int val) {\n        heap.offer(val);\n        if (heap.size() > k) heap.poll();    // drop the smallest: it left the top k\n        return heap.peek();                  // the smallest of the k largest = the kth largest\n    }\n}"
+      "code": "class KthLargest {\n    private int k;\n\n    // A min-heap of the k largest values so far.\n    private PriorityQueue<Integer> heap = new PriorityQueue<>();\n\n    public KthLargest(int k, int[] nums) {\n        this.k = k;\n        for (int x : nums) {\n            add(x);\n        }\n    }\n\n    public int add(int val) {\n        heap.offer(val);\n\n        // Too many: drop the smallest, it has left the top k.\n        if (heap.size() > k) {\n            heap.poll();\n        }\n\n        // The smallest of the k largest is the kth largest.\n        return heap.peek();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class KthLargest {\n    int k;\n    priority_queue<int, vector<int>, greater<int>> heap;   // a min-heap of the k largest so far\n\npublic:\n    KthLargest(int k, vector<int>& nums) : k(k) {\n        for (int x : nums) add(x);\n    }\n\n    int add(int val) {\n        heap.push(val);\n        if ((int)heap.size() > k) heap.pop();   // drop the smallest: it left the top k\n        return heap.top();                      // the smallest of the k largest = the kth largest\n    }\n};"
+      "code": "class KthLargest {\n    int k;\n\n    // A min-heap of the k largest values so far.\n    priority_queue<int, vector<int>, greater<int>> heap;\n\npublic:\n    KthLargest(int k, vector<int>& nums) {\n        this->k = k;\n        for (int x : nums) {\n            add(x);\n        }\n    }\n\n    int add(int val) {\n        heap.push(val);\n\n        // Too many: drop the smallest, it has left the top k.\n        if (heap.size() > k) {\n            heap.pop();\n        }\n\n        // The smallest of the k largest is the kth largest.\n        return heap.top();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\nclass KthLargest:\n    def __init__(self, k, nums):\n        self.k = k\n\n        # A min-heap of the k largest values so far.\n        self.heap = []\n        for x in nums:\n            self.add(x)\n\n    def add(self, val):\n        heapq.heappush(self.heap, val)\n\n        # Too many: drop the smallest, it has left the top k.\n        if len(self.heap) > self.k:\n            heapq.heappop(self.heap)\n\n        # The smallest of the k largest is the kth largest.\n        return self.heap[0]"
     },
     {
       "type": "paragraph",
@@ -2674,5 +2659,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:48:18.384Z"
 }

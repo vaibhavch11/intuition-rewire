@@ -1461,23 +1461,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function longestKSubstr(s, k) {\n  let best = -1;\n  for (let i = 0; i < s.length; i++) {\n    for (let j = i; j < s.length; j++) {\n      if (new Set(s.slice(i, j + 1)).size === k) {    // exactly k kinds in s[i..j]?\n        best = Math.max(best, j - i + 1);\n      }\n    }\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def longest_k_substr(s, k):\n    best = -1\n    for i in range(len(s)):\n        for j in range(i, len(s)):\n            if len(set(s[i:j + 1])) == k:            # exactly k kinds in s[i..j]?\n                best = max(best, j - i + 1)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int longestKSubstr(String s, int k) {\n    int best = -1;\n    for (int i = 0; i < s.length(); i++) {\n        for (int j = i; j < s.length(); j++) {\n            Set<Character> kinds = new HashSet<>();\n            for (int t = i; t <= j; t++) kinds.add(s.charAt(t));   // the kinds in s[i..j]\n            if (kinds.size() == k) best = Math.max(best, j - i + 1);\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int longestKSubstr(String s, int k) {\n        int best = -1;\n\n        // Every substring s[i..j].\n        for (int i = 0; i < s.length(); i++) {\n            for (int j = i; j < s.length(); j++) {\n\n                // Collect the different characters in s[i..j].\n                Set<Character> kinds = new HashSet<>();\n                for (int t = i; t <= j; t++) {\n                    kinds.add(s.charAt(t));\n                }\n\n                if (kinds.size() == k) {\n                    best = Math.max(best, j - i + 1);\n                }\n            }\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int longestKSubstr(string s, int k) {\n    int best = -1;\n    for (int i = 0; i < (int)s.size(); i++) {\n        for (int j = i; j < (int)s.size(); j++) {\n            unordered_set<char> kinds(s.begin() + i, s.begin() + j + 1);   // the kinds in s[i..j]\n            if ((int)kinds.size() == k) best = max(best, j - i + 1);\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int longestKSubstr(string s, int k) {\n        int n = s.size();\n        int best = -1;\n\n        // Every substring s[i..j].\n        for (int i = 0; i < n; i++) {\n            for (int j = i; j < n; j++) {\n\n                // Collect the different characters in s[i..j].\n                unordered_set<char> kinds;\n                for (int t = i; t <= j; t++) {\n                    kinds.insert(s[t]);\n                }\n\n                if (kinds.size() == k) {\n                    best = max(best, j - i + 1);\n                }\n            }\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def longest_k_substr(s, k):\n    best = -1\n\n    # Every substring s[i..j].\n    for i in range(len(s)):\n        for j in range(i, len(s)):\n\n            # The different characters in s[i..j].\n            kinds = set(s[i:j + 1])\n\n            if len(kinds) == k:\n                best = max(best, j - i + 1)\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -1493,23 +1488,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function longestKSubstr(s, k) {\n  let best = -1;\n  for (let i = 0; i < s.length; i++) {\n    const kinds = new Set();\n    for (let j = i; j < s.length; j++) {\n      kinds.add(s[j]);                                // extend s[i..j-1] by one character\n      if (kinds.size > k) break;                      // only gets worse from here\n      if (kinds.size === k) best = Math.max(best, j - i + 1);\n    }\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def longest_k_substr(s, k):\n    best = -1\n    for i in range(len(s)):\n        kinds = set()\n        for j in range(i, len(s)):\n            kinds.add(s[j])                      # extend s[i..j-1] by one character\n            if len(kinds) > k:\n                break                            # only gets worse from here\n            if len(kinds) == k:\n                best = max(best, j - i + 1)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int longestKSubstr(String s, int k) {\n    int best = -1;\n    for (int i = 0; i < s.length(); i++) {\n        Set<Character> kinds = new HashSet<>();\n        for (int j = i; j < s.length(); j++) {\n            kinds.add(s.charAt(j));                      // extend s[i..j-1] by one character\n            if (kinds.size() > k) break;                 // only gets worse from here\n            if (kinds.size() == k) best = Math.max(best, j - i + 1);\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int longestKSubstr(String s, int k) {\n        int best = -1;\n\n        for (int i = 0; i < s.length(); i++) {\n            // The kinds in s[i..j], grown one character at a time.\n            Set<Character> kinds = new HashSet<>();\n\n            for (int j = i; j < s.length(); j++) {\n                kinds.add(s.charAt(j));\n\n                // Too many kinds: longer substrings only get worse.\n                if (kinds.size() > k) {\n                    break;\n                }\n                if (kinds.size() == k) {\n                    best = Math.max(best, j - i + 1);\n                }\n            }\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int longestKSubstr(string s, int k) {\n    int best = -1;\n    for (int i = 0; i < (int)s.size(); i++) {\n        unordered_set<char> kinds;\n        for (int j = i; j < (int)s.size(); j++) {\n            kinds.insert(s[j]);                          // extend s[i..j-1] by one character\n            if ((int)kinds.size() > k) break;            // only gets worse from here\n            if ((int)kinds.size() == k) best = max(best, j - i + 1);\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int longestKSubstr(string s, int k) {\n        int n = s.size();\n        int best = -1;\n\n        for (int i = 0; i < n; i++) {\n            // The kinds in s[i..j], grown one character at a time.\n            unordered_set<char> kinds;\n\n            for (int j = i; j < n; j++) {\n                kinds.insert(s[j]);\n\n                // Too many kinds: longer substrings only get worse.\n                if (kinds.size() > k) {\n                    break;\n                }\n                if (kinds.size() == k) {\n                    best = max(best, j - i + 1);\n                }\n            }\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def longest_k_substr(s, k):\n    best = -1\n\n    for i in range(len(s)):\n        # The kinds in s[i..j], grown one character at a time.\n        kinds = set()\n\n        for j in range(i, len(s)):\n            kinds.add(s[j])\n\n            # Too many kinds: longer substrings only get worse.\n            if len(kinds) > k:\n                break\n            if len(kinds) == k:\n                best = max(best, j - i + 1)\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -4697,23 +4687,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function longestKSubstr(s, k) {\n  const freq = new Map();                            // char -> count inside the window\n  let left = 0, best = -1;\n  for (let right = 0; right < s.length; right++) {\n    freq.set(s[right], (freq.get(s[right]) ?? 0) + 1);\n    while (freq.size > k) {                           // too many kinds: shrink from the left\n      const out = s[left++];\n      freq.set(out, freq.get(out) - 1);\n      if (freq.get(out) === 0) freq.delete(out);\n    }\n    if (freq.size === k) best = Math.max(best, right - left + 1);\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import defaultdict\n\ndef longest_k_substr(s, k):\n    freq = defaultdict(int)                      # char -> count inside the window\n    left, best = 0, -1\n    for right, ch in enumerate(s):\n        freq[ch] += 1\n        while len(freq) > k:                     # too many kinds: shrink from the left\n            out = s[left]\n            left += 1\n            freq[out] -= 1\n            if freq[out] == 0:\n                del freq[out]\n        if len(freq) == k:\n            best = max(best, right - left + 1)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int longestKSubstr(String s, int k) {\n    Map<Character, Integer> freq = new HashMap<>();     // char -> count inside the window\n    int left = 0, best = -1;\n    for (int right = 0; right < s.length(); right++) {\n        freq.merge(s.charAt(right), 1, Integer::sum);\n        while (freq.size() > k) {                        // too many kinds: shrink from the left\n            char out = s.charAt(left++);\n            if (freq.merge(out, -1, Integer::sum) == 0) freq.remove(out);\n        }\n        if (freq.size() == k) best = Math.max(best, right - left + 1);\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int longestKSubstr(String s, int k) {\n        // char -> how many times it appears inside the window s[left..right]\n        Map<Character, Integer> freq = new HashMap<>();\n        int left = 0;\n        int best = -1;\n\n        for (int right = 0; right < s.length(); right++) {\n            char in = s.charAt(right);\n            freq.put(in, freq.getOrDefault(in, 0) + 1);\n\n            // Too many kinds: shrink the window from the left.\n            while (freq.size() > k) {\n                char out = s.charAt(left);\n                left++;\n                freq.put(out, freq.get(out) - 1);\n                if (freq.get(out) == 0) {\n                    freq.remove(out);\n                }\n            }\n\n            // Exactly k kinds: a candidate answer.\n            if (freq.size() == k) {\n                best = Math.max(best, right - left + 1);\n            }\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int longestKSubstr(string s, int k) {\n    unordered_map<char, int> freq;                     // char -> count inside the window\n    int left = 0, best = -1;\n    for (int right = 0; right < (int)s.size(); right++) {\n        freq[s[right]]++;\n        while ((int)freq.size() > k) {                 // too many kinds: shrink from the left\n            char out = s[left++];\n            if (--freq[out] == 0) freq.erase(out);\n        }\n        if ((int)freq.size() == k) best = max(best, right - left + 1);\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int longestKSubstr(string s, int k) {\n        // char -> how many times it appears inside the window s[left..right]\n        unordered_map<char, int> freq;\n        int left = 0;\n        int best = -1;\n\n        for (int right = 0; right < s.size(); right++) {\n            freq[s[right]]++;\n\n            // Too many kinds: shrink the window from the left.\n            while (freq.size() > k) {\n                char out = s[left];\n                left++;\n                freq[out]--;\n                if (freq[out] == 0) {\n                    freq.erase(out);\n                }\n            }\n\n            // Exactly k kinds: a candidate answer.\n            if (freq.size() == k) {\n                best = max(best, right - left + 1);\n            }\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def longest_k_substr(s, k):\n    # char -> how many times it appears inside the window s[left..right]\n    freq = {}\n    left = 0\n    best = -1\n\n    for right in range(len(s)):\n        ch = s[right]\n        freq[ch] = freq.get(ch, 0) + 1\n\n        # Too many kinds: shrink the window from the left.\n        while len(freq) > k:\n            out = s[left]\n            left += 1\n            freq[out] -= 1\n            if freq[out] == 0:\n                del freq[out]\n\n        # Exactly k kinds: a candidate answer.\n        if len(freq) == k:\n            best = max(best, right - left + 1)\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -4778,5 +4763,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:35:01.682Z"
 }

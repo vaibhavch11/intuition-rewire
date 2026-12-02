@@ -52,5 +52,199 @@
       [[[]], [[]]],
       [[], []]
     ]
+  },
+  "number-of-provinces": {
+    "describe": "isConnected[i][j] = 1 means cities i and j share a road. Return the number of connected groups.",
+    "fn": "findCircleNum",
+    "params": [["isConnected", "int[][]"]],
+    "returns": "int",
+    "examples": [
+      [[[1, 1, 0], [1, 1, 0], [0, 0, 1]], 2],
+      [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], 3],
+      [[[1, 1, 0], [1, 1, 1], [0, 1, 1]], 1]
+    ]
+  },
+  "zero-one-matrix": {
+    "describe": "Return, for every cell, the distance to the nearest 0 (moving up, down, left, right).",
+    "fn": "updateMatrix",
+    "params": [["mat", "int[][]"]],
+    "returns": "int[][]",
+    "examples": [
+      [[[0, 0, 0], [0, 1, 0], [1, 1, 1]], [[0, 0, 0], [0, 1, 0], [1, 2, 1]]],
+      [[[1, 1, 1], [1, 0, 1], [1, 1, 1]], [[2, 1, 2], [1, 0, 1], [2, 1, 2]]]
+    ]
+  },
+  "surrounded-regions": {
+    "describe": "Turn every region of 'O' that doesn't touch the border into 'X', in place.",
+    "fn": "solve",
+    "params": [["board", "char[][]"]],
+    "returns": "void",
+    "show": "board",
+    "examples": [
+      [[["X", "X", "X", "X"], ["X", "O", "O", "X"], ["X", "X", "O", "X"], ["X", "O", "X", "X"]], [["X", "X", "X", "X"], ["X", "X", "X", "X"], ["X", "X", "X", "X"], ["X", "O", "X", "X"]]],
+      [[["X"]], [["X"]]]
+    ]
+  },
+  "pacific-atlantic-water-flow": {
+    "describe": "Water flows to equal or lower neighbours. Return the cells that can reach both oceans.",
+    "fn": "pacificAtlantic",
+    "params": [["heights", "int[][]"]],
+    "returns": "List<List<int>>",
+    "order": "any",
+    "examples": [
+      [[[1, 2, 2, 3, 5], [3, 2, 3, 4, 4], [2, 4, 5, 3, 1], [6, 7, 1, 4, 5], [5, 1, 1, 2, 4]], [[0, 4], [1, 3], [1, 4], [2, 2], [3, 0], [3, 1], [4, 0]]],
+      [[[1]], [[0, 0]]]
+    ]
+  },
+  "detect-cycle-undirected": {
+    "describe": "An undirected graph with n vertices. Does it contain a cycle?",
+    "fn": "hasCycle",
+    "params": [["n", "int"], ["edges", "int[][]"]],
+    "returns": "bool",
+    "examples": [
+      [5, [[0, 1], [1, 2], [2, 3], [3, 1], [3, 4]], true],
+      [4, [[0, 1], [0, 2], [1, 3]], false],
+      [6, [[0, 1], [1, 2], [3, 4], [4, 5], [5, 3]], true]
+    ]
+  },
+  "is-graph-bipartite": {
+    "describe": "graph[u] lists u's neighbours. Can the vertices be split into two teams with every edge between teams?",
+    "fn": "isBipartite",
+    "params": [["graph", "int[][]"]],
+    "returns": "bool",
+    "examples": [
+      [[[1, 3], [0, 2], [1, 3], [0, 2]], true],
+      [[[1, 2, 3], [0, 2], [0, 1, 3], [0, 2]], false],
+      [[[1], [0], []], true]
+    ]
+  },
+  "course-schedule-ii": {
+    "describe": "[a, b] means take b before a. Return an order to take every course, or [] if impossible.",
+    "fn": "findOrder",
+    "params": [["numCourses", "int"], ["prerequisites", "int[][]"]],
+    "returns": "int[]",
+    "examples": [
+      [2, [[1, 0]], [0, 1]],
+      [3, [[1, 0], [2, 1]], [0, 1, 2]],
+      [2, [[1, 0], [0, 1]], []]
+    ]
+  },
+  "alien-dictionary": {
+    "describe": "The words are sorted in an alien alphabet. Return its letter order, or \"\" if the words contradict.",
+    "fn": "alienOrder",
+    "params": [["words", "string[]"]],
+    "returns": "string",
+    "examples": [
+      [["wrt", "wrf", "er", "ett", "rftt"], "wertf"],
+      [["z", "x"], "zx"],
+      [["z", "x", "z"], ""],
+      [["abc", "ab"], ""]
+    ]
+  },
+  "shortest-path-in-binary-matrix": {
+    "describe": "Move through 0 cells in 8 directions. Return the cells in the shortest top-left to bottom-right path, or -1.",
+    "fn": "shortestPathBinaryMatrix",
+    "params": [["grid", "int[][]"]],
+    "returns": "int",
+    "examples": [
+      [[[0, 1], [1, 0]], 2],
+      [[[0, 0, 0], [1, 1, 0], [1, 1, 0]], 4],
+      [[[1, 0, 0], [1, 1, 0], [1, 1, 0]], -1]
+    ]
+  },
+  "word-ladder": {
+    "describe": "Change one letter at a time, every step a word in wordList. Return the words in the shortest ladder, or 0.",
+    "fn": "ladderLength",
+    "params": [["beginWord", "string"], ["endWord", "string"], ["wordList", "List<string>"]],
+    "returns": "int",
+    "examples": [
+      ["hit", "cog", ["hot", "dot", "dog", "lot", "log", "cog"], 5],
+      ["hit", "cog", ["hot", "dot", "dog", "lot", "log"], 0]
+    ]
+  },
+  "redundant-connection": {
+    "describe": "A tree plus one extra edge. Return the last edge in the list that closes the cycle.",
+    "fn": "findRedundantConnection",
+    "params": [["edges", "int[][]"]],
+    "returns": "int[]",
+    "examples": [
+      [[[1, 2], [1, 3], [2, 3]], [2, 3]],
+      [[[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]], [1, 4]]
+    ]
+  },
+  "accounts-merge": {
+    "describe": "Merge accounts that share an email. Each result: the name, then its emails sorted.",
+    "fn": "accountsMerge",
+    "params": [["accounts", "List<List<string>>"]],
+    "returns": "List<List<string>>",
+    "order": "any",
+    "examples": [
+      [[["John", "js@m", "jny@m"], ["John", "js@m", "j00@m"], ["Mary", "mary@m"], ["John", "jb@m"]], [["John", "j00@m", "jny@m", "js@m"], ["Mary", "mary@m"], ["John", "jb@m"]]]
+    ]
+  },
+  "network-delay-time": {
+    "describe": "times[i] = [u, v, w]: a signal from u reaches v after w. Return when all n nodes hear k, or -1.",
+    "fn": "networkDelayTime",
+    "params": [["times", "int[][]"], ["n", "int"], ["k", "int"]],
+    "returns": "int",
+    "examples": [
+      [[[2, 1, 1], [2, 3, 1], [3, 4, 1]], 4, 2, 2],
+      [[[1, 2, 1]], 2, 1, 1],
+      [[[1, 2, 1]], 2, 2, -1]
+    ]
+  },
+  "path-with-minimum-effort": {
+    "describe": "A route's effort is its biggest height step. Return the smallest effort from top-left to bottom-right.",
+    "fn": "minimumEffortPath",
+    "params": [["heights", "int[][]"]],
+    "returns": "int",
+    "examples": [
+      [[[1, 2, 2], [3, 8, 2], [5, 3, 5]], 2],
+      [[[1, 2, 3], [3, 8, 4], [5, 3, 5]], 1],
+      [[[1, 2, 1, 1, 1], [1, 2, 1, 2, 1], [1, 2, 1, 2, 1], [1, 1, 1, 2, 1]], 0]
+    ]
+  },
+  "cheapest-flights-within-k-stops": {
+    "describe": "Return the cheapest price from src to dst with at most k stops, or -1.",
+    "fn": "findCheapestPrice",
+    "params": [["n", "int"], ["flights", "int[][]"], ["src", "int"], ["dst", "int"], ["k", "int"]],
+    "returns": "int",
+    "examples": [
+      [4, [[0, 1, 100], [1, 2, 100], [2, 0, 100], [1, 3, 600], [2, 3, 200]], 0, 3, 1, 700],
+      [4, [[0, 1, 100], [1, 2, 100], [2, 0, 100], [1, 3, 600], [2, 3, 200]], 0, 3, 2, 400],
+      [4, [[0, 1, 100], [1, 2, 100], [2, 0, 100], [1, 3, 600], [2, 3, 200]], 0, 3, 0, -1]
+    ]
+  },
+  "min-cost-to-connect-all-points": {
+    "describe": "Connecting two points costs their Manhattan distance. Return the cheapest way to connect them all.",
+    "fn": "minCostConnectPoints",
+    "params": [["points", "int[][]"]],
+    "returns": "int",
+    "examples": [
+      [[[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]], 20],
+      [[[3, 12], [-2, 5], [-4, 1]], 18],
+      [[[0, 0]], 0]
+    ]
+  },
+  "find-the-city": {
+    "describe": "Return the city that reaches the fewest others within distanceThreshold (ties: the larger number).",
+    "fn": "findTheCity",
+    "params": [["n", "int"], ["edges", "int[][]"], ["distanceThreshold", "int"]],
+    "returns": "int",
+    "examples": [
+      [4, [[0, 1, 3], [1, 2, 1], [1, 3, 4], [2, 3, 1]], 4, 3],
+      [5, [[0, 1, 2], [0, 4, 8], [1, 2, 3], [1, 4, 2], [2, 3, 1], [3, 4, 1]], 2, 0]
+    ]
+  },
+  "critical-connections-in-a-network": {
+    "describe": "Return every connection whose removal splits the network, in any order.",
+    "fn": "criticalConnections",
+    "params": [["n", "int"], ["connections", "List<List<int>>"]],
+    "returns": "List<List<int>>",
+    "order": "any",
+    "examples": [
+      [4, [[0, 1], [1, 2], [2, 0], [1, 3]], [[1, 3]]],
+      [2, [[0, 1]], [[0, 1]]]
+    ]
   }
 }

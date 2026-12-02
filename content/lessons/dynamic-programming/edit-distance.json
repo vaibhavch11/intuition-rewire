@@ -2509,23 +2509,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minDistance(word1, word2) {\n  const edit = (i, j) => {                      // edits to turn word1[i..] into word2[j..]\n    if (i === word1.length) return word2.length - j;   // insert the rest\n    if (j === word2.length) return word1.length - i;   // delete the rest\n    if (word1[i] === word2[j]) return edit(i + 1, j + 1);\n    return 1 + Math.min(edit(i + 1, j + 1), edit(i + 1, j), edit(i, j + 1));   // replace, delete, insert\n  };\n  return edit(0, 0);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def min_distance(word1, word2):\n    def edit(i, j):                       # edits to turn word1[i:] into word2[j:]\n        if i == len(word1):\n            return len(word2) - j         # insert the rest\n        if j == len(word2):\n            return len(word1) - i         # delete the rest\n        if word1[i] == word2[j]:\n            return edit(i + 1, j + 1)\n        return 1 + min(edit(i + 1, j + 1), edit(i + 1, j), edit(i, j + 1))   # replace, delete, insert\n\n    return edit(0, 0)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int minDistance(String word1, String word2) {\n    return edit(word1, word2, 0, 0);\n}\n\nint edit(String a, String b, int i, int j) {          // edits to turn a[i..] into b[j..]\n    if (i == a.length()) return b.length() - j;       // insert the rest\n    if (j == b.length()) return a.length() - i;       // delete the rest\n    if (a.charAt(i) == b.charAt(j)) return edit(a, b, i + 1, j + 1);\n    return 1 + Math.min(edit(a, b, i + 1, j + 1), Math.min(edit(a, b, i + 1, j), edit(a, b, i, j + 1)));   // replace, delete, insert\n}"
+      "code": "class Solution {\n    public int minDistance(String word1, String word2) {\n        return edit(word1, word2, 0, 0);\n    }\n\n    // The fewest edits to turn a[i..] into b[j..].\n    private int edit(String a, String b, int i, int j) {\n        // a is used up: insert the rest of b.\n        if (i == a.length()) {\n            return b.length() - j;\n        }\n        // b is used up: delete the rest of a.\n        if (j == b.length()) {\n            return a.length() - i;\n        }\n\n        // Equal letters cost nothing.\n        if (a.charAt(i) == b.charAt(j)) {\n            return edit(a, b, i + 1, j + 1);\n        }\n\n        // Replace, delete or insert, whichever is cheapest.\n        int replace = edit(a, b, i + 1, j + 1);\n        int delete = edit(a, b, i + 1, j);\n        int insert = edit(a, b, i, j + 1);\n        return 1 + Math.min(replace, Math.min(delete, insert));\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int edit(const string& a, const string& b, int i, int j) {   // edits to turn a[i..] into b[j..]\n    if (i == (int)a.size()) return b.size() - j;             // insert the rest\n    if (j == (int)b.size()) return a.size() - i;             // delete the rest\n    if (a[i] == b[j]) return edit(a, b, i + 1, j + 1);\n    return 1 + min({edit(a, b, i + 1, j + 1), edit(a, b, i + 1, j), edit(a, b, i, j + 1)});   // replace, delete, insert\n}\n\nint minDistance(string word1, string word2) {\n    return edit(word1, word2, 0, 0);\n}"
+      "code": "class Solution {\npublic:\n    int minDistance(string word1, string word2) {\n        return edit(word1, word2, 0, 0);\n    }\n\nprivate:\n    // The fewest edits to turn a[i..] into b[j..].\n    int edit(const string& a, const string& b, int i, int j) {\n        // a is used up: insert the rest of b.\n        if (i == a.size()) {\n            return b.size() - j;\n        }\n        // b is used up: delete the rest of a.\n        if (j == b.size()) {\n            return a.size() - i;\n        }\n\n        // Equal letters cost nothing.\n        if (a[i] == b[j]) {\n            return edit(a, b, i + 1, j + 1);\n        }\n\n        // Replace, delete or insert, whichever is cheapest.\n        int replace = edit(a, b, i + 1, j + 1);\n        int remove = edit(a, b, i + 1, j);\n        int insert = edit(a, b, i, j + 1);\n        return 1 + min({replace, remove, insert});\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def min_distance(word1, word2):\n    return edit(word1, word2, 0, 0)\n\n\ndef edit(a, b, i, j):\n    # The fewest edits to turn a[i:] into b[j:].\n    # a is used up: insert the rest of b.\n    if i == len(a):\n        return len(b) - j\n    # b is used up: delete the rest of a.\n    if j == len(b):\n        return len(a) - i\n\n    # Equal letters cost nothing.\n    if a[i] == b[j]:\n        return edit(a, b, i + 1, j + 1)\n\n    # Replace, delete or insert, whichever is cheapest.\n    replace = edit(a, b, i + 1, j + 1)\n    delete = edit(a, b, i + 1, j)\n    insert = edit(a, b, i, j + 1)\n    return 1 + min(replace, delete, insert)"
     },
     {
       "type": "paragraph",
@@ -2537,23 +2532,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minDistance(word1, word2) {\n  const memo = new Map();                       // \"i,j\" -> edits to turn word1[i..] into word2[j..]\n  const edit = (i, j) => {\n    if (i === word1.length) return word2.length - j;   // insert the rest\n    if (j === word2.length) return word1.length - i;   // delete the rest\n    const key = i + \",\" + j;\n    if (memo.has(key)) return memo.get(key);\n    const best = word1[i] === word2[j]\n      ? edit(i + 1, j + 1)\n      : 1 + Math.min(edit(i + 1, j + 1), edit(i + 1, j), edit(i, j + 1));   // replace, delete, insert\n    memo.set(key, best);\n    return best;\n  };\n  return edit(0, 0);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from functools import cache\n\ndef min_distance(word1, word2):\n    @cache\n    def edit(i, j):                       # edits to turn word1[i:] into word2[j:]\n        if i == len(word1):\n            return len(word2) - j         # insert the rest\n        if j == len(word2):\n            return len(word1) - i         # delete the rest\n        if word1[i] == word2[j]:\n            return edit(i + 1, j + 1)\n        return 1 + min(edit(i + 1, j + 1), edit(i + 1, j), edit(i, j + 1))   # replace, delete, insert\n\n    return edit(0, 0)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Integer[][] memo;\n\nint minDistance(String word1, String word2) {\n    memo = new Integer[word1.length()][word2.length()];\n    return edit(word1, word2, 0, 0);\n}\n\nint edit(String a, String b, int i, int j) {          // edits to turn a[i..] into b[j..]\n    if (i == a.length()) return b.length() - j;       // insert the rest\n    if (j == b.length()) return a.length() - i;       // delete the rest\n    if (memo[i][j] != null) return memo[i][j];\n    int best = a.charAt(i) == b.charAt(j)\n        ? edit(a, b, i + 1, j + 1)\n        : 1 + Math.min(edit(a, b, i + 1, j + 1), Math.min(edit(a, b, i + 1, j), edit(a, b, i, j + 1)));   // replace, delete, insert\n    memo[i][j] = best;\n    return best;\n}"
+      "code": "class Solution {\n    // memo[i][j]: the fewest edits to turn a[i..] into b[j..] (null = not worked out yet).\n    private Integer[][] memo;\n\n    public int minDistance(String word1, String word2) {\n        memo = new Integer[word1.length()][word2.length()];\n        return edit(word1, word2, 0, 0);\n    }\n\n    private int edit(String a, String b, int i, int j) {\n        // One word is used up: insert or delete the rest of the other.\n        if (i == a.length()) {\n            return b.length() - j;\n        }\n        if (j == b.length()) {\n            return a.length() - i;\n        }\n        if (memo[i][j] != null) {\n            return memo[i][j];\n        }\n\n        int best;\n        if (a.charAt(i) == b.charAt(j)) {\n            best = edit(a, b, i + 1, j + 1);\n        } else {\n            // Replace, delete or insert.\n            best = 1 + Math.min(edit(a, b, i + 1, j + 1), Math.min(edit(a, b, i + 1, j), edit(a, b, i, j + 1)));\n        }\n        memo[i][j] = best;\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<vector<int>> memo;                        // -1 = not solved yet\n\nint edit(const string& a, const string& b, int i, int j) {   // edits to turn a[i..] into b[j..]\n    if (i == (int)a.size()) return b.size() - j;             // insert the rest\n    if (j == (int)b.size()) return a.size() - i;             // delete the rest\n    int& m = memo[i][j];\n    if (m == -1) m = a[i] == b[j] ? edit(a, b, i + 1, j + 1)\n                                  : 1 + min({edit(a, b, i + 1, j + 1), edit(a, b, i + 1, j), edit(a, b, i, j + 1)});   // replace, delete, insert\n    return m;\n}\n\nint minDistance(string word1, string word2) {\n    memo.assign(word1.size(), vector<int>(word2.size(), -1));\n    return edit(word1, word2, 0, 0);\n}"
+      "code": "class Solution {\npublic:\n    int minDistance(string word1, string word2) {\n        memo.assign(word1.size(), vector<int>(word2.size(), -1));\n        return edit(word1, word2, 0, 0);\n    }\n\nprivate:\n    // memo[i][j]: the fewest edits to turn a[i..] into b[j..] (-1 = not worked out yet).\n    vector<vector<int>> memo;\n\n    int edit(const string& a, const string& b, int i, int j) {\n        // One word is used up: insert or delete the rest of the other.\n        if (i == a.size()) {\n            return b.size() - j;\n        }\n        if (j == b.size()) {\n            return a.size() - i;\n        }\n        if (memo[i][j] != -1) {\n            return memo[i][j];\n        }\n\n        int best;\n        if (a[i] == b[j]) {\n            best = edit(a, b, i + 1, j + 1);\n        } else {\n            // Replace, delete or insert.\n            best = 1 + min({edit(a, b, i + 1, j + 1), edit(a, b, i + 1, j), edit(a, b, i, j + 1)});\n        }\n        memo[i][j] = best;\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from functools import cache\n\ndef min_distance(word1, word2):\n    # The fewest edits to turn word1[i:] into word2[j:]. @cache remembers each answer.\n    @cache\n    def edit(i, j):\n        # One word is used up: insert or delete the rest of the other.\n        if i == len(word1):\n            return len(word2) - j\n        if j == len(word2):\n            return len(word1) - i\n        if word1[i] == word2[j]:\n            return edit(i + 1, j + 1)\n\n        # Replace, delete or insert.\n        return 1 + min(edit(i + 1, j + 1), edit(i + 1, j), edit(i, j + 1))\n\n    return edit(0, 0)"
     },
     {
       "type": "paragraph",
@@ -2570,23 +2560,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minDistance(word1, word2) {\n  const n = word1.length, m = word2.length;\n  // dp[i][j]: the fewest edits to turn word1[0..i) into word2[0..j)\n  const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));\n  for (let i = 0; i <= n; i++) dp[i][0] = i;           // delete all i letters\n  for (let j = 0; j <= m; j++) dp[0][j] = j;           // insert all j letters\n  for (let i = 1; i <= n; i++) {\n    for (let j = 1; j <= m; j++) {\n      if (word1[i - 1] === word2[j - 1]) dp[i][j] = dp[i - 1][j - 1];   // last letters match: free\n      else dp[i][j] = 1 + Math.min(\n        dp[i - 1][j - 1],                              // replace word1[i-1] with word2[j-1]\n        dp[i - 1][j],                                  // delete word1[i-1]\n        dp[i][j - 1]                                   // insert word2[j-1]\n      );\n    }\n  }\n  return dp[n][m];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def min_distance(word1, word2):\n    n, m = len(word1), len(word2)\n    # dp[i][j]: the fewest edits to turn word1[:i] into word2[:j]\n    dp = [[0] * (m + 1) for _ in range(n + 1)]\n    for i in range(n + 1):\n        dp[i][0] = i                      # delete all i letters\n    for j in range(m + 1):\n        dp[0][j] = j                      # insert all j letters\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            if word1[i - 1] == word2[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1]       # last letters match: free\n            else:\n                dp[i][j] = 1 + min(\n                    dp[i - 1][j - 1],             # replace word1[i-1] with word2[j-1]\n                    dp[i - 1][j],                 # delete word1[i-1]\n                    dp[i][j - 1],                 # insert word2[j-1]\n                )\n    return dp[n][m]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int minDistance(String word1, String word2) {\n    int n = word1.length(), m = word2.length();\n    // dp[i][j]: the fewest edits to turn word1[0..i) into word2[0..j)\n    int[][] dp = new int[n + 1][m + 1];\n    for (int i = 0; i <= n; i++) dp[i][0] = i;           // delete all i letters\n    for (int j = 0; j <= m; j++) dp[0][j] = j;           // insert all j letters\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= m; j++) {\n            if (word1.charAt(i - 1) == word2.charAt(j - 1)) dp[i][j] = dp[i - 1][j - 1];   // last letters match: free\n            else dp[i][j] = 1 + Math.min(dp[i - 1][j - 1],                 // replace word1[i-1] with word2[j-1]\n                                Math.min(dp[i - 1][j],                     // delete word1[i-1]\n                                         dp[i][j - 1]));                   // insert word2[j-1]\n        }\n    }\n    return dp[n][m];\n}"
+      "code": "class Solution {\n    public int minDistance(String word1, String word2) {\n        int n = word1.length();\n        int m = word2.length();\n\n        // dp[i][j]: the fewest edits to turn word1[0..i) into word2[0..j).\n        int[][] dp = new int[n + 1][m + 1];\n\n        // Delete all i letters / insert all j letters.\n        for (int i = 0; i <= n; i++) {\n            dp[i][0] = i;\n        }\n        for (int j = 0; j <= m; j++) {\n            dp[0][j] = j;\n        }\n\n        for (int i = 1; i <= n; i++) {\n            for (int j = 1; j <= m; j++) {\n                if (word1.charAt(i - 1) == word2.charAt(j - 1)) {\n                    // Last letters match: free.\n                    dp[i][j] = dp[i - 1][j - 1];\n                } else {\n                    // Replace word1[i-1], delete it, or insert word2[j-1].\n                    dp[i][j] = 1 + Math.min(dp[i - 1][j - 1], Math.min(dp[i - 1][j], dp[i][j - 1]));\n                }\n            }\n        }\n        return dp[n][m];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int minDistance(string word1, string word2) {\n    int n = word1.size(), m = word2.size();\n    // dp[i][j]: the fewest edits to turn word1[0..i) into word2[0..j)\n    vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));\n    for (int i = 0; i <= n; i++) dp[i][0] = i;           // delete all i letters\n    for (int j = 0; j <= m; j++) dp[0][j] = j;           // insert all j letters\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= m; j++) {\n            if (word1[i - 1] == word2[j - 1]) dp[i][j] = dp[i - 1][j - 1];   // last letters match: free\n            else dp[i][j] = 1 + min({dp[i - 1][j - 1],                   // replace word1[i-1] with word2[j-1]\n                                     dp[i - 1][j],                       // delete word1[i-1]\n                                     dp[i][j - 1]});                     // insert word2[j-1]\n        }\n    }\n    return dp[n][m];\n}"
+      "code": "class Solution {\npublic:\n    int minDistance(string word1, string word2) {\n        int n = word1.size();\n        int m = word2.size();\n\n        // dp[i][j]: the fewest edits to turn word1[0..i) into word2[0..j).\n        vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));\n\n        // Delete all i letters / insert all j letters.\n        for (int i = 0; i <= n; i++) {\n            dp[i][0] = i;\n        }\n        for (int j = 0; j <= m; j++) {\n            dp[0][j] = j;\n        }\n\n        for (int i = 1; i <= n; i++) {\n            for (int j = 1; j <= m; j++) {\n                if (word1[i - 1] == word2[j - 1]) {\n                    // Last letters match: free.\n                    dp[i][j] = dp[i - 1][j - 1];\n                } else {\n                    // Replace word1[i-1], delete it, or insert word2[j-1].\n                    dp[i][j] = 1 + min({dp[i - 1][j - 1], dp[i - 1][j], dp[i][j - 1]});\n                }\n            }\n        }\n        return dp[n][m];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def min_distance(word1, word2):\n    n = len(word1)\n    m = len(word2)\n\n    # dp[i][j]: the fewest edits to turn word1[:i] into word2[:j].\n    dp = [[0] * (m + 1) for _ in range(n + 1)]\n\n    # Delete all i letters / insert all j letters.\n    for i in range(n + 1):\n        dp[i][0] = i\n    for j in range(m + 1):\n        dp[0][j] = j\n\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            if word1[i - 1] == word2[j - 1]:\n                # Last letters match: free.\n                dp[i][j] = dp[i - 1][j - 1]\n            else:\n                # Replace word1[i-1], delete it, or insert word2[j-1].\n                dp[i][j] = 1 + min(dp[i - 1][j - 1], dp[i - 1][j], dp[i][j - 1])\n    return dp[n][m]"
     },
     {
       "type": "paragraph",
@@ -2602,23 +2587,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minDistance(word1, word2) {\n  const m = word2.length;\n  let prev = Array.from({ length: m + 1 }, (_, j) => j);   // row 0: insert j letters\n  for (let i = 1; i <= word1.length; i++) {\n    const cur = [i];                                          // column 0: delete i letters\n    for (let j = 1; j <= m; j++) {\n      cur[j] = word1[i - 1] === word2[j - 1]\n        ? prev[j - 1]\n        : 1 + Math.min(prev[j - 1], prev[j], cur[j - 1]);     // replace, delete, insert\n    }\n    prev = cur;\n  }\n  return prev[m];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def min_distance(word1, word2):\n    m = len(word2)\n    prev = list(range(m + 1))             # row 0: insert j letters\n    for i in range(1, len(word1) + 1):\n        cur = [i] + [0] * m               # column 0: delete i letters\n        for j in range(1, m + 1):\n            if word1[i - 1] == word2[j - 1]:\n                cur[j] = prev[j - 1]\n            else:\n                cur[j] = 1 + min(prev[j - 1], prev[j], cur[j - 1])   # replace, delete, insert\n        prev = cur\n    return prev[m]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int minDistance(String word1, String word2) {\n    int m = word2.length();\n    int[] prev = new int[m + 1];\n    for (int j = 0; j <= m; j++) prev[j] = j;            // row 0: insert j letters\n    for (int i = 1; i <= word1.length(); i++) {\n        int[] cur = new int[m + 1];\n        cur[0] = i;                                      // column 0: delete i letters\n        for (int j = 1; j <= m; j++) {\n            cur[j] = word1.charAt(i - 1) == word2.charAt(j - 1)\n                ? prev[j - 1]\n                : 1 + Math.min(prev[j - 1], Math.min(prev[j], cur[j - 1]));   // replace, delete, insert\n        }\n        prev = cur;\n    }\n    return prev[m];\n}"
+      "code": "class Solution {\n    public int minDistance(String word1, String word2) {\n        int m = word2.length();\n\n        // Row 0: insert j letters.\n        int[] prev = new int[m + 1];\n        for (int j = 0; j <= m; j++) {\n            prev[j] = j;\n        }\n\n        for (int i = 1; i <= word1.length(); i++) {\n            int[] cur = new int[m + 1];\n\n            // Column 0: delete i letters.\n            cur[0] = i;\n\n            for (int j = 1; j <= m; j++) {\n                if (word1.charAt(i - 1) == word2.charAt(j - 1)) {\n                    cur[j] = prev[j - 1];\n                } else {\n                    // Replace, delete, insert.\n                    cur[j] = 1 + Math.min(prev[j - 1], Math.min(prev[j], cur[j - 1]));\n                }\n            }\n            prev = cur;\n        }\n        return prev[m];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int minDistance(string word1, string word2) {\n    int m = word2.size();\n    vector<int> prev(m + 1);\n    for (int j = 0; j <= m; j++) prev[j] = j;            // row 0: insert j letters\n    for (int i = 1; i <= (int)word1.size(); i++) {\n        vector<int> cur(m + 1);\n        cur[0] = i;                                      // column 0: delete i letters\n        for (int j = 1; j <= m; j++) {\n            cur[j] = word1[i - 1] == word2[j - 1]\n                ? prev[j - 1]\n                : 1 + min({prev[j - 1], prev[j], cur[j - 1]});   // replace, delete, insert\n        }\n        prev = cur;\n    }\n    return prev[m];\n}"
+      "code": "class Solution {\npublic:\n    int minDistance(string word1, string word2) {\n        int m = word2.size();\n\n        // Row 0: insert j letters.\n        vector<int> prev(m + 1);\n        for (int j = 0; j <= m; j++) {\n            prev[j] = j;\n        }\n\n        for (int i = 1; i <= word1.size(); i++) {\n            vector<int> cur(m + 1);\n\n            // Column 0: delete i letters.\n            cur[0] = i;\n\n            for (int j = 1; j <= m; j++) {\n                if (word1[i - 1] == word2[j - 1]) {\n                    cur[j] = prev[j - 1];\n                } else {\n                    // Replace, delete, insert.\n                    cur[j] = 1 + min({prev[j - 1], prev[j], cur[j - 1]});\n                }\n            }\n            prev = cur;\n        }\n        return prev[m];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def min_distance(word1, word2):\n    m = len(word2)\n\n    # Row 0: insert j letters.\n    prev = list(range(m + 1))\n\n    for i in range(1, len(word1) + 1):\n        # Column 0: delete i letters.\n        cur = [i] + [0] * m\n\n        for j in range(1, m + 1):\n            if word1[i - 1] == word2[j - 1]:\n                cur[j] = prev[j - 1]\n            else:\n                # Replace, delete, insert.\n                cur[j] = 1 + min(prev[j - 1], prev[j], cur[j - 1])\n        prev = cur\n    return prev[m]"
     },
     {
       "type": "paragraph",
@@ -2695,5 +2675,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:52:00.994Z"
 }

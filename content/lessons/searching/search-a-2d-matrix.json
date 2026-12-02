@@ -2726,23 +2726,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function searchMatrix(matrix, target) {\n  for (const row of matrix) {\n    for (const value of row) if (value === target) return true;\n  }\n  return false;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def search_matrix(matrix, target):\n    return any(target in row for row in matrix)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean searchMatrix(int[][] matrix, int target) {\n    for (int[] row : matrix) {\n        for (int value : row) if (value == target) return true;\n    }\n    return false;\n}"
+      "code": "class Solution {\n    public boolean searchMatrix(int[][] matrix, int target) {\n        // Check every cell.\n        for (int[] row : matrix) {\n            for (int value : row) {\n                if (value == target) {\n                    return true;\n                }\n            }\n        }\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool searchMatrix(vector<vector<int>>& matrix, int target) {\n    for (auto& row : matrix) {\n        for (int value : row) if (value == target) return true;\n    }\n    return false;\n}"
+      "code": "class Solution {\npublic:\n    bool searchMatrix(vector<vector<int>>& matrix, int target) {\n        // Check every cell.\n        for (vector<int>& row : matrix) {\n            for (int value : row) {\n                if (value == target) {\n                    return true;\n                }\n            }\n        }\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def search_matrix(matrix, target):\n    # Check every cell.\n    for row in matrix:\n        for value in row:\n            if value == target:\n                return True\n    return False"
     },
     {
       "type": "paragraph",
@@ -2758,23 +2753,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function searchMatrix(matrix, target) {\n  let low = 0, high = matrix.length - 1;\n  while (low < high) {                           // the last row starting at or below target\n    const mid = low + Math.ceil((high - low) / 2);   // round up: low = mid must make progress\n    if (matrix[mid][0] <= target) low = mid;\n    else high = mid - 1;\n  }\n  const row = matrix[low];\n  let l = 0, h = row.length - 1;\n  while (l <= h) {                               // plain binary search in that row\n    const mid = l + Math.floor((h - l) / 2);\n    if (row[mid] === target) return true;\n    if (row[mid] < target) l = mid + 1;\n    else h = mid - 1;\n  }\n  return false;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def search_matrix(matrix, target):\n    low, high = 0, len(matrix) - 1\n    while low < high:                     # the last row starting at or below target\n        mid = (low + high + 1) // 2       # round up: low = mid must make progress\n        if matrix[mid][0] <= target:\n            low = mid\n        else:\n            high = mid - 1\n    row = matrix[low]\n    l, h = 0, len(row) - 1\n    while l <= h:                         # plain binary search in that row\n        mid = (l + h) // 2\n        if row[mid] == target:\n            return True\n        if row[mid] < target:\n            l = mid + 1\n        else:\n            h = mid - 1\n    return False"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean searchMatrix(int[][] matrix, int target) {\n    int low = 0, high = matrix.length - 1;\n    while (low < high) {                          // the last row starting at or below target\n        int mid = low + (high - low + 1) / 2;     // round up: low = mid must make progress\n        if (matrix[mid][0] <= target) low = mid;\n        else high = mid - 1;\n    }\n    int[] row = matrix[low];\n    int l = 0, h = row.length - 1;\n    while (l <= h) {                              // plain binary search in that row\n        int mid = l + (h - l) / 2;\n        if (row[mid] == target) return true;\n        if (row[mid] < target) l = mid + 1;\n        else h = mid - 1;\n    }\n    return false;\n}"
+      "code": "class Solution {\n    public boolean searchMatrix(int[][] matrix, int target) {\n        // 1. Find the last row that starts at or below the target.\n        int low = 0;\n        int high = matrix.length - 1;\n        while (low < high) {\n            // Round up, so that low = mid always makes progress.\n            int mid = low + (high - low + 1) / 2;\n            if (matrix[mid][0] <= target) {\n                low = mid;\n            } else {\n                high = mid - 1;\n            }\n        }\n\n        // 2. A plain binary search in that row.\n        int[] row = matrix[low];\n        int l = 0;\n        int h = row.length - 1;\n        while (l <= h) {\n            int mid = l + (h - l) / 2;\n            if (row[mid] == target) {\n                return true;\n            }\n            if (row[mid] < target) {\n                l = mid + 1;\n            } else {\n                h = mid - 1;\n            }\n        }\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool searchMatrix(vector<vector<int>>& matrix, int target) {\n    int low = 0, high = matrix.size() - 1;\n    while (low < high) {                          // the last row starting at or below target\n        int mid = low + (high - low + 1) / 2;     // round up: low = mid must make progress\n        if (matrix[mid][0] <= target) low = mid;\n        else high = mid - 1;\n    }\n    return binary_search(matrix[low].begin(), matrix[low].end(), target);   // search that row\n}"
+      "code": "class Solution {\npublic:\n    bool searchMatrix(vector<vector<int>>& matrix, int target) {\n        // 1. Find the last row that starts at or below the target.\n        int low = 0;\n        int high = matrix.size() - 1;\n        while (low < high) {\n            // Round up, so that low = mid always makes progress.\n            int mid = low + (high - low + 1) / 2;\n            if (matrix[mid][0] <= target) {\n                low = mid;\n            } else {\n                high = mid - 1;\n            }\n        }\n\n        // 2. A plain binary search in that row.\n        vector<int>& row = matrix[low];\n        return binary_search(row.begin(), row.end(), target);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def search_matrix(matrix, target):\n    # 1. Find the last row that starts at or below the target.\n    low = 0\n    high = len(matrix) - 1\n    while low < high:\n        # Round up, so that low = mid always makes progress.\n        mid = (low + high + 1) // 2\n        if matrix[mid][0] <= target:\n            low = mid\n        else:\n            high = mid - 1\n\n    # 2. A plain binary search in that row.\n    row = matrix[low]\n    l = 0\n    h = len(row) - 1\n    while l <= h:\n        mid = (l + h) // 2\n        if row[mid] == target:\n            return True\n        if row[mid] < target:\n            l = mid + 1\n        else:\n            h = mid - 1\n    return False"
     },
     {
       "type": "paragraph",
@@ -2791,23 +2781,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function searchMatrix(matrix, target) {\n  const rows = matrix.length, cols = matrix[0].length;\n  let low = 0, high = rows * cols - 1;\n  while (low <= high) {\n    const mid = Math.floor((low + high) / 2);\n    const r = Math.floor(mid / cols), c = mid % cols;\n    if (matrix[r][c] === target) return true;\n    if (matrix[r][c] < target) low = mid + 1;\n    else high = mid - 1;\n  }\n  return false;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def search_matrix(matrix, target):\n    rows, cols = len(matrix), len(matrix[0])\n    low, high = 0, rows * cols - 1\n    while low <= high:\n        mid = (low + high) // 2\n        r, c = divmod(mid, cols)          # position -> (row, column)\n        if matrix[r][c] == target:\n            return True\n        if matrix[r][c] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return False"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean searchMatrix(int[][] matrix, int target) {\n    int rows = matrix.length, cols = matrix[0].length;\n    int low = 0, high = rows * cols - 1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        int r = mid / cols, c = mid % cols;       // position -> (row, column)\n        if (matrix[r][c] == target) return true;\n        if (matrix[r][c] < target) low = mid + 1;\n        else high = mid - 1;\n    }\n    return false;\n}"
+      "code": "class Solution {\n    public boolean searchMatrix(int[][] matrix, int target) {\n        int rows = matrix.length;\n        int cols = matrix[0].length;\n\n        // Treat the matrix as one sorted list of rows * cols values.\n        int low = 0;\n        int high = rows * cols - 1;\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n\n            // Position -> (row, column).\n            int r = mid / cols;\n            int c = mid % cols;\n\n            if (matrix[r][c] == target) {\n                return true;\n            }\n            if (matrix[r][c] < target) {\n                low = mid + 1;\n            } else {\n                high = mid - 1;\n            }\n        }\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool searchMatrix(vector<vector<int>>& matrix, int target) {\n    int rows = matrix.size(), cols = matrix[0].size();\n    int low = 0, high = rows * cols - 1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        int r = mid / cols, c = mid % cols;       // position -> (row, column)\n        if (matrix[r][c] == target) return true;\n        if (matrix[r][c] < target) low = mid + 1;\n        else high = mid - 1;\n    }\n    return false;\n}"
+      "code": "class Solution {\npublic:\n    bool searchMatrix(vector<vector<int>>& matrix, int target) {\n        int rows = matrix.size();\n        int cols = matrix[0].size();\n\n        // Treat the matrix as one sorted list of rows * cols values.\n        int low = 0;\n        int high = rows * cols - 1;\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n\n            // Position -> (row, column).\n            int r = mid / cols;\n            int c = mid % cols;\n\n            if (matrix[r][c] == target) {\n                return true;\n            }\n            if (matrix[r][c] < target) {\n                low = mid + 1;\n            } else {\n                high = mid - 1;\n            }\n        }\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def search_matrix(matrix, target):\n    rows = len(matrix)\n    cols = len(matrix[0])\n\n    # Treat the matrix as one sorted list of rows * cols values.\n    low = 0\n    high = rows * cols - 1\n    while low <= high:\n        mid = (low + high) // 2\n\n        # Position -> (row, column).\n        r = mid // cols\n        c = mid % cols\n\n        if matrix[r][c] == target:\n            return True\n        if matrix[r][c] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return False"
     },
     {
       "type": "paragraph",
@@ -2871,5 +2856,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:15:51.682Z"
 }

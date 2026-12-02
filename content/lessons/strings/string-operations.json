@@ -1101,7 +1101,7 @@
       "ordered": false,
       "items": [
         "**Letter or digit?** — `/[a-z0-9]/i.test(ch)` · `ch.isalnum()` · `Character.isLetterOrDigit(ch)` · `isalnum(ch)`.",
-        "**Digit value** — `ch - '0'` in Java and C++, `Number(ch)` in JavaScript, `int(ch)` in Python.",
+        "**Digit value** — `ch - '0'` in Java and C++, `int(ch)` in Python.",
         "**Change case of one character** — `ch.toLowerCase()` · `ch.lower()` · `Character.toLowerCase(ch)` · `tolower(ch)`."
       ]
     },
@@ -1138,5 +1138,5 @@
       "text": "**Time O(n), space O(n).** Every character is read a constant number of times: once by the split, once by the case changes, once by the join. Notice that none of these tools was called *inside a loop over the whole string* — that's the habit that keeps string code linear."
     }
   ],
-  "updatedAt": "2026-10-15T10:10:27.216Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

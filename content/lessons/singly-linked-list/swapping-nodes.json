@@ -2220,23 +2220,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function swapNodes(head, k) {\n  const values = [];\n  for (let c = head; c !== null; c = c.next) values.push(c.val);\n  const i = k - 1, j = values.length - k;\n  [values[i], values[j]] = [values[j], values[i]];\n  let idx = 0;\n  for (let c = head; c !== null; c = c.next) c.val = values[idx++];   // write back\n  return head;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def swap_nodes(head, k):\n    values = []\n    c = head\n    while c is not None:\n        values.append(c.val)\n        c = c.next\n    i, j = k - 1, len(values) - k\n    values[i], values[j] = values[j], values[i]\n    c = head\n    for v in values:          # write back\n        c.val = v\n        c = c.next\n    return head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode swapNodes(ListNode head, int k) {\n        List<Integer> values = new ArrayList<>();\n        for (ListNode c = head; c != null; c = c.next) values.add(c.val);\n        Collections.swap(values, k - 1, values.size() - k);\n        int idx = 0;\n        for (ListNode c = head; c != null; c = c.next) c.val = values.get(idx++);   // write back\n        return head;\n    }\n}"
+      "code": "class Solution {\n    public ListNode swapNodes(ListNode head, int k) {\n        // Copy the values into a list.\n        List<Integer> values = new ArrayList<>();\n        for (ListNode c = head; c != null; c = c.next) {\n            values.add(c.val);\n        }\n\n        // Swap the kth from the start with the kth from the end.\n        Collections.swap(values, k - 1, values.size() - k);\n\n        // Write them back.\n        int idx = 0;\n        for (ListNode c = head; c != null; c = c.next) {\n            c.val = values.get(idx);\n            idx++;\n        }\n        return head;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* swapNodes(ListNode* head, int k) {\n        vector<int> values;\n        for (ListNode* c = head; c != nullptr; c = c->next) values.push_back(c->val);\n        swap(values[k - 1], values[values.size() - k]);\n        int idx = 0;\n        for (ListNode* c = head; c != nullptr; c = c->next) c->val = values[idx++];   // write back\n        return head;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* swapNodes(ListNode* head, int k) {\n        // Copy the values into an array.\n        vector<int> values;\n        for (ListNode* c = head; c != nullptr; c = c->next) {\n            values.push_back(c->val);\n        }\n\n        // Swap the kth from the start with the kth from the end.\n        swap(values[k - 1], values[values.size() - k]);\n\n        // Write them back.\n        int idx = 0;\n        for (ListNode* c = head; c != nullptr; c = c->next) {\n            c->val = values[idx];\n            idx++;\n        }\n        return head;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def swap_nodes(head, k):\n    # Copy the values into a list.\n    values = []\n    c = head\n    while c is not None:\n        values.append(c.val)\n        c = c.next\n\n    # Swap the kth from the start with the kth from the end.\n    i = k - 1\n    j = len(values) - k\n    values[i], values[j] = values[j], values[i]\n\n    # Write them back.\n    c = head\n    for v in values:\n        c.val = v\n        c = c.next\n    return head"
     },
     {
       "type": "paragraph",
@@ -2252,23 +2247,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function swapNodes(head, k) {\n  let n = 0;\n  for (let c = head; c !== null; c = c.next) n++;   // pass 1: length\n  let first = head, second = head;\n  for (let i = 1; i < k; i++) first = first.next;          // kth from start\n  for (let i = 1; i < n - k + 1; i++) second = second.next; // kth from end\n  [first.val, second.val] = [second.val, first.val];\n  return head;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def swap_nodes(head, k):\n    n = 0\n    c = head\n    while c is not None:             # pass 1: length\n        n += 1\n        c = c.next\n    first = second = head\n    for _ in range(k - 1):           # kth from start\n        first = first.next\n    for _ in range(n - k):           # kth from end\n        second = second.next\n    first.val, second.val = second.val, first.val\n    return head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode swapNodes(ListNode head, int k) {\n        int n = 0;\n        for (ListNode c = head; c != null; c = c.next) n++;        // pass 1: length\n        ListNode first = head, second = head;\n        for (int i = 1; i < k; i++) first = first.next;            // kth from start\n        for (int i = 1; i < n - k + 1; i++) second = second.next;  // kth from end\n        int t = first.val;\n        first.val = second.val;\n        second.val = t;\n        return head;\n    }\n}"
+      "code": "class Solution {\n    public ListNode swapNodes(ListNode head, int k) {\n        // Pass 1: the length.\n        int n = 0;\n        for (ListNode c = head; c != null; c = c.next) {\n            n++;\n        }\n\n        // The kth node from the start...\n        ListNode first = head;\n        for (int i = 1; i < k; i++) {\n            first = first.next;\n        }\n\n        // ...and the kth from the end, which is the (n - k + 1)th from the start.\n        ListNode second = head;\n        for (int i = 1; i < n - k + 1; i++) {\n            second = second.next;\n        }\n\n        int t = first.val;\n        first.val = second.val;\n        second.val = t;\n        return head;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* swapNodes(ListNode* head, int k) {\n        int n = 0;\n        for (ListNode* c = head; c != nullptr; c = c->next) n++;      // pass 1: length\n        ListNode* first = head;\n        ListNode* second = head;\n        for (int i = 1; i < k; i++) first = first->next;             // kth from start\n        for (int i = 1; i < n - k + 1; i++) second = second->next;   // kth from end\n        swap(first->val, second->val);\n        return head;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* swapNodes(ListNode* head, int k) {\n        // Pass 1: the length.\n        int n = 0;\n        for (ListNode* c = head; c != nullptr; c = c->next) {\n            n++;\n        }\n\n        // The kth node from the start...\n        ListNode* first = head;\n        for (int i = 1; i < k; i++) {\n            first = first->next;\n        }\n\n        // ...and the kth from the end, which is the (n - k + 1)th from the start.\n        ListNode* second = head;\n        for (int i = 1; i < n - k + 1; i++) {\n            second = second->next;\n        }\n\n        swap(first->val, second->val);\n        return head;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def swap_nodes(head, k):\n    # Pass 1: the length.\n    n = 0\n    c = head\n    while c is not None:\n        n += 1\n        c = c.next\n\n    # The kth node from the start...\n    first = head\n    for _ in range(k - 1):\n        first = first.next\n\n    # ...and the kth from the end, which is the (n - k + 1)th from the start.\n    second = head\n    for _ in range(n - k):\n        second = second.next\n\n    first.val, second.val = second.val, first.val\n    return head"
     },
     {
       "type": "paragraph",
@@ -3557,23 +3547,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function swapNodes(head, k) {\n  let first = head;\n  for (let i = 1; i < k; i++) first = first.next;   // kth from start\n  let second = head;\n  let fast = first;\n  while (fast.next !== null) {   // keep the k - 1 gap until fast is last\n    fast = fast.next;\n    second = second.next;\n  }\n  [first.val, second.val] = [second.val, first.val];\n  return head;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def swap_nodes(head, k):\n    first = head\n    for _ in range(k - 1):           # kth from start\n        first = first.next\n    second, fast = head, first\n    while fast.next is not None:     # keep the k - 1 gap until fast is last\n        fast = fast.next\n        second = second.next\n    first.val, second.val = second.val, first.val\n    return head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode swapNodes(ListNode head, int k) {\n        ListNode first = head;\n        for (int i = 1; i < k; i++) first = first.next;   // kth from start\n        ListNode second = head, fast = first;\n        while (fast.next != null) {      // keep the k - 1 gap until fast is last\n            fast = fast.next;\n            second = second.next;\n        }\n        int t = first.val;\n        first.val = second.val;\n        second.val = t;\n        return head;\n    }\n}"
+      "code": "class Solution {\n    public ListNode swapNodes(ListNode head, int k) {\n        // The kth node from the start.\n        ListNode first = head;\n        for (int i = 1; i < k; i++) {\n            first = first.next;\n        }\n\n        // Keep a gap of k - 1 between second and fast.\n        // When fast is the last node, second is kth from the end.\n        ListNode second = head;\n        ListNode fast = first;\n        while (fast.next != null) {\n            fast = fast.next;\n            second = second.next;\n        }\n\n        int t = first.val;\n        first.val = second.val;\n        second.val = t;\n        return head;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* swapNodes(ListNode* head, int k) {\n        ListNode* first = head;\n        for (int i = 1; i < k; i++) first = first->next;   // kth from start\n        ListNode* second = head;\n        ListNode* fast = first;\n        while (fast->next != nullptr) {   // keep the k - 1 gap until fast is last\n            fast = fast->next;\n            second = second->next;\n        }\n        swap(first->val, second->val);\n        return head;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* swapNodes(ListNode* head, int k) {\n        // The kth node from the start.\n        ListNode* first = head;\n        for (int i = 1; i < k; i++) {\n            first = first->next;\n        }\n\n        // Keep a gap of k - 1 between second and fast.\n        // When fast is the last node, second is kth from the end.\n        ListNode* second = head;\n        ListNode* fast = first;\n        while (fast->next != nullptr) {\n            fast = fast->next;\n            second = second->next;\n        }\n\n        swap(first->val, second->val);\n        return head;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def swap_nodes(head, k):\n    # The kth node from the start.\n    first = head\n    for _ in range(k - 1):\n        first = first.next\n\n    # Keep a gap of k - 1 between second and fast.\n    # When fast is the last node, second is kth from the end.\n    second = head\n    fast = first\n    while fast.next is not None:\n        fast = fast.next\n        second = second.next\n\n    first.val, second.val = second.val, first.val\n    return head"
     },
     {
       "type": "paragraph",
@@ -3628,5 +3613,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:36:04.190Z"
 }

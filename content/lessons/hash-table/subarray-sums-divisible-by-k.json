@@ -918,23 +918,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function subarraysDivByK(nums, k) {\n  let count = 0;\n  for (let i = 0; i < nums.length; i++) {\n    let sum = 0;\n    for (let j = i; j < nums.length; j++) {\n      sum += nums[j];                                 // nums[i..j] with a running sum\n      if (sum % k === 0) count++;                     // -10 % 5 is -0, which still === 0\n    }\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def subarrays_div_by_k(nums, k):\n    count = 0\n    for i in range(len(nums)):\n        total = 0\n        for j in range(i, len(nums)):\n            total += nums[j]                         # nums[i..j] with a running sum\n            if total % k == 0:\n                count += 1\n    return count"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int subarraysDivByK(int[] nums, int k) {\n    int count = 0;\n    for (int i = 0; i < nums.length; i++) {\n        int sum = 0;\n        for (int j = i; j < nums.length; j++) {\n            sum += nums[j];                                // nums[i..j] with a running sum\n            if (sum % k == 0) count++;\n        }\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public int subarraysDivByK(int[] nums, int k) {\n        int count = 0;\n\n        for (int i = 0; i < nums.length; i++) {\n            // The sum of nums[i..j], grown one number at a time.\n            int sum = 0;\n\n            for (int j = i; j < nums.length; j++) {\n                sum += nums[j];\n                if (sum % k == 0) {\n                    count++;\n                }\n            }\n        }\n\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int subarraysDivByK(vector<int>& nums, int k) {\n    int count = 0;\n    for (int i = 0; i < (int)nums.size(); i++) {\n        int sum = 0;\n        for (int j = i; j < (int)nums.size(); j++) {\n            sum += nums[j];                                // nums[i..j] with a running sum\n            if (sum % k == 0) count++;\n        }\n    }\n    return count;\n}"
+      "code": "class Solution {\npublic:\n    int subarraysDivByK(vector<int>& nums, int k) {\n        int n = nums.size();\n        int count = 0;\n\n        for (int i = 0; i < n; i++) {\n            // The sum of nums[i..j], grown one number at a time.\n            int sum = 0;\n\n            for (int j = i; j < n; j++) {\n                sum += nums[j];\n                if (sum % k == 0) {\n                    count++;\n                }\n            }\n        }\n\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def subarrays_div_by_k(nums, k):\n    count = 0\n\n    for i in range(len(nums)):\n        # The sum of nums[i..j], grown one number at a time.\n        total = 0\n\n        for j in range(i, len(nums)):\n            total += nums[j]\n            if total % k == 0:\n                count += 1\n\n    return count"
     },
     {
       "type": "paragraph",
@@ -2477,7 +2472,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Careful with negative sums: in JavaScript, Java and C++, `-7 % 5` is **−2**, but −7 and 3 have the **same** remainder mod 5 (both are 3 more than a multiple of 5). Normalise with `((sum % k) + k) % k` so every remainder is 0..k − 1. Python's `%` already does this."
+      "text": "Careful with negative sums: in Java and C++, `-7 % 5` is **−2**, but −7 and 3 have the **same** remainder mod 5 (both are 3 more than a multiple of 5). Normalise with `((sum % k) + k) % k` so every remainder is 0..k − 1. Python's `%` already does this."
     },
     {
       "type": "heading",
@@ -2490,23 +2485,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function subarraysDivByK(nums, k) {\n  const seen = new Map([[0, 1]]);                    // remainder -> times seen so far\n  let sum = 0, count = 0;\n  for (const x of nums) {\n    sum += x;\n    const r = ((sum % k) + k) % k;                    // 0..k-1, even when sum is negative\n    count += seen.get(r) ?? 0;                        // same remainder: the gap is a multiple of k\n    seen.set(r, (seen.get(r) ?? 0) + 1);\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import defaultdict\n\ndef subarrays_div_by_k(nums, k):\n    seen = defaultdict(int)                      # remainder -> times seen so far\n    seen[0] = 1\n    total = count = 0\n    for x in nums:\n        total += x\n        r = total % k                            # Python's % is already 0..k-1\n        count += seen[r]                         # same remainder: the gap is a multiple of k\n        seen[r] += 1\n    return count"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int subarraysDivByK(int[] nums, int k) {\n    Map<Integer, Integer> seen = new HashMap<>();       // remainder -> times seen so far\n    seen.put(0, 1);\n    int sum = 0, count = 0;\n    for (int x : nums) {\n        sum += x;\n        int r = ((sum % k) + k) % k;                     // 0..k-1, even when sum is negative\n        count += seen.getOrDefault(r, 0);                // same remainder: the gap is a multiple of k\n        seen.merge(r, 1, Integer::sum);\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public int subarraysDivByK(int[] nums, int k) {\n        // Each remainder of the running total -> how many times we've seen it.\n        // The empty prefix has total 0, so remainder 0 starts at 1.\n        Map<Integer, Integer> seen = new HashMap<>();\n        seen.put(0, 1);\n\n        int sum = 0;\n        int count = 0;\n\n        for (int x : nums) {\n            sum += x;\n\n            // ((sum % k) + k) % k keeps it in 0..k-1, even when sum is negative.\n            int r = ((sum % k) + k) % k;\n\n            // Same remainder as an earlier prefix: the gap is a multiple of k.\n            count += seen.getOrDefault(r, 0);\n\n            seen.put(r, seen.getOrDefault(r, 0) + 1);\n        }\n\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int subarraysDivByK(vector<int>& nums, int k) {\n    unordered_map<int, int> seen{{0, 1}};              // remainder -> times seen so far\n    int sum = 0, count = 0;\n    for (int x : nums) {\n        sum += x;\n        int r = ((sum % k) + k) % k;                    // 0..k-1, even when sum is negative\n        count += seen[r];                               // same remainder: the gap is a multiple of k\n        seen[r]++;\n    }\n    return count;\n}"
+      "code": "class Solution {\npublic:\n    int subarraysDivByK(vector<int>& nums, int k) {\n        // Each remainder of the running total -> how many times we've seen it.\n        // The empty prefix has total 0, so remainder 0 starts at 1.\n        unordered_map<int, int> seen;\n        seen[0] = 1;\n\n        int sum = 0;\n        int count = 0;\n\n        for (int x : nums) {\n            sum += x;\n\n            // ((sum % k) + k) % k keeps it in 0..k-1, even when sum is negative.\n            int r = ((sum % k) + k) % k;\n\n            // Same remainder as an earlier prefix: the gap is a multiple of k.\n            count += seen[r];\n\n            seen[r]++;\n        }\n\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def subarrays_div_by_k(nums, k):\n    # Each remainder of the running total -> how many times we've seen it.\n    # The empty prefix has total 0, so remainder 0 starts at 1.\n    seen = {0: 1}\n\n    total = 0\n    count = 0\n\n    for x in nums:\n        total += x\n\n        # Python's % already gives 0..k-1, even when total is negative.\n        r = total % k\n\n        # Same remainder as an earlier prefix: the gap is a multiple of k.\n        count += seen.get(r, 0)\n\n        seen[r] = seen.get(r, 0) + 1\n\n    return count"
     },
     {
       "type": "paragraph",
@@ -2522,23 +2512,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function subarraysDivByK(nums, k) {\n  const seen = new Array(k).fill(0);                 // remainder -> times seen: keys are 0..k-1\n  seen[0] = 1;\n  let rem = 0, count = 0;\n  for (const x of nums) {\n    rem = (((rem + x) % k) + k) % k;                  // keep only the remainder\n    count += seen[rem];\n    seen[rem]++;\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def subarrays_div_by_k(nums, k):\n    seen = [0] * k                               # remainder -> times seen: keys are 0..k-1\n    seen[0] = 1\n    rem = count = 0\n    for x in nums:\n        rem = (rem + x) % k                      # keep only the remainder\n        count += seen[rem]\n        seen[rem] += 1\n    return count"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int subarraysDivByK(int[] nums, int k) {\n    int[] seen = new int[k];                            // remainder -> times seen: keys are 0..k-1\n    seen[0] = 1;\n    int rem = 0, count = 0;\n    for (int x : nums) {\n        rem = ((rem + x) % k + k) % k;                   // keep only the remainder\n        count += seen[rem];\n        seen[rem]++;\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public int subarraysDivByK(int[] nums, int k) {\n        // Remainders are always 0..k-1, so a plain array of k counters is enough.\n        int[] seen = new int[k];\n        seen[0] = 1;\n\n        int rem = 0;\n        int count = 0;\n\n        for (int x : nums) {\n            // Keep only the remainder of the running total (0..k-1).\n            rem = ((rem + x) % k + k) % k;\n\n            count += seen[rem];\n            seen[rem]++;\n        }\n\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int subarraysDivByK(vector<int>& nums, int k) {\n    vector<int> seen(k, 0);                            // remainder -> times seen: keys are 0..k-1\n    seen[0] = 1;\n    int rem = 0, count = 0;\n    for (int x : nums) {\n        rem = ((rem + x) % k + k) % k;                  // keep only the remainder\n        count += seen[rem];\n        seen[rem]++;\n    }\n    return count;\n}"
+      "code": "class Solution {\npublic:\n    int subarraysDivByK(vector<int>& nums, int k) {\n        // Remainders are always 0..k-1, so a plain array of k counters is enough.\n        vector<int> seen(k, 0);\n        seen[0] = 1;\n\n        int rem = 0;\n        int count = 0;\n\n        for (int x : nums) {\n            // Keep only the remainder of the running total (0..k-1).\n            rem = ((rem + x) % k + k) % k;\n\n            count += seen[rem];\n            seen[rem]++;\n        }\n\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def subarrays_div_by_k(nums, k):\n    # Remainders are always 0..k-1, so a plain list of k counters is enough.\n    seen = [0] * k\n    seen[0] = 1\n\n    rem = 0\n    count = 0\n\n    for x in nums:\n        # Keep only the remainder of the running total.\n        rem = (rem + x) % k\n\n        count += seen[rem]\n        seen[rem] += 1\n\n    return count"
     },
     {
       "type": "paragraph",
@@ -2603,5 +2588,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

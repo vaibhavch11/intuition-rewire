@@ -970,23 +970,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function rangeSumBST(node, low, high) {\n  if (node === null) return 0;\n  const self = node.val >= low && node.val <= high ? node.val : 0;\n  return self + rangeSumBST(node.left, low, high) + rangeSumBST(node.right, low, high);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def range_sum_bst(node, low, high):\n    if node is None:\n        return 0\n    own = node.val if low <= node.val <= high else 0\n    return own + range_sum_bst(node.left, low, high) + range_sum_bst(node.right, low, high)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int rangeSumBST(TreeNode node, int low, int high) {\n    if (node == null) return 0;\n    int self = node.val >= low && node.val <= high ? node.val : 0;\n    return self + rangeSumBST(node.left, low, high) + rangeSumBST(node.right, low, high);\n}"
+      "code": "class Solution {\n    public int rangeSumBST(TreeNode node, int low, int high) {\n        if (node == null) {\n            return 0;\n        }\n\n        // This node counts only if it's in range.\n        int self = 0;\n        if (node.val >= low && node.val <= high) {\n            self = node.val;\n        }\n\n        // Visit both sides, always.\n        return self + rangeSumBST(node.left, low, high) + rangeSumBST(node.right, low, high);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int rangeSumBST(TreeNode* node, int low, int high) {\n    if (node == nullptr) return 0;\n    int self = node->val >= low && node->val <= high ? node->val : 0;\n    return self + rangeSumBST(node->left, low, high) + rangeSumBST(node->right, low, high);\n}"
+      "code": "class Solution {\npublic:\n    int rangeSumBST(TreeNode* node, int low, int high) {\n        if (node == nullptr) {\n            return 0;\n        }\n\n        // This node counts only if it's in range.\n        int self = 0;\n        if (node->val >= low && node->val <= high) {\n            self = node->val;\n        }\n\n        // Visit both sides, always.\n        return self + rangeSumBST(node->left, low, high) + rangeSumBST(node->right, low, high);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def range_sum_bst(node, low, high):\n    if node is None:\n        return 0\n\n    # This node counts only if it's in range.\n    own = node.val if low <= node.val <= high else 0\n\n    # Visit both sides, always.\n    return own + range_sum_bst(node.left, low, high) + range_sum_bst(node.right, low, high)"
     },
     {
       "type": "paragraph",
@@ -1003,23 +998,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function rangeSumBST(node, low, high) {\n  if (node === null) return 0;\n  if (node.val < low) return rangeSumBST(node.right, low, high);    // node and its left side are too small\n  if (node.val > high) return rangeSumBST(node.left, low, high);    // node and its right side are too big\n  return node.val + rangeSumBST(node.left, low, high) + rangeSumBST(node.right, low, high);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def range_sum_bst(node, low, high):\n    if node is None:\n        return 0\n    if node.val < low:\n        return range_sum_bst(node.right, low, high)    # node and its left side are too small\n    if node.val > high:\n        return range_sum_bst(node.left, low, high)     # node and its right side are too big\n    return node.val + range_sum_bst(node.left, low, high) + range_sum_bst(node.right, low, high)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int rangeSumBST(TreeNode node, int low, int high) {\n    if (node == null) return 0;\n    if (node.val < low) return rangeSumBST(node.right, low, high);   // node and its left side are too small\n    if (node.val > high) return rangeSumBST(node.left, low, high);   // node and its right side are too big\n    return node.val + rangeSumBST(node.left, low, high) + rangeSumBST(node.right, low, high);\n}"
+      "code": "class Solution {\n    public int rangeSumBST(TreeNode node, int low, int high) {\n        if (node == null) {\n            return 0;\n        }\n\n        // node and its whole left side are too small.\n        if (node.val < low) {\n            return rangeSumBST(node.right, low, high);\n        }\n\n        // node and its whole right side are too big.\n        if (node.val > high) {\n            return rangeSumBST(node.left, low, high);\n        }\n\n        return node.val + rangeSumBST(node.left, low, high) + rangeSumBST(node.right, low, high);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int rangeSumBST(TreeNode* node, int low, int high) {\n    if (node == nullptr) return 0;\n    if (node->val < low) return rangeSumBST(node->right, low, high);   // node and its left side are too small\n    if (node->val > high) return rangeSumBST(node->left, low, high);   // node and its right side are too big\n    return node->val + rangeSumBST(node->left, low, high) + rangeSumBST(node->right, low, high);\n}"
+      "code": "class Solution {\npublic:\n    int rangeSumBST(TreeNode* node, int low, int high) {\n        if (node == nullptr) {\n            return 0;\n        }\n\n        // node and its whole left side are too small.\n        if (node->val < low) {\n            return rangeSumBST(node->right, low, high);\n        }\n\n        // node and its whole right side are too big.\n        if (node->val > high) {\n            return rangeSumBST(node->left, low, high);\n        }\n\n        return node->val + rangeSumBST(node->left, low, high) + rangeSumBST(node->right, low, high);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def range_sum_bst(node, low, high):\n    if node is None:\n        return 0\n\n    # node and its whole left side are too small.\n    if node.val < low:\n        return range_sum_bst(node.right, low, high)\n\n    # node and its whole right side are too big.\n    if node.val > high:\n        return range_sum_bst(node.left, low, high)\n\n    return node.val + range_sum_bst(node.left, low, high) + range_sum_bst(node.right, low, high)"
     },
     {
       "type": "paragraph",
@@ -1031,23 +1021,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function rangeSumBST(root, low, high) {\n  let sum = 0;\n  const stack = [root];\n  while (stack.length > 0) {\n    const node = stack.pop();\n    if (node === null) continue;\n    if (node.val >= low && node.val <= high) sum += node.val;\n    if (node.val > low) stack.push(node.left);      // the left side may still hold values >= low\n    if (node.val < high) stack.push(node.right);    // the right side may still hold values <= high\n  }\n  return sum;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def range_sum_bst(root, low, high):\n    total = 0\n    stack = [root]\n    while stack:\n        node = stack.pop()\n        if node is None:\n            continue\n        if low <= node.val <= high:\n            total += node.val\n        if node.val > low:\n            stack.append(node.left)       # the left side may still hold values >= low\n        if node.val < high:\n            stack.append(node.right)      # the right side may still hold values <= high\n    return total"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int rangeSumBST(TreeNode root, int low, int high) {\n    int sum = 0;\n    Deque<TreeNode> stack = new ArrayDeque<>();\n    if (root != null) stack.push(root);\n    while (!stack.isEmpty()) {\n        TreeNode node = stack.pop();\n        if (node.val >= low && node.val <= high) sum += node.val;\n        if (node.val > low && node.left != null) stack.push(node.left);      // may still hold values >= low\n        if (node.val < high && node.right != null) stack.push(node.right);   // may still hold values <= high\n    }\n    return sum;\n}"
+      "code": "class Solution {\n    public int rangeSumBST(TreeNode root, int low, int high) {\n        int sum = 0;\n        Deque<TreeNode> stack = new ArrayDeque<>();\n        if (root != null) {\n            stack.push(root);\n        }\n\n        while (!stack.isEmpty()) {\n            TreeNode node = stack.pop();\n            if (node.val >= low && node.val <= high) {\n                sum += node.val;\n            }\n\n            // The left side may still hold values >= low.\n            if (node.val > low && node.left != null) {\n                stack.push(node.left);\n            }\n\n            // The right side may still hold values <= high.\n            if (node.val < high && node.right != null) {\n                stack.push(node.right);\n            }\n        }\n        return sum;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int rangeSumBST(TreeNode* root, int low, int high) {\n    int sum = 0;\n    vector<TreeNode*> stack = {root};\n    while (!stack.empty()) {\n        TreeNode* node = stack.back();\n        stack.pop_back();\n        if (node == nullptr) continue;\n        if (node->val >= low && node->val <= high) sum += node->val;\n        if (node->val > low) stack.push_back(node->left);      // the left side may still hold values >= low\n        if (node->val < high) stack.push_back(node->right);    // the right side may still hold values <= high\n    }\n    return sum;\n}"
+      "code": "class Solution {\npublic:\n    int rangeSumBST(TreeNode* root, int low, int high) {\n        int sum = 0;\n        stack<TreeNode*> st;\n        if (root != nullptr) {\n            st.push(root);\n        }\n\n        while (!st.empty()) {\n            TreeNode* node = st.top();\n            st.pop();\n            if (node->val >= low && node->val <= high) {\n                sum += node->val;\n            }\n\n            // The left side may still hold values >= low.\n            if (node->val > low && node->left != nullptr) {\n                st.push(node->left);\n            }\n\n            // The right side may still hold values <= high.\n            if (node->val < high && node->right != nullptr) {\n                st.push(node->right);\n            }\n        }\n        return sum;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def range_sum_bst(root, low, high):\n    total = 0\n    stack = [root] if root else []\n\n    while stack:\n        node = stack.pop()\n        if low <= node.val <= high:\n            total += node.val\n\n        # The left side may still hold values >= low.\n        if node.val > low and node.left:\n            stack.append(node.left)\n\n        # The right side may still hold values <= high.\n        if node.val < high and node.right:\n            stack.append(node.right)\n    return total"
     },
     {
       "type": "paragraph",
@@ -1111,5 +1096,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:43:13.624Z"
 }

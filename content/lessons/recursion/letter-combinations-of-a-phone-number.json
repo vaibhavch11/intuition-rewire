@@ -1680,23 +1680,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function letterCombinations(digits) {\n  if (digits === \"\") return [];\n  const keys = [\"\", \"\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"];\n  let combos = [\"\"];\n  for (const d of digits) {\n    const next = [];\n    for (const prefix of combos) {\n      for (const letter of keys[d]) next.push(prefix + letter);   // extend every prefix\n    }\n    combos = next;\n  }\n  return combos;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def letter_combinations(digits):\n    if not digits:\n        return []\n    keys = [\"\", \"\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"]\n    combos = [\"\"]\n    for d in digits:\n        combos = [prefix + letter for prefix in combos for letter in keys[int(d)]]   # extend every prefix\n    return combos"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<String> letterCombinations(String digits) {\n    if (digits.isEmpty()) return new ArrayList<>();\n    String[] keys = {\"\", \"\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"};\n    List<String> combos = new ArrayList<>(List.of(\"\"));\n    for (char d : digits.toCharArray()) {\n        List<String> next = new ArrayList<>();\n        for (String prefix : combos) {\n            for (char letter : keys[d - '0'].toCharArray()) next.add(prefix + letter);   // extend every prefix\n        }\n        combos = next;\n    }\n    return combos;\n}"
+      "code": "class Solution {\n    public List<String> letterCombinations(String digits) {\n        if (digits.isEmpty()) {\n            return new ArrayList<>();\n        }\n\n        // The letters on each phone key.\n        String[] keys = {\"\", \"\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"};\n\n        // Start with one empty combination, and extend it digit by digit.\n        List<String> combos = new ArrayList<>();\n        combos.add(\"\");\n\n        for (char d : digits.toCharArray()) {\n            List<String> next = new ArrayList<>();\n\n            // Every combination so far, with every letter of this key added.\n            for (String prefix : combos) {\n                for (char letter : keys[d - '0'].toCharArray()) {\n                    next.add(prefix + letter);\n                }\n            }\n            combos = next;\n        }\n        return combos;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<string> letterCombinations(string digits) {\n    if (digits.empty()) return {};\n    vector<string> keys = {\"\", \"\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"};\n    vector<string> combos = {\"\"};\n    for (char d : digits) {\n        vector<string> next;\n        for (const string& prefix : combos) {\n            for (char letter : keys[d - '0']) next.push_back(prefix + letter);   // extend every prefix\n        }\n        combos = next;\n    }\n    return combos;\n}"
+      "code": "class Solution {\npublic:\n    vector<string> letterCombinations(string digits) {\n        if (digits.empty()) {\n            return {};\n        }\n\n        // The letters on each phone key.\n        vector<string> keys = {\"\", \"\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"};\n\n        // Start with one empty combination, and extend it digit by digit.\n        vector<string> combos = {\"\"};\n\n        for (char d : digits) {\n            vector<string> next;\n\n            // Every combination so far, with every letter of this key added.\n            for (const string& prefix : combos) {\n                for (char letter : keys[d - '0']) {\n                    next.push_back(prefix + letter);\n                }\n            }\n            combos = next;\n        }\n        return combos;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def letter_combinations(digits):\n    if not digits:\n        return []\n\n    # The letters on each phone key.\n    keys = [\"\", \"\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"]\n\n    # Start with one empty combination, and extend it digit by digit.\n    combos = [\"\"]\n\n    for d in digits:\n        next_combos = []\n\n        # Every combination so far, with every letter of this key added.\n        for prefix in combos:\n            for letter in keys[int(d)]:\n                next_combos.append(prefix + letter)\n        combos = next_combos\n    return combos"
     },
     {
       "type": "paragraph",
@@ -1713,23 +1708,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function letterCombinations(digits) {\n  if (digits === \"\") return [];\n  const keys = [\"\", \"\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"];\n  const result = [];\n  const path = [];                            // the letters chosen so far\n  const choose = (i) => {\n    if (i === digits.length) {                // one letter per digit: a full combination\n      result.push(path.join(\"\"));\n      return;\n    }\n    for (const letter of keys[digits[i]]) {\n      path.push(letter);                      // choose\n      choose(i + 1);                          // explore the rest\n      path.pop();                             // un-choose, to try the next letter\n    }\n  };\n  choose(0);\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def letter_combinations(digits):\n    if not digits:\n        return []\n    keys = [\"\", \"\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"]\n    result = []\n    path = []                             # the letters chosen so far\n\n    def choose(i):\n        if i == len(digits):              # one letter per digit: a full combination\n            result.append(\"\".join(path))\n            return\n        for letter in keys[int(digits[i])]:\n            path.append(letter)           # choose\n            choose(i + 1)                 # explore the rest\n            path.pop()                    # un-choose, to try the next letter\n\n    choose(0)\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "static final String[] KEYS = {\"\", \"\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"};\n\nList<String> letterCombinations(String digits) {\n    List<String> result = new ArrayList<>();\n    if (digits.isEmpty()) return result;\n    choose(digits, 0, new StringBuilder(), result);\n    return result;\n}\n\nvoid choose(String digits, int i, StringBuilder path, List<String> result) {\n    if (i == digits.length()) {                  // one letter per digit: a full combination\n        result.add(path.toString());\n        return;\n    }\n    for (char letter : KEYS[digits.charAt(i) - '0'].toCharArray()) {\n        path.append(letter);                     // choose\n        choose(digits, i + 1, path, result);     // explore the rest\n        path.deleteCharAt(path.length() - 1);    // un-choose, to try the next letter\n    }\n}"
+      "code": "class Solution {\n    // The letters on each phone key.\n    private static final String[] KEYS = {\"\", \"\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"};\n\n    public List<String> letterCombinations(String digits) {\n        List<String> result = new ArrayList<>();\n        if (digits.isEmpty()) {\n            return result;\n        }\n\n        choose(digits, 0, new StringBuilder(), result);\n        return result;\n    }\n\n    // path holds the letters chosen for digits[0..i-1].\n    private void choose(String digits, int i, StringBuilder path, List<String> result) {\n        // One letter per digit: a full combination.\n        if (i == digits.length()) {\n            result.add(path.toString());\n            return;\n        }\n\n        for (char letter : KEYS[digits.charAt(i) - '0'].toCharArray()) {\n            // Choose...\n            path.append(letter);\n\n            // ...explore the rest...\n            choose(digits, i + 1, path, result);\n\n            // ...and un-choose, to try the next letter.\n            path.deleteCharAt(path.length() - 1);\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "const vector<string> KEYS = {\"\", \"\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"};\n\nvoid choose(const string& digits, int i, string& path, vector<string>& result) {\n    if (i == (int)digits.size()) {               // one letter per digit: a full combination\n        result.push_back(path);\n        return;\n    }\n    for (char letter : KEYS[digits[i] - '0']) {\n        path.push_back(letter);                  // choose\n        choose(digits, i + 1, path, result);     // explore the rest\n        path.pop_back();                         // un-choose, to try the next letter\n    }\n}\n\nvector<string> letterCombinations(string digits) {\n    vector<string> result;\n    if (digits.empty()) return result;\n    string path;\n    choose(digits, 0, path, result);\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<string> letterCombinations(string digits) {\n        vector<string> result;\n        if (digits.empty()) {\n            return result;\n        }\n\n        string path;\n        choose(digits, 0, path, result);\n        return result;\n    }\n\nprivate:\n    // The letters on each phone key.\n    vector<string> KEYS = {\"\", \"\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"};\n\n    // path holds the letters chosen for digits[0..i-1].\n    void choose(const string& digits, int i, string& path, vector<string>& result) {\n        // One letter per digit: a full combination.\n        if (i == digits.size()) {\n            result.push_back(path);\n            return;\n        }\n\n        for (char letter : KEYS[digits[i] - '0']) {\n            // Choose...\n            path.push_back(letter);\n\n            // ...explore the rest...\n            choose(digits, i + 1, path, result);\n\n            // ...and un-choose, to try the next letter.\n            path.pop_back();\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "KEYS = [\"\", \"\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"]\n\ndef letter_combinations(digits):\n    result = []\n    if not digits:\n        return result\n\n    choose(digits, 0, [], result)\n    return result\n\n\ndef choose(digits, i, path, result):\n    # path holds the letters chosen for digits[0..i-1].\n    # One letter per digit: a full combination.\n    if i == len(digits):\n        result.append(\"\".join(path))\n        return\n\n    for letter in KEYS[int(digits[i])]:\n        # Choose...\n        path.append(letter)\n\n        # ...explore the rest...\n        choose(digits, i + 1, path, result)\n\n        # ...and un-choose, to try the next letter.\n        path.pop()"
     },
     {
       "type": "paragraph",
@@ -1785,5 +1775,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:31:18.827Z"
 }

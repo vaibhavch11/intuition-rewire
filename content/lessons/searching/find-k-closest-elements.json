@@ -1494,23 +1494,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findClosestElements(arr, k, x) {\n  const byDistance = [...arr].sort((a, b) => Math.abs(a - x) - Math.abs(b - x) || a - b);   // ties: smaller first\n  return byDistance.slice(0, k).sort((a, b) => a - b);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_closest_elements(arr, k, x):\n    by_distance = sorted(arr, key=lambda a: (abs(a - x), a))   # ties: smaller first\n    return sorted(by_distance[:k])"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<Integer> findClosestElements(int[] arr, int k, int x) {\n    List<Integer> list = new ArrayList<>();\n    for (int a : arr) list.add(a);\n    list.sort((a, b) -> Math.abs(a - x) != Math.abs(b - x) ? Math.abs(a - x) - Math.abs(b - x) : a - b);   // ties: smaller first\n    List<Integer> out = new ArrayList<>(list.subList(0, k));\n    Collections.sort(out);\n    return out;\n}"
+      "code": "class Solution {\n    public List<Integer> findClosestElements(int[] arr, int k, int x) {\n        List<Integer> list = new ArrayList<>();\n        for (int a : arr) {\n            list.add(a);\n        }\n\n        // Closest to x first; on a tie, the smaller value first.\n        list.sort((a, b) -> {\n            if (Math.abs(a - x) != Math.abs(b - x)) {\n                return Math.abs(a - x) - Math.abs(b - x);\n            }\n            return a - b;\n        });\n\n        // Keep the k closest, back in ascending order.\n        List<Integer> out = new ArrayList<>(list.subList(0, k));\n        Collections.sort(out);\n        return out;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> findClosestElements(vector<int>& arr, int k, int x) {\n    vector<int> v = arr;\n    sort(v.begin(), v.end(), [x](int a, int b) {\n        return abs(a - x) != abs(b - x) ? abs(a - x) < abs(b - x) : a < b;   // ties: smaller first\n    });\n    v.resize(k);\n    sort(v.begin(), v.end());\n    return v;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> findClosestElements(vector<int>& arr, int k, int x) {\n        vector<int> v = arr;\n\n        // Closest to x first; on a tie, the smaller value first.\n        sort(v.begin(), v.end(), [x](int a, int b) {\n            if (abs(a - x) != abs(b - x)) {\n                return abs(a - x) < abs(b - x);\n            }\n            return a < b;\n        });\n\n        // Keep the k closest, back in ascending order.\n        v.resize(k);\n        sort(v.begin(), v.end());\n        return v;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_closest_elements(arr, k, x):\n    # Closest to x first; on a tie, the smaller value first.\n    by_distance = sorted(arr, key=lambda a: (abs(a - x), a))\n\n    # Keep the k closest, back in ascending order.\n    return sorted(by_distance[:k])"
     },
     {
       "type": "paragraph",
@@ -1522,23 +1517,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findClosestElements(arr, k, x) {\n  let left = 0;\n  let right = arr.length - 1;\n  while (right - left + 1 > k) {\n    if (x - arr[left] <= arr[right] - x) right--;   // the right end is no closer: drop it (ties keep the smaller)\n    else left++;                                   // the left end is farther: drop it\n  }\n  return arr.slice(left, right + 1);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_closest_elements(arr, k, x):\n    left, right = 0, len(arr) - 1\n    while right - left + 1 > k:\n        if x - arr[left] <= arr[right] - x:\n            right -= 1                    # the right end is no closer: drop it (ties keep the smaller)\n        else:\n            left += 1                     # the left end is farther: drop it\n    return arr[left:right + 1]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<Integer> findClosestElements(int[] arr, int k, int x) {\n    int left = 0, right = arr.length - 1;\n    while (right - left + 1 > k) {\n        if (x - arr[left] <= arr[right] - x) right--;   // the right end is no closer: drop it\n        else left++;                                   // the left end is farther: drop it\n    }\n    List<Integer> out = new ArrayList<>();\n    for (int i = left; i <= right; i++) out.add(arr[i]);\n    return out;\n}"
+      "code": "class Solution {\n    public List<Integer> findClosestElements(int[] arr, int k, int x) {\n        int left = 0;\n        int right = arr.length - 1;\n\n        // Drop the farther end until k values are left.\n        while (right - left + 1 > k) {\n            if (x - arr[left] <= arr[right] - x) {\n                // The right end is no closer (ties keep the smaller): drop it.\n                right--;\n            } else {\n                // The left end is farther: drop it.\n                left++;\n            }\n        }\n\n        List<Integer> out = new ArrayList<>();\n        for (int i = left; i <= right; i++) {\n            out.add(arr[i]);\n        }\n        return out;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> findClosestElements(vector<int>& arr, int k, int x) {\n    int left = 0, right = arr.size() - 1;\n    while (right - left + 1 > k) {\n        if (x - arr[left] <= arr[right] - x) right--;   // the right end is no closer: drop it\n        else left++;                                   // the left end is farther: drop it\n    }\n    return vector<int>(arr.begin() + left, arr.begin() + right + 1);\n}"
+      "code": "class Solution {\npublic:\n    vector<int> findClosestElements(vector<int>& arr, int k, int x) {\n        int left = 0;\n        int right = arr.size() - 1;\n\n        // Drop the farther end until k values are left.\n        while (right - left + 1 > k) {\n            if (x - arr[left] <= arr[right] - x) {\n                // The right end is no closer (ties keep the smaller): drop it.\n                right--;\n            } else {\n                // The left end is farther: drop it.\n                left++;\n            }\n        }\n\n        return vector<int>(arr.begin() + left, arr.begin() + right + 1);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_closest_elements(arr, k, x):\n    left = 0\n    right = len(arr) - 1\n\n    # Drop the farther end until k values are left.\n    while right - left + 1 > k:\n        if x - arr[left] <= arr[right] - x:\n            # The right end is no closer (ties keep the smaller): drop it.\n            right -= 1\n        else:\n            # The left end is farther: drop it.\n            left += 1\n\n    return arr[left:right + 1]"
     },
     {
       "type": "paragraph",
@@ -1555,23 +1545,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findClosestElements(arr, k, x) {\n  let low = 0;\n  let high = arr.length - k;                 // the window arr[s..s+k-1] starts somewhere in 0..n-k\n  while (low < high) {\n    const mid = low + Math.floor((high - low) / 2);\n    if (x - arr[mid] > arr[mid + k] - x) low = mid + 1;   // arr[mid + k] is closer: start later\n    else high = mid;                                     // arr[mid] is at least as close: start here or earlier\n  }\n  return arr.slice(low, low + k);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_closest_elements(arr, k, x):\n    low, high = 0, len(arr) - k           # the window arr[s:s+k] starts somewhere in 0..n-k\n    while low < high:\n        mid = (low + high) // 2\n        if x - arr[mid] > arr[mid + k] - x:\n            low = mid + 1                 # arr[mid + k] is closer: start later\n        else:\n            high = mid                    # arr[mid] is at least as close: start here or earlier\n    return arr[low:low + k]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<Integer> findClosestElements(int[] arr, int k, int x) {\n    int low = 0, high = arr.length - k;   // the window starts somewhere in 0..n-k\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (x - arr[mid] > arr[mid + k] - x) low = mid + 1;   // arr[mid + k] is closer: start later\n        else high = mid;                                     // arr[mid] is at least as close\n    }\n    List<Integer> out = new ArrayList<>();\n    for (int i = low; i < low + k; i++) out.add(arr[i]);\n    return out;\n}"
+      "code": "class Solution {\n    public List<Integer> findClosestElements(int[] arr, int k, int x) {\n        // The window arr[s..s+k) starts somewhere in 0..n-k.\n        int low = 0;\n        int high = arr.length - k;\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (x - arr[mid] > arr[mid + k] - x) {\n                // arr[mid + k] is closer: start later.\n                low = mid + 1;\n            } else {\n                // arr[mid] is at least as close: start here or earlier.\n                high = mid;\n            }\n        }\n\n        List<Integer> out = new ArrayList<>();\n        for (int i = low; i < low + k; i++) {\n            out.add(arr[i]);\n        }\n        return out;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> findClosestElements(vector<int>& arr, int k, int x) {\n    int low = 0, high = arr.size() - k;   // the window starts somewhere in 0..n-k\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (x - arr[mid] > arr[mid + k] - x) low = mid + 1;   // arr[mid + k] is closer: start later\n        else high = mid;                                     // arr[mid] is at least as close\n    }\n    return vector<int>(arr.begin() + low, arr.begin() + low + k);\n}"
+      "code": "class Solution {\npublic:\n    vector<int> findClosestElements(vector<int>& arr, int k, int x) {\n        // The window arr[s..s+k) starts somewhere in 0..n-k.\n        int low = 0;\n        int high = arr.size() - k;\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (x - arr[mid] > arr[mid + k] - x) {\n                // arr[mid + k] is closer: start later.\n                low = mid + 1;\n            } else {\n                // arr[mid] is at least as close: start here or earlier.\n                high = mid;\n            }\n        }\n\n        return vector<int>(arr.begin() + low, arr.begin() + low + k);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_closest_elements(arr, k, x):\n    # The window arr[s:s+k] starts somewhere in 0..n-k.\n    low = 0\n    high = len(arr) - k\n\n    while low < high:\n        mid = (low + high) // 2\n        if x - arr[mid] > arr[mid + k] - x:\n            # arr[mid + k] is closer: start later.\n            low = mid + 1\n        else:\n            # arr[mid] is at least as close: start here or earlier.\n            high = mid\n\n    return arr[low:low + k]"
     },
     {
       "type": "paragraph",
@@ -1635,5 +1620,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:15:51.644Z"
 }

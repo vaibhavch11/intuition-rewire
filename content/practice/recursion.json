@@ -4,7 +4,12 @@
     "fn": "fib",
     "params": [["n", "int"]],
     "returns": "int",
-    "examples": [[2, 1], [4, 3], [10, 55], [0, 0]]
+    "examples": [
+      [2, 1],
+      [4, 3],
+      [10, 55],
+      [0, 0]
+    ]
   },
   "subsets": {
     "describe": "Return every subset of nums (the numbers are all different).",
@@ -50,6 +55,179 @@
     "examples": [
       [3, ["((()))", "(()())", "(())()", "()(())", "()()()"]],
       [1, ["()"]]
+    ]
+  },
+  "reverse-string": {
+    "describe": "Reverse the array of characters in place, using recursion.",
+    "fn": "reverseString",
+    "params": [["s", "char[]"]],
+    "returns": "void",
+    "show": "s",
+    "examples": [
+      [["h", "e", "l", "l", "o"], ["o", "l", "l", "e", "h"]],
+      [["H", "a", "n", "n", "a", "h"], ["h", "a", "n", "n", "a", "H"]]
+    ]
+  },
+  "power-of-two": {
+    "describe": "Is n a power of two?",
+    "fn": "isPowerOfTwo",
+    "params": [["n", "int"]],
+    "returns": "bool",
+    "examples": [
+      [1, true],
+      [16, true],
+      [12, false],
+      [0, false],
+      [-8, false]
+    ]
+  },
+  "pow-x-n": {
+    "describe": "Return x raised to the power n (n may be negative).",
+    "fn": "myPow",
+    "params": [["x", "double"], ["n", "int"]],
+    "returns": "double",
+    "examples": [
+      [2, 10, 1024],
+      [2, -2, 0.25],
+      [3, 4, 81],
+      [0.5, 3, 0.125]
+    ]
+  },
+  "k-th-symbol-in-grammar": {
+    "describe": "Row 1 is 0; each 0 becomes 01 and each 1 becomes 10. Return symbol k of row n.",
+    "fn": "kthGrammar",
+    "params": [["n", "int"], ["k", "int"]],
+    "returns": "int",
+    "examples": [
+      [1, 1, 0],
+      [2, 1, 0],
+      [2, 2, 1],
+      [4, 6, 0]
+    ]
+  },
+  "predict-the-winner": {
+    "describe": "Players take turns taking a number from either end. Can player 1 finish with at least as much?",
+    "fn": "predictTheWinner",
+    "params": [["nums", "int[]"]],
+    "returns": "bool",
+    "examples": [
+      [[1, 5, 2], false],
+      [[1, 5, 233, 7], true],
+      [[7], true]
+    ]
+  },
+  "different-ways-to-add-parentheses": {
+    "describe": "Return every value the expression can take, for every way of adding brackets.",
+    "fn": "diffWaysToCompute",
+    "params": [["expression", "string"]],
+    "returns": "List<int>",
+    "order": "any",
+    "examples": [
+      ["2-1-1", [0, 2]],
+      ["2*3-4*5", [-34, -14, -10, -10, 10]],
+      ["11", [11]]
+    ]
+  },
+  "subsets-ii": {
+    "describe": "nums may contain repeats. Return every distinct subset, in any order.",
+    "fn": "subsetsWithDup",
+    "params": [["nums", "int[]"]],
+    "returns": "List<List<int>>",
+    "order": "any-deep",
+    "examples": [
+      [[1, 2, 2], [[], [1], [1, 2], [1, 2, 2], [2], [2, 2]]],
+      [[0], [[], [0]]]
+    ]
+  },
+  "combinations": {
+    "describe": "Return every way to choose k numbers from 1..n, in any order.",
+    "fn": "combine",
+    "params": [["n", "int"], ["k", "int"]],
+    "returns": "List<List<int>>",
+    "order": "any-deep",
+    "examples": [
+      [4, 2, [[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]]],
+      [1, 1, [[1]]]
+    ]
+  },
+  "combination-sum-ii": {
+    "describe": "Each candidate may be used once. Return every distinct combination that sums to target.",
+    "fn": "combinationSum2",
+    "params": [["candidates", "int[]"], ["target", "int"]],
+    "returns": "List<List<int>>",
+    "order": "any-deep",
+    "examples": [
+      [[10, 1, 2, 7, 6, 1, 5], 8, [[1, 1, 6], [1, 2, 5], [1, 7], [2, 6]]],
+      [[2, 5, 2, 1, 2], 5, [[1, 2, 2], [5]]]
+    ]
+  },
+  "letter-combinations-of-a-phone-number": {
+    "describe": "Return every letter combination the digits 2-9 could spell on a phone keypad.",
+    "fn": "letterCombinations",
+    "params": [["digits", "string"]],
+    "returns": "List<string>",
+    "order": "any",
+    "examples": [
+      ["23", ["ad", "ae", "af", "bd", "be", "bf", "cd", "ce", "cf"]],
+      ["", []],
+      ["2", ["a", "b", "c"]]
+    ]
+  },
+  "permutations-ii": {
+    "describe": "nums may contain repeats. Return every distinct permutation, in any order.",
+    "fn": "permuteUnique",
+    "params": [["nums", "int[]"]],
+    "returns": "List<List<int>>",
+    "order": "any",
+    "examples": [
+      [[1, 1, 2], [[1, 1, 2], [1, 2, 1], [2, 1, 1]]],
+      [[1, 2, 3], [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]],
+      [[2, 2, 2], [[2, 2, 2]]]
+    ]
+  },
+  "palindrome-partitioning": {
+    "describe": "Return every way to split s into palindromes, in any order.",
+    "fn": "partition",
+    "params": [["s", "string"]],
+    "returns": "List<List<string>>",
+    "order": "any",
+    "examples": [
+      ["aab", [["a", "a", "b"], ["aa", "b"]]],
+      ["a", [["a"]]],
+      ["aba", [["a", "b", "a"], ["aba"]]]
+    ]
+  },
+  "word-search": {
+    "describe": "Can word be traced through side-by-side cells, using each cell at most once?",
+    "fn": "exist",
+    "params": [["board", "char[][]"], ["word", "string"]],
+    "returns": "bool",
+    "examples": [
+      [[["A", "B", "C", "E"], ["S", "F", "C", "S"], ["A", "D", "E", "E"]], "ABCCED", true],
+      [[["A", "B", "C", "E"], ["S", "F", "C", "S"], ["A", "D", "E", "E"]], "SEE", true],
+      [[["A", "B", "C", "E"], ["S", "F", "C", "S"], ["A", "D", "E", "E"]], "ABCB", false]
+    ]
+  },
+  "n-queens": {
+    "describe": "Return every way to place n queens on an n x n board so none attack another.",
+    "fn": "solveNQueens",
+    "params": [["n", "int"]],
+    "returns": "List<List<string>>",
+    "order": "any",
+    "examples": [
+      [4, [[".Q..", "...Q", "Q...", "..Q."], ["..Q.", "Q...", "...Q", ".Q.."]]],
+      [1, [["Q"]]],
+      [3, []]
+    ]
+  },
+  "sudoku-solver": {
+    "describe": "Fill the empty cells ('.') of the sudoku in place.",
+    "fn": "solveSudoku",
+    "params": [["board", "char[][]"]],
+    "returns": "void",
+    "show": "board",
+    "examples": [
+      [[["5", "3", ".", ".", "7", ".", ".", ".", "."], ["6", ".", ".", "1", "9", "5", ".", ".", "."], [".", "9", "8", ".", ".", ".", ".", "6", "."], ["8", ".", ".", ".", "6", ".", ".", ".", "3"], ["4", ".", ".", "8", ".", "3", ".", ".", "1"], ["7", ".", ".", ".", "2", ".", ".", ".", "6"], [".", "6", ".", ".", ".", ".", "2", "8", "."], [".", ".", ".", "4", "1", "9", ".", ".", "5"], [".", ".", ".", ".", "8", ".", ".", "7", "9"]], [["5", "3", "4", "6", "7", "8", "9", "1", "2"], ["6", "7", "2", "1", "9", "5", "3", "4", "8"], ["1", "9", "8", "3", "4", "2", "5", "6", "7"], ["8", "5", "9", "7", "6", "1", "4", "2", "3"], ["4", "2", "6", "8", "5", "3", "7", "9", "1"], ["7", "1", "3", "9", "2", "4", "8", "5", "6"], ["9", "6", "1", "5", "3", "7", "2", "8", "4"], ["2", "8", "7", "4", "1", "9", "6", "3", "5"], ["3", "4", "5", "2", "8", "6", "1", "7", "9"]]]
     ]
   }
 }

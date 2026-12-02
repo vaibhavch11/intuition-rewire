@@ -2221,23 +2221,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function prefixToInfix(s) {\n  const isOp = (t) => t.length === 1 && \"+-*/^\".includes(t);\n  const items = s.split(\"\");                 // operators, operands and finished pieces\n  while (items.length > 1) {\n    for (let i = 0; i + 2 < items.length; i++) {\n      // an operator followed by two finished operands is an innermost operation\n      if (isOp(items[i]) && !isOp(items[i + 1]) && !isOp(items[i + 2])) {\n        items.splice(i, 3, \"(\" + items[i + 1] + items[i] + items[i + 2] + \")\");\n        break;                               // the list changed: start over\n      }\n    }\n  }\n  return items[0];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def prefix_to_infix(s):\n    def is_op(t):\n        return len(t) == 1 and t in \"+-*/^\"\n    items = list(s)                          # operators, operands and finished pieces\n    while len(items) > 1:\n        for i in range(len(items) - 2):\n            # an operator followed by two finished operands is an innermost operation\n            if is_op(items[i]) and not is_op(items[i + 1]) and not is_op(items[i + 2]):\n                items[i:i + 3] = [\"(\" + items[i + 1] + items[i] + items[i + 2] + \")\"]\n                break                        # the list changed: start over\n    return items[0]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "String prefixToInfix(String s) {\n    List<String> items = new ArrayList<>();          // operators, operands and finished pieces\n    for (char c : s.toCharArray()) items.add(String.valueOf(c));\n    while (items.size() > 1) {\n        for (int i = 0; i + 2 < items.size(); i++) {\n            // an operator followed by two finished operands is an innermost operation\n            if (isOp(items.get(i)) && !isOp(items.get(i + 1)) && !isOp(items.get(i + 2))) {\n                String piece = \"(\" + items.get(i + 1) + items.get(i) + items.get(i + 2) + \")\";\n                items.subList(i, i + 3).clear();\n                items.add(i, piece);\n                break;                               // the list changed: start over\n            }\n        }\n    }\n    return items.get(0);\n}\n\nboolean isOp(String t) {\n    return t.length() == 1 && \"+-*/^\".contains(t);\n}"
+      "code": "class Solution {\n    public String prefixToInfix(String s) {\n        // Each item is an operator, an operand, or a piece already converted.\n        List<String> items = new ArrayList<>();\n        // isOp.get(i): is item i a bare operator?\n        List<Boolean> isOp = new ArrayList<>();\n        for (char c : s.toCharArray()) {\n            items.add(String.valueOf(c));\n            isOp.add(\"+-*/^\".indexOf(c) >= 0);\n        }\n\n        // Rewrite one innermost operation at a time, until one item is left.\n        while (items.size() > 1) {\n            for (int i = 0; i + 2 < items.size(); i++) {\n                // An operator followed by two finished operands is an innermost operation.\n                if (isOp.get(i) && !isOp.get(i + 1) && !isOp.get(i + 2)) {\n                    String piece = \"(\" + items.get(i + 1) + items.get(i) + items.get(i + 2) + \")\";\n\n                    // Replace the three items with the piece, which counts as an operand now.\n                    items.subList(i, i + 3).clear();\n                    isOp.subList(i, i + 3).clear();\n                    items.add(i, piece);\n                    isOp.add(i, false);\n\n                    // The list changed: start the scan again.\n                    break;\n                }\n            }\n        }\n\n        return items.get(0);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool isOp(const string& t) {\n    return t.size() == 1 && string(\"+-*/^\").find(t[0]) != string::npos;\n}\n\nstring prefixToInfix(const string& s) {\n    vector<string> items;                    // operators, operands and finished pieces\n    for (char c : s) items.push_back(string(1, c));\n    while (items.size() > 1) {\n        for (size_t i = 0; i + 2 < items.size(); i++) {\n            // an operator followed by two finished operands is an innermost operation\n            if (isOp(items[i]) && !isOp(items[i + 1]) && !isOp(items[i + 2])) {\n                string piece = \"(\" + items[i + 1] + items[i] + items[i + 2] + \")\";\n                items.erase(items.begin() + i, items.begin() + i + 3);\n                items.insert(items.begin() + i, piece);\n                break;                       // the list changed: start over\n            }\n        }\n    }\n    return items[0];\n}"
+      "code": "class Solution {\npublic:\n    string prefixToInfix(string s) {\n        // Each item is an operator, an operand, or a piece already converted.\n        vector<string> items;\n        // isOp[i]: is item i a bare operator?\n        vector<bool> isOp;\n        for (char c : s) {\n            items.push_back(string(1, c));\n            isOp.push_back(string(\"+-*/^\").find(c) != string::npos);\n        }\n\n        // Rewrite one innermost operation at a time, until one item is left.\n        while (items.size() > 1) {\n            for (int i = 0; i + 2 < items.size(); i++) {\n                // An operator followed by two finished operands is an innermost operation.\n                if (isOp[i] && !isOp[i + 1] && !isOp[i + 2]) {\n                    string piece = \"(\" + items[i + 1] + items[i] + items[i + 2] + \")\";\n\n                    // Replace the three items with the piece, which counts as an operand now.\n                    items.erase(items.begin() + i, items.begin() + i + 3);\n                    isOp.erase(isOp.begin() + i, isOp.begin() + i + 3);\n                    items.insert(items.begin() + i, piece);\n                    isOp.insert(isOp.begin() + i, false);\n\n                    // The list changed: start the scan again.\n                    break;\n                }\n            }\n        }\n\n        return items[0];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def prefix_to_infix(s):\n    # Each item is an operator, an operand, or a piece already converted.\n    items = list(s)\n    # is_op[i]: is item i a bare operator?\n    is_op = [c in \"+-*/^\" for c in s]\n\n    # Rewrite one innermost operation at a time, until one item is left.\n    while len(items) > 1:\n        for i in range(len(items) - 2):\n            # An operator followed by two finished operands is an innermost operation.\n            if is_op[i] and not is_op[i + 1] and not is_op[i + 2]:\n                piece = \"(\" + items[i + 1] + items[i] + items[i + 2] + \")\"\n\n                # Replace the three items with the piece, which counts as an operand now.\n                items[i:i + 3] = [piece]\n                is_op[i:i + 3] = [False]\n\n                # The list changed: start the scan again.\n                break\n\n    return items[0]"
     },
     {
       "type": "paragraph",
@@ -2253,23 +2248,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function prefixToInfix(s) {\n  let i = 0;                                 // the next character to read\n  function build() {\n    const c = s[i++];\n    if (!\"+-*/^\".includes(c)) return c;      // an operand is complete on its own\n    const left = build();                    // the operator's first operand...\n    const right = build();                   // ...then its second\n    return \"(\" + left + c + right + \")\";\n  }\n  return build();\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def prefix_to_infix(s):\n    i = 0                                    # the next character to read\n\n    def build():\n        nonlocal i\n        c = s[i]\n        i += 1\n        if c not in \"+-*/^\":\n            return c                         # an operand is complete on its own\n        left = build()                       # the operator's first operand...\n        right = build()                      # ...then its second\n        return \"(\" + left + c + right + \")\"\n\n    return build()"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "private int i;                               // the next character to read\n\nString prefixToInfix(String s) {\n    i = 0;\n    return build(s);\n}\n\nprivate String build(String s) {\n    char c = s.charAt(i++);\n    if (\"+-*/^\".indexOf(c) < 0) return String.valueOf(c);   // an operand is complete on its own\n    String left = build(s);                  // the operator's first operand...\n    String right = build(s);                 // ...then its second\n    return \"(\" + left + c + right + \")\";\n}"
+      "code": "class Solution {\n    // The position of the next character to read.\n    int i;\n\n    public String prefixToInfix(String s) {\n        i = 0;\n        return build(s);\n    }\n\n    // Read one complete operand starting at position i, and return it converted.\n    String build(String s) {\n        char c = s.charAt(i);\n        i++;\n\n        // An operand is complete on its own.\n        if (\"+-*/^\".indexOf(c) < 0) {\n            return String.valueOf(c);\n        }\n\n        // An operator: its first operand comes next ...\n        String left = build(s);\n        // ... then its second.\n        String right = build(s);\n        return \"(\" + left + c + right + \")\";\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "string build(const string& s, int& i) {\n    char c = s[i++];\n    if (string(\"+-*/^\").find(c) == string::npos) return string(1, c);   // an operand is complete on its own\n    string left = build(s, i);               // the operator's first operand...\n    string right = build(s, i);              // ...then its second\n    return \"(\" + left + c + right + \")\";\n}\n\nstring prefixToInfix(const string& s) {\n    int i = 0;                               // the next character to read\n    return build(s, i);\n}"
+      "code": "class Solution {\npublic:\n    // The position of the next character to read.\n    int i;\n\n    string prefixToInfix(string s) {\n        i = 0;\n        return build(s);\n    }\n\n    // Read one complete operand starting at position i, and return it converted.\n    string build(string& s) {\n        char c = s[i];\n        i++;\n\n        // An operand is complete on its own.\n        if (string(\"+-*/^\").find(c) == string::npos) {\n            return string(1, c);\n        }\n\n        // An operator: its first operand comes next ...\n        string left = build(s);\n        // ... then its second.\n        string right = build(s);\n        return \"(\" + left + c + right + \")\";\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def prefix_to_infix(s):\n    # The position of the next character to read.\n    i = 0\n\n    # Read one complete operand starting at position i, and return it converted.\n    def build():\n        nonlocal i\n        c = s[i]\n        i += 1\n\n        # An operand is complete on its own.\n        if c not in \"+-*/^\":\n            return c\n\n        # An operator: its first operand comes next ...\n        left = build()\n        # ... then its second.\n        right = build()\n        return \"(\" + left + c + right + \")\"\n\n    return build()"
     },
     {
       "type": "paragraph",
@@ -3668,23 +3658,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function prefixToInfix(s) {\n  const stack = [];\n  for (let i = s.length - 1; i >= 0; i--) {     // read right to left\n    const c = s[i];\n    if (\"+-*/^\".includes(c)) {\n      const left = stack.pop();\n      const right = stack.pop();\n      stack.push(\"(\" + left + c + right + \")\");\n    } else {\n      stack.push(c);                              // an operand\n    }\n  }\n  return stack.pop();\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def prefix_to_infix(s):\n    stack = []\n    for c in reversed(s):                         # read right to left\n        if c in \"+-*/^\":\n            left = stack.pop()\n            right = stack.pop()\n            stack.append(\"(\" + left + c + right + \")\")\n        else:\n            stack.append(c)                       # an operand\n    return stack.pop()"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "String prefixToInfix(String s) {\n    Deque<String> stack = new ArrayDeque<>();\n    for (int i = s.length() - 1; i >= 0; i--) {  // read right to left\n        char c = s.charAt(i);\n        if (\"+-*/^\".indexOf(c) >= 0) {\n            String left = stack.pop();\n            String right = stack.pop();\n            stack.push(\"(\" + left + c + right + \")\");\n        } else {\n            stack.push(String.valueOf(c));       // an operand\n        }\n    }\n    return stack.pop();\n}"
+      "code": "class Solution {\n    public String prefixToInfix(String s) {\n        // Finished pieces, waiting to be used by an operator.\n        Deque<String> stack = new ArrayDeque<>();\n\n        // Read right to left, so each operator's operands are already on the stack.\n        for (int i = s.length() - 1; i >= 0; i--) {\n            char c = s.charAt(i);\n\n            if (\"+-*/^\".indexOf(c) >= 0) {\n                // An operator: take its two operands and wrap them in brackets.\n                String left = stack.pop();\n                String right = stack.pop();\n                stack.push(\"(\" + left + c + right + \")\");\n            } else {\n                // An operand.\n                stack.push(String.valueOf(c));\n            }\n        }\n\n        return stack.pop();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "string prefixToInfix(const string& s) {\n    stack<string> st;\n    for (int i = (int)s.size() - 1; i >= 0; i--) {   // read right to left\n        char c = s[i];\n        if (string(\"+-*/^\").find(c) != string::npos) {\n            string left = st.top(); st.pop();\n            string right = st.top(); st.pop();\n            st.push(\"(\" + left + c + right + \")\");\n        } else {\n            st.push(string(1, c));                   // an operand\n        }\n    }\n    return st.top();\n}"
+      "code": "class Solution {\npublic:\n    string prefixToInfix(string s) {\n        // Finished pieces, waiting to be used by an operator.\n        stack<string> pieces;\n\n        // Read right to left, so each operator's operands are already on the stack.\n        for (int i = s.size() - 1; i >= 0; i--) {\n            char c = s[i];\n\n            if (string(\"+-*/^\").find(c) != string::npos) {\n                // An operator: take its two operands and wrap them in brackets.\n                string left = pieces.top();\n                pieces.pop();\n                string right = pieces.top();\n                pieces.pop();\n                pieces.push(\"(\" + left + c + right + \")\");\n            } else {\n                // An operand.\n                pieces.push(string(1, c));\n            }\n        }\n\n        return pieces.top();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def prefix_to_infix(s):\n    # Finished pieces, waiting to be used by an operator.\n    stack = []\n\n    # Read right to left, so each operator's operands are already on the stack.\n    for i in range(len(s) - 1, -1, -1):\n        c = s[i]\n\n        if c in \"+-*/^\":\n            # An operator: take its two operands and wrap them in brackets.\n            left = stack.pop()\n            right = stack.pop()\n            stack.append(\"(\" + left + c + right + \")\")\n        else:\n            # An operand.\n            stack.append(c)\n\n    return stack.pop()"
     },
     {
       "type": "paragraph",
@@ -3735,5 +3720,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:22:11.746Z"
 }

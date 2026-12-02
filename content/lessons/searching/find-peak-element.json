@@ -1330,7 +1330,7 @@
     },
     {
       "type": "paragraph",
-      "text": "**Time O(log n), space O(1).** The range `low..high` always contains a peak, and it shrinks every step, so when one index is left, it's a peak. (In JavaScript, `(low + high) / 2` is safe; in Java and C++ use `low + (high - low) / 2`.)"
+      "text": "**Time O(log n), space O(1).** The range `low..high` always contains a peak, and it shrinks every step, so when one index is left, it's a peak. (In Java and C++ use `low + (high - low) / 2` so the middle never overflows.)"
     },
     {
       "type": "heading",
@@ -1383,5 +1383,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-02T08:30:33.594Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

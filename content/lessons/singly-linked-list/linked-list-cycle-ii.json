@@ -890,23 +890,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function detectCycle(head) {\n  const visited = [];\n  for (let curr = head; curr !== null; curr = curr.next) {\n    if (visited.includes(curr)) return curr;   // first repeat = the entrance\n    visited.push(curr);\n  }\n  return null;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def detect_cycle(head):\n    visited = []\n    curr = head\n    while curr is not None:\n        if any(node is curr for node in visited):   # first repeat = the entrance\n            return curr\n        visited.append(curr)\n        curr = curr.next\n    return None"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode detectCycle(ListNode head) {\n        List<ListNode> visited = new ArrayList<>();\n        for (ListNode curr = head; curr != null; curr = curr.next) {\n            for (ListNode node : visited) {\n                if (node == curr) return curr;   // first repeat = the entrance\n            }\n            visited.add(curr);\n        }\n        return null;\n    }\n}"
+      "code": "class Solution {\n    public ListNode detectCycle(ListNode head) {\n        // Every node visited so far, in a plain list.\n        List<ListNode> visited = new ArrayList<>();\n\n        for (ListNode curr = head; curr != null; curr = curr.next) {\n            // The first node seen twice is the entrance of the cycle.\n            for (ListNode node : visited) {\n                if (node == curr) {\n                    return curr;\n                }\n            }\n            visited.add(curr);\n        }\n\n        // Fell off the end: no cycle.\n        return null;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* detectCycle(ListNode* head) {\n        vector<ListNode*> visited;\n        for (ListNode* curr = head; curr != nullptr; curr = curr->next) {\n            if (find(visited.begin(), visited.end(), curr) != visited.end()) return curr;   // first repeat = the entrance\n            visited.push_back(curr);\n        }\n        return nullptr;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* detectCycle(ListNode* head) {\n        // Every node visited so far, in a plain list.\n        vector<ListNode*> visited;\n\n        for (ListNode* curr = head; curr != nullptr; curr = curr->next) {\n            // The first node seen twice is the entrance of the cycle.\n            for (ListNode* node : visited) {\n                if (node == curr) {\n                    return curr;\n                }\n            }\n            visited.push_back(curr);\n        }\n\n        // Fell off the end: no cycle.\n        return nullptr;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def detect_cycle(head):\n    # Every node visited so far, in a plain list.\n    visited = []\n\n    curr = head\n    while curr is not None:\n        # The first node seen twice is the entrance of the cycle.\n        for node in visited:\n            if node is curr:\n                return curr\n        visited.append(curr)\n        curr = curr.next\n\n    # Fell off the end: no cycle.\n    return None"
     },
     {
       "type": "paragraph",
@@ -922,23 +917,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function detectCycle(head) {\n  const visited = new Set();\n  for (let curr = head; curr !== null; curr = curr.next) {\n    if (visited.has(curr)) return curr;   // first repeat = the entrance\n    visited.add(curr);\n  }\n  return null;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def detect_cycle(head):\n    visited = set()\n    curr = head\n    while curr is not None:\n        if curr in visited:      # first repeat = the entrance\n            return curr\n        visited.add(curr)\n        curr = curr.next\n    return None"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode detectCycle(ListNode head) {\n        Set<ListNode> visited = new HashSet<>();\n        for (ListNode curr = head; curr != null; curr = curr.next) {\n            if (!visited.add(curr)) return curr;   // first repeat = the entrance\n        }\n        return null;\n    }\n}"
+      "code": "class Solution {\n    public ListNode detectCycle(ListNode head) {\n        Set<ListNode> visited = new HashSet<>();\n\n        for (ListNode curr = head; curr != null; curr = curr.next) {\n            // The first node seen twice is the entrance of the cycle.\n            if (visited.contains(curr)) {\n                return curr;\n            }\n            visited.add(curr);\n        }\n\n        // Fell off the end: no cycle.\n        return null;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* detectCycle(ListNode* head) {\n        unordered_set<ListNode*> visited;\n        for (ListNode* curr = head; curr != nullptr; curr = curr->next) {\n            if (!visited.insert(curr).second) return curr;   // first repeat = the entrance\n        }\n        return nullptr;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* detectCycle(ListNode* head) {\n        unordered_set<ListNode*> visited;\n\n        for (ListNode* curr = head; curr != nullptr; curr = curr->next) {\n            // The first node seen twice is the entrance of the cycle.\n            if (visited.count(curr)) {\n                return curr;\n            }\n            visited.insert(curr);\n        }\n\n        // Fell off the end: no cycle.\n        return nullptr;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def detect_cycle(head):\n    visited = set()\n\n    curr = head\n    while curr is not None:\n        # The first node seen twice is the entrance of the cycle.\n        if curr in visited:\n            return curr\n        visited.add(curr)\n        curr = curr.next\n\n    # Fell off the end: no cycle.\n    return None"
     },
     {
       "type": "paragraph",
@@ -1514,23 +1504,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function detectCycle(head) {\n  let slow = head;\n  let fast = head;\n  while (fast !== null && fast.next !== null) {\n    slow = slow.next;\n    fast = fast.next.next;\n    if (slow === fast) {          // phase 1: there is a cycle\n      let entry = head;\n      while (entry !== slow) {    // phase 2: walk both one step at a time\n        entry = entry.next;\n        slow = slow.next;\n      }\n      return entry;               // they meet at the entrance\n    }\n  }\n  return null;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def detect_cycle(head):\n    slow = fast = head\n    while fast is not None and fast.next is not None:\n        slow = slow.next\n        fast = fast.next.next\n        if slow is fast:              # phase 1: there is a cycle\n            entry = head\n            while entry is not slow:  # phase 2: walk both one step at a time\n                entry = entry.next\n                slow = slow.next\n            return entry              # they meet at the entrance\n    return None"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode detectCycle(ListNode head) {\n        ListNode slow = head, fast = head;\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n            if (slow == fast) {           // phase 1: there is a cycle\n                ListNode entry = head;\n                while (entry != slow) {   // phase 2: walk both one step at a time\n                    entry = entry.next;\n                    slow = slow.next;\n                }\n                return entry;             // they meet at the entrance\n            }\n        }\n        return null;\n    }\n}"
+      "code": "class Solution {\n    public ListNode detectCycle(ListNode head) {\n        ListNode slow = head;\n        ListNode fast = head;\n\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n\n            // Phase 1: they met, so there is a cycle.\n            if (slow == fast) {\n                // Phase 2: walk one from the head and one from the meeting point,\n                // one step at a time. They meet at the entrance.\n                ListNode entry = head;\n                while (entry != slow) {\n                    entry = entry.next;\n                    slow = slow.next;\n                }\n                return entry;\n            }\n        }\n        return null;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* detectCycle(ListNode* head) {\n        ListNode* slow = head;\n        ListNode* fast = head;\n        while (fast != nullptr && fast->next != nullptr) {\n            slow = slow->next;\n            fast = fast->next->next;\n            if (slow == fast) {            // phase 1: there is a cycle\n                ListNode* entry = head;\n                while (entry != slow) {    // phase 2: walk both one step at a time\n                    entry = entry->next;\n                    slow = slow->next;\n                }\n                return entry;              // they meet at the entrance\n            }\n        }\n        return nullptr;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* detectCycle(ListNode* head) {\n        ListNode* slow = head;\n        ListNode* fast = head;\n\n        while (fast != nullptr && fast->next != nullptr) {\n            slow = slow->next;\n            fast = fast->next->next;\n\n            // Phase 1: they met, so there is a cycle.\n            if (slow == fast) {\n                // Phase 2: walk one from the head and one from the meeting point,\n                // one step at a time. They meet at the entrance.\n                ListNode* entry = head;\n                while (entry != slow) {\n                    entry = entry->next;\n                    slow = slow->next;\n                }\n                return entry;\n            }\n        }\n        return nullptr;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def detect_cycle(head):\n    slow = head\n    fast = head\n\n    while fast is not None and fast.next is not None:\n        slow = slow.next\n        fast = fast.next.next\n\n        # Phase 1: they met, so there is a cycle.\n        if slow is fast:\n            # Phase 2: walk one from the head and one from the meeting point,\n            # one step at a time. They meet at the entrance.\n            entry = head\n            while entry is not slow:\n                entry = entry.next\n                slow = slow.next\n            return entry\n    return None"
     },
     {
       "type": "paragraph",
@@ -1581,5 +1566,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:36:04.194Z"
 }

@@ -1459,23 +1459,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findAnagrams(s, p) {\n  const result = [];\n  const sorted = (x) => [...x].sort().join(\"\");\n  const target = sorted(p);\n  for (let i = 0; i + p.length <= s.length; i++) {\n    if (sorted(s.slice(i, i + p.length)) === target) result.push(i);   // re-sort every window\n  }\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_anagrams(s, p):\n    target = sorted(p)\n    m = len(p)\n    return [i for i in range(len(s) - m + 1) if sorted(s[i:i + m]) == target]   # re-sort every window"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<Integer> findAnagrams(String s, String p) {\n    List<Integer> result = new ArrayList<>();\n    char[] target = p.toCharArray();\n    Arrays.sort(target);\n    for (int i = 0; i + p.length() <= s.length(); i++) {\n        char[] window = s.substring(i, i + p.length()).toCharArray();\n        Arrays.sort(window);                     // re-sort every window\n        if (Arrays.equals(window, target)) result.add(i);\n    }\n    return result;\n}"
+      "code": "class Solution {\n    public List<Integer> findAnagrams(String s, String p) {\n        List<Integer> result = new ArrayList<>();\n\n        // p's letters, sorted.\n        char[] target = p.toCharArray();\n        Arrays.sort(target);\n\n        for (int i = 0; i + p.length() <= s.length(); i++) {\n            // Sort every window from scratch and compare.\n            char[] window = s.substring(i, i + p.length()).toCharArray();\n            Arrays.sort(window);\n            if (Arrays.equals(window, target)) {\n                result.add(i);\n            }\n        }\n        return result;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> findAnagrams(string s, string p) {\n    vector<int> result;\n    string target = p;\n    sort(target.begin(), target.end());\n    for (size_t i = 0; i + p.size() <= s.size(); i++) {\n        string window = s.substr(i, p.size());\n        sort(window.begin(), window.end());      // re-sort every window\n        if (window == target) result.push_back(i);\n    }\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> findAnagrams(string s, string p) {\n        vector<int> result;\n\n        // p's letters, sorted.\n        string target = p;\n        sort(target.begin(), target.end());\n\n        for (int i = 0; i + (int)p.size() <= (int)s.size(); i++) {\n            // Sort every window from scratch and compare.\n            string window = s.substr(i, p.size());\n            sort(window.begin(), window.end());\n            if (window == target) {\n                result.push_back(i);\n            }\n        }\n        return result;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_anagrams(s, p):\n    result = []\n    m = len(p)\n\n    # p's letters, sorted.\n    target = sorted(p)\n\n    for i in range(len(s) - m + 1):\n        # Sort every window from scratch and compare.\n        if sorted(s[i:i + m]) == target:\n            result.append(i)\n    return result"
     },
     {
       "type": "paragraph",
@@ -1496,23 +1491,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findAnagrams(s, p) {\n  const result = [];\n  if (p.length > s.length) return result;\n  const need = new Array(26).fill(0), have = new Array(26).fill(0);\n  for (const ch of p) need[ch.charCodeAt(0) - 97]++;\n  const same = () => need.every((c, k) => c === have[k]);   // 26 comparisons: O(1)\n  for (let right = 0; right < s.length; right++) {\n    have[s.charCodeAt(right) - 97]++;                // the window takes in s[right]...\n    const left = right - p.length + 1;\n    if (left < 0) continue;                          // not full yet\n    if (same()) result.push(left);                   // ...counts match: an anagram starts at left\n    have[s.charCodeAt(left) - 97]--;                 // ...then lets go of s[left]\n  }\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_anagrams(s, p):\n    result = []\n    m = len(p)\n    if m > len(s):\n        return result\n    need, have = [0] * 26, [0] * 26\n    for ch in p:\n        need[ord(ch) - ord(\"a\")] += 1\n    for right in range(len(s)):\n        have[ord(s[right]) - ord(\"a\")] += 1          # the window takes in s[right]...\n        left = right - m + 1\n        if left < 0:\n            continue                      # not full yet\n        if have == need:                  # ...counts match: an anagram starts at left\n            result.append(left)\n        have[ord(s[left]) - ord(\"a\")] -= 1           # ...then lets go of s[left]\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<Integer> findAnagrams(String s, String p) {\n    List<Integer> result = new ArrayList<>();\n    if (p.length() > s.length()) return result;\n    int[] need = new int[26], have = new int[26];\n    for (char ch : p.toCharArray()) need[ch - 'a']++;\n    for (int right = 0; right < s.length(); right++) {\n        have[s.charAt(right) - 'a']++;           // the window takes in s[right]...\n        int left = right - p.length() + 1;\n        if (left < 0) continue;                  // not full yet\n        if (Arrays.equals(have, need)) result.add(left);   // ...counts match: an anagram at left\n        have[s.charAt(left) - 'a']--;            // ...then lets go of s[left]\n    }\n    return result;\n}"
+      "code": "class Solution {\n    public List<Integer> findAnagrams(String s, String p) {\n        List<Integer> result = new ArrayList<>();\n        if (p.length() > s.length()) {\n            return result;\n        }\n\n        // Letter counts: what p needs, and what the window has.\n        int[] need = new int[26];\n        int[] have = new int[26];\n        for (char ch : p.toCharArray()) {\n            need[ch - 'a']++;\n        }\n\n        for (int right = 0; right < s.length(); right++) {\n            // The window takes in s[right]...\n            have[s.charAt(right) - 'a']++;\n\n            int left = right - p.length() + 1;\n            if (left < 0) {\n                // Not full yet.\n                continue;\n            }\n\n            // ...counts match: an anagram starts at left...\n            if (Arrays.equals(have, need)) {\n                result.add(left);\n            }\n\n            // ...then it lets go of s[left].\n            have[s.charAt(left) - 'a']--;\n        }\n        return result;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> findAnagrams(string s, string p) {\n    vector<int> result;\n    if (p.size() > s.size()) return result;\n    vector<int> need(26, 0), have(26, 0);\n    for (char ch : p) need[ch - 'a']++;\n    for (int right = 0; right < (int)s.size(); right++) {\n        have[s[right] - 'a']++;                  // the window takes in s[right]...\n        int left = right - (int)p.size() + 1;\n        if (left < 0) continue;                  // not full yet\n        if (have == need) result.push_back(left);   // ...counts match: an anagram starts at left\n        have[s[left] - 'a']--;                   // ...then lets go of s[left]\n    }\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> findAnagrams(string s, string p) {\n        vector<int> result;\n        if (p.size() > s.size()) {\n            return result;\n        }\n\n        // Letter counts: what p needs, and what the window has.\n        vector<int> need(26, 0);\n        vector<int> have(26, 0);\n        for (char ch : p) {\n            need[ch - 'a']++;\n        }\n\n        for (int right = 0; right < s.size(); right++) {\n            // The window takes in s[right]...\n            have[s[right] - 'a']++;\n\n            int left = right - (int)p.size() + 1;\n            if (left < 0) {\n                // Not full yet.\n                continue;\n            }\n\n            // ...counts match: an anagram starts at left...\n            if (have == need) {\n                result.push_back(left);\n            }\n\n            // ...then it lets go of s[left].\n            have[s[left] - 'a']--;\n        }\n        return result;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_anagrams(s, p):\n    result = []\n    m = len(p)\n    if m > len(s):\n        return result\n\n    # Letter counts: what p needs, and what the window has.\n    need = [0] * 26\n    have = [0] * 26\n    for ch in p:\n        need[ord(ch) - ord(\"a\")] += 1\n\n    for right in range(len(s)):\n        # The window takes in s[right]...\n        have[ord(s[right]) - ord(\"a\")] += 1\n\n        left = right - m + 1\n        if left < 0:\n            # Not full yet.\n            continue\n\n        # ...counts match: an anagram starts at left...\n        if have == need:\n            result.append(left)\n\n        # ...then it lets go of s[left].\n        have[ord(s[left]) - ord(\"a\")] -= 1\n    return result"
     },
     {
       "type": "paragraph",
@@ -1569,5 +1559,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:11:58.389Z"
 }

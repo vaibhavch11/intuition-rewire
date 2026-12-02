@@ -4,7 +4,12 @@
     "fn": "climbStairs",
     "params": [["n", "int"]],
     "returns": "int",
-    "examples": [[2, 2], [3, 3], [5, 8], [1, 1]]
+    "examples": [
+      [2, 2],
+      [3, 3],
+      [5, 8],
+      [1, 1]
+    ]
   },
   "house-robber": {
     "describe": "You can't rob two neighbouring houses. Return the most money you can rob.",
@@ -22,7 +27,11 @@
     "fn": "uniquePaths",
     "params": [["m", "int"], ["n", "int"]],
     "returns": "int",
-    "examples": [[3, 7, 28], [3, 2, 3], [1, 1, 1]]
+    "examples": [
+      [3, 7, 28],
+      [3, 2, 3],
+      [1, 1, 1]
+    ]
   },
   "coin-change": {
     "describe": "Return the fewest coins that add up to amount, or -1 if no combination does.",
@@ -56,6 +65,175 @@
       [[1, 5, 11, 5], true],
       [[1, 2, 3, 5], false],
       [[1, 2, 5], false]
+    ]
+  },
+  "min-cost-climbing-stairs": {
+    "describe": "cost[i] is paid to step on stair i; climb 1 or 2 at a time. Return the cheapest way past the top.",
+    "fn": "minCostClimbingStairs",
+    "params": [["cost", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[10, 15, 20], 15],
+      [[1, 100, 1, 1, 1, 100, 1, 1, 100, 1], 6]
+    ]
+  },
+  "house-robber-ii": {
+    "describe": "The houses form a circle; neighbours can't both be robbed. Return the most you can take.",
+    "fn": "rob",
+    "params": [["nums", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[2, 3, 2], 3],
+      [[1, 2, 3, 1], 4],
+      [[1, 2, 3], 3],
+      [[5], 5]
+    ]
+  },
+  "decode-ways": {
+    "describe": "A=1 ... Z=26. How many ways can the digit string be decoded?",
+    "fn": "numDecodings",
+    "params": [["s", "string"]],
+    "returns": "int",
+    "examples": [
+      ["12", 2],
+      ["226", 3],
+      ["06", 0]
+    ]
+  },
+  "unique-paths-ii": {
+    "describe": "Move only right or down; 1 marks a blocked cell. Count the paths from top-left to bottom-right.",
+    "fn": "uniquePathsWithObstacles",
+    "params": [["grid", "int[][]"]],
+    "returns": "int",
+    "examples": [
+      [[[0, 0, 0], [0, 1, 0], [0, 0, 0]], 2],
+      [[[0, 1], [0, 0]], 1],
+      [[[1]], 0]
+    ]
+  },
+  "minimum-path-sum": {
+    "describe": "Move only right or down. Return the smallest sum of a path from top-left to bottom-right.",
+    "fn": "minPathSum",
+    "params": [["grid", "int[][]"]],
+    "returns": "int",
+    "examples": [
+      [[[1, 3, 1], [1, 5, 1], [4, 2, 1]], 7],
+      [[[1, 2, 3], [4, 5, 6]], 12]
+    ]
+  },
+  "maximal-square": {
+    "describe": "Return the area of the largest square made only of '1's.",
+    "fn": "maximalSquare",
+    "params": [["matrix", "char[][]"]],
+    "returns": "int",
+    "examples": [
+      [[["1", "0", "1", "0", "0"], ["1", "0", "1", "1", "1"], ["1", "1", "1", "1", "1"], ["1", "0", "0", "1", "0"]], 4],
+      [[["0", "1"], ["1", "0"]], 1],
+      [[["0"]], 0]
+    ]
+  },
+  "target-sum": {
+    "describe": "Put + or - before each number. How many ways give a total of target?",
+    "fn": "findTargetSumWays",
+    "params": [["nums", "int[]"], ["target", "int"]],
+    "returns": "int",
+    "examples": [
+      [[1, 1, 1, 1, 1], 3, 5],
+      [[1], 1, 1],
+      [[1, 2, 3], 7, 0],
+      [[0, 1], 1, 2]
+    ]
+  },
+  "coin-change-ii": {
+    "describe": "How many combinations of the coins (each usable any number of times) make amount?",
+    "fn": "change",
+    "params": [["amount", "int"], ["coins", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [5, [1, 2, 5], 4],
+      [3, [2], 0],
+      [10, [10], 1],
+      [0, [7], 1]
+    ]
+  },
+  "longest-common-subsequence": {
+    "describe": "Return the length of the longest subsequence the two strings share.",
+    "fn": "longestCommonSubsequence",
+    "params": [["text1", "string"], ["text2", "string"]],
+    "returns": "int",
+    "examples": [
+      ["abcde", "ace", 3],
+      ["abc", "abc", 3],
+      ["abc", "def", 0]
+    ]
+  },
+  "edit-distance": {
+    "describe": "Return the fewest inserts, deletes and replacements to turn word1 into word2.",
+    "fn": "minDistance",
+    "params": [["word1", "string"], ["word2", "string"]],
+    "returns": "int",
+    "examples": [
+      ["horse", "ros", 3],
+      ["intention", "execution", 5],
+      ["cat", "cut", 1]
+    ]
+  },
+  "word-break": {
+    "describe": "Can s be split into words from wordDict (each word may be reused)?",
+    "fn": "wordBreak",
+    "params": [["s", "string"], ["wordDict", "List<string>"]],
+    "returns": "bool",
+    "examples": [
+      ["leetcode", ["leet", "code"], true],
+      ["applepenapple", ["apple", "pen"], true],
+      ["catsandog", ["cats", "dog", "sand", "and", "cat"], false]
+    ]
+  },
+  "maximum-product-subarray": {
+    "describe": "Return the largest product of a non-empty run of neighbouring numbers.",
+    "fn": "maxProduct",
+    "params": [["nums", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[2, 3, -2, 4], 6],
+      [[-2, 0, -1], 0],
+      [[2, 3, -2, 4, -1], 48],
+      [[-2, 3, -4], 24]
+    ]
+  },
+  "best-time-to-buy-and-sell-stock-with-cooldown": {
+    "describe": "Buy and sell as often as you like, one share at a time, resting a day after each sale. Return the best profit.",
+    "fn": "maxProfit",
+    "params": [["prices", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[1, 2, 3, 0, 2], 3],
+      [[1], 0],
+      [[3, 2, 1], 0],
+      [[1, 4, 2], 3]
+    ]
+  },
+  "longest-palindromic-subsequence": {
+    "describe": "Return the length of the longest subsequence of s that is a palindrome.",
+    "fn": "longestPalindromeSubseq",
+    "params": [["s", "string"]],
+    "returns": "int",
+    "examples": [
+      ["bbbab", 4],
+      ["cbbd", 2],
+      ["racecar", 7],
+      ["abcd", 1]
+    ]
+  },
+  "burst-balloons": {
+    "describe": "Bursting balloon i earns left * i * right (missing neighbours count as 1). Return the most coins.",
+    "fn": "maxCoins",
+    "params": [["nums", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[3, 1, 5, 8], 167],
+      [[1, 5], 10],
+      [[7], 7]
     ]
   }
 }

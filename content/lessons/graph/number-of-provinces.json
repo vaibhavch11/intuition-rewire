@@ -2008,23 +2008,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findCircleNum(isConnected) {\n  const n = isConnected.length;\n  const visited = new Array(n).fill(false);\n  const visit = (city) => {\n    visited[city] = true;\n    for (let other = 0; other < n; other++) {\n      if (isConnected[city][other] === 1 && !visited[other]) visit(other);   // a road to someone new\n    }\n  };\n  let provinces = 0;\n  for (let city = 0; city < n; city++) {\n    if (!visited[city]) {                 // no walk has reached this city: a new province\n      provinces++;\n      visit(city);                        // mark every city it can reach\n    }\n  }\n  return provinces;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_circle_num(is_connected):\n    n = len(is_connected)\n    visited = [False] * n\n\n    def visit(city):\n        visited[city] = True\n        for other in range(n):\n            if is_connected[city][other] == 1 and not visited[other]:\n                visit(other)              # a road to someone new\n\n    provinces = 0\n    for city in range(n):\n        if not visited[city]:             # no walk has reached this city: a new province\n            provinces += 1\n            visit(city)                   # mark every city it can reach\n    return provinces"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findCircleNum(int[][] isConnected) {\n    boolean[] visited = new boolean[isConnected.length];\n    int provinces = 0;\n    for (int city = 0; city < isConnected.length; city++) {\n        if (!visited[city]) {             // no walk has reached this city: a new province\n            provinces++;\n            visit(isConnected, city, visited);   // mark every city it can reach\n        }\n    }\n    return provinces;\n}\n\nvoid visit(int[][] isConnected, int city, boolean[] visited) {\n    visited[city] = true;\n    for (int other = 0; other < isConnected.length; other++) {\n        if (isConnected[city][other] == 1 && !visited[other]) visit(isConnected, other, visited);\n    }\n}"
+      "code": "class Solution {\n    public int findCircleNum(int[][] isConnected) {\n        boolean[] visited = new boolean[isConnected.length];\n        int provinces = 0;\n\n        for (int city = 0; city < isConnected.length; city++) {\n            // No walk has reached this city yet: it starts a new province.\n            if (!visited[city]) {\n                provinces++;\n\n                // Mark every city it can reach.\n                visit(isConnected, city, visited);\n            }\n        }\n        return provinces;\n    }\n\n    private void visit(int[][] isConnected, int city, boolean[] visited) {\n        visited[city] = true;\n        for (int other = 0; other < isConnected.length; other++) {\n            // A road to a city we haven't seen yet.\n            if (isConnected[city][other] == 1 && !visited[other]) {\n                visit(isConnected, other, visited);\n            }\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void visit(vector<vector<int>>& isConnected, int city, vector<bool>& visited) {\n    visited[city] = true;\n    for (int other = 0; other < (int)isConnected.size(); other++) {\n        if (isConnected[city][other] == 1 && !visited[other]) visit(isConnected, other, visited);\n    }\n}\n\nint findCircleNum(vector<vector<int>>& isConnected) {\n    int n = isConnected.size(), provinces = 0;\n    vector<bool> visited(n, false);\n    for (int city = 0; city < n; city++) {\n        if (!visited[city]) {             // no walk has reached this city: a new province\n            provinces++;\n            visit(isConnected, city, visited);   // mark every city it can reach\n        }\n    }\n    return provinces;\n}"
+      "code": "class Solution {\npublic:\n    int findCircleNum(vector<vector<int>>& isConnected) {\n        int n = isConnected.size();\n        vector<bool> visited(n, false);\n        int provinces = 0;\n\n        for (int city = 0; city < n; city++) {\n            // No walk has reached this city yet: it starts a new province.\n            if (!visited[city]) {\n                provinces++;\n\n                // Mark every city it can reach.\n                visit(isConnected, city, visited);\n            }\n        }\n        return provinces;\n    }\n\nprivate:\n    void visit(vector<vector<int>>& isConnected, int city, vector<bool>& visited) {\n        visited[city] = true;\n        for (int other = 0; other < isConnected.size(); other++) {\n            // A road to a city we haven't seen yet.\n            if (isConnected[city][other] == 1 && !visited[other]) {\n                visit(isConnected, other, visited);\n            }\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_circle_num(is_connected):\n    n = len(is_connected)\n    visited = [False] * n\n\n    def visit(city):\n        visited[city] = True\n        for other in range(n):\n            # A road to a city we haven't seen yet.\n            if is_connected[city][other] == 1 and not visited[other]:\n                visit(other)\n\n    provinces = 0\n    for city in range(n):\n        # No walk has reached this city yet: it starts a new province.\n        if not visited[city]:\n            provinces += 1\n\n            # Mark every city it can reach.\n            visit(city)\n    return provinces"
     },
     {
       "type": "paragraph",
@@ -2040,23 +2035,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findCircleNum(isConnected) {\n  const n = isConnected.length;\n  const parent = Array.from({ length: n }, (_, i) => i);   // every city leads its own group\n  const find = (x) => {\n    while (parent[x] !== x) {\n      parent[x] = parent[parent[x]];      // path halving: point closer to the leader as we go\n      x = parent[x];\n    }\n    return x;\n  };\n  let provinces = n;\n  for (let i = 0; i < n; i++) {\n    for (let j = i + 1; j < n; j++) {     // each road once (the matrix is symmetric)\n      if (isConnected[i][j] !== 1) continue;\n      const a = find(i), b = find(j);\n      if (a !== b) {\n        parent[a] = b;                    // merge the two groups...\n        provinces--;                      // ...so there is one province fewer\n      }\n    }\n  }\n  return provinces;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_circle_num(is_connected):\n    n = len(is_connected)\n    parent = list(range(n))               # every city leads its own group\n\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]] # path halving: point closer to the leader as we go\n            x = parent[x]\n        return x\n\n    provinces = n\n    for i in range(n):\n        for j in range(i + 1, n):         # each road once (the matrix is symmetric)\n            if is_connected[i][j] != 1:\n                continue\n            a, b = find(i), find(j)\n            if a != b:\n                parent[a] = b             # merge the two groups...\n                provinces -= 1            # ...so there is one province fewer\n    return provinces"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findCircleNum(int[][] isConnected) {\n    int n = isConnected.length, provinces = n;\n    int[] parent = new int[n];\n    for (int i = 0; i < n; i++) parent[i] = i;       // every city leads its own group\n    for (int i = 0; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {             // each road once (the matrix is symmetric)\n            if (isConnected[i][j] != 1) continue;\n            int a = find(parent, i), b = find(parent, j);\n            if (a != b) {\n                parent[a] = b;            // merge the two groups...\n                provinces--;              // ...so there is one province fewer\n            }\n        }\n    }\n    return provinces;\n}\n\nint find(int[] parent, int x) {\n    while (parent[x] != x) {\n        parent[x] = parent[parent[x]];    // path halving: point closer to the leader as we go\n        x = parent[x];\n    }\n    return x;\n}"
+      "code": "class Solution {\n    public int findCircleNum(int[][] isConnected) {\n        int n = isConnected.length;\n\n        // Union-Find: every city starts as the leader of its own group.\n        int[] parent = new int[n];\n        for (int i = 0; i < n; i++) {\n            parent[i] = i;\n        }\n\n        int provinces = n;\n        for (int i = 0; i < n; i++) {\n            // Each road once (the matrix is symmetric).\n            for (int j = i + 1; j < n; j++) {\n                if (isConnected[i][j] != 1) {\n                    continue;\n                }\n                int a = find(parent, i);\n                int b = find(parent, j);\n\n                // Two different groups: merge them, one province fewer.\n                if (a != b) {\n                    parent[a] = b;\n                    provinces--;\n                }\n            }\n        }\n        return provinces;\n    }\n\n    // The leader of x's group.\n    private int find(int[] parent, int x) {\n        while (parent[x] != x) {\n            // Path halving: point closer to the leader as we go.\n            parent[x] = parent[parent[x]];\n            x = parent[x];\n        }\n        return x;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int find(vector<int>& parent, int x) {\n    while (parent[x] != x) {\n        parent[x] = parent[parent[x]];    // path halving: point closer to the leader as we go\n        x = parent[x];\n    }\n    return x;\n}\n\nint findCircleNum(vector<vector<int>>& isConnected) {\n    int n = isConnected.size(), provinces = n;\n    vector<int> parent(n);\n    for (int i = 0; i < n; i++) parent[i] = i;       // every city leads its own group\n    for (int i = 0; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {             // each road once (the matrix is symmetric)\n            if (isConnected[i][j] != 1) continue;\n            int a = find(parent, i), b = find(parent, j);\n            if (a != b) {\n                parent[a] = b;            // merge the two groups...\n                provinces--;              // ...so there is one province fewer\n            }\n        }\n    }\n    return provinces;\n}"
+      "code": "class Solution {\npublic:\n    int findCircleNum(vector<vector<int>>& isConnected) {\n        int n = isConnected.size();\n\n        // Union-Find: every city starts as the leader of its own group.\n        vector<int> parent(n);\n        for (int i = 0; i < n; i++) {\n            parent[i] = i;\n        }\n\n        int provinces = n;\n        for (int i = 0; i < n; i++) {\n            // Each road once (the matrix is symmetric).\n            for (int j = i + 1; j < n; j++) {\n                if (isConnected[i][j] != 1) {\n                    continue;\n                }\n                int a = find(parent, i);\n                int b = find(parent, j);\n\n                // Two different groups: merge them, one province fewer.\n                if (a != b) {\n                    parent[a] = b;\n                    provinces--;\n                }\n            }\n        }\n        return provinces;\n    }\n\nprivate:\n    // The leader of x's group.\n    int find(vector<int>& parent, int x) {\n        while (parent[x] != x) {\n            // Path halving: point closer to the leader as we go.\n            parent[x] = parent[parent[x]];\n            x = parent[x];\n        }\n        return x;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_circle_num(is_connected):\n    n = len(is_connected)\n\n    # Union-Find: every city starts as the leader of its own group.\n    parent = list(range(n))\n\n    def find(x):\n        # The leader of x's group.\n        while parent[x] != x:\n            # Path halving: point closer to the leader as we go.\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n\n    provinces = n\n    for i in range(n):\n        # Each road once (the matrix is symmetric).\n        for j in range(i + 1, n):\n            if is_connected[i][j] != 1:\n                continue\n            a = find(i)\n            b = find(j)\n\n            # Two different groups: merge them, one province fewer.\n            if a != b:\n                parent[a] = b\n                provinces -= 1\n    return provinces"
     },
     {
       "type": "paragraph",
@@ -2117,5 +2107,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T19:03:23.701Z"
 }

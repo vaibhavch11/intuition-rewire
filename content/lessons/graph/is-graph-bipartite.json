@@ -1100,23 +1100,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isBipartite(graph) {\n  const n = graph.length;\n  for (let mask = 0; mask < 1 << n; mask++) {     // bit u = the colour of vertex u\n    let ok = true;\n    for (let u = 0; u < n && ok; u++) {\n      for (const v of graph[u]) {\n        if (((mask >> u) & 1) === ((mask >> v) & 1)) {   // same colour on both ends\n          ok = false;\n          break;\n        }\n      }\n    }\n    if (ok) return true;\n  }\n  return false;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_bipartite(graph):\n    n = len(graph)\n    for mask in range(1 << n):            # bit u = the colour of vertex u\n        if all(((mask >> u) & 1) != ((mask >> v) & 1) for u in range(n) for v in graph[u]):\n            return True                   # no edge has the same colour on both ends\n    return False"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean isBipartite(int[][] graph) {\n    int n = graph.length;\n    for (int mask = 0; mask < 1 << n; mask++) {  // bit u = the colour of vertex u\n        boolean ok = true;\n        for (int u = 0; u < n && ok; u++) {\n            for (int v : graph[u]) {\n                if (((mask >> u) & 1) == ((mask >> v) & 1)) {   // same colour on both ends\n                    ok = false;\n                    break;\n                }\n            }\n        }\n        if (ok) return true;\n    }\n    return false;\n}"
+      "code": "class Solution {\n    public boolean isBipartite(int[][] graph) {\n        int n = graph.length;\n\n        // Try every colouring: bit u of mask is the colour of vertex u.\n        for (int mask = 0; mask < (1 << n); mask++) {\n            boolean ok = true;\n            for (int u = 0; u < n && ok; u++) {\n                for (int v : graph[u]) {\n                    // Both ends of this edge have the same colour.\n                    if (((mask >> u) & 1) == ((mask >> v) & 1)) {\n                        ok = false;\n                        break;\n                    }\n                }\n            }\n            if (ok) {\n                return true;\n            }\n        }\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool isBipartite(vector<vector<int>>& graph) {\n    int n = graph.size();\n    for (int mask = 0; mask < 1 << n; mask++) {  // bit u = the colour of vertex u\n        bool ok = true;\n        for (int u = 0; u < n && ok; u++) {\n            for (int v : graph[u]) {\n                if (((mask >> u) & 1) == ((mask >> v) & 1)) {   // same colour on both ends\n                    ok = false;\n                    break;\n                }\n            }\n        }\n        if (ok) return true;\n    }\n    return false;\n}"
+      "code": "class Solution {\npublic:\n    bool isBipartite(vector<vector<int>>& graph) {\n        int n = graph.size();\n\n        // Try every colouring: bit u of mask is the colour of vertex u.\n        for (int mask = 0; mask < (1 << n); mask++) {\n            bool ok = true;\n            for (int u = 0; u < n && ok; u++) {\n                for (int v : graph[u]) {\n                    // Both ends of this edge have the same colour.\n                    if (((mask >> u) & 1) == ((mask >> v) & 1)) {\n                        ok = false;\n                        break;\n                    }\n                }\n            }\n            if (ok) {\n                return true;\n            }\n        }\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_bipartite(graph):\n    n = len(graph)\n\n    # Try every colouring: bit u of mask is the colour of vertex u.\n    for mask in range(1 << n):\n        ok = True\n        for u in range(n):\n            for v in graph[u]:\n                # Both ends of this edge have the same colour.\n                if ((mask >> u) & 1) == ((mask >> v) & 1):\n                    ok = False\n                    break\n            if not ok:\n                break\n        if ok:\n            return True\n    return False"
     },
     {
       "type": "paragraph",
@@ -1137,23 +1132,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isBipartite(graph) {\n  const n = graph.length;\n  const color = new Array(n).fill(-1);      // -1: not coloured yet\n  for (let s = 0; s < n; s++) {\n    if (color[s] !== -1) continue;          // already coloured by an earlier search\n    color[s] = 0;\n    const queue = [s];\n    let head = 0;\n    while (head < queue.length) {\n      const u = queue[head++];\n      for (const v of graph[u]) {\n        if (color[v] === -1) {\n          color[v] = 1 - color[u];          // a neighbour must take the other colour\n          queue.push(v);\n        } else if (color[v] === color[u]) {\n          return false;                     // both ends of an edge share a colour\n        }\n      }\n    }\n  }\n  return true;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import deque\n\ndef is_bipartite(graph):\n    n = len(graph)\n    color = [-1] * n                      # -1: not coloured yet\n    for s in range(n):\n        if color[s] != -1:\n            continue                      # already coloured by an earlier search\n        color[s] = 0\n        queue = deque([s])\n        while queue:\n            u = queue.popleft()\n            for v in graph[u]:\n                if color[v] == -1:\n                    color[v] = 1 - color[u]   # a neighbour must take the other colour\n                    queue.append(v)\n                elif color[v] == color[u]:\n                    return False          # both ends of an edge share a colour\n    return True"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean isBipartite(int[][] graph) {\n    int n = graph.length;\n    int[] color = new int[n];\n    Arrays.fill(color, -1);                      // -1: not coloured yet\n    for (int s = 0; s < n; s++) {\n        if (color[s] != -1) continue;            // already coloured by an earlier search\n        color[s] = 0;\n        ArrayDeque<Integer> queue = new ArrayDeque<>();\n        queue.add(s);\n        while (!queue.isEmpty()) {\n            int u = queue.poll();\n            for (int v : graph[u]) {\n                if (color[v] == -1) {\n                    color[v] = 1 - color[u];     // a neighbour must take the other colour\n                    queue.add(v);\n                } else if (color[v] == color[u]) {\n                    return false;                // both ends of an edge share a colour\n                }\n            }\n        }\n    }\n    return true;\n}"
+      "code": "class Solution {\n    public boolean isBipartite(int[][] graph) {\n        int n = graph.length;\n\n        // -1: not coloured yet.\n        int[] color = new int[n];\n        Arrays.fill(color, -1);\n\n        for (int s = 0; s < n; s++) {\n            // Already coloured by an earlier search.\n            if (color[s] != -1) {\n                continue;\n            }\n\n            color[s] = 0;\n            ArrayDeque<Integer> queue = new ArrayDeque<>();\n            queue.add(s);\n            while (!queue.isEmpty()) {\n                int u = queue.poll();\n                for (int v : graph[u]) {\n                    if (color[v] == -1) {\n                        // A neighbour must take the other colour.\n                        color[v] = 1 - color[u];\n                        queue.add(v);\n                    } else if (color[v] == color[u]) {\n                        // Both ends of an edge share a colour.\n                        return false;\n                    }\n                }\n            }\n        }\n        return true;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool isBipartite(vector<vector<int>>& graph) {\n    int n = graph.size();\n    vector<int> color(n, -1);                    // -1: not coloured yet\n    for (int s = 0; s < n; s++) {\n        if (color[s] != -1) continue;            // already coloured by an earlier search\n        color[s] = 0;\n        queue<int> q;\n        q.push(s);\n        while (!q.empty()) {\n            int u = q.front(); q.pop();\n            for (int v : graph[u]) {\n                if (color[v] == -1) {\n                    color[v] = 1 - color[u];     // a neighbour must take the other colour\n                    q.push(v);\n                } else if (color[v] == color[u]) {\n                    return false;                // both ends of an edge share a colour\n                }\n            }\n        }\n    }\n    return true;\n}"
+      "code": "class Solution {\npublic:\n    bool isBipartite(vector<vector<int>>& graph) {\n        int n = graph.size();\n\n        // -1: not coloured yet.\n        vector<int> color(n, -1);\n\n        for (int s = 0; s < n; s++) {\n            // Already coloured by an earlier search.\n            if (color[s] != -1) {\n                continue;\n            }\n\n            color[s] = 0;\n            queue<int> q;\n            q.push(s);\n            while (!q.empty()) {\n                int u = q.front();\n                q.pop();\n                for (int v : graph[u]) {\n                    if (color[v] == -1) {\n                        // A neighbour must take the other colour.\n                        color[v] = 1 - color[u];\n                        q.push(v);\n                    } else if (color[v] == color[u]) {\n                        // Both ends of an edge share a colour.\n                        return false;\n                    }\n                }\n            }\n        }\n        return true;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from collections import deque\n\ndef is_bipartite(graph):\n    n = len(graph)\n\n    # -1: not coloured yet.\n    color = [-1] * n\n\n    for s in range(n):\n        # Already coloured by an earlier search.\n        if color[s] != -1:\n            continue\n\n        color[s] = 0\n        queue = deque([s])\n        while queue:\n            u = queue.popleft()\n            for v in graph[u]:\n                if color[v] == -1:\n                    # A neighbour must take the other colour.\n                    color[v] = 1 - color[u]\n                    queue.append(v)\n                elif color[v] == color[u]:\n                    # Both ends of an edge share a colour.\n                    return False\n    return True"
     },
     {
       "type": "paragraph",
@@ -1214,5 +1204,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T19:03:23.762Z"
 }

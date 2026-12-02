@@ -1875,23 +1875,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function combine(n, k) {\n  const result = [];\n  const path = [];\n  const build = (start) => {\n    if (path.length === k) {\n      result.push([...path]);\n      return;\n    }\n    for (let x = start; x <= n; x++) {       // only numbers bigger than the last one\n      path.push(x);\n      build(x + 1);\n      path.pop();\n    }\n  };\n  build(1);\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def combine(n, k):\n    result, path = [], []\n\n    def build(start):\n        if len(path) == k:\n            result.append(path[:])\n            return\n        for x in range(start, n + 1):     # only numbers bigger than the last one\n            path.append(x)\n            build(x + 1)\n            path.pop()\n\n    build(1)\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<List<Integer>> combine(int n, int k) {\n    List<List<Integer>> result = new ArrayList<>();\n    build(n, k, 1, new ArrayList<>(), result);\n    return result;\n}\n\nvoid build(int n, int k, int start, List<Integer> path, List<List<Integer>> result) {\n    if (path.size() == k) {\n        result.add(new ArrayList<>(path));\n        return;\n    }\n    for (int x = start; x <= n; x++) {           // only numbers bigger than the last one\n        path.add(x);\n        build(n, k, x + 1, path, result);\n        path.remove(path.size() - 1);\n    }\n}"
+      "code": "class Solution {\n    public List<List<Integer>> combine(int n, int k) {\n        List<List<Integer>> result = new ArrayList<>();\n        build(n, k, 1, new ArrayList<>(), result);\n        return result;\n    }\n\n    private void build(int n, int k, int start, List<Integer> path, List<List<Integer>> result) {\n        // k numbers chosen: one combination.\n        if (path.size() == k) {\n            result.add(new ArrayList<>(path));\n            return;\n        }\n\n        // Only numbers bigger than the last one, so each set appears in one order.\n        for (int x = start; x <= n; x++) {\n            path.add(x);\n            build(n, k, x + 1, path, result);\n            path.remove(path.size() - 1);\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void build(int n, int k, int start, vector<int>& path, vector<vector<int>>& result) {\n    if ((int)path.size() == k) {\n        result.push_back(path);\n        return;\n    }\n    for (int x = start; x <= n; x++) {           // only numbers bigger than the last one\n        path.push_back(x);\n        build(n, k, x + 1, path, result);\n        path.pop_back();\n    }\n}\n\nvector<vector<int>> combine(int n, int k) {\n    vector<vector<int>> result;\n    vector<int> path;\n    build(n, k, 1, path, result);\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> combine(int n, int k) {\n        vector<vector<int>> result;\n        vector<int> path;\n        build(n, k, 1, path, result);\n        return result;\n    }\n\nprivate:\n    void build(int n, int k, int start, vector<int>& path, vector<vector<int>>& result) {\n        // k numbers chosen: one combination.\n        if (path.size() == k) {\n            result.push_back(path);\n            return;\n        }\n\n        // Only numbers bigger than the last one, so each set appears in one order.\n        for (int x = start; x <= n; x++) {\n            path.push_back(x);\n            build(n, k, x + 1, path, result);\n            path.pop_back();\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def combine(n, k):\n    result = []\n    build(n, k, 1, [], result)\n    return result\n\n\ndef build(n, k, start, path, result):\n    # k numbers chosen: one combination.\n    if len(path) == k:\n        result.append(path[:])\n        return\n\n    # Only numbers bigger than the last one, so each set appears in one order.\n    for x in range(start, n + 1):\n        path.append(x)\n        build(n, k, x + 1, path, result)\n        path.pop()"
     },
     {
       "type": "paragraph",
@@ -1908,23 +1903,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function combine(n, k) {\n  const result = [];\n  const path = [];\n  const build = (start) => {\n    if (path.length === k) {\n      result.push([...path]);\n      return;\n    }\n    const last = n - (k - path.length) + 1;    // beyond this, too few numbers are left\n    for (let x = start; x <= last; x++) {\n      path.push(x);\n      build(x + 1);\n      path.pop();\n    }\n  };\n  build(1);\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def combine(n, k):\n    result, path = [], []\n\n    def build(start):\n        if len(path) == k:\n            result.append(path[:])\n            return\n        last = n - (k - len(path)) + 1    # beyond this, too few numbers are left\n        for x in range(start, last + 1):\n            path.append(x)\n            build(x + 1)\n            path.pop()\n\n    build(1)\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<List<Integer>> combine(int n, int k) {\n    List<List<Integer>> result = new ArrayList<>();\n    build(n, k, 1, new ArrayList<>(), result);\n    return result;\n}\n\nvoid build(int n, int k, int start, List<Integer> path, List<List<Integer>> result) {\n    if (path.size() == k) {\n        result.add(new ArrayList<>(path));\n        return;\n    }\n    int last = n - (k - path.size()) + 1;        // beyond this, too few numbers are left\n    for (int x = start; x <= last; x++) {\n        path.add(x);\n        build(n, k, x + 1, path, result);\n        path.remove(path.size() - 1);\n    }\n}"
+      "code": "class Solution {\n    public List<List<Integer>> combine(int n, int k) {\n        List<List<Integer>> result = new ArrayList<>();\n        build(n, k, 1, new ArrayList<>(), result);\n        return result;\n    }\n\n    private void build(int n, int k, int start, List<Integer> path, List<List<Integer>> result) {\n        if (path.size() == k) {\n            result.add(new ArrayList<>(path));\n            return;\n        }\n\n        // Beyond this, too few numbers are left to finish.\n        int last = n - (k - path.size()) + 1;\n        for (int x = start; x <= last; x++) {\n            path.add(x);\n            build(n, k, x + 1, path, result);\n            path.remove(path.size() - 1);\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void build(int n, int k, int start, vector<int>& path, vector<vector<int>>& result) {\n    if ((int)path.size() == k) {\n        result.push_back(path);\n        return;\n    }\n    int last = n - (k - (int)path.size()) + 1;   // beyond this, too few numbers are left\n    for (int x = start; x <= last; x++) {\n        path.push_back(x);\n        build(n, k, x + 1, path, result);\n        path.pop_back();\n    }\n}\n\nvector<vector<int>> combine(int n, int k) {\n    vector<vector<int>> result;\n    vector<int> path;\n    build(n, k, 1, path, result);\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> combine(int n, int k) {\n        vector<vector<int>> result;\n        vector<int> path;\n        build(n, k, 1, path, result);\n        return result;\n    }\n\nprivate:\n    void build(int n, int k, int start, vector<int>& path, vector<vector<int>>& result) {\n        if (path.size() == k) {\n            result.push_back(path);\n            return;\n        }\n\n        // Beyond this, too few numbers are left to finish.\n        int last = n - (k - (int)path.size()) + 1;\n        for (int x = start; x <= last; x++) {\n            path.push_back(x);\n            build(n, k, x + 1, path, result);\n            path.pop_back();\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def combine(n, k):\n    result = []\n    build(n, k, 1, [], result)\n    return result\n\n\ndef build(n, k, start, path, result):\n    if len(path) == k:\n        result.append(path[:])\n        return\n\n    # Beyond this, too few numbers are left to finish.\n    last = n - (k - len(path)) + 1\n    for x in range(start, last + 1):\n        path.append(x)\n        build(n, k, x + 1, path, result)\n        path.pop()"
     },
     {
       "type": "paragraph",
@@ -1981,5 +1971,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:31:18.816Z"
 }

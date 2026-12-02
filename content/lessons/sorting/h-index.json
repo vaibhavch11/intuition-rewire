@@ -633,23 +633,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function hIndex(citations) {\n  for (let h = citations.length; h > 0; h--) {\n    const enough = citations.filter((c) => c >= h).length;   // papers with at least h citations\n    if (enough >= h) return h;\n  }\n  return 0;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def h_index(citations):\n    for h in range(len(citations), 0, -1):\n        if sum(1 for c in citations if c >= h) >= h:   # papers with at least h citations\n            return h\n    return 0"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int hIndex(int[] citations) {\n    for (int h = citations.length; h > 0; h--) {\n        int enough = 0;\n        for (int c : citations) if (c >= h) enough++;   // papers with at least h citations\n        if (enough >= h) return h;\n    }\n    return 0;\n}"
+      "code": "class Solution {\n    public int hIndex(int[] citations) {\n        // Try every h, from the largest possible down.\n        for (int h = citations.length; h > 0; h--) {\n\n            // How many papers have at least h citations?\n            int enough = 0;\n            for (int c : citations) {\n                if (c >= h) {\n                    enough++;\n                }\n            }\n\n            if (enough >= h) {\n                return h;\n            }\n        }\n        return 0;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int hIndex(vector<int>& citations) {\n    for (int h = citations.size(); h > 0; h--) {\n        int enough = 0;\n        for (int c : citations) if (c >= h) enough++;   // papers with at least h citations\n        if (enough >= h) return h;\n    }\n    return 0;\n}"
+      "code": "class Solution {\npublic:\n    int hIndex(vector<int>& citations) {\n        // Try every h, from the largest possible down.\n        for (int h = citations.size(); h > 0; h--) {\n\n            // How many papers have at least h citations?\n            int enough = 0;\n            for (int c : citations) {\n                if (c >= h) {\n                    enough++;\n                }\n            }\n\n            if (enough >= h) {\n                return h;\n            }\n        }\n        return 0;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def h_index(citations):\n    # Try every h, from the largest possible down.\n    for h in range(len(citations), 0, -1):\n\n        # How many papers have at least h citations?\n        enough = 0\n        for c in citations:\n            if c >= h:\n                enough += 1\n\n        if enough >= h:\n            return h\n    return 0"
     },
     {
       "type": "paragraph",
@@ -666,23 +661,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function hIndex(citations) {\n  const c = [...citations].sort((a, b) => b - a);   // most cited first\n  let h = 0;\n  while (h < c.length && c[h] >= h + 1) h++;        // the (h+1)-th best paper has at least h+1 citations\n  return h;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def h_index(citations):\n    c = sorted(citations, reverse=True)   # most cited first\n    h = 0\n    while h < len(c) and c[h] >= h + 1:   # the (h+1)-th best paper has at least h+1 citations\n        h += 1\n    return h"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int hIndex(int[] citations) {\n    int[] c = citations.clone();\n    Arrays.sort(c);                                   // ascending: read it from the end\n    int n = c.length, h = 0;\n    while (h < n && c[n - 1 - h] >= h + 1) h++;       // the (h+1)-th best paper has at least h+1 citations\n    return h;\n}"
+      "code": "class Solution {\n    public int hIndex(int[] citations) {\n        // Sort ascending, then read it from the end: most cited first.\n        int[] c = citations.clone();\n        Arrays.sort(c);\n        int n = c.length;\n\n        // Keep going while the (h+1)-th best paper has at least h+1 citations.\n        int h = 0;\n        while (h < n && c[n - 1 - h] >= h + 1) {\n            h++;\n        }\n        return h;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int hIndex(vector<int>& citations) {\n    vector<int> c = citations;\n    sort(c.begin(), c.end(), greater<int>());         // most cited first\n    int h = 0;\n    while (h < (int)c.size() && c[h] >= h + 1) h++;   // the (h+1)-th best paper has at least h+1 citations\n    return h;\n}"
+      "code": "class Solution {\npublic:\n    int hIndex(vector<int>& citations) {\n        // Most cited first.\n        vector<int> c = citations;\n        sort(c.begin(), c.end(), greater<int>());\n\n        // Keep going while the (h+1)-th best paper has at least h+1 citations.\n        int h = 0;\n        while (h < c.size() && c[h] >= h + 1) {\n            h++;\n        }\n        return h;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def h_index(citations):\n    # Most cited first.\n    c = sorted(citations, reverse=True)\n\n    # Keep going while the (h+1)-th best paper has at least h+1 citations.\n    h = 0\n    while h < len(c) and c[h] >= h + 1:\n        h += 1\n    return h"
     },
     {
       "type": "paragraph",
@@ -698,23 +688,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function hIndex(citations) {\n  const n = citations.length;\n  const count = new Array(n + 1).fill(0);\n  for (const c of citations) count[Math.min(c, n)]++;   // more than n citations counts as n\n  let papers = 0;\n  for (let h = n; h > 0; h--) {\n    papers += count[h];                                 // papers with at least h citations\n    if (papers >= h) return h;\n  }\n  return 0;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def h_index(citations):\n    n = len(citations)\n    count = [0] * (n + 1)\n    for c in citations:\n        count[min(c, n)] += 1             # more than n citations counts as n\n    papers = 0\n    for h in range(n, 0, -1):\n        papers += count[h]                # papers with at least h citations\n        if papers >= h:\n            return h\n    return 0"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int hIndex(int[] citations) {\n    int n = citations.length;\n    int[] count = new int[n + 1];\n    for (int c : citations) count[Math.min(c, n)]++;   // more than n citations counts as n\n    int papers = 0;\n    for (int h = n; h > 0; h--) {\n        papers += count[h];                            // papers with at least h citations\n        if (papers >= h) return h;\n    }\n    return 0;\n}"
+      "code": "class Solution {\n    public int hIndex(int[] citations) {\n        int n = citations.length;\n\n        // count[c] = papers with exactly c citations (more than n counts as n).\n        int[] count = new int[n + 1];\n        for (int c : citations) {\n            count[Math.min(c, n)]++;\n        }\n\n        // Walk h down from n, adding up the papers with at least h citations.\n        int papers = 0;\n        for (int h = n; h > 0; h--) {\n            papers += count[h];\n            if (papers >= h) {\n                return h;\n            }\n        }\n        return 0;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int hIndex(vector<int>& citations) {\n    int n = citations.size();\n    vector<int> count(n + 1, 0);\n    for (int c : citations) count[min(c, n)]++;        // more than n citations counts as n\n    int papers = 0;\n    for (int h = n; h > 0; h--) {\n        papers += count[h];                            // papers with at least h citations\n        if (papers >= h) return h;\n    }\n    return 0;\n}"
+      "code": "class Solution {\npublic:\n    int hIndex(vector<int>& citations) {\n        int n = citations.size();\n\n        // count[c] = papers with exactly c citations (more than n counts as n).\n        vector<int> count(n + 1, 0);\n        for (int c : citations) {\n            count[min(c, n)]++;\n        }\n\n        // Walk h down from n, adding up the papers with at least h citations.\n        int papers = 0;\n        for (int h = n; h > 0; h--) {\n            papers += count[h];\n            if (papers >= h) {\n                return h;\n            }\n        }\n        return 0;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def h_index(citations):\n    n = len(citations)\n\n    # count[c] = papers with exactly c citations (more than n counts as n).\n    count = [0] * (n + 1)\n    for c in citations:\n        count[min(c, n)] += 1\n\n    # Walk h down from n, adding up the papers with at least h citations.\n    papers = 0\n    for h in range(n, 0, -1):\n        papers += count[h]\n        if papers >= h:\n            return h\n    return 0"
     },
     {
       "type": "paragraph",
@@ -778,5 +763,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:51:39.921Z"
 }

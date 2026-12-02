@@ -1533,23 +1533,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findTargetSumWays(nums, target) {\n  const count = (i, sum) => {                    // ways to finish, given the sum so far\n    if (i === nums.length) return sum === target ? 1 : 0;\n    return count(i + 1, sum + nums[i]) + count(i + 1, sum - nums[i]);   // + or -\n  };\n  return count(0, 0);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_target_sum_ways(nums, target):\n    def count(i, total):                  # ways to finish, given the sum so far\n        if i == len(nums):\n            return 1 if total == target else 0\n        return count(i + 1, total + nums[i]) + count(i + 1, total - nums[i])   # + or -\n\n    return count(0, 0)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findTargetSumWays(int[] nums, int target) {\n    return count(nums, target, 0, 0);\n}\n\nint count(int[] nums, int target, int i, int sum) {   // ways to finish, given the sum so far\n    if (i == nums.length) return sum == target ? 1 : 0;\n    return count(nums, target, i + 1, sum + nums[i]) + count(nums, target, i + 1, sum - nums[i]);   // + or -\n}"
+      "code": "class Solution {\n    public int findTargetSumWays(int[] nums, int target) {\n        return count(nums, target, 0, 0);\n    }\n\n    // The ways to finish from nums[i], given the sum so far.\n    private int count(int[] nums, int target, int i, int sum) {\n        if (i == nums.length) {\n            return sum == target ? 1 : 0;\n        }\n\n        // Give nums[i] a + sign, or a - sign.\n        return count(nums, target, i + 1, sum + nums[i]) + count(nums, target, i + 1, sum - nums[i]);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int countWays(vector<int>& nums, int target, int i, int sum) {   // ways to finish, given the sum so far\n    if (i == (int)nums.size()) return sum == target ? 1 : 0;\n    return countWays(nums, target, i + 1, sum + nums[i]) + countWays(nums, target, i + 1, sum - nums[i]);   // + or -\n}\n\nint findTargetSumWays(vector<int>& nums, int target) {\n    return countWays(nums, target, 0, 0);\n}"
+      "code": "class Solution {\npublic:\n    int findTargetSumWays(vector<int>& nums, int target) {\n        return countWays(nums, target, 0, 0);\n    }\n\nprivate:\n    // The ways to finish from nums[i], given the sum so far.\n    int countWays(vector<int>& nums, int target, int i, int sum) {\n        if (i == nums.size()) {\n            return sum == target ? 1 : 0;\n        }\n\n        // Give nums[i] a + sign, or a - sign.\n        return countWays(nums, target, i + 1, sum + nums[i]) + countWays(nums, target, i + 1, sum - nums[i]);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_target_sum_ways(nums, target):\n    return count(nums, target, 0, 0)\n\n\ndef count(nums, target, i, total):\n    # The ways to finish from nums[i], given the sum so far.\n    if i == len(nums):\n        return 1 if total == target else 0\n\n    # Give nums[i] a + sign, or a - sign.\n    return count(nums, target, i + 1, total + nums[i]) + count(nums, target, i + 1, total - nums[i])"
     },
     {
       "type": "paragraph",
@@ -1561,23 +1556,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findTargetSumWays(nums, target) {\n  const memo = new Map();                        // \"i,sum\" -> ways\n  const count = (i, sum) => {\n    if (i === nums.length) return sum === target ? 1 : 0;\n    const key = i + \",\" + sum;\n    if (!memo.has(key)) memo.set(key, count(i + 1, sum + nums[i]) + count(i + 1, sum - nums[i]));\n    return memo.get(key);\n  };\n  return count(0, 0);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from functools import cache\n\ndef find_target_sum_ways(nums, target):\n    @cache\n    def count(i, total):                  # ways to finish, given the sum so far\n        if i == len(nums):\n            return 1 if total == target else 0\n        return count(i + 1, total + nums[i]) + count(i + 1, total - nums[i])\n\n    return count(0, 0)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Integer[][] memo;\nint offset;                                      // sums run from -offset to offset\n\nint findTargetSumWays(int[] nums, int target) {\n    offset = 0;\n    for (int x : nums) offset += x;\n    memo = new Integer[nums.length][2 * offset + 1];\n    return count(nums, target, 0, 0);\n}\n\nint count(int[] nums, int target, int i, int sum) {   // ways to finish, given the sum so far\n    if (i == nums.length) return sum == target ? 1 : 0;\n    if (memo[i][sum + offset] == null)\n        memo[i][sum + offset] = count(nums, target, i + 1, sum + nums[i]) + count(nums, target, i + 1, sum - nums[i]);\n    return memo[i][sum + offset];\n}"
+      "code": "class Solution {\n    // memo[i][sum + offset]: the ways to finish (null = not worked out yet).\n    private Integer[][] memo;\n\n    // Sums run from -offset to +offset; adding offset makes them valid indexes.\n    private int offset;\n\n    public int findTargetSumWays(int[] nums, int target) {\n        offset = 0;\n        for (int x : nums) {\n            offset += x;\n        }\n        memo = new Integer[nums.length][2 * offset + 1];\n        return count(nums, target, 0, 0);\n    }\n\n    private int count(int[] nums, int target, int i, int sum) {\n        if (i == nums.length) {\n            return sum == target ? 1 : 0;\n        }\n        if (memo[i][sum + offset] == null) {\n            memo[i][sum + offset] = count(nums, target, i + 1, sum + nums[i]) + count(nums, target, i + 1, sum - nums[i]);\n        }\n        return memo[i][sum + offset];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<vector<int>> memo;                        // -1 = not solved yet\nint offset;                                      // sums run from -offset to offset\n\nint countWays(vector<int>& nums, int target, int i, int sum) {   // ways to finish, given the sum so far\n    if (i == (int)nums.size()) return sum == target ? 1 : 0;\n    int& m = memo[i][sum + offset];\n    if (m == -1) m = countWays(nums, target, i + 1, sum + nums[i]) + countWays(nums, target, i + 1, sum - nums[i]);\n    return m;\n}\n\nint findTargetSumWays(vector<int>& nums, int target) {\n    offset = accumulate(nums.begin(), nums.end(), 0);\n    memo.assign(nums.size(), vector<int>(2 * offset + 1, -1));\n    return countWays(nums, target, 0, 0);\n}"
+      "code": "class Solution {\npublic:\n    int findTargetSumWays(vector<int>& nums, int target) {\n        offset = accumulate(nums.begin(), nums.end(), 0);\n        memo.assign(nums.size(), vector<int>(2 * offset + 1, -1));\n        return countWays(nums, target, 0, 0);\n    }\n\nprivate:\n    // memo[i][sum + offset]: the ways to finish (-1 = not worked out yet).\n    vector<vector<int>> memo;\n\n    // Sums run from -offset to +offset; adding offset makes them valid indexes.\n    int offset;\n\n    int countWays(vector<int>& nums, int target, int i, int sum) {\n        if (i == nums.size()) {\n            return sum == target ? 1 : 0;\n        }\n        if (memo[i][sum + offset] == -1) {\n            memo[i][sum + offset] = countWays(nums, target, i + 1, sum + nums[i]) + countWays(nums, target, i + 1, sum - nums[i]);\n        }\n        return memo[i][sum + offset];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from functools import cache\n\ndef find_target_sum_ways(nums, target):\n    # The ways to finish from nums[i], given the sum so far. @cache remembers each answer.\n    @cache\n    def count(i, total):\n        if i == len(nums):\n            return 1 if total == target else 0\n        return count(i + 1, total + nums[i]) + count(i + 1, total - nums[i])\n\n    return count(0, 0)"
     },
     {
       "type": "paragraph",
@@ -1594,23 +1584,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findTargetSumWays(nums, target) {\n  const total = nums.reduce((a, b) => a + b, 0);\n  if (Math.abs(target) > total || (total + target) % 2 !== 0) return 0;   // no split works\n  const plus = (total + target) / 2;             // the + numbers must sum to this\n  const ways = new Array(plus + 1).fill(0);      // ways[s]: subsets so far that sum to s\n  ways[0] = 1;                                   // the empty subset\n  for (const x of nums) {\n    for (let s = plus; s >= x; s--) ways[s] += ways[s - x];   // backwards: x is used once\n  }\n  return ways[plus];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_target_sum_ways(nums, target):\n    total = sum(nums)\n    if abs(target) > total or (total + target) % 2 != 0:\n        return 0                          # no split works\n    plus = (total + target) // 2          # the + numbers must sum to this\n    ways = [0] * (plus + 1)               # ways[s]: subsets so far that sum to s\n    ways[0] = 1                           # the empty subset\n    for x in nums:\n        for s in range(plus, x - 1, -1):  # backwards: x is used once\n            ways[s] += ways[s - x]\n    return ways[plus]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findTargetSumWays(int[] nums, int target) {\n    int total = 0;\n    for (int x : nums) total += x;\n    if (Math.abs(target) > total || (total + target) % 2 != 0) return 0;   // no split works\n    int plus = (total + target) / 2;             // the + numbers must sum to this\n    int[] ways = new int[plus + 1];              // ways[s]: subsets so far that sum to s\n    ways[0] = 1;                                 // the empty subset\n    for (int x : nums) {\n        for (int s = plus; s >= x; s--) ways[s] += ways[s - x];   // backwards: x is used once\n    }\n    return ways[plus];\n}"
+      "code": "class Solution {\n    public int findTargetSumWays(int[] nums, int target) {\n        int total = 0;\n        for (int x : nums) {\n            total += x;\n        }\n\n        // (+ numbers) - (- numbers) = target and (+) + (-) = total,\n        // so the + numbers must sum to (total + target) / 2.\n        if (Math.abs(target) > total || (total + target) % 2 != 0) {\n            return 0;\n        }\n        int plus = (total + target) / 2;\n\n        // ways[s]: the subsets so far that sum to s. The empty subset sums to 0.\n        int[] ways = new int[plus + 1];\n        ways[0] = 1;\n\n        for (int x : nums) {\n            // Backwards, so each number is used at most once.\n            for (int s = plus; s >= x; s--) {\n                ways[s] += ways[s - x];\n            }\n        }\n        return ways[plus];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int findTargetSumWays(vector<int>& nums, int target) {\n    int total = accumulate(nums.begin(), nums.end(), 0);\n    if (abs(target) > total || (total + target) % 2 != 0) return 0;   // no split works\n    int plus = (total + target) / 2;             // the + numbers must sum to this\n    vector<int> ways(plus + 1, 0);               // ways[s]: subsets so far that sum to s\n    ways[0] = 1;                                 // the empty subset\n    for (int x : nums) {\n        for (int s = plus; s >= x; s--) ways[s] += ways[s - x];   // backwards: x is used once\n    }\n    return ways[plus];\n}"
+      "code": "class Solution {\npublic:\n    int findTargetSumWays(vector<int>& nums, int target) {\n        int total = accumulate(nums.begin(), nums.end(), 0);\n\n        // (+ numbers) - (- numbers) = target and (+) + (-) = total,\n        // so the + numbers must sum to (total + target) / 2.\n        if (abs(target) > total || (total + target) % 2 != 0) {\n            return 0;\n        }\n        int plus = (total + target) / 2;\n\n        // ways[s]: the subsets so far that sum to s. The empty subset sums to 0.\n        vector<int> ways(plus + 1, 0);\n        ways[0] = 1;\n\n        for (int x : nums) {\n            // Backwards, so each number is used at most once.\n            for (int s = plus; s >= x; s--) {\n                ways[s] += ways[s - x];\n            }\n        }\n        return ways[plus];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_target_sum_ways(nums, target):\n    total = sum(nums)\n\n    # (+ numbers) - (- numbers) = target and (+) + (-) = total,\n    # so the + numbers must sum to (total + target) / 2.\n    if abs(target) > total or (total + target) % 2 != 0:\n        return 0\n    plus = (total + target) // 2\n\n    # ways[s]: the subsets so far that sum to s. The empty subset sums to 0.\n    ways = [0] * (plus + 1)\n    ways[0] = 1\n\n    for x in nums:\n        # Backwards, so each number is used at most once.\n        for s in range(plus, x - 1, -1):\n            ways[s] += ways[s - x]\n    return ways[plus]"
     },
     {
       "type": "paragraph",
@@ -1674,5 +1659,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:52:00.719Z"
 }

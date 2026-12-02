@@ -1159,23 +1159,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function combinationSum2(candidates, target) {\n  const nums = [...candidates].sort((a, b) => a - b);\n  const seen = new Set();\n  const result = [];\n  for (let mask = 0; mask < 1 << nums.length; mask++) {\n    const pick = nums.filter((_, j) => mask & (1 << j));\n    const key = pick.join(\",\");\n    if (pick.reduce((s, x) => s + x, 0) === target && !seen.has(key)) {\n      seen.add(key);\n      result.push(pick);\n    }\n  }\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def combination_sum2(candidates, target):\n    nums = sorted(candidates)\n    found = set()\n    for mask in range(1 << len(nums)):\n        pick = tuple(nums[j] for j in range(len(nums)) if mask >> j & 1)\n        if sum(pick) == target:\n            found.add(pick)               # the set removes repeats\n    return [list(p) for p in found]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<List<Integer>> combinationSum2(int[] candidates, int target) {\n    int[] nums = candidates.clone();\n    Arrays.sort(nums);\n    Set<List<Integer>> found = new LinkedHashSet<>();\n    for (int mask = 0; mask < 1 << nums.length; mask++) {\n        List<Integer> pick = new ArrayList<>();\n        int sum = 0;\n        for (int j = 0; j < nums.length; j++) if ((mask >> j & 1) == 1) { pick.add(nums[j]); sum += nums[j]; }\n        if (sum == target) found.add(pick);      // the set removes repeats\n    }\n    return new ArrayList<>(found);\n}"
+      "code": "class Solution {\n    public List<List<Integer>> combinationSum2(int[] candidates, int target) {\n        int[] nums = candidates.clone();\n        Arrays.sort(nums);\n\n        // A set removes repeated combinations.\n        Set<List<Integer>> found = new LinkedHashSet<>();\n\n        // Every subset: each bit of mask says whether nums[j] is picked.\n        for (int mask = 0; mask < (1 << nums.length); mask++) {\n            List<Integer> pick = new ArrayList<>();\n            int sum = 0;\n            for (int j = 0; j < nums.length; j++) {\n                if (((mask >> j) & 1) == 1) {\n                    pick.add(nums[j]);\n                    sum += nums[j];\n                }\n            }\n            if (sum == target) {\n                found.add(pick);\n            }\n        }\n        return new ArrayList<>(found);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<vector<int>> combinationSum2(vector<int>& candidates, int target) {\n    vector<int> nums = candidates;\n    sort(nums.begin(), nums.end());\n    set<vector<int>> found;\n    for (int mask = 0; mask < 1 << (int)nums.size(); mask++) {\n        vector<int> pick;\n        int sum = 0;\n        for (int j = 0; j < (int)nums.size(); j++) if (mask >> j & 1) { pick.push_back(nums[j]); sum += nums[j]; }\n        if (sum == target) found.insert(pick);   // the set removes repeats\n    }\n    return vector<vector<int>>(found.begin(), found.end());\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> combinationSum2(vector<int>& candidates, int target) {\n        vector<int> nums = candidates;\n        sort(nums.begin(), nums.end());\n        int n = nums.size();\n\n        // A set removes repeated combinations.\n        set<vector<int>> found;\n\n        // Every subset: each bit of mask says whether nums[j] is picked.\n        for (int mask = 0; mask < (1 << n); mask++) {\n            vector<int> pick;\n            int sum = 0;\n            for (int j = 0; j < n; j++) {\n                if ((mask >> j) & 1) {\n                    pick.push_back(nums[j]);\n                    sum += nums[j];\n                }\n            }\n            if (sum == target) {\n                found.insert(pick);\n            }\n        }\n        return vector<vector<int>>(found.begin(), found.end());\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def combination_sum2(candidates, target):\n    nums = sorted(candidates)\n    n = len(nums)\n\n    # A set of tuples removes repeated combinations.\n    found = set()\n\n    # Every subset: each bit of mask says whether nums[j] is picked.\n    for mask in range(1 << n):\n        pick = []\n        for j in range(n):\n            if (mask >> j) & 1:\n                pick.append(nums[j])\n        if sum(pick) == target:\n            found.add(tuple(pick))\n\n    return [list(p) for p in found]"
     },
     {
       "type": "paragraph",
@@ -1192,23 +1187,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function combinationSum2(candidates, target) {\n  const nums = [...candidates].sort((a, b) => a - b);\n  const result = [];\n  const path = [];\n  const build = (start, left) => {\n    if (left === 0) {\n      result.push([...path]);\n      return;\n    }\n    for (let i = start; i < nums.length; i++) {\n      if (i > start && nums[i] === nums[i - 1]) continue;   // same value at the same level: a repeat\n      if (nums[i] > left) break;                            // too big, and so is everything after it\n      path.push(nums[i]);\n      build(i + 1, left - nums[i]);                         // i + 1: each number once\n      path.pop();\n    }\n  };\n  build(0, target);\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def combination_sum2(candidates, target):\n    nums = sorted(candidates)\n    result, path = [], []\n\n    def build(start, left):\n        if left == 0:\n            result.append(path[:])\n            return\n        for i in range(start, len(nums)):\n            if i > start and nums[i] == nums[i - 1]:\n                continue                  # same value at the same level: a repeat\n            if nums[i] > left:\n                break                     # too big, and so is everything after it\n            path.append(nums[i])\n            build(i + 1, left - nums[i])  # i + 1: each number once\n            path.pop()\n\n    build(0, target)\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<List<Integer>> combinationSum2(int[] candidates, int target) {\n    int[] nums = candidates.clone();\n    Arrays.sort(nums);\n    List<List<Integer>> result = new ArrayList<>();\n    build(nums, 0, target, new ArrayList<>(), result);\n    return result;\n}\n\nvoid build(int[] nums, int start, int left, List<Integer> path, List<List<Integer>> result) {\n    if (left == 0) {\n        result.add(new ArrayList<>(path));\n        return;\n    }\n    for (int i = start; i < nums.length; i++) {\n        if (i > start && nums[i] == nums[i - 1]) continue;   // same value at the same level\n        if (nums[i] > left) break;                           // too big, and so is everything after\n        path.add(nums[i]);\n        build(nums, i + 1, left - nums[i], path, result);    // i + 1: each number once\n        path.remove(path.size() - 1);\n    }\n}"
+      "code": "class Solution {\n    public List<List<Integer>> combinationSum2(int[] candidates, int target) {\n        int[] nums = candidates.clone();\n        Arrays.sort(nums);\n\n        List<List<Integer>> result = new ArrayList<>();\n        build(nums, 0, target, new ArrayList<>(), result);\n        return result;\n    }\n\n    // left: how much of the target is still to be made.\n    private void build(int[] nums, int start, int left, List<Integer> path, List<List<Integer>> result) {\n        if (left == 0) {\n            result.add(new ArrayList<>(path));\n            return;\n        }\n\n        for (int i = start; i < nums.length; i++) {\n            // The same value at the same level would build a repeat.\n            if (i > start && nums[i] == nums[i - 1]) {\n                continue;\n            }\n\n            // Too big, and so is everything after it.\n            if (nums[i] > left) {\n                break;\n            }\n\n            path.add(nums[i]);\n            // i + 1: each number is used at most once.\n            build(nums, i + 1, left - nums[i], path, result);\n            path.remove(path.size() - 1);\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void build(vector<int>& nums, int start, int left, vector<int>& path, vector<vector<int>>& result) {\n    if (left == 0) {\n        result.push_back(path);\n        return;\n    }\n    for (int i = start; i < (int)nums.size(); i++) {\n        if (i > start && nums[i] == nums[i - 1]) continue;   // same value at the same level\n        if (nums[i] > left) break;                           // too big, and so is everything after\n        path.push_back(nums[i]);\n        build(nums, i + 1, left - nums[i], path, result);    // i + 1: each number once\n        path.pop_back();\n    }\n}\n\nvector<vector<int>> combinationSum2(vector<int>& candidates, int target) {\n    vector<int> nums = candidates;\n    sort(nums.begin(), nums.end());\n    vector<vector<int>> result;\n    vector<int> path;\n    build(nums, 0, target, path, result);\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> combinationSum2(vector<int>& candidates, int target) {\n        vector<int> nums = candidates;\n        sort(nums.begin(), nums.end());\n\n        vector<vector<int>> result;\n        vector<int> path;\n        build(nums, 0, target, path, result);\n        return result;\n    }\n\nprivate:\n    // left: how much of the target is still to be made.\n    void build(vector<int>& nums, int start, int left, vector<int>& path, vector<vector<int>>& result) {\n        if (left == 0) {\n            result.push_back(path);\n            return;\n        }\n\n        for (int i = start; i < nums.size(); i++) {\n            // The same value at the same level would build a repeat.\n            if (i > start && nums[i] == nums[i - 1]) {\n                continue;\n            }\n\n            // Too big, and so is everything after it.\n            if (nums[i] > left) {\n                break;\n            }\n\n            path.push_back(nums[i]);\n            // i + 1: each number is used at most once.\n            build(nums, i + 1, left - nums[i], path, result);\n            path.pop_back();\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def combination_sum2(candidates, target):\n    nums = sorted(candidates)\n\n    result = []\n    build(nums, 0, target, [], result)\n    return result\n\n\ndef build(nums, start, left, path, result):\n    # left: how much of the target is still to be made.\n    if left == 0:\n        result.append(path[:])\n        return\n\n    for i in range(start, len(nums)):\n        # The same value at the same level would build a repeat.\n        if i > start and nums[i] == nums[i - 1]:\n            continue\n\n        # Too big, and so is everything after it.\n        if nums[i] > left:\n            break\n\n        path.append(nums[i])\n        # i + 1: each number is used at most once.\n        build(nums, i + 1, left - nums[i], path, result)\n        path.pop()"
     },
     {
       "type": "paragraph",
@@ -1265,5 +1255,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:31:18.820Z"
 }

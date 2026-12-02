@@ -1184,23 +1184,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findMedianSortedArrays(nums1, nums2) {\n  const merged = [];\n  let i = 0, j = 0;\n  while (i < nums1.length || j < nums2.length) {\n    if (j === nums2.length || (i < nums1.length && nums1[i] <= nums2[j])) merged.push(nums1[i++]);\n    else merged.push(nums2[j++]);\n  }\n  const mid = Math.floor(merged.length / 2);\n  return merged.length % 2 ? merged[mid] : (merged[mid - 1] + merged[mid]) / 2;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_median_sorted_arrays(nums1, nums2):\n    merged, i, j = [], 0, 0\n    while i < len(nums1) or j < len(nums2):\n        if j == len(nums2) or (i < len(nums1) and nums1[i] <= nums2[j]):\n            merged.append(nums1[i]); i += 1\n        else:\n            merged.append(nums2[j]); j += 1\n    mid = len(merged) // 2\n    return float(merged[mid]) if len(merged) % 2 else (merged[mid - 1] + merged[mid]) / 2"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "double findMedianSortedArrays(int[] nums1, int[] nums2) {\n    int[] merged = new int[nums1.length + nums2.length];\n    int i = 0, j = 0, k = 0;\n    while (i < nums1.length || j < nums2.length) {\n        if (j == nums2.length || (i < nums1.length && nums1[i] <= nums2[j])) merged[k++] = nums1[i++];\n        else merged[k++] = nums2[j++];\n    }\n    int mid = merged.length / 2;\n    return merged.length % 2 == 1 ? merged[mid] : (merged[mid - 1] + (double) merged[mid]) / 2;\n}"
+      "code": "class Solution {\n    public double findMedianSortedArrays(int[] nums1, int[] nums2) {\n        // Merge the two sorted arrays into one.\n        int[] merged = new int[nums1.length + nums2.length];\n        int i = 0;\n        int j = 0;\n        int k = 0;\n        while (i < nums1.length || j < nums2.length) {\n            // Take from nums1 if nums2 is used up, or nums1's next value is smaller.\n            if (j == nums2.length || (i < nums1.length && nums1[i] <= nums2[j])) {\n                merged[k] = nums1[i];\n                i++;\n            } else {\n                merged[k] = nums2[j];\n                j++;\n            }\n            k++;\n        }\n\n        // The middle value, or the average of the two middle values.\n        int mid = merged.length / 2;\n        if (merged.length % 2 == 1) {\n            return merged[mid];\n        }\n        return (merged[mid - 1] + (double) merged[mid]) / 2;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {\n    vector<int> merged(nums1.size() + nums2.size());\n    merge(nums1.begin(), nums1.end(), nums2.begin(), nums2.end(), merged.begin());\n    int mid = merged.size() / 2;\n    return merged.size() % 2 ? merged[mid] : (merged[mid - 1] + (double)merged[mid]) / 2;\n}"
+      "code": "class Solution {\npublic:\n    double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {\n        // Merge the two sorted arrays into one.\n        vector<int> merged(nums1.size() + nums2.size());\n        merge(nums1.begin(), nums1.end(), nums2.begin(), nums2.end(), merged.begin());\n\n        // The middle value, or the average of the two middle values.\n        int mid = merged.size() / 2;\n        if (merged.size() % 2 == 1) {\n            return merged[mid];\n        }\n        return (merged[mid - 1] + (double)merged[mid]) / 2;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_median_sorted_arrays(nums1, nums2):\n    # Merge the two sorted lists into one.\n    merged = []\n    i = 0\n    j = 0\n    while i < len(nums1) or j < len(nums2):\n        # Take from nums1 if nums2 is used up, or nums1's next value is smaller.\n        if j == len(nums2) or (i < len(nums1) and nums1[i] <= nums2[j]):\n            merged.append(nums1[i])\n            i += 1\n        else:\n            merged.append(nums2[j])\n            j += 1\n\n    # The middle value, or the average of the two middle values.\n    mid = len(merged) // 2\n    if len(merged) % 2 == 1:\n        return float(merged[mid])\n    return (merged[mid - 1] + merged[mid]) / 2"
     },
     {
       "type": "paragraph",
@@ -1216,23 +1211,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findMedianSortedArrays(nums1, nums2) {\n  const total = nums1.length + nums2.length;\n  let i = 0, j = 0, prev = 0, cur = 0;\n  for (let step = 0; step <= Math.floor(total / 2); step++) {   // walk to the middle\n    prev = cur;\n    if (j === nums2.length || (i < nums1.length && nums1[i] <= nums2[j])) cur = nums1[i++];\n    else cur = nums2[j++];\n  }\n  return total % 2 ? cur : (prev + cur) / 2;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_median_sorted_arrays(nums1, nums2):\n    total = len(nums1) + len(nums2)\n    i = j = prev = cur = 0\n    for _ in range(total // 2 + 1):       # walk to the middle\n        prev = cur\n        if j == len(nums2) or (i < len(nums1) and nums1[i] <= nums2[j]):\n            cur = nums1[i]; i += 1\n        else:\n            cur = nums2[j]; j += 1\n    return float(cur) if total % 2 else (prev + cur) / 2"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "double findMedianSortedArrays(int[] nums1, int[] nums2) {\n    int total = nums1.length + nums2.length;\n    int i = 0, j = 0, prev = 0, cur = 0;\n    for (int step = 0; step <= total / 2; step++) {   // walk to the middle\n        prev = cur;\n        if (j == nums2.length || (i < nums1.length && nums1[i] <= nums2[j])) cur = nums1[i++];\n        else cur = nums2[j++];\n    }\n    return total % 2 == 1 ? cur : (prev + (double) cur) / 2;\n}"
+      "code": "class Solution {\n    public double findMedianSortedArrays(int[] nums1, int[] nums2) {\n        int total = nums1.length + nums2.length;\n        int i = 0;\n        int j = 0;\n\n        // The last two values taken.\n        int prev = 0;\n        int cur = 0;\n\n        // Walk to the middle, taking the smaller next value each step.\n        for (int step = 0; step <= total / 2; step++) {\n            prev = cur;\n            if (j == nums2.length || (i < nums1.length && nums1[i] <= nums2[j])) {\n                cur = nums1[i];\n                i++;\n            } else {\n                cur = nums2[j];\n                j++;\n            }\n        }\n\n        if (total % 2 == 1) {\n            return cur;\n        }\n        return (prev + (double) cur) / 2;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {\n    int total = nums1.size() + nums2.size();\n    int i = 0, j = 0, prev = 0, cur = 0;\n    for (int step = 0; step <= total / 2; step++) {   // walk to the middle\n        prev = cur;\n        if (j == (int)nums2.size() || (i < (int)nums1.size() && nums1[i] <= nums2[j])) cur = nums1[i++];\n        else cur = nums2[j++];\n    }\n    return total % 2 ? cur : (prev + (double)cur) / 2;\n}"
+      "code": "class Solution {\npublic:\n    double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {\n        int n1 = nums1.size();\n        int n2 = nums2.size();\n        int total = n1 + n2;\n        int i = 0;\n        int j = 0;\n\n        // The last two values taken.\n        int prev = 0;\n        int cur = 0;\n\n        // Walk to the middle, taking the smaller next value each step.\n        for (int step = 0; step <= total / 2; step++) {\n            prev = cur;\n            if (j == n2 || (i < n1 && nums1[i] <= nums2[j])) {\n                cur = nums1[i];\n                i++;\n            } else {\n                cur = nums2[j];\n                j++;\n            }\n        }\n\n        if (total % 2 == 1) {\n            return cur;\n        }\n        return (prev + (double)cur) / 2;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_median_sorted_arrays(nums1, nums2):\n    total = len(nums1) + len(nums2)\n    i = 0\n    j = 0\n\n    # The last two values taken.\n    prev = 0\n    cur = 0\n\n    # Walk to the middle, taking the smaller next value each step.\n    for _ in range(total // 2 + 1):\n        prev = cur\n        if j == len(nums2) or (i < len(nums1) and nums1[i] <= nums2[j]):\n            cur = nums1[i]\n            i += 1\n        else:\n            cur = nums2[j]\n            j += 1\n\n    if total % 2 == 1:\n        return float(cur)\n    return (prev + cur) / 2"
     },
     {
       "type": "paragraph",
@@ -1249,23 +1239,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findMedianSortedArrays(nums1, nums2) {\n  if (nums1.length > nums2.length) return findMedianSortedArrays(nums2, nums1);   // search the shorter one\n  const m = nums1.length, n = nums2.length;\n  const half = Math.floor((m + n + 1) / 2);      // how many values go in the left half\n  let low = 0, high = m;\n  while (low <= high) {\n    const i = Math.floor((low + high) / 2);      // take i values from nums1 ...\n    const j = half - i;                          // ... and the rest from nums2\n    const left1 = i > 0 ? nums1[i - 1] : -Infinity;\n    const right1 = i < m ? nums1[i] : Infinity;\n    const left2 = j > 0 ? nums2[j - 1] : -Infinity;\n    const right2 = j < n ? nums2[j] : Infinity;\n    if (left1 <= right2 && left2 <= right1) {    // every left value <= every right value\n      if ((m + n) % 2 === 1) return Math.max(left1, left2);\n      return (Math.max(left1, left2) + Math.min(right1, right2)) / 2;\n    }\n    if (left1 > right2) high = i - 1;            // took too many from nums1\n    else low = i + 1;                            // took too few from nums1\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_median_sorted_arrays(nums1, nums2):\n    if len(nums1) > len(nums2):\n        nums1, nums2 = nums2, nums1       # search the shorter one\n    m, n = len(nums1), len(nums2)\n    half = (m + n + 1) // 2               # how many values go in the left half\n    low, high = 0, m\n    while low <= high:\n        i = (low + high) // 2             # take i values from nums1 ...\n        j = half - i                      # ... and the rest from nums2\n        left1 = nums1[i - 1] if i > 0 else float(\"-inf\")\n        right1 = nums1[i] if i < m else float(\"inf\")\n        left2 = nums2[j - 1] if j > 0 else float(\"-inf\")\n        right2 = nums2[j] if j < n else float(\"inf\")\n        if left1 <= right2 and left2 <= right1:   # every left value <= every right value\n            if (m + n) % 2:\n                return float(max(left1, left2))\n            return (max(left1, left2) + min(right1, right2)) / 2\n        if left1 > right2:\n            high = i - 1                  # took too many from nums1\n        else:\n            low = i + 1                   # took too few from nums1"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "double findMedianSortedArrays(int[] nums1, int[] nums2) {\n    if (nums1.length > nums2.length) return findMedianSortedArrays(nums2, nums1);   // search the shorter one\n    int m = nums1.length, n = nums2.length;\n    int half = (m + n + 1) / 2;                  // how many values go in the left half\n    int low = 0, high = m;\n    while (low <= high) {\n        int i = (low + high) / 2;                // take i values from nums1 ...\n        int j = half - i;                        // ... and the rest from nums2\n        int left1 = i > 0 ? nums1[i - 1] : Integer.MIN_VALUE;\n        int right1 = i < m ? nums1[i] : Integer.MAX_VALUE;\n        int left2 = j > 0 ? nums2[j - 1] : Integer.MIN_VALUE;\n        int right2 = j < n ? nums2[j] : Integer.MAX_VALUE;\n        if (left1 <= right2 && left2 <= right1) {   // every left value <= every right value\n            if ((m + n) % 2 == 1) return Math.max(left1, left2);\n            return (Math.max(left1, left2) + (double) Math.min(right1, right2)) / 2;\n        }\n        if (left1 > right2) high = i - 1;        // took too many from nums1\n        else low = i + 1;                        // took too few from nums1\n    }\n    throw new IllegalArgumentException(\"inputs must be sorted\");\n}"
+      "code": "class Solution {\n    public double findMedianSortedArrays(int[] nums1, int[] nums2) {\n        // Binary search the shorter array.\n        if (nums1.length > nums2.length) {\n            return findMedianSortedArrays(nums2, nums1);\n        }\n\n        int m = nums1.length;\n        int n = nums2.length;\n\n        // How many values go in the left half.\n        int half = (m + n + 1) / 2;\n\n        int low = 0;\n        int high = m;\n        while (low <= high) {\n            // Take i values from nums1, and the rest of the left half from nums2.\n            int i = (low + high) / 2;\n            int j = half - i;\n\n            // The values on each side of both cuts (missing ones count as -inf / +inf).\n            int left1 = i > 0 ? nums1[i - 1] : Integer.MIN_VALUE;\n            int right1 = i < m ? nums1[i] : Integer.MAX_VALUE;\n            int left2 = j > 0 ? nums2[j - 1] : Integer.MIN_VALUE;\n            int right2 = j < n ? nums2[j] : Integer.MAX_VALUE;\n\n            // Every left value <= every right value: the cut is right.\n            if (left1 <= right2 && left2 <= right1) {\n                if ((m + n) % 2 == 1) {\n                    return Math.max(left1, left2);\n                }\n                return (Math.max(left1, left2) + (double) Math.min(right1, right2)) / 2;\n            }\n\n            if (left1 > right2) {\n                // Took too many from nums1.\n                high = i - 1;\n            } else {\n                // Took too few from nums1.\n                low = i + 1;\n            }\n        }\n\n        // Not reached for sorted inputs.\n        return 0;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {\n    if (nums1.size() > nums2.size()) return findMedianSortedArrays(nums2, nums1);   // search the shorter one\n    int m = nums1.size(), n = nums2.size();\n    int half = (m + n + 1) / 2;                  // how many values go in the left half\n    int low = 0, high = m;\n    while (low <= high) {\n        int i = (low + high) / 2;                // take i values from nums1 ...\n        int j = half - i;                        // ... and the rest from nums2\n        int left1 = i > 0 ? nums1[i - 1] : INT_MIN;\n        int right1 = i < m ? nums1[i] : INT_MAX;\n        int left2 = j > 0 ? nums2[j - 1] : INT_MIN;\n        int right2 = j < n ? nums2[j] : INT_MAX;\n        if (left1 <= right2 && left2 <= right1) {   // every left value <= every right value\n            if ((m + n) % 2) return max(left1, left2);\n            return (max(left1, left2) + (double)min(right1, right2)) / 2;\n        }\n        if (left1 > right2) high = i - 1;        // took too many from nums1\n        else low = i + 1;                        // took too few from nums1\n    }\n    return 0;                                    // not reached for sorted inputs\n}"
+      "code": "class Solution {\npublic:\n    double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {\n        // Binary search the shorter array.\n        if (nums1.size() > nums2.size()) {\n            return findMedianSortedArrays(nums2, nums1);\n        }\n\n        int m = nums1.size();\n        int n = nums2.size();\n\n        // How many values go in the left half.\n        int half = (m + n + 1) / 2;\n\n        int low = 0;\n        int high = m;\n        while (low <= high) {\n            // Take i values from nums1, and the rest of the left half from nums2.\n            int i = (low + high) / 2;\n            int j = half - i;\n\n            // The values on each side of both cuts (missing ones count as -inf / +inf).\n            int left1 = i > 0 ? nums1[i - 1] : INT_MIN;\n            int right1 = i < m ? nums1[i] : INT_MAX;\n            int left2 = j > 0 ? nums2[j - 1] : INT_MIN;\n            int right2 = j < n ? nums2[j] : INT_MAX;\n\n            // Every left value <= every right value: the cut is right.\n            if (left1 <= right2 && left2 <= right1) {\n                if ((m + n) % 2 == 1) {\n                    return max(left1, left2);\n                }\n                return (max(left1, left2) + (double)min(right1, right2)) / 2;\n            }\n\n            if (left1 > right2) {\n                // Took too many from nums1.\n                high = i - 1;\n            } else {\n                // Took too few from nums1.\n                low = i + 1;\n            }\n        }\n\n        // Not reached for sorted inputs.\n        return 0;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_median_sorted_arrays(nums1, nums2):\n    # Binary search the shorter list.\n    if len(nums1) > len(nums2):\n        nums1, nums2 = nums2, nums1\n\n    m = len(nums1)\n    n = len(nums2)\n\n    # How many values go in the left half.\n    half = (m + n + 1) // 2\n\n    low = 0\n    high = m\n    while low <= high:\n        # Take i values from nums1, and the rest of the left half from nums2.\n        i = (low + high) // 2\n        j = half - i\n\n        # The values on each side of both cuts (missing ones count as -inf / +inf).\n        left1 = nums1[i - 1] if i > 0 else float(\"-inf\")\n        right1 = nums1[i] if i < m else float(\"inf\")\n        left2 = nums2[j - 1] if j > 0 else float(\"-inf\")\n        right2 = nums2[j] if j < n else float(\"inf\")\n\n        # Every left value <= every right value: the cut is right.\n        if left1 <= right2 and left2 <= right1:\n            if (m + n) % 2 == 1:\n                return float(max(left1, left2))\n            return (max(left1, left2) + min(right1, right2)) / 2\n\n        if left1 > right2:\n            # Took too many from nums1.\n            high = i - 1\n        else:\n            # Took too few from nums1.\n            low = i + 1"
     },
     {
       "type": "paragraph",
@@ -1329,5 +1314,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:15:52.211Z"
 }

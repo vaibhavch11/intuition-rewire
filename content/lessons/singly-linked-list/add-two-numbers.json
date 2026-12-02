@@ -2124,27 +2124,22 @@
     },
     {
       "type": "paragraph",
-      "text": "Turn each list into a real number, add them, and turn the digits of the sum back into a list. Because the numbers are huge, this needs a **big integer** type (JavaScript's `BigInt`, Python's unlimited `int`, Java's `BigInteger`). C++ has none built in, so its version only works while the sum fits in 64 bits."
-    },
-    {
-      "type": "code",
-      "language": "javascript",
-      "code": "function addTwoNumbers(l1, l2) {\n  const toNumber = (node) => {\n    let num = 0n, place = 1n;\n    for (; node !== null; node = node.next) {\n      num += BigInt(node.val) * place;   // ones digit comes first\n      place *= 10n;\n    }\n    return num;\n  };\n  const digits = String(toNumber(l1) + toNumber(l2));\n  const dummy = new ListNode(0);\n  let tail = dummy;\n  for (let i = digits.length - 1; i >= 0; i--) {   // back to ones-first order\n    tail.next = new ListNode(Number(digits[i]));\n    tail = tail.next;\n  }\n  return dummy.next;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def add_two_numbers(l1, l2):\n    def to_number(node):\n        num, place = 0, 1\n        while node is not None:\n            num += node.val * place      # ones digit comes first\n            place *= 10\n            node = node.next\n        return num\n    digits = str(to_number(l1) + to_number(l2))\n    dummy = tail = ListNode(0)\n    for d in reversed(digits):           # back to ones-first order\n        tail.next = ListNode(int(d))\n        tail = tail.next\n    return dummy.next"
+      "text": "Turn each list into a real number, add them, and turn the digits of the sum back into a list. Because the numbers are huge, this needs a **big integer** type (Java's `BigInteger`, Python's unlimited `int`). C++ has none built in, so its version only works while the sum fits in 64 bits."
     },
     {
       "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {\n        String digits = toNumber(l1).add(toNumber(l2)).toString();\n        ListNode dummy = new ListNode(0), tail = dummy;\n        for (int i = digits.length() - 1; i >= 0; i--) {   // back to ones-first order\n            tail.next = new ListNode(digits.charAt(i) - '0');\n            tail = tail.next;\n        }\n        return dummy.next;\n    }\n\n    private java.math.BigInteger toNumber(ListNode node) {\n        StringBuilder sb = new StringBuilder();\n        for (; node != null; node = node.next) sb.append(node.val);\n        return new java.math.BigInteger(sb.reverse().toString());   // ones digit came first\n    }\n}"
+      "code": "class Solution {\n    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {\n        // Turn both lists into big numbers, add them, and read off the digits.\n        String digits = toNumber(l1).add(toNumber(l2)).toString();\n\n        // Build the answer list, ones digit first (the string has it last).\n        ListNode dummy = new ListNode(0);\n        ListNode tail = dummy;\n        for (int i = digits.length() - 1; i >= 0; i--) {\n            tail.next = new ListNode(digits.charAt(i) - '0');\n            tail = tail.next;\n        }\n        return dummy.next;\n    }\n\n    // The list holds the ones digit first, so reverse the digits to read the number.\n    private java.math.BigInteger toNumber(ListNode node) {\n        StringBuilder sb = new StringBuilder();\n        for (ListNode c = node; c != null; c = c.next) {\n            sb.append(c.val);\n        }\n        return new java.math.BigInteger(sb.reverse().toString());\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    // C++ has no built-in big integer: this only works while the sum fits in 64 bits.\n    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {\n        unsigned long long sum = toNumber(l1) + toNumber(l2);\n        ListNode dummy(0);\n        ListNode* tail = &dummy;\n        do {\n            tail->next = new ListNode(sum % 10);   // ones digit first\n            tail = tail->next;\n            sum /= 10;\n        } while (sum > 0);\n        return dummy.next;\n    }\n\nprivate:\n    unsigned long long toNumber(ListNode* node) {\n        unsigned long long num = 0, place = 1;\n        for (; node != nullptr; node = node->next) {\n            num += node->val * place;\n            place *= 10;\n        }\n        return num;\n    }\n};"
+      "code": "class Solution {\npublic:\n    // C++ has no built-in big integer: this only works while the sum fits in 64 bits.\n    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {\n        unsigned long long sum = toNumber(l1) + toNumber(l2);\n\n        // Build the answer list, ones digit first.\n        ListNode dummy(0);\n        ListNode* tail = &dummy;\n        do {\n            tail->next = new ListNode(sum % 10);\n            tail = tail->next;\n            sum /= 10;\n        } while (sum > 0);\n        return dummy.next;\n    }\n\nprivate:\n    // The list holds the ones digit first.\n    unsigned long long toNumber(ListNode* node) {\n        unsigned long long num = 0;\n        unsigned long long place = 1;\n        for (ListNode* c = node; c != nullptr; c = c->next) {\n            num += c->val * place;\n            place *= 10;\n        }\n        return num;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def add_two_numbers(l1, l2):\n    # Turn both lists into numbers and add them (Python integers never overflow).\n    total = to_number(l1) + to_number(l2)\n\n    # Build the answer list, ones digit first.\n    dummy = ListNode(0)\n    tail = dummy\n    for d in reversed(str(total)):\n        tail.next = ListNode(int(d))\n        tail = tail.next\n    return dummy.next\n\n\ndef to_number(node):\n    # The list holds the ones digit first.\n    num = 0\n    place = 1\n    while node is not None:\n        num += node.val * place\n        place *= 10\n        node = node.next\n    return num"
     },
     {
       "type": "paragraph",
@@ -2160,23 +2155,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function addTwoNumbers(l1, l2, carry = 0) {\n  if (l1 === null && l2 === null && carry === 0) return null;\n  const sum = (l1 ? l1.val : 0) + (l2 ? l2.val : 0) + carry;\n  const node = new ListNode(sum % 10);\n  node.next = addTwoNumbers(l1 ? l1.next : null, l2 ? l2.next : null, Math.floor(sum / 10));\n  return node;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def add_two_numbers(l1, l2, carry=0):\n    if l1 is None and l2 is None and carry == 0:\n        return None\n    total = (l1.val if l1 else 0) + (l2.val if l2 else 0) + carry\n    node = ListNode(total % 10)\n    node.next = add_two_numbers(l1.next if l1 else None, l2.next if l2 else None, total // 10)\n    return node"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {\n        return add(l1, l2, 0);\n    }\n\n    private ListNode add(ListNode l1, ListNode l2, int carry) {\n        if (l1 == null && l2 == null && carry == 0) return null;\n        int sum = (l1 != null ? l1.val : 0) + (l2 != null ? l2.val : 0) + carry;\n        ListNode node = new ListNode(sum % 10);\n        node.next = add(l1 != null ? l1.next : null, l2 != null ? l2.next : null, sum / 10);\n        return node;\n    }\n}"
+      "code": "class Solution {\n    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {\n        return add(l1, l2, 0);\n    }\n\n    // Add the lists from here on, plus a carry from the digit before.\n    private ListNode add(ListNode l1, ListNode l2, int carry) {\n        // Nothing left to add.\n        if (l1 == null && l2 == null && carry == 0) {\n            return null;\n        }\n\n        // This digit's sum (a missing digit counts as 0).\n        int sum = carry;\n        if (l1 != null) {\n            sum += l1.val;\n            l1 = l1.next;\n        }\n        if (l2 != null) {\n            sum += l2.val;\n            l2 = l2.next;\n        }\n\n        // Keep the last digit; pass the tens on as the next carry.\n        ListNode node = new ListNode(sum % 10);\n        node.next = add(l1, l2, sum / 10);\n        return node;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2, int carry = 0) {\n        if (l1 == nullptr && l2 == nullptr && carry == 0) return nullptr;\n        int sum = (l1 ? l1->val : 0) + (l2 ? l2->val : 0) + carry;\n        ListNode* node = new ListNode(sum % 10);\n        node->next = addTwoNumbers(l1 ? l1->next : nullptr, l2 ? l2->next : nullptr, sum / 10);\n        return node;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {\n        return add(l1, l2, 0);\n    }\n\nprivate:\n    // Add the lists from here on, plus a carry from the digit before.\n    ListNode* add(ListNode* l1, ListNode* l2, int carry) {\n        // Nothing left to add.\n        if (l1 == nullptr && l2 == nullptr && carry == 0) {\n            return nullptr;\n        }\n\n        // This digit's sum (a missing digit counts as 0).\n        int sum = carry;\n        if (l1 != nullptr) {\n            sum += l1->val;\n            l1 = l1->next;\n        }\n        if (l2 != nullptr) {\n            sum += l2->val;\n            l2 = l2->next;\n        }\n\n        // Keep the last digit; pass the tens on as the next carry.\n        ListNode* node = new ListNode(sum % 10);\n        node->next = add(l1, l2, sum / 10);\n        return node;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def add_two_numbers(l1, l2):\n    return add(l1, l2, 0)\n\n\ndef add(l1, l2, carry):\n    # Add the lists from here on, plus a carry from the digit before.\n    # Nothing left to add.\n    if l1 is None and l2 is None and carry == 0:\n        return None\n\n    # This digit's sum (a missing digit counts as 0).\n    total = carry\n    if l1 is not None:\n        total += l1.val\n        l1 = l1.next\n    if l2 is not None:\n        total += l2.val\n        l2 = l2.next\n\n    # Keep the last digit; pass the tens on as the next carry.\n    node = ListNode(total % 10)\n    node.next = add(l1, l2, total // 10)\n    return node"
     },
     {
       "type": "paragraph",
@@ -2429,23 +2419,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function addTwoNumbers(l1, l2) {\n  const dummy = new ListNode(0);\n  let tail = dummy;\n  let carry = 0;\n  while (l1 !== null || l2 !== null || carry !== 0) {\n    const sum = (l1 ? l1.val : 0) + (l2 ? l2.val : 0) + carry;\n    carry = Math.floor(sum / 10);\n    tail.next = new ListNode(sum % 10);\n    tail = tail.next;\n    if (l1) l1 = l1.next;\n    if (l2) l2 = l2.next;\n  }\n  return dummy.next;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def add_two_numbers(l1, l2):\n    dummy = tail = ListNode(0)\n    carry = 0\n    while l1 is not None or l2 is not None or carry:\n        total = (l1.val if l1 else 0) + (l2.val if l2 else 0) + carry\n        carry = total // 10\n        tail.next = ListNode(total % 10)\n        tail = tail.next\n        if l1: l1 = l1.next\n        if l2: l2 = l2.next\n    return dummy.next"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {\n        ListNode dummy = new ListNode(0), tail = dummy;\n        int carry = 0;\n        while (l1 != null || l2 != null || carry != 0) {\n            int sum = (l1 != null ? l1.val : 0) + (l2 != null ? l2.val : 0) + carry;\n            carry = sum / 10;\n            tail.next = new ListNode(sum % 10);\n            tail = tail.next;\n            if (l1 != null) l1 = l1.next;\n            if (l2 != null) l2 = l2.next;\n        }\n        return dummy.next;\n    }\n}"
+      "code": "class Solution {\n    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {\n        ListNode dummy = new ListNode(0);\n        ListNode tail = dummy;\n        int carry = 0;\n\n        // Keep going while either list has digits, or a carry is left over.\n        while (l1 != null || l2 != null || carry != 0) {\n            // This digit's sum (a missing digit counts as 0).\n            int sum = carry;\n            if (l1 != null) {\n                sum += l1.val;\n                l1 = l1.next;\n            }\n            if (l2 != null) {\n                sum += l2.val;\n                l2 = l2.next;\n            }\n\n            // Keep the last digit; carry the tens.\n            carry = sum / 10;\n            tail.next = new ListNode(sum % 10);\n            tail = tail.next;\n        }\n        return dummy.next;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {\n        ListNode dummy(0);\n        ListNode* tail = &dummy;\n        int carry = 0;\n        while (l1 != nullptr || l2 != nullptr || carry != 0) {\n            int sum = (l1 ? l1->val : 0) + (l2 ? l2->val : 0) + carry;\n            carry = sum / 10;\n            tail->next = new ListNode(sum % 10);\n            tail = tail->next;\n            if (l1) l1 = l1->next;\n            if (l2) l2 = l2->next;\n        }\n        return dummy.next;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {\n        ListNode dummy(0);\n        ListNode* tail = &dummy;\n        int carry = 0;\n\n        // Keep going while either list has digits, or a carry is left over.\n        while (l1 != nullptr || l2 != nullptr || carry != 0) {\n            // This digit's sum (a missing digit counts as 0).\n            int sum = carry;\n            if (l1 != nullptr) {\n                sum += l1->val;\n                l1 = l1->next;\n            }\n            if (l2 != nullptr) {\n                sum += l2->val;\n                l2 = l2->next;\n            }\n\n            // Keep the last digit; carry the tens.\n            carry = sum / 10;\n            tail->next = new ListNode(sum % 10);\n            tail = tail->next;\n        }\n        return dummy.next;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def add_two_numbers(l1, l2):\n    dummy = ListNode(0)\n    tail = dummy\n    carry = 0\n\n    # Keep going while either list has digits, or a carry is left over.\n    while l1 is not None or l2 is not None or carry:\n        # This digit's sum (a missing digit counts as 0).\n        total = carry\n        if l1 is not None:\n            total += l1.val\n            l1 = l1.next\n        if l2 is not None:\n            total += l2.val\n            l2 = l2.next\n\n        # Keep the last digit; carry the tens.\n        carry = total // 10\n        tail.next = ListNode(total % 10)\n        tail = tail.next\n    return dummy.next"
     },
     {
       "type": "paragraph",
@@ -2500,5 +2485,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:36:04.391Z"
 }

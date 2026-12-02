@@ -1716,23 +1716,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function reverseString(s) {\n  const copy = [...s];                      // O(n) extra memory\n  for (let i = 0; i < s.length; i++) {\n    s[i] = copy[s.length - 1 - i];          // read the copy back to front\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def reverse_string(s):\n    copy = s[:]                           # O(n) extra memory\n    for i in range(len(s)):\n        s[i] = copy[len(s) - 1 - i]       # read the copy back to front"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "void reverseString(char[] s) {\n    char[] copy = s.clone();                     // O(n) extra memory\n    for (int i = 0; i < s.length; i++) {\n        s[i] = copy[s.length - 1 - i];           // read the copy back to front\n    }\n}"
+      "code": "class Solution {\n    public void reverseString(char[] s) {\n        // A copy to read from: O(n) extra memory.\n        char[] copy = s.clone();\n\n        // Read the copy back to front.\n        for (int i = 0; i < s.length; i++) {\n            s[i] = copy[s.length - 1 - i];\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void reverseString(vector<char>& s) {\n    vector<char> copy = s;                       // O(n) extra memory\n    for (size_t i = 0; i < s.size(); i++) {\n        s[i] = copy[s.size() - 1 - i];           // read the copy back to front\n    }\n}"
+      "code": "class Solution {\npublic:\n    void reverseString(vector<char>& s) {\n        // A copy to read from: O(n) extra memory.\n        vector<char> copy = s;\n        int n = s.size();\n\n        // Read the copy back to front.\n        for (int i = 0; i < n; i++) {\n            s[i] = copy[n - 1 - i];\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def reverse_string(s):\n    # A copy to read from: O(n) extra memory.\n    copy = s[:]\n\n    # Read the copy back to front.\n    for i in range(len(s)):\n        s[i] = copy[len(s) - 1 - i]"
     },
     {
       "type": "paragraph",
@@ -1753,23 +1748,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function reverseString(s) {\n  let left = 0, right = s.length - 1;\n  while (left < right) {\n    [s[left], s[right]] = [s[right], s[left]];   // swap the two ends\n    left++;                                      // then move both inwards\n    right--;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def reverse_string(s):\n    left, right = 0, len(s) - 1\n    while left < right:\n        s[left], s[right] = s[right], s[left]    # swap the two ends\n        left += 1                                # then move both inwards\n        right -= 1"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "void reverseString(char[] s) {\n    int left = 0, right = s.length - 1;\n    while (left < right) {\n        char tmp = s[left];                      // swap the two ends\n        s[left] = s[right];\n        s[right] = tmp;\n        left++;                                  // then move both inwards\n        right--;\n    }\n}"
+      "code": "class Solution {\n    public void reverseString(char[] s) {\n        int left = 0;\n        int right = s.length - 1;\n\n        while (left < right) {\n            // Swap the two ends...\n            char tmp = s[left];\n            s[left] = s[right];\n            s[right] = tmp;\n\n            // ...then move both inwards.\n            left++;\n            right--;\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void reverseString(vector<char>& s) {\n    int left = 0, right = (int)s.size() - 1;\n    while (left < right) {\n        swap(s[left], s[right]);                 // swap the two ends\n        left++;                                  // then move both inwards\n        right--;\n    }\n}"
+      "code": "class Solution {\npublic:\n    void reverseString(vector<char>& s) {\n        int left = 0;\n        int right = s.size() - 1;\n\n        while (left < right) {\n            // Swap the two ends...\n            swap(s[left], s[right]);\n\n            // ...then move both inwards.\n            left++;\n            right--;\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def reverse_string(s):\n    left = 0\n    right = len(s) - 1\n\n    while left < right:\n        # Swap the two ends...\n        s[left], s[right] = s[right], s[left]\n\n        # ...then move both inwards.\n        left += 1\n        right -= 1"
     },
     {
       "type": "paragraph",
@@ -1829,5 +1819,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:04:13.881Z"
 }

@@ -1206,7 +1206,7 @@
         "**Ties** — `\"cccaaa\"`: either order is accepted, but each character's copies must stay together.",
         "**Upper and lower case** — `'A'` and `'a'` are different characters.",
         "**One character** — returned as it is.",
-        "**Building the string with `+=` in a loop** — fine in JavaScript and with a StringBuilder in Java; avoid repeated string concatenation in Java and C# without one."
+        "**Building the string with `+=` in a loop** — use a `StringBuilder` in Java and `''.join(...)` in Python; repeated string concatenation copies the string every time."
       ]
     },
     {
@@ -1223,5 +1223,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-02T08:40:03.586Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

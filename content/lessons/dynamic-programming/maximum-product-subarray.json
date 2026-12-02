@@ -2026,23 +2026,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxProduct(nums) {\n  let best = -Infinity;\n  for (let i = 0; i < nums.length; i++) {\n    let product = 1;\n    for (let j = i; j < nums.length; j++) {\n      product *= nums[j];                        // product of nums[i..j]\n      best = Math.max(best, product);\n    }\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_product(nums):\n    best = float(\"-inf\")\n    for i in range(len(nums)):\n        product = 1\n        for j in range(i, len(nums)):\n            product *= nums[j]            # product of nums[i..j]\n            best = max(best, product)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int maxProduct(int[] nums) {\n    int best = Integer.MIN_VALUE;\n    for (int i = 0; i < nums.length; i++) {\n        int product = 1;\n        for (int j = i; j < nums.length; j++) {\n            product *= nums[j];                  // product of nums[i..j]\n            best = Math.max(best, product);\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int maxProduct(int[] nums) {\n        int best = Integer.MIN_VALUE;\n\n        for (int i = 0; i < nums.length; i++) {\n            // The product of nums[i..j], grown one number at a time.\n            int product = 1;\n            for (int j = i; j < nums.length; j++) {\n                product *= nums[j];\n                best = Math.max(best, product);\n            }\n        }\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int maxProduct(vector<int>& nums) {\n    int best = INT_MIN;\n    for (int i = 0; i < (int)nums.size(); i++) {\n        int product = 1;\n        for (int j = i; j < (int)nums.size(); j++) {\n            product *= nums[j];                  // product of nums[i..j]\n            best = max(best, product);\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int maxProduct(vector<int>& nums) {\n        int best = INT_MIN;\n\n        for (int i = 0; i < nums.size(); i++) {\n            // The product of nums[i..j], grown one number at a time.\n            int product = 1;\n            for (int j = i; j < nums.size(); j++) {\n                product *= nums[j];\n                best = max(best, product);\n            }\n        }\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_product(nums):\n    best = float(\"-inf\")\n\n    for i in range(len(nums)):\n        # The product of nums[i..j], grown one number at a time.\n        product = 1\n        for j in range(i, len(nums)):\n            product *= nums[j]\n            best = max(best, product)\n    return best"
     },
     {
       "type": "paragraph",
@@ -2059,23 +2054,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxProduct(nums) {\n  let hi = nums[0], lo = nums[0], best = nums[0];   // largest and smallest product ending here\n  for (let i = 1; i < nums.length; i++) {\n    const x = nums[i];\n    if (x < 0) [hi, lo] = [lo, hi];              // a negative turns the smallest into the largest\n    hi = Math.max(x, hi * x);                    // start fresh at x, or extend\n    lo = Math.min(x, lo * x);\n    best = Math.max(best, hi);\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_product(nums):\n    hi = lo = best = nums[0]              # largest and smallest product ending here\n    for x in nums[1:]:\n        if x < 0:\n            hi, lo = lo, hi               # a negative turns the smallest into the largest\n        hi = max(x, hi * x)               # start fresh at x, or extend\n        lo = min(x, lo * x)\n        best = max(best, hi)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int maxProduct(int[] nums) {\n    int hi = nums[0], lo = nums[0], best = nums[0];   // largest and smallest product ending here\n    for (int i = 1; i < nums.length; i++) {\n        int x = nums[i];\n        if (x < 0) {                             // a negative turns the smallest into the largest\n            int t = hi;\n            hi = lo;\n            lo = t;\n        }\n        hi = Math.max(x, hi * x);                // start fresh at x, or extend\n        lo = Math.min(x, lo * x);\n        best = Math.max(best, hi);\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int maxProduct(int[] nums) {\n        // The largest and the smallest product of a subarray ending here.\n        int hi = nums[0];\n        int lo = nums[0];\n        int best = nums[0];\n\n        for (int i = 1; i < nums.length; i++) {\n            int x = nums[i];\n\n            // A negative number turns the smallest product into the largest.\n            if (x < 0) {\n                int t = hi;\n                hi = lo;\n                lo = t;\n            }\n\n            // Start fresh at x, or extend the run.\n            hi = Math.max(x, hi * x);\n            lo = Math.min(x, lo * x);\n            best = Math.max(best, hi);\n        }\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int maxProduct(vector<int>& nums) {\n    int hi = nums[0], lo = nums[0], best = nums[0];   // largest and smallest product ending here\n    for (int i = 1; i < (int)nums.size(); i++) {\n        int x = nums[i];\n        if (x < 0) swap(hi, lo);                 // a negative turns the smallest into the largest\n        hi = max(x, hi * x);                     // start fresh at x, or extend\n        lo = min(x, lo * x);\n        best = max(best, hi);\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int maxProduct(vector<int>& nums) {\n        // The largest and the smallest product of a subarray ending here.\n        int hi = nums[0];\n        int lo = nums[0];\n        int best = nums[0];\n\n        for (int i = 1; i < nums.size(); i++) {\n            int x = nums[i];\n\n            // A negative number turns the smallest product into the largest.\n            if (x < 0) {\n                swap(hi, lo);\n            }\n\n            // Start fresh at x, or extend the run.\n            hi = max(x, hi * x);\n            lo = min(x, lo * x);\n            best = max(best, hi);\n        }\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_product(nums):\n    # The largest and the smallest product of a subarray ending here.\n    hi = nums[0]\n    lo = nums[0]\n    best = nums[0]\n\n    for x in nums[1:]:\n        # A negative number turns the smallest product into the largest.\n        if x < 0:\n            hi, lo = lo, hi\n\n        # Start fresh at x, or extend the run.\n        hi = max(x, hi * x)\n        lo = min(x, lo * x)\n        best = max(best, hi)\n    return best"
     },
     {
       "type": "paragraph",
@@ -2091,23 +2081,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxProduct(nums) {\n  const n = nums.length;\n  let best = -Infinity, left = 1, right = 1;\n  for (let i = 0; i < n; i++) {\n    left = (left === 0 ? 1 : left) * nums[i];              // prefix product, restarting after a zero\n    right = (right === 0 ? 1 : right) * nums[n - 1 - i];   // suffix product, the same from the right\n    best = Math.max(best, left, right);\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_product(nums):\n    n = len(nums)\n    best, left, right = float(\"-inf\"), 1, 1\n    for i in range(n):\n        left = (left or 1) * nums[i]              # prefix product, restarting after a zero\n        right = (right or 1) * nums[n - 1 - i]    # suffix product, the same from the right\n        best = max(best, left, right)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int maxProduct(int[] nums) {\n    int n = nums.length, best = Integer.MIN_VALUE, left = 1, right = 1;\n    for (int i = 0; i < n; i++) {\n        left = (left == 0 ? 1 : left) * nums[i];               // prefix product, restarting after a zero\n        right = (right == 0 ? 1 : right) * nums[n - 1 - i];    // suffix product, the same from the right\n        best = Math.max(best, Math.max(left, right));\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int maxProduct(int[] nums) {\n        int n = nums.length;\n        int best = Integer.MIN_VALUE;\n        int left = 1;\n        int right = 1;\n\n        for (int i = 0; i < n; i++) {\n            // After a zero, start the product again.\n            if (left == 0) {\n                left = 1;\n            }\n            if (right == 0) {\n                right = 1;\n            }\n\n            // The product of a prefix, and of a suffix.\n            left *= nums[i];\n            right *= nums[n - 1 - i];\n            best = Math.max(best, Math.max(left, right));\n        }\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int maxProduct(vector<int>& nums) {\n    int n = nums.size(), best = INT_MIN, left = 1, right = 1;\n    for (int i = 0; i < n; i++) {\n        left = (left == 0 ? 1 : left) * nums[i];               // prefix product, restarting after a zero\n        right = (right == 0 ? 1 : right) * nums[n - 1 - i];    // suffix product, the same from the right\n        best = max({best, left, right});\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int maxProduct(vector<int>& nums) {\n        int n = nums.size();\n        int best = INT_MIN;\n        int left = 1;\n        int right = 1;\n\n        for (int i = 0; i < n; i++) {\n            // After a zero, start the product again.\n            if (left == 0) {\n                left = 1;\n            }\n            if (right == 0) {\n                right = 1;\n            }\n\n            // The product of a prefix, and of a suffix.\n            left *= nums[i];\n            right *= nums[n - 1 - i];\n            best = max({best, left, right});\n        }\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_product(nums):\n    n = len(nums)\n    best = float(\"-inf\")\n    left = 1\n    right = 1\n\n    for i in range(n):\n        # After a zero, start the product again.\n        if left == 0:\n            left = 1\n        if right == 0:\n            right = 1\n\n        # The product of a prefix, and of a suffix.\n        left *= nums[i]\n        right *= nums[n - 1 - i]\n        best = max(best, left, right)\n    return best"
     },
     {
       "type": "paragraph",
@@ -2171,5 +2156,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:52:00.729Z"
 }

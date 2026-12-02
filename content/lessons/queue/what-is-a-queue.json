@@ -2323,7 +2323,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Wrap the storage in a class with these five methods and the rule can't be broken by accident. Python, Java and C++ have a fast double-ended list built in to store the items. JavaScript doesn't — and `shift()`, which removes an array's first item, moves every other item down one place. So the JavaScript version keeps a `head` index instead: dequeue just moves it one step on."
+      "text": "Wrap the storage in a class with these five methods and the rule can't be broken by accident. Java, C++ and Python each have a fast double-ended list built in to store the items, so both ends cost O(1)."
     },
     {
       "type": "code",
@@ -3363,9 +3363,9 @@
         "A queue adds at the **back** and removes from the **front**: first in, first out.",
         "enqueue, dequeue, peek, isEmpty and size are all **O(1)**.",
         "Dequeue or peek on an empty queue is **underflow**; enqueue into a full fixed-size queue is **overflow**.",
-        "In JavaScript, avoid `shift()` for big queues — keep a front index instead."
+        "In Python, avoid `list.pop(0)` for big queues — use `collections.deque` instead."
       ]
     }
   ],
-  "updatedAt": "2026-10-07T17:37:52.595Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

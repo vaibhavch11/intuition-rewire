@@ -1574,23 +1574,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function heightChecker(heights) {\n  const expected = [...heights].sort((a, b) => a - b);\n  let mismatches = 0;\n  for (let i = 0; i < heights.length; i++) {\n    if (heights[i] !== expected[i]) mismatches++;\n  }\n  return mismatches;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def height_checker(heights):\n    expected = sorted(heights)\n    return sum(1 for h, e in zip(heights, expected) if h != e)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int heightChecker(int[] heights) {\n    int[] expected = heights.clone();\n    Arrays.sort(expected);\n    int mismatches = 0;\n    for (int i = 0; i < heights.length; i++) {\n        if (heights[i] != expected[i]) mismatches++;\n    }\n    return mismatches;\n}"
+      "code": "class Solution {\n    public int heightChecker(int[] heights) {\n        // The order the heights should be in.\n        int[] expected = heights.clone();\n        Arrays.sort(expected);\n\n        // Count the places that differ.\n        int mismatches = 0;\n        for (int i = 0; i < heights.length; i++) {\n            if (heights[i] != expected[i]) {\n                mismatches++;\n            }\n        }\n        return mismatches;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int heightChecker(vector<int>& heights) {\n    vector<int> expected = heights;\n    sort(expected.begin(), expected.end());\n    int mismatches = 0;\n    for (size_t i = 0; i < heights.size(); i++) {\n        if (heights[i] != expected[i]) mismatches++;\n    }\n    return mismatches;\n}"
+      "code": "class Solution {\npublic:\n    int heightChecker(vector<int>& heights) {\n        // The order the heights should be in.\n        vector<int> expected = heights;\n        sort(expected.begin(), expected.end());\n\n        // Count the places that differ.\n        int mismatches = 0;\n        for (int i = 0; i < heights.size(); i++) {\n            if (heights[i] != expected[i]) {\n                mismatches++;\n            }\n        }\n        return mismatches;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def height_checker(heights):\n    # The order the heights should be in.\n    expected = sorted(heights)\n\n    # Count the places that differ.\n    mismatches = 0\n    for i in range(len(heights)):\n        if heights[i] != expected[i]:\n            mismatches += 1\n    return mismatches"
     },
     {
       "type": "paragraph",
@@ -1607,23 +1602,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function heightChecker(heights) {\n  const count = new Array(101).fill(0);\n  for (const h of heights) count[h]++;              // heights are 1..100\n  let mismatches = 0, h = 1;\n  for (const actual of heights) {\n    while (count[h] === 0) h++;                     // the next height in sorted order\n    if (actual !== h) mismatches++;\n    count[h]--;\n  }\n  return mismatches;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def height_checker(heights):\n    count = [0] * 101\n    for h in heights:\n        count[h] += 1                     # heights are 1..100\n    mismatches, h = 0, 1\n    for actual in heights:\n        while count[h] == 0:              # the next height in sorted order\n            h += 1\n        if actual != h:\n            mismatches += 1\n        count[h] -= 1\n    return mismatches"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int heightChecker(int[] heights) {\n    int[] count = new int[101];\n    for (int h : heights) count[h]++;              // heights are 1..100\n    int mismatches = 0, h = 1;\n    for (int actual : heights) {\n        while (count[h] == 0) h++;                 // the next height in sorted order\n        if (actual != h) mismatches++;\n        count[h]--;\n    }\n    return mismatches;\n}"
+      "code": "class Solution {\n    public int heightChecker(int[] heights) {\n        // Heights are 1..100: count how many of each.\n        int[] count = new int[101];\n        for (int h : heights) {\n            count[h]++;\n        }\n\n        int mismatches = 0;\n        int h = 1;\n        for (int actual : heights) {\n            // The next height in sorted order.\n            while (count[h] == 0) {\n                h++;\n            }\n\n            if (actual != h) {\n                mismatches++;\n            }\n            count[h]--;\n        }\n        return mismatches;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int heightChecker(vector<int>& heights) {\n    vector<int> count(101, 0);\n    for (int h : heights) count[h]++;              // heights are 1..100\n    int mismatches = 0, h = 1;\n    for (int actual : heights) {\n        while (count[h] == 0) h++;                 // the next height in sorted order\n        if (actual != h) mismatches++;\n        count[h]--;\n    }\n    return mismatches;\n}"
+      "code": "class Solution {\npublic:\n    int heightChecker(vector<int>& heights) {\n        // Heights are 1..100: count how many of each.\n        vector<int> count(101, 0);\n        for (int h : heights) {\n            count[h]++;\n        }\n\n        int mismatches = 0;\n        int h = 1;\n        for (int actual : heights) {\n            // The next height in sorted order.\n            while (count[h] == 0) {\n                h++;\n            }\n\n            if (actual != h) {\n                mismatches++;\n            }\n            count[h]--;\n        }\n        return mismatches;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def height_checker(heights):\n    # Heights are 1..100: count how many of each.\n    count = [0] * 101\n    for h in heights:\n        count[h] += 1\n\n    mismatches = 0\n    h = 1\n    for actual in heights:\n        # The next height in sorted order.\n        while count[h] == 0:\n            h += 1\n\n        if actual != h:\n            mismatches += 1\n        count[h] -= 1\n    return mismatches"
     },
     {
       "type": "paragraph",
@@ -1680,5 +1670,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:57:08.717Z"
 }

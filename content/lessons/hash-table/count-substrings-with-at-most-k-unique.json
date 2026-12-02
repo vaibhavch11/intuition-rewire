@@ -1269,23 +1269,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function countAtMostK(s, k) {\n  let count = 0;\n  for (let i = 0; i < s.length; i++) {\n    for (let j = i; j < s.length; j++) {\n      if (new Set(s.slice(i, j + 1)).size <= k) count++;   // at most k kinds in s[i..j]?\n    }\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def count_at_most_k(s, k):\n    count = 0\n    for i in range(len(s)):\n        for j in range(i, len(s)):\n            if len(set(s[i:j + 1])) <= k:            # at most k kinds in s[i..j]?\n                count += 1\n    return count"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "long countAtMostK(String s, int k) {\n    long count = 0;\n    for (int i = 0; i < s.length(); i++) {\n        for (int j = i; j < s.length(); j++) {\n            Set<Character> kinds = new HashSet<>();\n            for (int t = i; t <= j; t++) kinds.add(s.charAt(t));   // the kinds in s[i..j]\n            if (kinds.size() <= k) count++;\n        }\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public long countAtMostK(String s, int k) {\n        long count = 0;\n\n        // Every substring s[i..j].\n        for (int i = 0; i < s.length(); i++) {\n            for (int j = i; j < s.length(); j++) {\n\n                // Collect the different characters in s[i..j].\n                Set<Character> kinds = new HashSet<>();\n                for (int t = i; t <= j; t++) {\n                    kinds.add(s.charAt(t));\n                }\n\n                if (kinds.size() <= k) {\n                    count++;\n                }\n            }\n        }\n\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long countAtMostK(string s, int k) {\n    long long count = 0;\n    for (int i = 0; i < (int)s.size(); i++) {\n        for (int j = i; j < (int)s.size(); j++) {\n            unordered_set<char> kinds(s.begin() + i, s.begin() + j + 1);   // the kinds in s[i..j]\n            if ((int)kinds.size() <= k) count++;\n        }\n    }\n    return count;\n}"
+      "code": "class Solution {\npublic:\n    long long countAtMostK(string s, int k) {\n        int n = s.size();\n        long long count = 0;\n\n        // Every substring s[i..j].\n        for (int i = 0; i < n; i++) {\n            for (int j = i; j < n; j++) {\n\n                // Collect the different characters in s[i..j].\n                unordered_set<char> kinds;\n                for (int t = i; t <= j; t++) {\n                    kinds.insert(s[t]);\n                }\n\n                if (kinds.size() <= k) {\n                    count++;\n                }\n            }\n        }\n\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def count_at_most_k(s, k):\n    count = 0\n\n    # Every substring s[i..j].\n    for i in range(len(s)):\n        for j in range(i, len(s)):\n\n            # The different characters in s[i..j].\n            kinds = set(s[i:j + 1])\n\n            if len(kinds) <= k:\n                count += 1\n\n    return count"
     },
     {
       "type": "paragraph",
@@ -1301,23 +1296,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function countAtMostK(s, k) {\n  let count = 0;\n  for (let i = 0; i < s.length; i++) {\n    const kinds = new Set();\n    for (let j = i; j < s.length; j++) {\n      kinds.add(s[j]);                                // extend s[i..j-1] by one character\n      if (kinds.size > k) break;                      // longer ones only add kinds\n      count++;\n    }\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def count_at_most_k(s, k):\n    count = 0\n    for i in range(len(s)):\n        kinds = set()\n        for j in range(i, len(s)):\n            kinds.add(s[j])                      # extend s[i..j-1] by one character\n            if len(kinds) > k:\n                break                            # longer ones only add kinds\n            count += 1\n    return count"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "long countAtMostK(String s, int k) {\n    long count = 0;\n    for (int i = 0; i < s.length(); i++) {\n        Set<Character> kinds = new HashSet<>();\n        for (int j = i; j < s.length(); j++) {\n            kinds.add(s.charAt(j));                      // extend s[i..j-1] by one character\n            if (kinds.size() > k) break;                 // longer ones only add kinds\n            count++;\n        }\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public long countAtMostK(String s, int k) {\n        long count = 0;\n\n        for (int i = 0; i < s.length(); i++) {\n            // The kinds in s[i..j], grown one character at a time.\n            Set<Character> kinds = new HashSet<>();\n\n            for (int j = i; j < s.length(); j++) {\n                kinds.add(s.charAt(j));\n\n                // Too many kinds: longer substrings only add more.\n                if (kinds.size() > k) {\n                    break;\n                }\n                count++;\n            }\n        }\n\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long countAtMostK(string s, int k) {\n    long long count = 0;\n    for (int i = 0; i < (int)s.size(); i++) {\n        unordered_set<char> kinds;\n        for (int j = i; j < (int)s.size(); j++) {\n            kinds.insert(s[j]);                          // extend s[i..j-1] by one character\n            if ((int)kinds.size() > k) break;            // longer ones only add kinds\n            count++;\n        }\n    }\n    return count;\n}"
+      "code": "class Solution {\npublic:\n    long long countAtMostK(string s, int k) {\n        int n = s.size();\n        long long count = 0;\n\n        for (int i = 0; i < n; i++) {\n            // The kinds in s[i..j], grown one character at a time.\n            unordered_set<char> kinds;\n\n            for (int j = i; j < n; j++) {\n                kinds.insert(s[j]);\n\n                // Too many kinds: longer substrings only add more.\n                if (kinds.size() > k) {\n                    break;\n                }\n                count++;\n            }\n        }\n\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def count_at_most_k(s, k):\n    count = 0\n\n    for i in range(len(s)):\n        # The kinds in s[i..j], grown one character at a time.\n        kinds = set()\n\n        for j in range(i, len(s)):\n            kinds.add(s[j])\n\n            # Too many kinds: longer substrings only add more.\n            if len(kinds) > k:\n                break\n            count += 1\n\n    return count"
     },
     {
       "type": "paragraph",
@@ -2329,23 +2319,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function countAtMostK(s, k) {\n  const freq = new Map();                            // char -> count inside the window\n  let left = 0, count = 0;\n  for (let right = 0; right < s.length; right++) {\n    freq.set(s[right], (freq.get(s[right]) ?? 0) + 1);\n    while (freq.size > k) {                           // too many kinds: shrink from the left\n      const out = s[left++];\n      freq.set(out, freq.get(out) - 1);\n      if (freq.get(out) === 0) freq.delete(out);\n    }\n    count += right - left + 1;                        // every start from left to right works\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import defaultdict\n\ndef count_at_most_k(s, k):\n    freq = defaultdict(int)                      # char -> count inside the window\n    left = count = 0\n    for right, ch in enumerate(s):\n        freq[ch] += 1\n        while len(freq) > k:                     # too many kinds: shrink from the left\n            out = s[left]\n            left += 1\n            freq[out] -= 1\n            if freq[out] == 0:\n                del freq[out]\n        count += right - left + 1                # every start from left to right works\n    return count"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "long countAtMostK(String s, int k) {\n    Map<Character, Integer> freq = new HashMap<>();     // char -> count inside the window\n    int left = 0;\n    long count = 0;\n    for (int right = 0; right < s.length(); right++) {\n        freq.merge(s.charAt(right), 1, Integer::sum);\n        while (freq.size() > k) {                        // too many kinds: shrink from the left\n            char out = s.charAt(left++);\n            if (freq.merge(out, -1, Integer::sum) == 0) freq.remove(out);\n        }\n        count += right - left + 1;                       // every start from left to right works\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public long countAtMostK(String s, int k) {\n        // char -> how many times it appears inside the window s[left..right]\n        Map<Character, Integer> freq = new HashMap<>();\n        int left = 0;\n        long count = 0;\n\n        for (int right = 0; right < s.length(); right++) {\n            char in = s.charAt(right);\n            freq.put(in, freq.getOrDefault(in, 0) + 1);\n\n            // Too many kinds: shrink the window from the left.\n            while (freq.size() > k) {\n                char out = s.charAt(left);\n                left++;\n                freq.put(out, freq.get(out) - 1);\n                if (freq.get(out) == 0) {\n                    freq.remove(out);\n                }\n            }\n\n            // Every start from left to right gives a valid substring ending here.\n            count += right - left + 1;\n        }\n\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long countAtMostK(string s, int k) {\n    unordered_map<char, int> freq;                     // char -> count inside the window\n    int left = 0;\n    long long count = 0;\n    for (int right = 0; right < (int)s.size(); right++) {\n        freq[s[right]]++;\n        while ((int)freq.size() > k) {                 // too many kinds: shrink from the left\n            char out = s[left++];\n            if (--freq[out] == 0) freq.erase(out);\n        }\n        count += right - left + 1;                     // every start from left to right works\n    }\n    return count;\n}"
+      "code": "class Solution {\npublic:\n    long long countAtMostK(string s, int k) {\n        // char -> how many times it appears inside the window s[left..right]\n        unordered_map<char, int> freq;\n        int left = 0;\n        long long count = 0;\n\n        for (int right = 0; right < s.size(); right++) {\n            freq[s[right]]++;\n\n            // Too many kinds: shrink the window from the left.\n            while (freq.size() > k) {\n                char out = s[left];\n                left++;\n                freq[out]--;\n                if (freq[out] == 0) {\n                    freq.erase(out);\n                }\n            }\n\n            // Every start from left to right gives a valid substring ending here.\n            count += right - left + 1;\n        }\n\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def count_at_most_k(s, k):\n    # char -> how many times it appears inside the window s[left..right]\n    freq = {}\n    left = 0\n    count = 0\n\n    for right in range(len(s)):\n        ch = s[right]\n        freq[ch] = freq.get(ch, 0) + 1\n\n        # Too many kinds: shrink the window from the left.\n        while len(freq) > k:\n            out = s[left]\n            left += 1\n            freq[out] -= 1\n            if freq[out] == 0:\n                del freq[out]\n\n        # Every start from left to right gives a valid substring ending here.\n        count += right - left + 1\n\n    return count"
     },
     {
       "type": "paragraph",
@@ -2687,23 +2672,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function countExactlyK(s, k) {\n  return atMost(s, k) - atMost(s, k - 1);            // exactly k = at most k - at most (k - 1)\n}\n\nfunction atMost(s, k) {\n  const freq = new Map();\n  let left = 0, count = 0;\n  for (let right = 0; right < s.length; right++) {\n    freq.set(s[right], (freq.get(s[right]) ?? 0) + 1);\n    while (freq.size > k) {\n      const out = s[left++];\n      freq.set(out, freq.get(out) - 1);\n      if (freq.get(out) === 0) freq.delete(out);\n    }\n    count += right - left + 1;\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import defaultdict\n\ndef count_exactly_k(s, k):\n    return at_most(s, k) - at_most(s, k - 1)     # exactly k = at most k - at most (k - 1)\n\ndef at_most(s, k):\n    freq = defaultdict(int)\n    left = count = 0\n    for right, ch in enumerate(s):\n        freq[ch] += 1\n        while len(freq) > k:\n            out = s[left]\n            left += 1\n            freq[out] -= 1\n            if freq[out] == 0:\n                del freq[out]\n        count += right - left + 1\n    return count"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "long countExactlyK(String s, int k) {\n    return atMost(s, k) - atMost(s, k - 1);             // exactly k = at most k - at most (k - 1)\n}\n\nlong atMost(String s, int k) {\n    Map<Character, Integer> freq = new HashMap<>();\n    int left = 0;\n    long count = 0;\n    for (int right = 0; right < s.length(); right++) {\n        freq.merge(s.charAt(right), 1, Integer::sum);\n        while (freq.size() > k) {\n            char out = s.charAt(left++);\n            if (freq.merge(out, -1, Integer::sum) == 0) freq.remove(out);\n        }\n        count += right - left + 1;\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public long countExactlyK(String s, int k) {\n        // Exactly k kinds = (at most k kinds) - (at most k - 1 kinds).\n        return atMost(s, k) - atMost(s, k - 1);\n    }\n\n    // How many substrings have at most k different characters.\n    long atMost(String s, int k) {\n        // char -> how many times it appears inside the window s[left..right]\n        Map<Character, Integer> freq = new HashMap<>();\n        int left = 0;\n        long count = 0;\n\n        for (int right = 0; right < s.length(); right++) {\n            char in = s.charAt(right);\n            freq.put(in, freq.getOrDefault(in, 0) + 1);\n\n            // Too many kinds: shrink the window from the left.\n            while (freq.size() > k) {\n                char out = s.charAt(left);\n                left++;\n                freq.put(out, freq.get(out) - 1);\n                if (freq.get(out) == 0) {\n                    freq.remove(out);\n                }\n            }\n\n            // Every start from left to right gives a valid substring ending here.\n            count += right - left + 1;\n        }\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long atMost(const string& s, int k) {\n    unordered_map<char, int> freq;\n    int left = 0;\n    long long count = 0;\n    for (int right = 0; right < (int)s.size(); right++) {\n        freq[s[right]]++;\n        while ((int)freq.size() > k) {\n            char out = s[left++];\n            if (--freq[out] == 0) freq.erase(out);\n        }\n        count += right - left + 1;\n    }\n    return count;\n}\n\nlong long countExactlyK(string s, int k) {\n    return atMost(s, k) - atMost(s, k - 1);            // exactly k = at most k - at most (k - 1)\n}"
+      "code": "class Solution {\npublic:\n\n    // How many substrings have at most k different characters.\n    long long atMost(const string& s, int k) {\n        // char -> how many times it appears inside the window s[left..right]\n        unordered_map<char, int> freq;\n        int left = 0;\n        long long count = 0;\n\n        for (int right = 0; right < s.size(); right++) {\n            freq[s[right]]++;\n\n            // Too many kinds: shrink the window from the left.\n            while (freq.size() > k) {\n                char out = s[left];\n                left++;\n                freq[out]--;\n                if (freq[out] == 0) {\n                    freq.erase(out);\n                }\n            }\n\n            // Every start from left to right gives a valid substring ending here.\n            count += right - left + 1;\n        }\n        return count;\n    }\n\n    long long countExactlyK(string s, int k) {\n        // Exactly k kinds = (at most k kinds) - (at most k - 1 kinds).\n        return atMost(s, k) - atMost(s, k - 1);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def count_exactly_k(s, k):\n    # Exactly k kinds = (at most k kinds) - (at most k - 1 kinds).\n    return at_most(s, k) - at_most(s, k - 1)\n\n\ndef at_most(s, k):\n    # How many substrings have at most k different characters.\n    # char -> how many times it appears inside the window s[left..right]\n    freq = {}\n    left = 0\n    count = 0\n\n    for right in range(len(s)):\n        ch = s[right]\n        freq[ch] = freq.get(ch, 0) + 1\n\n        # Too many kinds: shrink the window from the left.\n        while len(freq) > k:\n            out = s[left]\n            left += 1\n            freq[out] -= 1\n            if freq[out] == 0:\n                del freq[out]\n\n        # Every start from left to right gives a valid substring ending here.\n        count += right - left + 1\n    return count"
     },
     {
       "type": "paragraph",
@@ -3889,23 +3869,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function countAtLeastK(s, k) {\n  const n = s.length;\n  return n * (n + 1) / 2 - atMost(s, k - 1);         // every substring, minus those with too few kinds\n}\n\nfunction atMost(s, k) {\n  const freq = new Map();\n  let left = 0, count = 0;\n  for (let right = 0; right < s.length; right++) {\n    freq.set(s[right], (freq.get(s[right]) ?? 0) + 1);\n    while (freq.size > k) {\n      const out = s[left++];\n      freq.set(out, freq.get(out) - 1);\n      if (freq.get(out) === 0) freq.delete(out);\n    }\n    count += right - left + 1;\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import defaultdict\n\ndef count_at_least_k(s, k):\n    n = len(s)\n    return n * (n + 1) // 2 - at_most(s, k - 1)  # every substring, minus those with too few kinds\n\ndef at_most(s, k):\n    freq = defaultdict(int)\n    left = count = 0\n    for right, ch in enumerate(s):\n        freq[ch] += 1\n        while len(freq) > k:\n            out = s[left]\n            left += 1\n            freq[out] -= 1\n            if freq[out] == 0:\n                del freq[out]\n        count += right - left + 1\n    return count"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "long countAtLeastK(String s, int k) {\n    long n = s.length();\n    return n * (n + 1) / 2 - atMost(s, k - 1);          // every substring, minus those with too few kinds\n}\n\nlong atMost(String s, int k) {\n    Map<Character, Integer> freq = new HashMap<>();\n    int left = 0;\n    long count = 0;\n    for (int right = 0; right < s.length(); right++) {\n        freq.merge(s.charAt(right), 1, Integer::sum);\n        while (freq.size() > k) {\n            char out = s.charAt(left++);\n            if (freq.merge(out, -1, Integer::sum) == 0) freq.remove(out);\n        }\n        count += right - left + 1;\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public long countAtLeastK(String s, int k) {\n        // A string of length n has n * (n + 1) / 2 substrings.\n        // Take away the ones with too few kinds (at most k - 1).\n        long n = s.length();\n        return n * (n + 1) / 2 - atMost(s, k - 1);\n    }\n\n    // How many substrings have at most k different characters.\n    long atMost(String s, int k) {\n        // char -> how many times it appears inside the window s[left..right]\n        Map<Character, Integer> freq = new HashMap<>();\n        int left = 0;\n        long count = 0;\n\n        for (int right = 0; right < s.length(); right++) {\n            char in = s.charAt(right);\n            freq.put(in, freq.getOrDefault(in, 0) + 1);\n\n            // Too many kinds: shrink the window from the left.\n            while (freq.size() > k) {\n                char out = s.charAt(left);\n                left++;\n                freq.put(out, freq.get(out) - 1);\n                if (freq.get(out) == 0) {\n                    freq.remove(out);\n                }\n            }\n\n            // Every start from left to right gives a valid substring ending here.\n            count += right - left + 1;\n        }\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long atMost(const string& s, int k) {\n    unordered_map<char, int> freq;\n    int left = 0;\n    long long count = 0;\n    for (int right = 0; right < (int)s.size(); right++) {\n        freq[s[right]]++;\n        while ((int)freq.size() > k) {\n            char out = s[left++];\n            if (--freq[out] == 0) freq.erase(out);\n        }\n        count += right - left + 1;\n    }\n    return count;\n}\n\nlong long countAtLeastK(string s, int k) {\n    long long n = s.size();\n    return n * (n + 1) / 2 - atMost(s, k - 1);         // every substring, minus those with too few kinds\n}"
+      "code": "class Solution {\npublic:\n\n    // How many substrings have at most k different characters.\n    long long atMost(const string& s, int k) {\n        // char -> how many times it appears inside the window s[left..right]\n        unordered_map<char, int> freq;\n        int left = 0;\n        long long count = 0;\n\n        for (int right = 0; right < s.size(); right++) {\n            freq[s[right]]++;\n\n            // Too many kinds: shrink the window from the left.\n            while (freq.size() > k) {\n                char out = s[left];\n                left++;\n                freq[out]--;\n                if (freq[out] == 0) {\n                    freq.erase(out);\n                }\n            }\n\n            // Every start from left to right gives a valid substring ending here.\n            count += right - left + 1;\n        }\n        return count;\n    }\n\n    long long countAtLeastK(string s, int k) {\n        // A string of length n has n * (n + 1) / 2 substrings.\n        // Take away the ones with too few kinds (at most k - 1).\n        long long n = s.size();\n        return n * (n + 1) / 2 - atMost(s, k - 1);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def count_at_least_k(s, k):\n    # A string of length n has n * (n + 1) / 2 substrings.\n    # Take away the ones with too few kinds (at most k - 1).\n    n = len(s)\n    return n * (n + 1) // 2 - at_most(s, k - 1)\n\n\ndef at_most(s, k):\n    # How many substrings have at most k different characters.\n    # char -> how many times it appears inside the window s[left..right]\n    freq = {}\n    left = 0\n    count = 0\n\n    for right in range(len(s)):\n        ch = s[right]\n        freq[ch] = freq.get(ch, 0) + 1\n\n        # Too many kinds: shrink the window from the left.\n        while len(freq) > k:\n            out = s[left]\n            left += 1\n            freq[out] -= 1\n            if freq[out] == 0:\n                del freq[out]\n\n        # Every start from left to right gives a valid substring ending here.\n        count += right - left + 1\n    return count"
     },
     {
       "type": "paragraph",
@@ -3940,5 +3915,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:35:01.686Z"
 }

@@ -2505,23 +2505,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function change(amount, coins) {\n  const memo = new Map();                        // \"i,left\" -> combinations\n  const ways = (i, left) => {                    // combinations of coins[i..] that make left\n    if (left === 0) return 1;\n    if (i === coins.length) return 0;\n    const key = i + \",\" + left;\n    if (memo.has(key)) return memo.get(key);\n    let count = ways(i + 1, left);               // no more of coin i\n    if (coins[i] <= left) count += ways(i, left - coins[i]);   // one more coin i: stay on i\n    memo.set(key, count);\n    return count;\n  };\n  return ways(0, amount);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from functools import cache\n\ndef change(amount, coins):\n    @cache\n    def ways(i, left):                    # combinations of coins[i:] that make left\n        if left == 0:\n            return 1\n        if i == len(coins):\n            return 0\n        count = ways(i + 1, left)         # no more of coin i\n        if coins[i] <= left:\n            count += ways(i, left - coins[i])   # one more coin i: stay on i\n        return count\n\n    return ways(0, amount)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Integer[][] memo;\n\nint change(int amount, int[] coins) {\n    memo = new Integer[coins.length][amount + 1];\n    return ways(coins, 0, amount);\n}\n\nint ways(int[] coins, int i, int left) {         // combinations of coins[i..] that make left\n    if (left == 0) return 1;\n    if (i == coins.length) return 0;\n    if (memo[i][left] != null) return memo[i][left];\n    int count = ways(coins, i + 1, left);        // no more of coin i\n    if (coins[i] <= left) count += ways(coins, i, left - coins[i]);   // one more coin i: stay on i\n    memo[i][left] = count;\n    return count;\n}"
+      "code": "class Solution {\n    // memo[i][left]: combinations of coins[i..] that make left (null = not worked out yet).\n    private Integer[][] memo;\n\n    public int change(int amount, int[] coins) {\n        memo = new Integer[coins.length][amount + 1];\n        return ways(coins, 0, amount);\n    }\n\n    private int ways(int[] coins, int i, int left) {\n        if (left == 0) {\n            return 1;\n        }\n        if (i == coins.length) {\n            return 0;\n        }\n        if (memo[i][left] != null) {\n            return memo[i][left];\n        }\n\n        // No more of coin i...\n        int count = ways(coins, i + 1, left);\n\n        // ...or one more coin i (stay on i, so it can repeat).\n        if (coins[i] <= left) {\n            count += ways(coins, i, left - coins[i]);\n        }\n\n        memo[i][left] = count;\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<vector<unsigned>> memo;                   // unsigned: big counts wrap safely\nvector<vector<bool>> solved;\n\nunsigned ways(vector<int>& coins, int i, int left) {   // combinations of coins[i..] that make left\n    if (left == 0) return 1;\n    if (i == (int)coins.size()) return 0;\n    if (solved[i][left]) return memo[i][left];\n    unsigned count = ways(coins, i + 1, left);   // no more of coin i\n    if (coins[i] <= left) count += ways(coins, i, left - coins[i]);   // one more coin i: stay on i\n    solved[i][left] = true;\n    return memo[i][left] = count;\n}\n\nint change(int amount, vector<int>& coins) {\n    memo.assign(coins.size(), vector<unsigned>(amount + 1, 0));\n    solved.assign(coins.size(), vector<bool>(amount + 1, false));\n    return ways(coins, 0, amount);\n}"
+      "code": "class Solution {\npublic:\n    int change(int amount, vector<int>& coins) {\n        memo.assign(coins.size(), vector<long long>(amount + 1, -1));\n        return ways(coins, 0, amount);\n    }\n\nprivate:\n    // memo[i][left]: combinations of coins[i..] that make left (-1 = not worked out yet).\n    vector<vector<long long>> memo;\n\n    long long ways(vector<int>& coins, int i, int left) {\n        if (left == 0) {\n            return 1;\n        }\n        if (i == coins.size()) {\n            return 0;\n        }\n        if (memo[i][left] != -1) {\n            return memo[i][left];\n        }\n\n        // No more of coin i...\n        long long count = ways(coins, i + 1, left);\n\n        // ...or one more coin i (stay on i, so it can repeat).\n        if (coins[i] <= left) {\n            count += ways(coins, i, left - coins[i]);\n        }\n\n        memo[i][left] = count;\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from functools import cache\n\ndef change(amount, coins):\n    # Combinations of coins[i:] that make left. @cache remembers each answer.\n    @cache\n    def ways(i, left):\n        if left == 0:\n            return 1\n        if i == len(coins):\n            return 0\n\n        # No more of coin i...\n        count = ways(i + 1, left)\n\n        # ...or one more coin i (stay on i, so it can repeat).\n        if coins[i] <= left:\n            count += ways(i, left - coins[i])\n        return count\n\n    return ways(0, amount)"
     },
     {
       "type": "paragraph",
@@ -2533,23 +2528,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function change(amount, coins) {\n  const k = coins.length;\n  // ways[i][a]: combinations that make a using only the first i coin types\n  const ways = Array.from({ length: k + 1 }, () => new Array(amount + 1).fill(0));\n  for (let i = 0; i <= k; i++) ways[i][0] = 1;   // amount 0: take nothing\n  for (let i = 1; i <= k; i++) {\n    const c = coins[i - 1];\n    for (let a = 1; a <= amount; a++) {\n      ways[i][a] = ways[i - 1][a];               // no coin c at all\n      if (c <= a) ways[i][a] += ways[i][a - c];  // at least one c: same row, so c can repeat\n    }\n  }\n  return ways[k][amount];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def change(amount, coins):\n    k = len(coins)\n    # ways[i][a]: combinations that make a using only the first i coin types\n    ways = [[0] * (amount + 1) for _ in range(k + 1)]\n    for i in range(k + 1):\n        ways[i][0] = 1                    # amount 0: take nothing\n    for i in range(1, k + 1):\n        c = coins[i - 1]\n        for a in range(1, amount + 1):\n            ways[i][a] = ways[i - 1][a]   # no coin c at all\n            if c <= a:\n                ways[i][a] += ways[i][a - c]   # at least one c: same row, so c can repeat\n    return ways[k][amount]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int change(int amount, int[] coins) {\n    int k = coins.length;\n    int[][] ways = new int[k + 1][amount + 1];   // ways[i][a]: using only the first i coin types\n    for (int i = 0; i <= k; i++) ways[i][0] = 1; // amount 0: take nothing\n    for (int i = 1; i <= k; i++) {\n        int c = coins[i - 1];\n        for (int a = 1; a <= amount; a++) {\n            ways[i][a] = ways[i - 1][a];         // no coin c at all\n            if (c <= a) ways[i][a] += ways[i][a - c];   // at least one c: same row, so c can repeat\n        }\n    }\n    return ways[k][amount];\n}"
+      "code": "class Solution {\n    public int change(int amount, int[] coins) {\n        int k = coins.length;\n\n        // ways[i][a]: combinations that make a using only the first i coin types.\n        int[][] ways = new int[k + 1][amount + 1];\n\n        // Amount 0: take nothing.\n        for (int i = 0; i <= k; i++) {\n            ways[i][0] = 1;\n        }\n\n        for (int i = 1; i <= k; i++) {\n            int c = coins[i - 1];\n            for (int a = 1; a <= amount; a++) {\n                // No coin c at all...\n                ways[i][a] = ways[i - 1][a];\n\n                // ...or at least one c (same row, so c can repeat).\n                if (c <= a) {\n                    ways[i][a] += ways[i][a - c];\n                }\n            }\n        }\n        return ways[k][amount];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int change(int amount, vector<int>& coins) {\n    int k = coins.size();\n    // ways[i][a]: using only the first i coin types; unsigned so big counts wrap safely\n    vector<vector<unsigned>> ways(k + 1, vector<unsigned>(amount + 1, 0));\n    for (int i = 0; i <= k; i++) ways[i][0] = 1; // amount 0: take nothing\n    for (int i = 1; i <= k; i++) {\n        int c = coins[i - 1];\n        for (int a = 1; a <= amount; a++) {\n            ways[i][a] = ways[i - 1][a];         // no coin c at all\n            if (c <= a) ways[i][a] += ways[i][a - c];   // at least one c: same row, so c can repeat\n        }\n    }\n    return ways[k][amount];\n}"
+      "code": "class Solution {\npublic:\n    int change(int amount, vector<int>& coins) {\n        int k = coins.size();\n\n        // ways[i][a]: combinations that make a using only the first i coin types.\n        // (unsigned: very large counts wrap around instead of overflowing.)\n        vector<vector<unsigned>> ways(k + 1, vector<unsigned>(amount + 1, 0));\n\n        // Amount 0: take nothing.\n        for (int i = 0; i <= k; i++) {\n            ways[i][0] = 1;\n        }\n\n        for (int i = 1; i <= k; i++) {\n            int c = coins[i - 1];\n            for (int a = 1; a <= amount; a++) {\n                // No coin c at all...\n                ways[i][a] = ways[i - 1][a];\n\n                // ...or at least one c (same row, so c can repeat).\n                if (c <= a) {\n                    ways[i][a] += ways[i][a - c];\n                }\n            }\n        }\n        return ways[k][amount];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def change(amount, coins):\n    k = len(coins)\n\n    # ways[i][a]: combinations that make a using only the first i coin types.\n    ways = [[0] * (amount + 1) for _ in range(k + 1)]\n\n    # Amount 0: take nothing.\n    for i in range(k + 1):\n        ways[i][0] = 1\n\n    for i in range(1, k + 1):\n        c = coins[i - 1]\n        for a in range(1, amount + 1):\n            # No coin c at all...\n            ways[i][a] = ways[i - 1][a]\n\n            # ...or at least one c (same row, so c can repeat).\n            if c <= a:\n                ways[i][a] += ways[i][a - c]\n    return ways[k][amount]"
     },
     {
       "type": "paragraph",
@@ -2566,23 +2556,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function change(amount, coins) {\n  const ways = new Array(amount + 1).fill(0);    // ways[a]: combinations that make a\n  ways[0] = 1;                                   // take nothing\n  for (const c of coins) {                       // coins outside: each combination counted once\n    for (let a = c; a <= amount; a++) ways[a] += ways[a - c];   // forwards: c can repeat\n  }\n  return ways[amount];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def change(amount, coins):\n    ways = [0] * (amount + 1)             # ways[a]: combinations that make a\n    ways[0] = 1                           # take nothing\n    for c in coins:                       # coins outside: each combination counted once\n        for a in range(c, amount + 1):    # forwards: c can repeat\n            ways[a] += ways[a - c]\n    return ways[amount]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int change(int amount, int[] coins) {\n    int[] ways = new int[amount + 1];            // ways[a]: combinations that make a\n    ways[0] = 1;                                 // take nothing\n    for (int c : coins) {                        // coins outside: each combination counted once\n        for (int a = c; a <= amount; a++) ways[a] += ways[a - c];   // forwards: c can repeat\n    }\n    return ways[amount];\n}"
+      "code": "class Solution {\n    public int change(int amount, int[] coins) {\n        // ways[a]: combinations that make a. Take nothing for 0.\n        int[] ways = new int[amount + 1];\n        ways[0] = 1;\n\n        // Coins in the outer loop: each combination is counted once, not once per order.\n        for (int c : coins) {\n            // Forwards, so c can be used again.\n            for (int a = c; a <= amount; a++) {\n                ways[a] += ways[a - c];\n            }\n        }\n        return ways[amount];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int change(int amount, vector<int>& coins) {\n    vector<unsigned> ways(amount + 1, 0);        // ways[a]; unsigned so big counts wrap safely\n    ways[0] = 1;                                 // take nothing\n    for (int c : coins) {                        // coins outside: each combination counted once\n        for (int a = c; a <= amount; a++) ways[a] += ways[a - c];   // forwards: c can repeat\n    }\n    return ways[amount];\n}"
+      "code": "class Solution {\npublic:\n    int change(int amount, vector<int>& coins) {\n        // ways[a]: combinations that make a. Take nothing for 0.\n        // (unsigned: very large counts wrap around instead of overflowing.)\n        vector<unsigned> ways(amount + 1, 0);\n        ways[0] = 1;\n\n        // Coins in the outer loop: each combination is counted once, not once per order.\n        for (int c : coins) {\n            // Forwards, so c can be used again.\n            for (int a = c; a <= amount; a++) {\n                ways[a] += ways[a - c];\n            }\n        }\n        return ways[amount];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def change(amount, coins):\n    # ways[a]: combinations that make a. Take nothing for 0.\n    ways = [0] * (amount + 1)\n    ways[0] = 1\n\n    # Coins in the outer loop: each combination is counted once, not once per order.\n    for c in coins:\n        # Forwards, so c can be used again.\n        for a in range(c, amount + 1):\n            ways[a] += ways[a - c]\n    return ways[amount]"
     },
     {
       "type": "paragraph",
@@ -2667,5 +2652,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:52:00.724Z"
 }

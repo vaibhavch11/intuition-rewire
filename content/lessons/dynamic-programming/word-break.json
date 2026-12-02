@@ -3016,23 +3016,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function wordBreak(s, wordDict) {\n  const canSplit = (start) => {                 // can s[start..] be split?\n    if (start === s.length) return true;\n    for (const w of wordDict) {\n      if (s.startsWith(w, start) && canSplit(start + w.length)) return true;\n    }\n    return false;\n  };\n  return canSplit(0);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def word_break(s, word_dict):\n    def can_split(start):                 # can s[start:] be split?\n        if start == len(s):\n            return True\n        for w in word_dict:\n            if s.startswith(w, start) and can_split(start + len(w)):\n                return True\n        return False\n\n    return can_split(0)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean wordBreak(String s, List<String> wordDict) {\n    return canSplit(s, 0, wordDict);\n}\n\nboolean canSplit(String s, int start, List<String> wordDict) {   // can s[start..] be split?\n    if (start == s.length()) return true;\n    for (String w : wordDict) {\n        if (s.startsWith(w, start) && canSplit(s, start + w.length(), wordDict)) return true;\n    }\n    return false;\n}"
+      "code": "class Solution {\n    public boolean wordBreak(String s, List<String> wordDict) {\n        return canSplit(s, 0, wordDict);\n    }\n\n    // Can s[start..] be split into dictionary words?\n    private boolean canSplit(String s, int start, List<String> wordDict) {\n        if (start == s.length()) {\n            return true;\n        }\n\n        // Try each word next.\n        for (String w : wordDict) {\n            if (s.startsWith(w, start) && canSplit(s, start + w.length(), wordDict)) {\n                return true;\n            }\n        }\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool canSplit(const string& s, int start, const vector<string>& wordDict) {   // can s[start..] be split?\n    if (start == (int)s.size()) return true;\n    for (const string& w : wordDict) {\n        if (s.compare(start, w.size(), w) == 0 && canSplit(s, start + w.size(), wordDict)) return true;\n    }\n    return false;\n}\n\nbool wordBreak(string s, vector<string>& wordDict) {\n    return canSplit(s, 0, wordDict);\n}"
+      "code": "class Solution {\npublic:\n    bool wordBreak(string s, vector<string>& wordDict) {\n        return canSplit(s, 0, wordDict);\n    }\n\nprivate:\n    // Can s[start..] be split into dictionary words?\n    bool canSplit(const string& s, int start, const vector<string>& wordDict) {\n        if (start == s.size()) {\n            return true;\n        }\n\n        // Try each word next.\n        for (const string& w : wordDict) {\n            bool startsHere = s.compare(start, w.size(), w) == 0;\n            if (startsHere && canSplit(s, start + w.size(), wordDict)) {\n                return true;\n            }\n        }\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def word_break(s, word_dict):\n    return can_split(s, 0, word_dict)\n\n\ndef can_split(s, start, word_dict):\n    # Can s[start:] be split into dictionary words?\n    if start == len(s):\n        return True\n\n    # Try each word next.\n    for w in word_dict:\n        if s.startswith(w, start) and can_split(s, start + len(w), word_dict):\n            return True\n    return False"
     },
     {
       "type": "paragraph",
@@ -3044,23 +3039,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function wordBreak(s, wordDict) {\n  const memo = new Map();                       // start -> can s[start..] be split?\n  const canSplit = (start) => {\n    if (start === s.length) return true;\n    if (memo.has(start)) return memo.get(start);\n    let ok = false;\n    for (const w of wordDict) {\n      if (s.startsWith(w, start) && canSplit(start + w.length)) {\n        ok = true;\n        break;\n      }\n    }\n    memo.set(start, ok);\n    return ok;\n  };\n  return canSplit(0);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from functools import cache\n\ndef word_break(s, word_dict):\n    @cache\n    def can_split(start):                 # can s[start:] be split?\n        if start == len(s):\n            return True\n        return any(s.startswith(w, start) and can_split(start + len(w)) for w in word_dict)\n\n    return can_split(0)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Boolean[] memo;\n\nboolean wordBreak(String s, List<String> wordDict) {\n    memo = new Boolean[s.length()];\n    return canSplit(s, 0, wordDict);\n}\n\nboolean canSplit(String s, int start, List<String> wordDict) {   // can s[start..] be split?\n    if (start == s.length()) return true;\n    if (memo[start] != null) return memo[start];\n    boolean ok = false;\n    for (String w : wordDict) {\n        if (s.startsWith(w, start) && canSplit(s, start + w.length(), wordDict)) {\n            ok = true;\n            break;\n        }\n    }\n    memo[start] = ok;\n    return ok;\n}"
+      "code": "class Solution {\n    // memo[start]: can s[start..] be split? (null = not worked out yet)\n    private Boolean[] memo;\n\n    public boolean wordBreak(String s, List<String> wordDict) {\n        memo = new Boolean[s.length() + 1];\n        return canSplit(s, 0, wordDict);\n    }\n\n    private boolean canSplit(String s, int start, List<String> wordDict) {\n        if (start == s.length()) {\n            return true;\n        }\n        if (memo[start] != null) {\n            return memo[start];\n        }\n\n        // Try each word next.\n        boolean ok = false;\n        for (String w : wordDict) {\n            if (s.startsWith(w, start) && canSplit(s, start + w.length(), wordDict)) {\n                ok = true;\n                break;\n            }\n        }\n        memo[start] = ok;\n        return ok;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> memo;                                // -1 unknown, 0 no, 1 yes\n\nbool canSplit(const string& s, int start, const vector<string>& wordDict) {   // can s[start..] be split?\n    if (start == (int)s.size()) return true;\n    if (memo[start] != -1) return memo[start];\n    bool ok = false;\n    for (const string& w : wordDict) {\n        if (s.compare(start, w.size(), w) == 0 && canSplit(s, start + w.size(), wordDict)) {\n            ok = true;\n            break;\n        }\n    }\n    memo[start] = ok;\n    return ok;\n}\n\nbool wordBreak(string s, vector<string>& wordDict) {\n    memo.assign(s.size(), -1);\n    return canSplit(s, 0, wordDict);\n}"
+      "code": "class Solution {\npublic:\n    bool wordBreak(string s, vector<string>& wordDict) {\n        memo.assign(s.size() + 1, -1);\n        return canSplit(s, 0, wordDict);\n    }\n\nprivate:\n    // memo[start]: can s[start..] be split? (1 = yes, 0 = no, -1 = not worked out yet)\n    vector<int> memo;\n\n    bool canSplit(const string& s, int start, const vector<string>& wordDict) {\n        if (start == s.size()) {\n            return true;\n        }\n        if (memo[start] != -1) {\n            return memo[start] == 1;\n        }\n\n        // Try each word next.\n        bool ok = false;\n        for (const string& w : wordDict) {\n            if (s.compare(start, w.size(), w) == 0 && canSplit(s, start + w.size(), wordDict)) {\n                ok = true;\n                break;\n            }\n        }\n        memo[start] = ok ? 1 : 0;\n        return ok;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from functools import cache\n\ndef word_break(s, word_dict):\n    # Can s[start:] be split? @cache remembers each answer.\n    @cache\n    def can_split(start):\n        if start == len(s):\n            return True\n\n        # Try each word next.\n        for w in word_dict:\n            if s.startswith(w, start) and can_split(start + len(w)):\n                return True\n        return False\n\n    return can_split(0)"
     },
     {
       "type": "paragraph",
@@ -3077,23 +3067,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function wordBreak(s, wordDict) {\n  const words = new Set(wordDict);\n  const longest = Math.max(...wordDict.map((w) => w.length));\n  // dp[i]: can the first i letters, s[0..i), be split into dictionary words?\n  const dp = new Array(s.length + 1).fill(false);\n  dp[0] = true;                                   // the empty prefix needs no words\n  for (let i = 1; i <= s.length; i++) {\n    for (let j = Math.max(0, i - longest); j < i; j++) {\n      if (dp[j] && words.has(s.slice(j, i))) {    // a good split up to j, then one word\n        dp[i] = true;\n        break;\n      }\n    }\n  }\n  return dp[s.length];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def word_break(s, word_dict):\n    words = set(word_dict)\n    longest = max(len(w) for w in word_dict)\n    # dp[i]: can the first i letters, s[:i], be split into dictionary words?\n    dp = [False] * (len(s) + 1)\n    dp[0] = True                          # the empty prefix needs no words\n    for i in range(1, len(s) + 1):\n        for j in range(max(0, i - longest), i):\n            if dp[j] and s[j:i] in words:     # a good split up to j, then one word\n                dp[i] = True\n                break\n    return dp[len(s)]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean wordBreak(String s, List<String> wordDict) {\n    Set<String> words = new HashSet<>(wordDict);\n    int longest = 0;\n    for (String w : wordDict) longest = Math.max(longest, w.length());\n    // dp[i]: can the first i letters, s[0..i), be split into dictionary words?\n    boolean[] dp = new boolean[s.length() + 1];\n    dp[0] = true;                                    // the empty prefix needs no words\n    for (int i = 1; i <= s.length(); i++) {\n        for (int j = Math.max(0, i - longest); j < i; j++) {\n            if (dp[j] && words.contains(s.substring(j, i))) {   // a good split up to j, then one word\n                dp[i] = true;\n                break;\n            }\n        }\n    }\n    return dp[s.length()];\n}"
+      "code": "class Solution {\n    public boolean wordBreak(String s, List<String> wordDict) {\n        Set<String> words = new HashSet<>(wordDict);\n\n        // No word is longer than this, so only look back this far.\n        int longest = 0;\n        for (String w : wordDict) {\n            longest = Math.max(longest, w.length());\n        }\n\n        // dp[i]: can the first i letters, s[0..i), be split into dictionary words?\n        boolean[] dp = new boolean[s.length() + 1];\n\n        // The empty prefix needs no words.\n        dp[0] = true;\n\n        for (int i = 1; i <= s.length(); i++) {\n            for (int j = Math.max(0, i - longest); j < i; j++) {\n                // A good split up to j, then one word s[j..i).\n                if (dp[j] && words.contains(s.substring(j, i))) {\n                    dp[i] = true;\n                    break;\n                }\n            }\n        }\n        return dp[s.length()];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool wordBreak(string s, vector<string>& wordDict) {\n    unordered_set<string> words(wordDict.begin(), wordDict.end());\n    int longest = 0;\n    for (const string& w : wordDict) longest = max(longest, (int)w.size());\n    // dp[i]: can the first i letters, s[0..i), be split into dictionary words?\n    vector<bool> dp(s.size() + 1, false);\n    dp[0] = true;                                    // the empty prefix needs no words\n    for (int i = 1; i <= (int)s.size(); i++) {\n        for (int j = max(0, i - longest); j < i; j++) {\n            if (dp[j] && words.count(s.substr(j, i - j))) {   // a good split up to j, then one word\n                dp[i] = true;\n                break;\n            }\n        }\n    }\n    return dp[s.size()];\n}"
+      "code": "class Solution {\npublic:\n    bool wordBreak(string s, vector<string>& wordDict) {\n        unordered_set<string> words(wordDict.begin(), wordDict.end());\n\n        // No word is longer than this, so only look back this far.\n        int longest = 0;\n        for (const string& w : wordDict) {\n            longest = max(longest, (int)w.size());\n        }\n\n        // dp[i]: can the first i letters, s[0..i), be split into dictionary words?\n        int n = s.size();\n        vector<bool> dp(n + 1, false);\n\n        // The empty prefix needs no words.\n        dp[0] = true;\n\n        for (int i = 1; i <= n; i++) {\n            for (int j = max(0, i - longest); j < i; j++) {\n                // A good split up to j, then one word s[j..i).\n                if (dp[j] && words.count(s.substr(j, i - j))) {\n                    dp[i] = true;\n                    break;\n                }\n            }\n        }\n        return dp[n];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def word_break(s, word_dict):\n    words = set(word_dict)\n\n    # No word is longer than this, so only look back this far.\n    longest = max(len(w) for w in word_dict)\n\n    # dp[i]: can the first i letters, s[:i], be split into dictionary words?\n    dp = [False] * (len(s) + 1)\n\n    # The empty prefix needs no words.\n    dp[0] = True\n\n    for i in range(1, len(s) + 1):\n        for j in range(max(0, i - longest), i):\n            # A good split up to j, then one word s[j:i].\n            if dp[j] and s[j:i] in words:\n                dp[i] = True\n                break\n    return dp[len(s)]"
     },
     {
       "type": "paragraph",
@@ -3163,5 +3148,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:52:00.999Z"
 }

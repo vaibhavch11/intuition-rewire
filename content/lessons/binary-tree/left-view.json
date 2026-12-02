@@ -1259,23 +1259,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function leftView(root) {\n  const levels = [];\n  const queue = root ? [root] : [];\n  while (queue.length > 0) {\n    const level = [];                        // store the whole level...\n    for (let size = queue.length; size > 0; size--) {\n      const node = queue.shift();\n      level.push(node.val);\n      if (node.left) queue.push(node.left);\n      if (node.right) queue.push(node.right);\n    }\n    levels.push(level);\n  }\n  return levels.map((level) => level[0]);    // ...only to keep its first value\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import deque\n\ndef left_view(root):\n    levels = []\n    queue = deque([root] if root else [])\n    while queue:\n        level = []                           # store the whole level...\n        for _ in range(len(queue)):\n            node = queue.popleft()\n            level.append(node.val)\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n        levels.append(level)\n    return [level[0] for level in levels]    # ...only to keep its first value"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public List<Integer> leftView(TreeNode root) {\n    List<List<Integer>> levels = new ArrayList<>();\n    Queue<TreeNode> queue = new ArrayDeque<>();\n    if (root != null) queue.offer(root);\n    while (!queue.isEmpty()) {\n        List<Integer> level = new ArrayList<>();      // store the whole level...\n        for (int size = queue.size(); size > 0; size--) {\n            TreeNode node = queue.poll();\n            level.add(node.val);\n            if (node.left != null) queue.offer(node.left);\n            if (node.right != null) queue.offer(node.right);\n        }\n        levels.add(level);\n    }\n    List<Integer> view = new ArrayList<>();\n    for (List<Integer> level : levels) view.add(level.get(0));   // ...only to keep its first value\n    return view;\n}"
+      "code": "class Solution {\n    public List<Integer> leftView(TreeNode root) {\n        // Store every level in full...\n        List<List<Integer>> levels = new ArrayList<>();\n        Queue<TreeNode> queue = new ArrayDeque<>();\n        if (root != null) {\n            queue.offer(root);\n        }\n\n        while (!queue.isEmpty()) {\n            List<Integer> level = new ArrayList<>();\n            int size = queue.size();\n            for (int i = 0; i < size; i++) {\n                TreeNode node = queue.poll();\n                level.add(node.val);\n                if (node.left != null) {\n                    queue.offer(node.left);\n                }\n                if (node.right != null) {\n                    queue.offer(node.right);\n                }\n            }\n            levels.add(level);\n        }\n\n        // ...only to keep the first value of each.\n        List<Integer> view = new ArrayList<>();\n        for (List<Integer> level : levels) {\n            view.add(level.get(0));\n        }\n        return view;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> leftView(TreeNode* root) {\n    vector<vector<int>> levels;\n    queue<TreeNode*> q;\n    if (root) q.push(root);\n    while (!q.empty()) {\n        vector<int> level;                   // store the whole level...\n        for (int size = q.size(); size > 0; size--) {\n            TreeNode* node = q.front();\n            q.pop();\n            level.push_back(node->val);\n            if (node->left) q.push(node->left);\n            if (node->right) q.push(node->right);\n        }\n        levels.push_back(level);\n    }\n    vector<int> view;\n    for (const auto& level : levels) view.push_back(level[0]);   // ...only to keep its first value\n    return view;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> leftView(TreeNode* root) {\n        // Store every level in full...\n        vector<vector<int>> levels;\n        queue<TreeNode*> q;\n        if (root != nullptr) {\n            q.push(root);\n        }\n\n        while (!q.empty()) {\n            vector<int> level;\n            int size = q.size();\n            for (int i = 0; i < size; i++) {\n                TreeNode* node = q.front();\n                q.pop();\n                level.push_back(node->val);\n                if (node->left != nullptr) {\n                    q.push(node->left);\n                }\n                if (node->right != nullptr) {\n                    q.push(node->right);\n                }\n            }\n            levels.push_back(level);\n        }\n\n        // ...only to keep the first value of each.\n        vector<int> view;\n        for (vector<int>& level : levels) {\n            view.push_back(level[0]);\n        }\n        return view;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from collections import deque\n\ndef left_view(root):\n    # Store every level in full...\n    levels = []\n    queue = deque([root] if root else [])\n\n    while queue:\n        level = []\n        for _ in range(len(queue)):\n            node = queue.popleft()\n            level.append(node.val)\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n        levels.append(level)\n\n    # ...only to keep the first value of each.\n    view = []\n    for level in levels:\n        view.append(level[0])\n    return view"
     },
     {
       "type": "paragraph",
@@ -1291,23 +1286,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function leftView(root) {\n  const view = [];\n  const queue = root ? [root] : [];\n  while (queue.length > 0) {\n    view.push(queue[0].val);                 // the front of the queue is the leftmost\n    for (let size = queue.length; size > 0; size--) {\n      const node = queue.shift();\n      if (node.left) queue.push(node.left);\n      if (node.right) queue.push(node.right);\n    }\n  }\n  return view;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import deque\n\ndef left_view(root):\n    view = []\n    queue = deque([root] if root else [])\n    while queue:\n        view.append(queue[0].val)            # the front of the queue is the leftmost\n        for _ in range(len(queue)):\n            node = queue.popleft()\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n    return view"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public List<Integer> leftView(TreeNode root) {\n    List<Integer> view = new ArrayList<>();\n    Queue<TreeNode> queue = new ArrayDeque<>();\n    if (root != null) queue.offer(root);\n    while (!queue.isEmpty()) {\n        view.add(queue.peek().val);          // the front of the queue is the leftmost\n        for (int size = queue.size(); size > 0; size--) {\n            TreeNode node = queue.poll();\n            if (node.left != null) queue.offer(node.left);\n            if (node.right != null) queue.offer(node.right);\n        }\n    }\n    return view;\n}"
+      "code": "class Solution {\n    public List<Integer> leftView(TreeNode root) {\n        List<Integer> view = new ArrayList<>();\n        Queue<TreeNode> queue = new ArrayDeque<>();\n        if (root != null) {\n            queue.offer(root);\n        }\n\n        while (!queue.isEmpty()) {\n            // The front of the queue is the leftmost node of this level.\n            view.add(queue.peek().val);\n\n            int size = queue.size();\n            for (int i = 0; i < size; i++) {\n                TreeNode node = queue.poll();\n                if (node.left != null) {\n                    queue.offer(node.left);\n                }\n                if (node.right != null) {\n                    queue.offer(node.right);\n                }\n            }\n        }\n        return view;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> leftView(TreeNode* root) {\n    vector<int> view;\n    queue<TreeNode*> q;\n    if (root) q.push(root);\n    while (!q.empty()) {\n        view.push_back(q.front()->val);      // the front of the queue is the leftmost\n        for (int size = q.size(); size > 0; size--) {\n            TreeNode* node = q.front();\n            q.pop();\n            if (node->left) q.push(node->left);\n            if (node->right) q.push(node->right);\n        }\n    }\n    return view;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> leftView(TreeNode* root) {\n        vector<int> view;\n        queue<TreeNode*> q;\n        if (root != nullptr) {\n            q.push(root);\n        }\n\n        while (!q.empty()) {\n            // The front of the queue is the leftmost node of this level.\n            view.push_back(q.front()->val);\n\n            int size = q.size();\n            for (int i = 0; i < size; i++) {\n                TreeNode* node = q.front();\n                q.pop();\n                if (node->left != nullptr) {\n                    q.push(node->left);\n                }\n                if (node->right != nullptr) {\n                    q.push(node->right);\n                }\n            }\n        }\n        return view;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from collections import deque\n\ndef left_view(root):\n    view = []\n    queue = deque([root] if root else [])\n\n    while queue:\n        # The front of the queue is the leftmost node of this level.\n        view.append(queue[0].val)\n\n        for _ in range(len(queue)):\n            node = queue.popleft()\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n    return view"
     },
     {
       "type": "paragraph",
@@ -2468,23 +2458,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function leftView(root) {\n  const view = [];\n  function dfs(node, depth) {\n    if (node === null) return;\n    if (depth === view.length) view.push(node.val);   // first node to reach this depth\n    dfs(node.left, depth + 1);              // left first, so the leftmost gets there first\n    dfs(node.right, depth + 1);\n  }\n  dfs(root, 0);\n  return view;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def left_view(root):\n    view = []\n    def dfs(node, depth):\n        if node is None:\n            return\n        if depth == len(view):\n            view.append(node.val)            # first node to reach this depth\n        dfs(node.left, depth + 1)            # left first, so the leftmost gets there first\n        dfs(node.right, depth + 1)\n    dfs(root, 0)\n    return view"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public List<Integer> leftView(TreeNode root) {\n    List<Integer> view = new ArrayList<>();\n    dfs(root, 0, view);\n    return view;\n}\n\nvoid dfs(TreeNode node, int depth, List<Integer> view) {\n    if (node == null) return;\n    if (depth == view.size()) view.add(node.val);   // first node to reach this depth\n    dfs(node.left, depth + 1, view);        // left first, so the leftmost gets there first\n    dfs(node.right, depth + 1, view);\n}"
+      "code": "class Solution {\n    public List<Integer> leftView(TreeNode root) {\n        List<Integer> view = new ArrayList<>();\n        dfs(root, 0, view);\n        return view;\n    }\n\n    private void dfs(TreeNode node, int depth, List<Integer> view) {\n        if (node == null) {\n            return;\n        }\n\n        // The first node to reach this depth is the leftmost one.\n        if (depth == view.size()) {\n            view.add(node.val);\n        }\n\n        // Left first, so the leftmost node gets to each depth first.\n        dfs(node.left, depth + 1, view);\n        dfs(node.right, depth + 1, view);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void dfs(TreeNode* node, int depth, vector<int>& view) {\n    if (node == nullptr) return;\n    if (depth == (int)view.size()) view.push_back(node->val);   // first node to reach this depth\n    dfs(node->left, depth + 1, view);       // left first, so the leftmost gets there first\n    dfs(node->right, depth + 1, view);\n}\n\nvector<int> leftView(TreeNode* root) {\n    vector<int> view;\n    dfs(root, 0, view);\n    return view;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> leftView(TreeNode* root) {\n        vector<int> view;\n        dfs(root, 0, view);\n        return view;\n    }\n\nprivate:\n    void dfs(TreeNode* node, int depth, vector<int>& view) {\n        if (node == nullptr) {\n            return;\n        }\n\n        // The first node to reach this depth is the leftmost one.\n        if (depth == view.size()) {\n            view.push_back(node->val);\n        }\n\n        // Left first, so the leftmost node gets to each depth first.\n        dfs(node->left, depth + 1, view);\n        dfs(node->right, depth + 1, view);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def left_view(root):\n    view = []\n    dfs(root, 0, view)\n    return view\n\n\ndef dfs(node, depth, view):\n    if node is None:\n        return\n\n    # The first node to reach this depth is the leftmost one.\n    if depth == len(view):\n        view.append(node.val)\n\n    # Left first, so the leftmost node gets to each depth first.\n    dfs(node.left, depth + 1, view)\n    dfs(node.right, depth + 1, view)"
     },
     {
       "type": "paragraph",
@@ -2548,5 +2533,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:48:44.271Z"
 }

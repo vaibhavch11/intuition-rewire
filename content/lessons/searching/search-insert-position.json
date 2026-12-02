@@ -892,23 +892,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function searchInsert(nums, target) {\n  for (let i = 0; i < nums.length; i++) {\n    if (nums[i] >= target) return i;   // the first value at least the target\n  }\n  return nums.length;                   // bigger than everything: insert at the end\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def search_insert(nums, target):\n    for i, value in enumerate(nums):\n        if value >= target:\n            return i                      # the first value at least the target\n    return len(nums)                      # bigger than everything: insert at the end"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int searchInsert(int[] nums, int target) {\n    for (int i = 0; i < nums.length; i++) {\n        if (nums[i] >= target) return i;  // the first value at least the target\n    }\n    return nums.length;                   // bigger than everything: insert at the end\n}"
+      "code": "class Solution {\n    public int searchInsert(int[] nums, int target) {\n        // The first value that is at least the target.\n        for (int i = 0; i < nums.length; i++) {\n            if (nums[i] >= target) {\n                return i;\n            }\n        }\n\n        // Bigger than everything: insert at the end.\n        return nums.length;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int searchInsert(vector<int>& nums, int target) {\n    for (int i = 0; i < (int)nums.size(); i++) {\n        if (nums[i] >= target) return i;  // the first value at least the target\n    }\n    return nums.size();                   // bigger than everything: insert at the end\n}"
+      "code": "class Solution {\npublic:\n    int searchInsert(vector<int>& nums, int target) {\n        // The first value that is at least the target.\n        for (int i = 0; i < nums.size(); i++) {\n            if (nums[i] >= target) {\n                return i;\n            }\n        }\n\n        // Bigger than everything: insert at the end.\n        return nums.size();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def search_insert(nums, target):\n    # The first value that is at least the target.\n    for i in range(len(nums)):\n        if nums[i] >= target:\n            return i\n\n    # Bigger than everything: insert at the end.\n    return len(nums)"
     },
     {
       "type": "paragraph",
@@ -925,23 +920,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function searchInsert(nums, target) {\n  let low = 0;\n  let high = nums.length - 1;\n  while (low <= high) {\n    const mid = low + Math.floor((high - low) / 2);\n    if (nums[mid] === target) return mid;\n    if (nums[mid] < target) low = mid + 1;\n    else high = mid - 1;\n  }\n  return low;                           // left of low: all smaller; right of high: all bigger\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def search_insert(nums, target):\n    low, high = 0, len(nums) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return low                            # left of low: all smaller; right of high: all bigger"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int searchInsert(int[] nums, int target) {\n    int low = 0, high = nums.length - 1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if (nums[mid] == target) return mid;\n        if (nums[mid] < target) low = mid + 1;\n        else high = mid - 1;\n    }\n    return low;                           // left of low: all smaller; right of high: all bigger\n}"
+      "code": "class Solution {\n    public int searchInsert(int[] nums, int target) {\n        int low = 0;\n        int high = nums.length - 1;\n\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n            if (nums[mid] == target) {\n                return mid;\n            }\n            if (nums[mid] < target) {\n                low = mid + 1;\n            } else {\n                high = mid - 1;\n            }\n        }\n\n        // Not found. Everything left of low is smaller, everything right of high is bigger.\n        return low;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int searchInsert(vector<int>& nums, int target) {\n    int low = 0, high = (int)nums.size() - 1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if (nums[mid] == target) return mid;\n        if (nums[mid] < target) low = mid + 1;\n        else high = mid - 1;\n    }\n    return low;                           // left of low: all smaller; right of high: all bigger\n}"
+      "code": "class Solution {\npublic:\n    int searchInsert(vector<int>& nums, int target) {\n        int low = 0;\n        int high = nums.size() - 1;\n\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n            if (nums[mid] == target) {\n                return mid;\n            }\n            if (nums[mid] < target) {\n                low = mid + 1;\n            } else {\n                high = mid - 1;\n            }\n        }\n\n        // Not found. Everything left of low is smaller, everything right of high is bigger.\n        return low;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def search_insert(nums, target):\n    low = 0\n    high = len(nums) - 1\n\n    while low <= high:\n        mid = (low + high) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n\n    # Not found. Everything left of low is smaller, everything right of high is bigger.\n    return low"
     },
     {
       "type": "paragraph",
@@ -953,23 +943,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function searchInsert(nums, target) {\n  let low = 0, high = nums.length;      // the answer can be nums.length\n  while (low < high) {\n    const mid = low + Math.floor((high - low) / 2);\n    if (nums[mid] < target) low = mid + 1;\n    else high = mid;\n  }\n  return low;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from bisect import bisect_left\n\ndef search_insert(nums, target):\n    return bisect_left(nums, target)      # Python's built-in lower bound"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int searchInsert(int[] nums, int target) {\n    int low = 0, high = nums.length;      // the answer can be nums.length\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (nums[mid] < target) low = mid + 1;\n        else high = mid;\n    }\n    return low;\n}"
+      "code": "class Solution {\n    public int searchInsert(int[] nums, int target) {\n        // The answer can be nums.length, so high starts there.\n        int low = 0;\n        int high = nums.length;\n\n        // Find the first index whose value is at least the target.\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (nums[mid] < target) {\n                low = mid + 1;\n            } else {\n                high = mid;\n            }\n        }\n        return low;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int searchInsert(vector<int>& nums, int target) {\n    return lower_bound(nums.begin(), nums.end(), target) - nums.begin();   // C++'s built-in lower bound\n}"
+      "code": "class Solution {\npublic:\n    int searchInsert(vector<int>& nums, int target) {\n        // lower_bound: the first value that is at least the target.\n        auto it = lower_bound(nums.begin(), nums.end(), target);\n        return it - nums.begin();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from bisect import bisect_left\n\ndef search_insert(nums, target):\n    # Python's built-in lower bound: the first value that is at least the target.\n    return bisect_left(nums, target)"
     },
     {
       "type": "paragraph",
@@ -1033,5 +1018,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:15:51.095Z"
 }

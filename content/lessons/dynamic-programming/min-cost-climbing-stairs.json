@@ -1200,23 +1200,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minCostClimbingStairs(cost) {\n  const memo = new Map();\n  const reach = (i) => {                         // cheapest way to arrive at step i\n    if (i <= 1) return 0;                        // you may start on step 0 or 1\n    if (memo.has(i)) return memo.get(i);\n    const best = Math.min(reach(i - 1) + cost[i - 1], reach(i - 2) + cost[i - 2]);\n    memo.set(i, best);\n    return best;\n  };\n  return reach(cost.length);                     // the top is past the last step\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from functools import cache\n\ndef min_cost_climbing_stairs(cost):\n    @cache\n    def reach(i):                         # cheapest way to arrive at step i\n        if i <= 1:\n            return 0                      # you may start on step 0 or 1\n        return min(reach(i - 1) + cost[i - 1], reach(i - 2) + cost[i - 2])\n    return reach(len(cost))               # the top is past the last step"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] memo;\n\nint minCostClimbingStairs(int[] cost) {\n    memo = new int[cost.length + 1];\n    Arrays.fill(memo, -1);\n    return reach(cost, cost.length);             // the top is past the last step\n}\n\nint reach(int[] cost, int i) {                   // cheapest way to arrive at step i\n    if (i <= 1) return 0;                        // you may start on step 0 or 1\n    if (memo[i] != -1) return memo[i];\n    return memo[i] = Math.min(reach(cost, i - 1) + cost[i - 1], reach(cost, i - 2) + cost[i - 2]);\n}"
+      "code": "class Solution {\n    // memo[i]: the cheapest way to arrive at step i (-1 = not worked out yet).\n    private int[] memo;\n\n    public int minCostClimbingStairs(int[] cost) {\n        memo = new int[cost.length + 1];\n        Arrays.fill(memo, -1);\n\n        // The top is one past the last step.\n        return reach(cost, cost.length);\n    }\n\n    private int reach(int[] cost, int i) {\n        // You may start on step 0 or step 1 for free.\n        if (i <= 1) {\n            return 0;\n        }\n        if (memo[i] != -1) {\n            return memo[i];\n        }\n\n        // Arrive from one step below, or from two below.\n        memo[i] = Math.min(reach(cost, i - 1) + cost[i - 1], reach(cost, i - 2) + cost[i - 2]);\n        return memo[i];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int reach(vector<int>& cost, vector<int>& memo, int i) {   // cheapest way to arrive at step i\n    if (i <= 1) return 0;                        // you may start on step 0 or 1\n    if (memo[i] != -1) return memo[i];\n    return memo[i] = min(reach(cost, memo, i - 1) + cost[i - 1], reach(cost, memo, i - 2) + cost[i - 2]);\n}\n\nint minCostClimbingStairs(vector<int>& cost) {\n    vector<int> memo(cost.size() + 1, -1);\n    return reach(cost, memo, cost.size());       // the top is past the last step\n}"
+      "code": "class Solution {\npublic:\n    int minCostClimbingStairs(vector<int>& cost) {\n        memo.assign(cost.size() + 1, -1);\n\n        // The top is one past the last step.\n        return reach(cost, cost.size());\n    }\n\nprivate:\n    // memo[i]: the cheapest way to arrive at step i (-1 = not worked out yet).\n    vector<int> memo;\n\n    int reach(vector<int>& cost, int i) {\n        // You may start on step 0 or step 1 for free.\n        if (i <= 1) {\n            return 0;\n        }\n        if (memo[i] != -1) {\n            return memo[i];\n        }\n\n        // Arrive from one step below, or from two below.\n        memo[i] = min(reach(cost, i - 1) + cost[i - 1], reach(cost, i - 2) + cost[i - 2]);\n        return memo[i];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from functools import cache\n\ndef min_cost_climbing_stairs(cost):\n    # @cache remembers each answer, so every step is worked out once.\n    @cache\n    def reach(i):\n        # The cheapest way to arrive at step i.\n        # You may start on step 0 or step 1 for free.\n        if i <= 1:\n            return 0\n\n        # Arrive from one step below, or from two below.\n        return min(reach(i - 1) + cost[i - 1], reach(i - 2) + cost[i - 2])\n\n    # The top is one past the last step.\n    return reach(len(cost))"
     },
     {
       "type": "paragraph",
@@ -1233,23 +1228,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minCostClimbingStairs(cost) {\n  const n = cost.length;\n  const reach = new Array(n + 1).fill(0);        // reach[0] = reach[1] = 0: start for free\n  for (let i = 2; i <= n; i++) {\n    reach[i] = Math.min(reach[i - 1] + cost[i - 1],   // from one step below\n                        reach[i - 2] + cost[i - 2]);  // or from two below\n  }\n  return reach[n];                               // the top\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def min_cost_climbing_stairs(cost):\n    n = len(cost)\n    reach = [0] * (n + 1)                 # reach[0] = reach[1] = 0: start for free\n    for i in range(2, n + 1):\n        reach[i] = min(reach[i - 1] + cost[i - 1],   # from one step below\n                       reach[i - 2] + cost[i - 2])   # or from two below\n    return reach[n]                       # the top"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int minCostClimbingStairs(int[] cost) {\n    int n = cost.length;\n    int[] reach = new int[n + 1];                // reach[0] = reach[1] = 0: start for free\n    for (int i = 2; i <= n; i++) {\n        reach[i] = Math.min(reach[i - 1] + cost[i - 1],   // from one step below\n                            reach[i - 2] + cost[i - 2]);  // or from two below\n    }\n    return reach[n];                             // the top\n}"
+      "code": "class Solution {\n    public int minCostClimbingStairs(int[] cost) {\n        int n = cost.length;\n\n        // reach[i]: the cheapest way to arrive at step i. reach[0] = reach[1] = 0.\n        int[] reach = new int[n + 1];\n\n        for (int i = 2; i <= n; i++) {\n            // From one step below, or from two below.\n            reach[i] = Math.min(reach[i - 1] + cost[i - 1], reach[i - 2] + cost[i - 2]);\n        }\n\n        // The top.\n        return reach[n];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int minCostClimbingStairs(vector<int>& cost) {\n    int n = cost.size();\n    vector<int> reach(n + 1, 0);                 // reach[0] = reach[1] = 0: start for free\n    for (int i = 2; i <= n; i++) {\n        reach[i] = min(reach[i - 1] + cost[i - 1],   // from one step below\n                       reach[i - 2] + cost[i - 2]);  // or from two below\n    }\n    return reach[n];                             // the top\n}"
+      "code": "class Solution {\npublic:\n    int minCostClimbingStairs(vector<int>& cost) {\n        int n = cost.size();\n\n        // reach[i]: the cheapest way to arrive at step i. reach[0] = reach[1] = 0.\n        vector<int> reach(n + 1, 0);\n\n        for (int i = 2; i <= n; i++) {\n            // From one step below, or from two below.\n            reach[i] = min(reach[i - 1] + cost[i - 1], reach[i - 2] + cost[i - 2]);\n        }\n\n        // The top.\n        return reach[n];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def min_cost_climbing_stairs(cost):\n    n = len(cost)\n\n    # reach[i]: the cheapest way to arrive at step i. reach[0] = reach[1] = 0.\n    reach = [0] * (n + 1)\n\n    for i in range(2, n + 1):\n        # From one step below, or from two below.\n        reach[i] = min(reach[i - 1] + cost[i - 1], reach[i - 2] + cost[i - 2])\n\n    # The top.\n    return reach[n]"
     },
     {
       "type": "paragraph",
@@ -1261,23 +1251,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minCostClimbingStairs(cost) {\n  let twoBelow = 0, oneBelow = 0;                // reach[i - 2], reach[i - 1]\n  for (let i = 2; i <= cost.length; i++) {\n    [twoBelow, oneBelow] = [oneBelow, Math.min(oneBelow + cost[i - 1], twoBelow + cost[i - 2])];\n  }\n  return oneBelow;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def min_cost_climbing_stairs(cost):\n    two_below, one_below = 0, 0           # reach[i - 2], reach[i - 1]\n    for i in range(2, len(cost) + 1):\n        two_below, one_below = one_below, min(one_below + cost[i - 1], two_below + cost[i - 2])\n    return one_below"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int minCostClimbingStairs(int[] cost) {\n    int twoBelow = 0, oneBelow = 0;              // reach[i - 2], reach[i - 1]\n    for (int i = 2; i <= cost.length; i++) {\n        int cur = Math.min(oneBelow + cost[i - 1], twoBelow + cost[i - 2]);\n        twoBelow = oneBelow;\n        oneBelow = cur;\n    }\n    return oneBelow;\n}"
+      "code": "class Solution {\n    public int minCostClimbingStairs(int[] cost) {\n        // Only the last two answers are ever needed: reach[i - 2] and reach[i - 1].\n        int twoBelow = 0;\n        int oneBelow = 0;\n\n        for (int i = 2; i <= cost.length; i++) {\n            int cur = Math.min(oneBelow + cost[i - 1], twoBelow + cost[i - 2]);\n            twoBelow = oneBelow;\n            oneBelow = cur;\n        }\n        return oneBelow;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int minCostClimbingStairs(vector<int>& cost) {\n    int twoBelow = 0, oneBelow = 0;              // reach[i - 2], reach[i - 1]\n    for (int i = 2; i <= (int)cost.size(); i++) {\n        int cur = min(oneBelow + cost[i - 1], twoBelow + cost[i - 2]);\n        twoBelow = oneBelow;\n        oneBelow = cur;\n    }\n    return oneBelow;\n}"
+      "code": "class Solution {\npublic:\n    int minCostClimbingStairs(vector<int>& cost) {\n        // Only the last two answers are ever needed: reach[i - 2] and reach[i - 1].\n        int twoBelow = 0;\n        int oneBelow = 0;\n\n        for (int i = 2; i <= cost.size(); i++) {\n            int cur = min(oneBelow + cost[i - 1], twoBelow + cost[i - 2]);\n            twoBelow = oneBelow;\n            oneBelow = cur;\n        }\n        return oneBelow;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def min_cost_climbing_stairs(cost):\n    # Only the last two answers are ever needed: reach[i - 2] and reach[i - 1].\n    two_below = 0\n    one_below = 0\n\n    for i in range(2, len(cost) + 1):\n        cur = min(one_below + cost[i - 1], two_below + cost[i - 2])\n        two_below = one_below\n        one_below = cur\n    return one_below"
     },
     {
       "type": "paragraph",
@@ -1340,5 +1325,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:52:00.429Z"
 }

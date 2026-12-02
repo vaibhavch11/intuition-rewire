@@ -797,23 +797,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minimumAbsDifference(arr) {\n  let best = Infinity;\n  for (let i = 0; i < arr.length; i++)\n    for (let j = i + 1; j < arr.length; j++) best = Math.min(best, Math.abs(arr[i] - arr[j]));\n  const pairs = [];\n  for (let i = 0; i < arr.length; i++)\n    for (let j = i + 1; j < arr.length; j++)\n      if (Math.abs(arr[i] - arr[j]) === best) pairs.push([Math.min(arr[i], arr[j]), Math.max(arr[i], arr[j])]);\n  return pairs.sort((p, q) => p[0] - q[0]);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def minimum_abs_difference(arr):\n    n = len(arr)\n    best = min(abs(arr[i] - arr[j]) for i in range(n) for j in range(i + 1, n))\n    pairs = [sorted((arr[i], arr[j])) for i in range(n) for j in range(i + 1, n)\n             if abs(arr[i] - arr[j]) == best]\n    return sorted(pairs)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<List<Integer>> minimumAbsDifference(int[] arr) {\n    int best = Integer.MAX_VALUE;\n    for (int i = 0; i < arr.length; i++)\n        for (int j = i + 1; j < arr.length; j++) best = Math.min(best, Math.abs(arr[i] - arr[j]));\n    List<List<Integer>> pairs = new ArrayList<>();\n    for (int i = 0; i < arr.length; i++)\n        for (int j = i + 1; j < arr.length; j++)\n            if (Math.abs(arr[i] - arr[j]) == best) pairs.add(List.of(Math.min(arr[i], arr[j]), Math.max(arr[i], arr[j])));\n    pairs.sort((p, q) -> p.get(0) - q.get(0));\n    return pairs;\n}"
+      "code": "class Solution {\n    public List<List<Integer>> minimumAbsDifference(int[] arr) {\n        int n = arr.length;\n\n        // 1. The smallest gap over every pair.\n        int best = Integer.MAX_VALUE;\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                best = Math.min(best, Math.abs(arr[i] - arr[j]));\n            }\n        }\n\n        // 2. Every pair with that gap, smaller value first.\n        List<List<Integer>> pairs = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                if (Math.abs(arr[i] - arr[j]) == best) {\n                    pairs.add(List.of(Math.min(arr[i], arr[j]), Math.max(arr[i], arr[j])));\n                }\n            }\n        }\n\n        // 3. In ascending order.\n        pairs.sort((p, q) -> p.get(0) - q.get(0));\n        return pairs;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<vector<int>> minimumAbsDifference(vector<int>& arr) {\n    int best = INT_MAX;\n    for (size_t i = 0; i < arr.size(); i++)\n        for (size_t j = i + 1; j < arr.size(); j++) best = min(best, abs(arr[i] - arr[j]));\n    vector<vector<int>> pairs;\n    for (size_t i = 0; i < arr.size(); i++)\n        for (size_t j = i + 1; j < arr.size(); j++)\n            if (abs(arr[i] - arr[j]) == best) pairs.push_back({min(arr[i], arr[j]), max(arr[i], arr[j])});\n    sort(pairs.begin(), pairs.end());\n    return pairs;\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> minimumAbsDifference(vector<int>& arr) {\n        int n = arr.size();\n\n        // 1. The smallest gap over every pair.\n        int best = INT_MAX;\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                best = min(best, abs(arr[i] - arr[j]));\n            }\n        }\n\n        // 2. Every pair with that gap, smaller value first.\n        vector<vector<int>> pairs;\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                if (abs(arr[i] - arr[j]) == best) {\n                    pairs.push_back({min(arr[i], arr[j]), max(arr[i], arr[j])});\n                }\n            }\n        }\n\n        // 3. In ascending order.\n        sort(pairs.begin(), pairs.end());\n        return pairs;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def minimum_abs_difference(arr):\n    n = len(arr)\n\n    # 1. The smallest gap over every pair.\n    best = float(\"inf\")\n    for i in range(n):\n        for j in range(i + 1, n):\n            best = min(best, abs(arr[i] - arr[j]))\n\n    # 2. Every pair with that gap, smaller value first.\n    pairs = []\n    for i in range(n):\n        for j in range(i + 1, n):\n            if abs(arr[i] - arr[j]) == best:\n                pairs.append([min(arr[i], arr[j]), max(arr[i], arr[j])])\n\n    # 3. In ascending order.\n    pairs.sort()\n    return pairs"
     },
     {
       "type": "paragraph",
@@ -830,23 +825,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minimumAbsDifference(arr) {\n  const a = [...arr].sort((x, y) => x - y);\n  let best = Infinity;\n  for (let i = 1; i < a.length; i++) best = Math.min(best, a[i] - a[i - 1]);   // the closest pair is always adjacent\n  const pairs = [];\n  for (let i = 1; i < a.length; i++) {\n    if (a[i] - a[i - 1] === best) pairs.push([a[i - 1], a[i]]);\n  }\n  return pairs;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def minimum_abs_difference(arr):\n    a = sorted(arr)\n    best = min(a[i] - a[i - 1] for i in range(1, len(a)))   # the closest pair is always adjacent\n    return [[a[i - 1], a[i]] for i in range(1, len(a)) if a[i] - a[i - 1] == best]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<List<Integer>> minimumAbsDifference(int[] arr) {\n    int[] a = arr.clone();\n    Arrays.sort(a);\n    int best = Integer.MAX_VALUE;\n    for (int i = 1; i < a.length; i++) best = Math.min(best, a[i] - a[i - 1]);   // the closest pair is always adjacent\n    List<List<Integer>> pairs = new ArrayList<>();\n    for (int i = 1; i < a.length; i++) {\n        if (a[i] - a[i - 1] == best) pairs.add(List.of(a[i - 1], a[i]));\n    }\n    return pairs;\n}"
+      "code": "class Solution {\n    public List<List<Integer>> minimumAbsDifference(int[] arr) {\n        int[] a = arr.clone();\n        Arrays.sort(a);\n\n        // Once sorted, the closest pair is always side by side.\n        int best = Integer.MAX_VALUE;\n        for (int i = 1; i < a.length; i++) {\n            best = Math.min(best, a[i] - a[i - 1]);\n        }\n\n        // Collect every neighbouring pair with that gap.\n        List<List<Integer>> pairs = new ArrayList<>();\n        for (int i = 1; i < a.length; i++) {\n            if (a[i] - a[i - 1] == best) {\n                pairs.add(List.of(a[i - 1], a[i]));\n            }\n        }\n        return pairs;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<vector<int>> minimumAbsDifference(vector<int>& arr) {\n    vector<int> a = arr;\n    sort(a.begin(), a.end());\n    int best = INT_MAX;\n    for (size_t i = 1; i < a.size(); i++) best = min(best, a[i] - a[i - 1]);   // the closest pair is always adjacent\n    vector<vector<int>> pairs;\n    for (size_t i = 1; i < a.size(); i++) {\n        if (a[i] - a[i - 1] == best) pairs.push_back({a[i - 1], a[i]});\n    }\n    return pairs;\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> minimumAbsDifference(vector<int>& arr) {\n        vector<int> a = arr;\n        sort(a.begin(), a.end());\n\n        // Once sorted, the closest pair is always side by side.\n        int best = INT_MAX;\n        for (int i = 1; i < a.size(); i++) {\n            best = min(best, a[i] - a[i - 1]);\n        }\n\n        // Collect every neighbouring pair with that gap.\n        vector<vector<int>> pairs;\n        for (int i = 1; i < a.size(); i++) {\n            if (a[i] - a[i - 1] == best) {\n                pairs.push_back({a[i - 1], a[i]});\n            }\n        }\n        return pairs;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def minimum_abs_difference(arr):\n    a = sorted(arr)\n\n    # Once sorted, the closest pair is always side by side.\n    best = float(\"inf\")\n    for i in range(1, len(a)):\n        best = min(best, a[i] - a[i - 1])\n\n    # Collect every neighbouring pair with that gap.\n    pairs = []\n    for i in range(1, len(a)):\n        if a[i] - a[i - 1] == best:\n            pairs.append([a[i - 1], a[i]])\n    return pairs"
     },
     {
       "type": "paragraph",
@@ -907,5 +897,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:51:39.853Z"
 }

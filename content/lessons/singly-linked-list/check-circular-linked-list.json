@@ -1846,23 +1846,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isCircular(head) {\n  const seen = new Set();\n  for (let curr = head; curr !== null; curr = curr.next) {\n    if (seen.has(curr)) return curr === head;   // the first node seen twice decides it\n    seen.add(curr);\n  }\n  return false;                                  // reached null: the list has an end\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_circular(head):\n    seen = set()\n    curr = head\n    while curr is not None:\n        if curr in seen:\n            return curr is head            # the first node seen twice decides it\n        seen.add(curr)\n        curr = curr.next\n    return False                           # reached None: the list has an end"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean isCircular(ListNode head) {\n    Set<ListNode> seen = new HashSet<>();\n    for (ListNode curr = head; curr != null; curr = curr.next) {\n        if (seen.contains(curr)) return curr == head;   // the first node seen twice decides it\n        seen.add(curr);\n    }\n    return false;                                       // reached null: the list has an end\n}"
+      "code": "class Solution {\n    public boolean isCircular(ListNode head) {\n        Set<ListNode> seen = new HashSet<>();\n\n        for (ListNode curr = head; curr != null; curr = curr.next) {\n            // The first node seen twice decides it: circular only if it's the head.\n            if (seen.contains(curr)) {\n                return curr == head;\n            }\n            seen.add(curr);\n        }\n\n        // Reached null: the list has an end.\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool isCircular(ListNode* head) {\n    unordered_set<ListNode*> seen;\n    for (ListNode* curr = head; curr != nullptr; curr = curr->next) {\n        if (seen.count(curr)) return curr == head;      // the first node seen twice decides it\n        seen.insert(curr);\n    }\n    return false;                                       // reached null: the list has an end\n}"
+      "code": "class Solution {\npublic:\n    bool isCircular(ListNode* head) {\n        unordered_set<ListNode*> seen;\n\n        for (ListNode* curr = head; curr != nullptr; curr = curr->next) {\n            // The first node seen twice decides it: circular only if it's the head.\n            if (seen.count(curr)) {\n                return curr == head;\n            }\n            seen.insert(curr);\n        }\n\n        // Reached null: the list has an end.\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_circular(head):\n    seen = set()\n\n    curr = head\n    while curr is not None:\n        # The first node seen twice decides it: circular only if it's the head.\n        if curr in seen:\n            return curr is head\n        seen.add(curr)\n        curr = curr.next\n\n    # Reached None: the list has an end.\n    return False"
     },
     {
       "type": "paragraph",
@@ -1879,23 +1874,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isCircular(head) {\n  if (head === null) return false;     // an empty list has no ring\n  let curr = head.next;\n  while (curr !== null && curr !== head) curr = curr.next;   // until the end, or back at the start\n  return curr === head;                // back at the head: circular; fell off at null: not\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_circular(head):\n    if head is None:\n        return False                     # an empty list has no ring\n    curr = head.next\n    while curr is not None and curr is not head:   # until the end, or back at the start\n        curr = curr.next\n    return curr is head                  # back at the head: circular; fell off at None: not"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean isCircular(ListNode head) {\n    if (head == null) return false;      // an empty list has no ring\n    ListNode curr = head.next;\n    while (curr != null && curr != head) curr = curr.next;   // until the end, or back at the start\n    return curr == head;                 // back at the head: circular; fell off at null: not\n}"
+      "code": "class Solution {\n    public boolean isCircular(ListNode head) {\n        // An empty list has no ring.\n        if (head == null) {\n            return false;\n        }\n\n        // Walk until the end, or until we're back at the start.\n        ListNode curr = head.next;\n        while (curr != null && curr != head) {\n            curr = curr.next;\n        }\n\n        // Back at the head: circular. Fell off at null: not.\n        return curr == head;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool isCircular(ListNode* head) {\n    if (head == nullptr) return false;   // an empty list has no ring\n    ListNode* curr = head->next;\n    while (curr != nullptr && curr != head) curr = curr->next;   // until the end, or back at the start\n    return curr == head;                 // back at the head: circular; fell off at null: not\n}"
+      "code": "class Solution {\npublic:\n    bool isCircular(ListNode* head) {\n        // An empty list has no ring.\n        if (head == nullptr) {\n            return false;\n        }\n\n        // Walk until the end, or until we're back at the start.\n        ListNode* curr = head->next;\n        while (curr != nullptr && curr != head) {\n            curr = curr->next;\n        }\n\n        // Back at the head: circular. Fell off at null: not.\n        return curr == head;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_circular(head):\n    # An empty list has no ring.\n    if head is None:\n        return False\n\n    # Walk until the end, or until we're back at the start.\n    curr = head.next\n    while curr is not None and curr is not head:\n        curr = curr.next\n\n    # Back at the head: circular. Fell off at None: not.\n    return curr is head"
     },
     {
       "type": "paragraph",
@@ -1956,5 +1946,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:36:04.604Z"
 }

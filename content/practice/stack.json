@@ -26,28 +26,10 @@
     "describe": "A stack that also returns its smallest and largest value in O(1).",
     "design": "MinMaxStack",
     "ctor": [],
-    "methods": {
-      "push": [[["x", "int"]], "void"],
-      "pop": [[], "void"],
-      "top": [[], "int"],
-      "getMin": [[], "int"],
-      "getMax": [[], "int"]
-    },
+    "methods": {"push": [[["x", "int"]], "void"], "pop": [[], "void"], "top": [[], "int"], "getMin": [[], "int"], "getMax": [[], "int"]},
     "examples": [
-      {
-        "calls": [
-          ["push", [5]], ["push", [2]], ["push", [8]], ["push", [1]],
-          ["getMin", [], 1], ["getMax", [], 8],
-          ["pop"],
-          ["getMin", [], 2], ["top", [], 8]
-        ]
-      },
-      {
-        "calls": [
-          ["push", [3]], ["push", [3]], ["pop"],
-          ["getMin", [], 3], ["getMax", [], 3]
-        ]
-      }
+      {"calls": [["push", [5]], ["push", [2]], ["push", [8]], ["push", [1]], ["getMin", [], 1], ["getMax", [], 8], ["pop"], ["getMin", [], 2], ["top", [], 8]]},
+      {"calls": [["push", [3]], ["push", [3]], ["pop"], ["getMin", [], 3], ["getMax", [], 3]]}
     ]
   },
   "decode-string": {
@@ -82,6 +64,82 @@
       [[2, 1, 5, 6, 2, 3], 10],
       [[2, 4], 4],
       [[6, 2, 5, 4, 5, 1, 6], 12]
+    ]
+  },
+  "stack-using-array": {
+    "describe": "A stack stored in an array. pop and top return -1 when it's empty.",
+    "design": "ArrayStack",
+    "ctor": [],
+    "methods": {"push": [[["x", "int"]], "void"], "pop": [[], "int"], "top": [[], "int"], "isEmpty": [[], "bool"], "size": [[], "int"]},
+    "examples": [
+      {"calls": [["push", [10]], ["push", [20]], ["top", [], 20], ["pop", [], 20], ["pop", [], 10], ["pop", [], -1], ["isEmpty", [], true]]},
+      {"calls": [["push", [1]], ["push", [2]], ["push", [3]], ["size", [], 3], ["top", [], 3]]}
+    ]
+  },
+  "stack-using-queues": {
+    "describe": "A last-in, first-out stack built from queues.",
+    "design": "MyStack",
+    "ctor": [],
+    "methods": {"push": [[["x", "int"]], "void"], "pop": [[], "int"], "top": [[], "int"], "empty": [[], "bool"]},
+    "examples": [
+      {"calls": [["push", [1]], ["push", [2]], ["top", [], 2], ["pop", [], 2], ["empty", [], false]]},
+      {"calls": [["push", [4]], ["push", [5]], ["push", [6]], ["pop", [], 6], ["top", [], 5], ["pop", [], 5], ["pop", [], 4], ["empty", [], true]]}
+    ]
+  },
+  "next-greater-element-ii": {
+    "describe": "nums is circular. For each number, return the first bigger number after it (wrapping round), or -1.",
+    "fn": "nextGreaterElements",
+    "params": [["nums", "int[]"]],
+    "returns": "int[]",
+    "examples": [
+      [[1, 2, 1], [2, -1, 2]],
+      [[1, 2, 3, 4, 3], [2, 3, 4, -1, 4]],
+      [[5, 5], [-1, -1]]
+    ]
+  },
+  "asteroid-collision": {
+    "describe": "Positive asteroids move right, negative ones left. When two meet, the smaller explodes (both if equal). Return the survivors.",
+    "fn": "asteroidCollision",
+    "params": [["asteroids", "int[]"]],
+    "returns": "int[]",
+    "examples": [
+      [[5, 10, -5], [5, 10]],
+      [[8, -8], []],
+      [[10, 2, -5], [10]],
+      [[-2, -1, 1, 2], [-2, -1, 1, 2]]
+    ]
+  },
+  "prefix-to-infix": {
+    "describe": "Convert a prefix expression (single-letter operands) to infix, with brackets around every operation.",
+    "fn": "prefixToInfix",
+    "params": [["s", "string"]],
+    "returns": "string",
+    "examples": [
+      ["*+AB-CD", "((A+B)*(C-D))"],
+      ["*-A/BC-/AKL", "((A-(B/C))*((A/K)-L))"],
+      ["A", "A"]
+    ]
+  },
+  "prefix-to-postfix": {
+    "describe": "Convert a prefix expression (single-letter operands) to postfix.",
+    "fn": "prefixToPostfix",
+    "params": [["s", "string"]],
+    "returns": "string",
+    "examples": [
+      ["*+AB-CD", "AB+CD-*"],
+      ["*-A/BC-/AKL", "ABC/-AK/L-*"],
+      ["A", "A"]
+    ]
+  },
+  "postfix-to-prefix": {
+    "describe": "Convert a postfix expression (single-letter operands) to prefix.",
+    "fn": "postfixToPrefix",
+    "params": [["s", "string"]],
+    "returns": "string",
+    "examples": [
+      ["AB+CD-*", "*+AB-CD"],
+      ["ABC/-AK/L-*", "*-A/BC-/AKL"],
+      ["ABC*+DE/-", "-+A*BC/DE"]
     ]
   }
 }

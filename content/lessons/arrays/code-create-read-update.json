@@ -2,7 +2,7 @@
   "blocks": [
     {
       "type": "paragraph",
-      "text": "This chapter is about the **how**: the everyday code you write with arrays. Every snippet comes in JavaScript, Python, Java and C++ — pick your language on any code box and the site remembers it for every lesson."
+      "text": "This chapter is about the **how**: the everyday code you write with arrays. Every snippet comes in Java, C++ and Python — pick your language on any code box and the site remembers it for every lesson."
     },
     {
       "type": "heading",
@@ -1325,7 +1325,7 @@
     },
     {
       "type": "paragraph",
-      "text": "In **Java** and **C++**, a plain array has a fixed size chosen when it's created. When you need an array that grows, use `ArrayList` (Java) or `vector` (C++). JavaScript arrays and Python lists grow on their own."
+      "text": "In **Java** and **C++**, a plain array has a fixed size chosen when it's created. When you need an array that grows, use `ArrayList` (Java) or `vector` (C++). Python lists grow on their own."
     },
     {
       "type": "heading",
@@ -1385,7 +1385,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Adding or removing at the **front** or in the **middle** is a different story: every later element has to shift one place, so it costs **O(n)**. JavaScript's `unshift`/`shift`, Python's `insert(0, x)`/`pop(0)`, and `add(0, x)` on an `ArrayList` all look innocent but hide that loop."
+      "text": "Adding or removing at the **front** or in the **middle** is a different story: every later element has to shift one place, so it costs **O(n)**. `add(0, x)` on an `ArrayList`, `insert(begin(), x)` on a `vector`, and Python's `insert(0, x)`/`pop(0)` all look innocent but hide that loop."
     },
     {
       "type": "heading",
@@ -1407,5 +1407,5 @@
       "text": "Keep this list in mind. Nearly every optimisation in this course is about replacing an O(n) operation, repeated inside a loop, with an O(1) one."
     }
   ],
-  "updatedAt": "2026-09-29T16:34:55.011Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

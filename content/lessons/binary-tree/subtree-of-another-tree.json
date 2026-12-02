@@ -1107,23 +1107,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isSubtree(root, subRoot) {\n  if (root === null) return false;\n  if (isSameTree(root, subRoot)) return true;            // does the tree starting here match?\n  return isSubtree(root.left, subRoot) || isSubtree(root.right, subRoot);\n}\n\nfunction isSameTree(p, q) {\n  if (p === null && q === null) return true;\n  if (p === null || q === null || p.val !== q.val) return false;\n  return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_subtree(root, sub_root):\n    if root is None:\n        return False\n    if is_same_tree(root, sub_root):        # does the tree starting here match?\n        return True\n    return is_subtree(root.left, sub_root) or is_subtree(root.right, sub_root)\n\ndef is_same_tree(p, q):\n    if p is None and q is None:\n        return True\n    if p is None or q is None or p.val != q.val:\n        return False\n    return is_same_tree(p.left, q.left) and is_same_tree(p.right, q.right)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public boolean isSubtree(TreeNode root, TreeNode subRoot) {\n    if (root == null) return false;\n    if (isSameTree(root, subRoot)) return true;           // does the tree starting here match?\n    return isSubtree(root.left, subRoot) || isSubtree(root.right, subRoot);\n}\n\nboolean isSameTree(TreeNode p, TreeNode q) {\n    if (p == null && q == null) return true;\n    if (p == null || q == null || p.val != q.val) return false;\n    return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n}"
+      "code": "class Solution {\n    public boolean isSubtree(TreeNode root, TreeNode subRoot) {\n        if (root == null) {\n            return false;\n        }\n\n        // Does the tree starting here match?\n        if (isSameTree(root, subRoot)) {\n            return true;\n        }\n\n        // If not, try every node below.\n        return isSubtree(root.left, subRoot) || isSubtree(root.right, subRoot);\n    }\n\n    // Same shape, same values?\n    private boolean isSameTree(TreeNode p, TreeNode q) {\n        if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null || p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool isSameTree(TreeNode* p, TreeNode* q) {\n    if (!p && !q) return true;\n    if (!p || !q || p->val != q->val) return false;\n    return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);\n}\n\nbool isSubtree(TreeNode* root, TreeNode* subRoot) {\n    if (root == nullptr) return false;\n    if (isSameTree(root, subRoot)) return true;           // does the tree starting here match?\n    return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);\n}"
+      "code": "class Solution {\npublic:\n    bool isSubtree(TreeNode* root, TreeNode* subRoot) {\n        if (root == nullptr) {\n            return false;\n        }\n\n        // Does the tree starting here match?\n        if (isSameTree(root, subRoot)) {\n            return true;\n        }\n\n        // If not, try every node below.\n        return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);\n    }\n\nprivate:\n    // Same shape, same values?\n    bool isSameTree(TreeNode* p, TreeNode* q) {\n        if (p == nullptr && q == nullptr) {\n            return true;\n        }\n        if (p == nullptr || q == nullptr || p->val != q->val) {\n            return false;\n        }\n        return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_subtree(root, sub_root):\n    if root is None:\n        return False\n\n    # Does the tree starting here match?\n    if is_same_tree(root, sub_root):\n        return True\n\n    # If not, try every node below.\n    return is_subtree(root.left, sub_root) or is_subtree(root.right, sub_root)\n\n\ndef is_same_tree(p, q):\n    # Same shape, same values?\n    if p is None and q is None:\n        return True\n    if p is None or q is None or p.val != q.val:\n        return False\n    return is_same_tree(p.left, q.left) and is_same_tree(p.right, q.right)"
     },
     {
       "type": "paragraph",
@@ -2982,23 +2977,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isSubtree(root, subRoot) {\n  const a = serialize(root, []).join(\"\");\n  const b = serialize(subRoot, []).join(\"\");\n  return a.includes(b);\n}\n\nfunction serialize(node, out) {\n  if (node === null) {\n    out.push(\",#\");                       // mark every missing child\n    return out;\n  }\n  out.push(\",\" + node.val);               // the comma stops 2 from matching 12\n  serialize(node.left, out);\n  serialize(node.right, out);\n  return out;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_subtree(root, sub_root):\n    a = \"\".join(serialize(root, []))\n    b = \"\".join(serialize(sub_root, []))\n    return b in a\n\ndef serialize(node, out):\n    if node is None:\n        out.append(\",#\")                    # mark every missing child\n        return out\n    out.append(\",\" + str(node.val))        # the comma stops 2 from matching 12\n    serialize(node.left, out)\n    serialize(node.right, out)\n    return out"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public boolean isSubtree(TreeNode root, TreeNode subRoot) {\n    String a = serialize(root, new StringBuilder()).toString();\n    String b = serialize(subRoot, new StringBuilder()).toString();\n    return a.contains(b);\n}\n\nStringBuilder serialize(TreeNode node, StringBuilder out) {\n    if (node == null) return out.append(\",#\");   // mark every missing child\n    out.append(',').append(node.val);             // the comma stops 2 from matching 12\n    serialize(node.left, out);\n    serialize(node.right, out);\n    return out;\n}"
+      "code": "class Solution {\n    public boolean isSubtree(TreeNode root, TreeNode subRoot) {\n        // Turn both trees into text, then look for one inside the other.\n        String a = serialize(root, new StringBuilder()).toString();\n        String b = serialize(subRoot, new StringBuilder()).toString();\n        return a.contains(b);\n    }\n\n    private StringBuilder serialize(TreeNode node, StringBuilder out) {\n        // Mark every missing child, so different shapes give different text.\n        if (node == null) {\n            return out.append(\",#\");\n        }\n\n        // The comma stops 2 from matching inside 12.\n        out.append(',').append(node.val);\n        serialize(node.left, out);\n        serialize(node.right, out);\n        return out;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void serialize(TreeNode* node, string& out) {\n    if (node == nullptr) {\n        out += \",#\";                        // mark every missing child\n        return;\n    }\n    out += \",\" + to_string(node->val);      // the comma stops 2 from matching 12\n    serialize(node->left, out);\n    serialize(node->right, out);\n}\n\nbool isSubtree(TreeNode* root, TreeNode* subRoot) {\n    string a, b;\n    serialize(root, a);\n    serialize(subRoot, b);\n    return a.find(b) != string::npos;\n}"
+      "code": "class Solution {\npublic:\n    bool isSubtree(TreeNode* root, TreeNode* subRoot) {\n        // Turn both trees into text, then look for one inside the other.\n        string a;\n        string b;\n        serialize(root, a);\n        serialize(subRoot, b);\n        return a.find(b) != string::npos;\n    }\n\nprivate:\n    void serialize(TreeNode* node, string& out) {\n        // Mark every missing child, so different shapes give different text.\n        if (node == nullptr) {\n            out += \",#\";\n            return;\n        }\n\n        // The comma stops 2 from matching inside 12.\n        out += \",\" + to_string(node->val);\n        serialize(node->left, out);\n        serialize(node->right, out);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_subtree(root, sub_root):\n    # Turn both trees into text, then look for one inside the other.\n    a = \"\".join(serialize(root, []))\n    b = \"\".join(serialize(sub_root, []))\n    return b in a\n\n\ndef serialize(node, out):\n    # Mark every missing child, so different shapes give different text.\n    if node is None:\n        out.append(\",#\")\n        return out\n\n    # The comma stops 2 from matching inside 12.\n    out.append(\",\" + str(node.val))\n    serialize(node.left, out)\n    serialize(node.right, out)\n    return out"
     },
     {
       "type": "paragraph",
@@ -3014,23 +3004,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isSubtree(root, subRoot) {\n  return kmpContains(serialize(root, []), serialize(subRoot, []));\n}\n\nfunction serialize(node, out) {\n  if (node === null) {\n    out.push(\"#\");\n    return out;\n  }\n  out.push(String(node.val));\n  serialize(node.left, out);\n  serialize(node.right, out);\n  return out;\n}\n\nfunction kmpContains(text, pattern) {\n  // fail[i]: longest proper prefix of pattern[0..i] that is also a suffix of it\n  const fail = new Array(pattern.length).fill(0);\n  for (let i = 1, k = 0; i < pattern.length; i++) {\n    while (k > 0 && pattern[i] !== pattern[k]) k = fail[k - 1];\n    if (pattern[i] === pattern[k]) k++;\n    fail[i] = k;\n  }\n  for (let i = 0, k = 0; i < text.length; i++) {\n    while (k > 0 && text[i] !== pattern[k]) k = fail[k - 1];   // fall back, never rescan\n    if (text[i] === pattern[k]) k++;\n    if (k === pattern.length) return true;\n  }\n  return false;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_subtree(root, sub_root):\n    return kmp_contains(serialize(root, []), serialize(sub_root, []))\n\ndef serialize(node, out):\n    if node is None:\n        out.append(\"#\")\n        return out\n    out.append(str(node.val))\n    serialize(node.left, out)\n    serialize(node.right, out)\n    return out\n\ndef kmp_contains(text, pattern):\n    # fail[i]: longest proper prefix of pattern[0..i] that is also a suffix of it\n    fail = [0] * len(pattern)\n    k = 0\n    for i in range(1, len(pattern)):\n        while k > 0 and pattern[i] != pattern[k]:\n            k = fail[k - 1]\n        if pattern[i] == pattern[k]:\n            k += 1\n        fail[i] = k\n    k = 0\n    for token in text:\n        while k > 0 and token != pattern[k]:\n            k = fail[k - 1]                 # fall back, never rescan\n        if token == pattern[k]:\n            k += 1\n        if k == len(pattern):\n            return True\n    return False"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public boolean isSubtree(TreeNode root, TreeNode subRoot) {\n    return kmpContains(serialize(root, new ArrayList<>()), serialize(subRoot, new ArrayList<>()));\n}\n\nList<String> serialize(TreeNode node, List<String> out) {\n    if (node == null) {\n        out.add(\"#\");\n        return out;\n    }\n    out.add(String.valueOf(node.val));\n    serialize(node.left, out);\n    serialize(node.right, out);\n    return out;\n}\n\nboolean kmpContains(List<String> text, List<String> pattern) {\n    // fail[i]: longest proper prefix of pattern[0..i] that is also a suffix of it\n    int[] fail = new int[pattern.size()];\n    for (int i = 1, k = 0; i < pattern.size(); i++) {\n        while (k > 0 && !pattern.get(i).equals(pattern.get(k))) k = fail[k - 1];\n        if (pattern.get(i).equals(pattern.get(k))) k++;\n        fail[i] = k;\n    }\n    for (int i = 0, k = 0; i < text.size(); i++) {\n        while (k > 0 && !text.get(i).equals(pattern.get(k))) k = fail[k - 1];   // fall back, never rescan\n        if (text.get(i).equals(pattern.get(k))) k++;\n        if (k == pattern.size()) return true;\n    }\n    return false;\n}"
+      "code": "class Solution {\n    public boolean isSubtree(TreeNode root, TreeNode subRoot) {\n        List<String> text = serialize(root, new ArrayList<>());\n        List<String> pattern = serialize(subRoot, new ArrayList<>());\n        return kmpContains(text, pattern);\n    }\n\n    // The tree as a list of tokens, \"#\" for each missing child.\n    private List<String> serialize(TreeNode node, List<String> out) {\n        if (node == null) {\n            out.add(\"#\");\n            return out;\n        }\n        out.add(String.valueOf(node.val));\n        serialize(node.left, out);\n        serialize(node.right, out);\n        return out;\n    }\n\n    private boolean kmpContains(List<String> text, List<String> pattern) {\n        // fail[i]: the longest proper prefix of pattern[0..i] that is also a suffix of it.\n        int[] fail = new int[pattern.size()];\n        int k = 0;\n        for (int i = 1; i < pattern.size(); i++) {\n            while (k > 0 && !pattern.get(i).equals(pattern.get(k))) {\n                k = fail[k - 1];\n            }\n            if (pattern.get(i).equals(pattern.get(k))) {\n                k++;\n            }\n            fail[i] = k;\n        }\n\n        // Scan the text; after a mismatch, fall back without rescanning.\n        k = 0;\n        for (int i = 0; i < text.size(); i++) {\n            while (k > 0 && !text.get(i).equals(pattern.get(k))) {\n                k = fail[k - 1];\n            }\n            if (text.get(i).equals(pattern.get(k))) {\n                k++;\n            }\n            if (k == pattern.size()) {\n                return true;\n            }\n        }\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void serialize(TreeNode* node, vector<string>& out) {\n    if (node == nullptr) {\n        out.push_back(\"#\");\n        return;\n    }\n    out.push_back(to_string(node->val));\n    serialize(node->left, out);\n    serialize(node->right, out);\n}\n\nbool kmpContains(const vector<string>& text, const vector<string>& pattern) {\n    // fail[i]: longest proper prefix of pattern[0..i] that is also a suffix of it\n    vector<int> fail(pattern.size(), 0);\n    for (size_t i = 1, k = 0; i < pattern.size(); i++) {\n        while (k > 0 && pattern[i] != pattern[k]) k = fail[k - 1];\n        if (pattern[i] == pattern[k]) k++;\n        fail[i] = k;\n    }\n    for (size_t i = 0, k = 0; i < text.size(); i++) {\n        while (k > 0 && text[i] != pattern[k]) k = fail[k - 1];   // fall back, never rescan\n        if (text[i] == pattern[k]) k++;\n        if (k == pattern.size()) return true;\n    }\n    return false;\n}\n\nbool isSubtree(TreeNode* root, TreeNode* subRoot) {\n    vector<string> a, b;\n    serialize(root, a);\n    serialize(subRoot, b);\n    return kmpContains(a, b);\n}"
+      "code": "class Solution {\npublic:\n    bool isSubtree(TreeNode* root, TreeNode* subRoot) {\n        vector<string> text;\n        vector<string> pattern;\n        serialize(root, text);\n        serialize(subRoot, pattern);\n        return kmpContains(text, pattern);\n    }\n\nprivate:\n    // The tree as a list of tokens, \"#\" for each missing child.\n    void serialize(TreeNode* node, vector<string>& out) {\n        if (node == nullptr) {\n            out.push_back(\"#\");\n            return;\n        }\n        out.push_back(to_string(node->val));\n        serialize(node->left, out);\n        serialize(node->right, out);\n    }\n\n    bool kmpContains(const vector<string>& text, const vector<string>& pattern) {\n        // fail[i]: the longest proper prefix of pattern[0..i] that is also a suffix of it.\n        vector<int> fail(pattern.size(), 0);\n        int k = 0;\n        for (int i = 1; i < pattern.size(); i++) {\n            while (k > 0 && pattern[i] != pattern[k]) {\n                k = fail[k - 1];\n            }\n            if (pattern[i] == pattern[k]) {\n                k++;\n            }\n            fail[i] = k;\n        }\n\n        // Scan the text; after a mismatch, fall back without rescanning.\n        k = 0;\n        for (int i = 0; i < text.size(); i++) {\n            while (k > 0 && text[i] != pattern[k]) {\n                k = fail[k - 1];\n            }\n            if (text[i] == pattern[k]) {\n                k++;\n            }\n            if (k == pattern.size()) {\n                return true;\n            }\n        }\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_subtree(root, sub_root):\n    text = serialize(root, [])\n    pattern = serialize(sub_root, [])\n    return kmp_contains(text, pattern)\n\n\ndef serialize(node, out):\n    # The tree as a list of tokens, \"#\" for each missing child.\n    if node is None:\n        out.append(\"#\")\n        return out\n    out.append(str(node.val))\n    serialize(node.left, out)\n    serialize(node.right, out)\n    return out\n\n\ndef kmp_contains(text, pattern):\n    # fail[i]: the longest proper prefix of pattern[0..i] that is also a suffix of it.\n    fail = [0] * len(pattern)\n    k = 0\n    for i in range(1, len(pattern)):\n        while k > 0 and pattern[i] != pattern[k]:\n            k = fail[k - 1]\n        if pattern[i] == pattern[k]:\n            k += 1\n        fail[i] = k\n\n    # Scan the text; after a mismatch, fall back without rescanning.\n    k = 0\n    for token in text:\n        while k > 0 and token != pattern[k]:\n            k = fail[k - 1]\n        if token == pattern[k]:\n            k += 1\n        if k == len(pattern):\n            return True\n    return False"
     },
     {
       "type": "paragraph",
@@ -3094,5 +3079,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:48:44.233Z"
 }

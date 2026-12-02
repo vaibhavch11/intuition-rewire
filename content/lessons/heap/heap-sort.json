@@ -1002,23 +1002,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function heapSort(nums) {\n  for (let end = nums.length - 1; end > 0; end--) {\n    let big = 0;\n    for (let i = 1; i <= end; i++) if (nums[i] > nums[big]) big = i;   // scan for the largest\n    [nums[big], nums[end]] = [nums[end], nums[big]];                   // move it to the end\n  }\n  return nums;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def heap_sort(nums):\n    for end in range(len(nums) - 1, 0, -1):\n        big = 0\n        for i in range(1, end + 1):            # scan for the largest\n            if nums[i] > nums[big]:\n                big = i\n        nums[big], nums[end] = nums[end], nums[big]   # move it to the end\n    return nums"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] heapSort(int[] nums) {\n    for (int end = nums.length - 1; end > 0; end--) {\n        int big = 0;\n        for (int i = 1; i <= end; i++) if (nums[i] > nums[big]) big = i;   // scan for the largest\n        int t = nums[big]; nums[big] = nums[end]; nums[end] = t;            // move it to the end\n    }\n    return nums;\n}"
+      "code": "class Solution {\n    public int[] heapSort(int[] nums) {\n        // Fill the array from the back, one largest value at a time.\n        for (int end = nums.length - 1; end > 0; end--) {\n\n            // Scan nums[0..end] for the largest.\n            int big = 0;\n            for (int i = 1; i <= end; i++) {\n                if (nums[i] > nums[big]) {\n                    big = i;\n                }\n            }\n\n            // Move it to the end.\n            int temp = nums[big];\n            nums[big] = nums[end];\n            nums[end] = temp;\n        }\n\n        return nums;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> heapSort(vector<int>& nums) {\n    for (int end = (int)nums.size() - 1; end > 0; end--) {\n        int big = 0;\n        for (int i = 1; i <= end; i++) if (nums[i] > nums[big]) big = i;   // scan for the largest\n        swap(nums[big], nums[end]);                                         // move it to the end\n    }\n    return nums;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> heapSort(vector<int>& nums) {\n        // Fill the array from the back, one largest value at a time.\n        for (int end = (int)nums.size() - 1; end > 0; end--) {\n\n            // Scan nums[0..end] for the largest.\n            int big = 0;\n            for (int i = 1; i <= end; i++) {\n                if (nums[i] > nums[big]) {\n                    big = i;\n                }\n            }\n\n            // Move it to the end.\n            swap(nums[big], nums[end]);\n        }\n\n        return nums;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def heap_sort(nums):\n    # Fill the list from the back, one largest value at a time.\n    for end in range(len(nums) - 1, 0, -1):\n\n        # Scan nums[0..end] for the largest.\n        big = 0\n        for i in range(1, end + 1):\n            if nums[i] > nums[big]:\n                big = i\n\n        # Move it to the end.\n        nums[big], nums[end] = nums[end], nums[big]\n\n    return nums"
     },
     {
       "type": "paragraph",
@@ -1034,23 +1029,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function heapSort(nums) {\n  const heap = Heap.from(nums);                 // build a min-heap in O(n)\n  const out = [];\n  while (heap.size() > 0) out.push(heap.pop()); // smallest first: O(log n) each\n  return out;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\n\ndef heap_sort(nums):\n    heap = list(nums)\n    heapq.heapify(heap)                          # build a min-heap in O(n)\n    return [heapq.heappop(heap) for _ in range(len(heap))]   # smallest first"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] heapSort(int[] nums) {\n    PriorityQueue<Integer> heap = new PriorityQueue<>();\n    for (int x : nums) heap.offer(x);\n    int[] out = new int[nums.length];\n    for (int i = 0; i < out.length; i++) out[i] = heap.poll();   // smallest first\n    return out;\n}"
+      "code": "class Solution {\n    public int[] heapSort(int[] nums) {\n        // A min-heap holding every value.\n        PriorityQueue<Integer> heap = new PriorityQueue<>();\n        for (int x : nums) {\n            heap.offer(x);\n        }\n\n        // Pop them out: smallest first.\n        int[] out = new int[nums.length];\n        for (int i = 0; i < out.length; i++) {\n            out[i] = heap.poll();\n        }\n\n        return out;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> heapSort(vector<int>& nums) {\n    priority_queue<int, vector<int>, greater<int>> heap(nums.begin(), nums.end());   // O(n)\n    vector<int> out;\n    while (!heap.empty()) {\n        out.push_back(heap.top());               // smallest first\n        heap.pop();\n    }\n    return out;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> heapSort(vector<int>& nums) {\n        // A min-heap holding every value, built in O(n).\n        priority_queue<int, vector<int>, greater<int>> heap(nums.begin(), nums.end());\n\n        // Pop them out: smallest first.\n        vector<int> out;\n        while (!heap.empty()) {\n            out.push_back(heap.top());\n            heap.pop();\n        }\n\n        return out;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\ndef heap_sort(nums):\n    # A min-heap holding every value, built in O(n).\n    heap = list(nums)\n    heapq.heapify(heap)\n\n    # Pop them out: smallest first.\n    out = []\n    while heap:\n        out.append(heapq.heappop(heap))\n\n    return out"
     },
     {
       "type": "paragraph",
@@ -6066,23 +6056,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function heapSort(nums) {\n  const n = nums.length;\n  for (let i = Math.floor(n / 2) - 1; i >= 0; i--) siftDown(nums, i, n);   // 1. build a max-heap\n  for (let end = n - 1; end > 0; end--) {\n    [nums[0], nums[end]] = [nums[end], nums[0]];   // 2. the largest goes to the end...\n    siftDown(nums, 0, end);                        //    ...and the heap shrinks to nums[0..end-1]\n  }\n  return nums;\n}\n\nfunction siftDown(heap, i, n) {                   // max-heap: sink below the larger child\n  while (true) {\n    const left = 2 * i + 1, right = 2 * i + 2;\n    let largest = i;\n    if (left < n && heap[left] > heap[largest]) largest = left;\n    if (right < n && heap[right] > heap[largest]) largest = right;\n    if (largest === i) return;\n    [heap[i], heap[largest]] = [heap[largest], heap[i]];\n    i = largest;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def heap_sort(nums):\n    n = len(nums)\n    for i in range(n // 2 - 1, -1, -1):        # 1. build a max-heap\n        sift_down(nums, i, n)\n    for end in range(n - 1, 0, -1):\n        nums[0], nums[end] = nums[end], nums[0]   # 2. the largest goes to the end...\n        sift_down(nums, 0, end)                   #    ...and the heap shrinks to nums[0..end-1]\n    return nums\n\ndef sift_down(heap, i, n):                     # max-heap: sink below the larger child\n    while True:\n        left, right = 2 * i + 1, 2 * i + 2\n        largest = i\n        if left < n and heap[left] > heap[largest]:\n            largest = left\n        if right < n and heap[right] > heap[largest]:\n            largest = right\n        if largest == i:\n            return\n        heap[i], heap[largest] = heap[largest], heap[i]\n        i = largest"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] heapSort(int[] nums) {\n    int n = nums.length;\n    for (int i = n / 2 - 1; i >= 0; i--) siftDown(nums, i, n);   // 1. build a max-heap\n    for (int end = n - 1; end > 0; end--) {\n        int t = nums[0]; nums[0] = nums[end]; nums[end] = t;      // 2. the largest goes to the end...\n        siftDown(nums, 0, end);                                   //    ...and the heap shrinks\n    }\n    return nums;\n}\n\nvoid siftDown(int[] heap, int i, int n) {          // max-heap: sink below the larger child\n    while (true) {\n        int left = 2 * i + 1, right = 2 * i + 2;\n        int largest = i;\n        if (left < n && heap[left] > heap[largest]) largest = left;\n        if (right < n && heap[right] > heap[largest]) largest = right;\n        if (largest == i) return;\n        int t = heap[i]; heap[i] = heap[largest]; heap[largest] = t;\n        i = largest;\n    }\n}"
+      "code": "class Solution {\n    public int[] heapSort(int[] nums) {\n        int n = nums.length;\n\n        // 1. Build a max-heap: every parent, from the last one back to the root.\n        for (int i = n / 2 - 1; i >= 0; i--) {\n            siftDown(nums, i, n);\n        }\n\n        for (int end = n - 1; end > 0; end--) {\n            // 2. The largest (at the root) goes to the end...\n            int temp = nums[0];\n            nums[0] = nums[end];\n            nums[end] = temp;\n\n            // ...and the heap shrinks to nums[0..end-1].\n            siftDown(nums, 0, end);\n        }\n\n        return nums;\n    }\n\n    // Max-heap: move heap[i] down below its larger child.\n    private void siftDown(int[] heap, int i, int n) {\n        while (true) {\n            int left = 2 * i + 1;\n            int right = 2 * i + 2;\n\n            // Which of i, left and right holds the largest value?\n            int largest = i;\n            if (left < n && heap[left] > heap[largest]) {\n                largest = left;\n            }\n            if (right < n && heap[right] > heap[largest]) {\n                largest = right;\n            }\n\n            if (largest == i) {\n                return;\n            }\n\n            int temp = heap[i];\n            heap[i] = heap[largest];\n            heap[largest] = temp;\n\n            i = largest;\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void siftDown(vector<int>& heap, int i, int n) {   // max-heap: sink below the larger child\n    while (true) {\n        int left = 2 * i + 1, right = 2 * i + 2;\n        int largest = i;\n        if (left < n && heap[left] > heap[largest]) largest = left;\n        if (right < n && heap[right] > heap[largest]) largest = right;\n        if (largest == i) return;\n        swap(heap[i], heap[largest]);\n        i = largest;\n    }\n}\n\nvector<int> heapSort(vector<int>& nums) {\n    int n = nums.size();\n    for (int i = n / 2 - 1; i >= 0; i--) siftDown(nums, i, n);   // 1. build a max-heap\n    for (int end = n - 1; end > 0; end--) {\n        swap(nums[0], nums[end]);                // 2. the largest goes to the end...\n        siftDown(nums, 0, end);                  //    ...and the heap shrinks to nums[0..end-1]\n    }\n    return nums;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> heapSort(vector<int>& nums) {\n        int n = nums.size();\n\n        // 1. Build a max-heap: every parent, from the last one back to the root.\n        for (int i = n / 2 - 1; i >= 0; i--) {\n            siftDown(nums, i, n);\n        }\n\n        for (int end = n - 1; end > 0; end--) {\n            // 2. The largest (at the root) goes to the end...\n            swap(nums[0], nums[end]);\n\n            // ...and the heap shrinks to nums[0..end-1].\n            siftDown(nums, 0, end);\n        }\n\n        return nums;\n    }\n\nprivate:\n    // Max-heap: move heap[i] down below its larger child.\n    void siftDown(vector<int>& heap, int i, int n) {\n        while (true) {\n            int left = 2 * i + 1;\n            int right = 2 * i + 2;\n\n            // Which of i, left and right holds the largest value?\n            int largest = i;\n            if (left < n && heap[left] > heap[largest]) {\n                largest = left;\n            }\n            if (right < n && heap[right] > heap[largest]) {\n                largest = right;\n            }\n\n            if (largest == i) {\n                return;\n            }\n\n            swap(heap[i], heap[largest]);\n            i = largest;\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def heap_sort(nums):\n    n = len(nums)\n\n    # 1. Build a max-heap: every parent, from the last one back to the root.\n    for i in range(n // 2 - 1, -1, -1):\n        sift_down(nums, i, n)\n\n    for end in range(n - 1, 0, -1):\n        # 2. The largest (at the root) goes to the end...\n        nums[0], nums[end] = nums[end], nums[0]\n\n        # ...and the heap shrinks to nums[0..end-1].\n        sift_down(nums, 0, end)\n\n    return nums\n\n\ndef sift_down(heap, i, n):\n    # Max-heap: move heap[i] down below its larger child.\n    while True:\n        left = 2 * i + 1\n        right = 2 * i + 2\n\n        # Which of i, left and right holds the largest value?\n        largest = i\n        if left < n and heap[left] > heap[largest]:\n            largest = left\n        if right < n and heap[right] > heap[largest]:\n            largest = right\n\n        if largest == i:\n            return\n\n        heap[i], heap[largest] = heap[largest], heap[i]\n        i = largest"
     },
     {
       "type": "paragraph",
@@ -6151,5 +6136,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:48:18.375Z"
 }

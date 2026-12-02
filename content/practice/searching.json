@@ -57,5 +57,184 @@
       [[30, 11, 23, 4, 20], 5, 30],
       [[30, 11, 23, 4, 20], 6, 23]
     ]
+  },
+  "search-insert-position": {
+    "describe": "nums is sorted. Return target's index, or where it would be inserted.",
+    "fn": "searchInsert",
+    "params": [["nums", "int[]"], ["target", "int"]],
+    "returns": "int",
+    "examples": [
+      [[1, 3, 5, 6], 5, 2],
+      [[1, 3, 5, 6], 2, 1],
+      [[1, 3, 5, 6], 7, 4],
+      [[1, 3, 5, 6], 0, 0]
+    ]
+  },
+  "sqrt-x": {
+    "describe": "Return the square root of x, rounded down.",
+    "fn": "mySqrt",
+    "params": [["x", "int"]],
+    "returns": "int",
+    "skipGroups": [0],
+    "examples": [
+      [4, 2],
+      [8, 2],
+      [0, 0],
+      [2147483647, 46340]
+    ]
+  },
+  "kth-missing-positive-number": {
+    "describe": "arr is sorted and positive. Return the kth positive number missing from it.",
+    "fn": "findKthPositive",
+    "params": [["arr", "int[]"], ["k", "int"]],
+    "returns": "int",
+    "examples": [
+      [[2, 3, 4, 7, 11], 5, 9],
+      [[1, 2, 3, 4], 2, 6],
+      [[5, 6, 7], 3, 3]
+    ]
+  },
+  "single-element-in-a-sorted-array": {
+    "describe": "Every value appears twice except one. Return that one.",
+    "fn": "singleNonDuplicate",
+    "params": [["nums", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[1, 1, 2, 3, 3, 4, 4, 8, 8], 2],
+      [[3, 3, 7, 7, 10, 11, 11], 10],
+      [[5], 5]
+    ]
+  },
+  "peak-index-in-a-mountain-array": {
+    "describe": "arr rises then falls. Return the index of its peak.",
+    "fn": "peakIndexInMountainArray",
+    "params": [["arr", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[0, 1, 0], 1],
+      [[0, 2, 1, 0], 1],
+      [[0, 2, 5, 8, 6, 3, 1], 3]
+    ]
+  },
+  "find-k-closest-elements": {
+    "describe": "arr is sorted. Return the k values closest to x (ties: the smaller), in ascending order.",
+    "fn": "findClosestElements",
+    "params": [["arr", "int[]"], ["k", "int"], ["x", "int"]],
+    "returns": "List<int>",
+    "examples": [
+      [[1, 2, 3, 4, 5], 4, 3, [1, 2, 3, 4]],
+      [[1, 1, 2, 3, 4, 5], 4, -1, [1, 1, 2, 3]],
+      [[1, 3, 5, 8, 9, 12], 3, 7, [5, 8, 9]]
+    ]
+  },
+  "find-minimum-in-rotated-sorted-array": {
+    "describe": "A sorted array of distinct values was rotated. Return its smallest value.",
+    "fn": "findMin",
+    "params": [["nums", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[3, 4, 5, 1, 2], 1],
+      [[4, 5, 6, 7, 0, 1, 2], 0],
+      [[11, 13, 15, 17], 11]
+    ]
+  },
+  "search-in-rotated-sorted-array-ii": {
+    "describe": "A sorted array (with duplicates) was rotated. Is target in it?",
+    "fn": "search",
+    "params": [["nums", "int[]"], ["target", "int"]],
+    "returns": "bool",
+    "examples": [
+      [[2, 5, 6, 0, 0, 1, 2], 0, true],
+      [[2, 5, 6, 0, 0, 1, 2], 3, false],
+      [[1, 0, 1, 1, 1], 0, true]
+    ]
+  },
+  "search-a-2d-matrix": {
+    "describe": "Each row is sorted and starts after the previous row ends. Is target in the matrix?",
+    "fn": "searchMatrix",
+    "params": [["matrix", "int[][]"], ["target", "int"]],
+    "returns": "bool",
+    "examples": [
+      [[[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], 3, true],
+      [[[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], 13, false],
+      [[[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], 60, true]
+    ]
+  },
+  "search-a-2d-matrix-ii": {
+    "describe": "Every row and every column is sorted. Is target in the matrix?",
+    "fn": "searchMatrix",
+    "params": [["matrix", "int[][]"], ["target", "int"]],
+    "returns": "bool",
+    "examples": [
+      [[[1, 4, 7, 11, 15], [2, 5, 8, 12, 19], [3, 6, 9, 16, 22], [10, 13, 14, 17, 24], [18, 21, 23, 26, 30]], 5, true],
+      [[[1, 4, 7, 11, 15], [2, 5, 8, 12, 19], [3, 6, 9, 16, 22], [10, 13, 14, 17, 24], [18, 21, 23, 26, 30]], 20, false]
+    ]
+  },
+  "capacity-to-ship-packages": {
+    "describe": "Ship the packages in order within days. Return the smallest ship capacity that works.",
+    "fn": "shipWithinDays",
+    "params": [["weights", "int[]"], ["days", "int"]],
+    "returns": "int",
+    "examples": [
+      [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5, 15],
+      [[3, 2, 2, 4, 1, 4], 3, 6],
+      [[1, 2, 3, 1, 1], 4, 3]
+    ]
+  },
+  "minimum-days-to-make-bouquets": {
+    "describe": "A bouquet is k adjacent bloomed flowers. Return the first day m bouquets can be made, or -1.",
+    "fn": "minDays",
+    "params": [["bloomDay", "int[]"], ["m", "int"], ["k", "int"]],
+    "returns": "int",
+    "examples": [
+      [[1, 10, 3, 10, 2], 3, 1, 3],
+      [[1, 10, 3, 10, 2], 3, 2, -1],
+      [[7, 7, 7, 7, 12, 7, 7], 2, 3, 12]
+    ]
+  },
+  "magnetic-force-between-two-balls": {
+    "describe": "Put m balls in baskets at these positions. Return the largest possible smallest gap.",
+    "fn": "maxDistance",
+    "params": [["position", "int[]"], ["m", "int"]],
+    "returns": "int",
+    "examples": [
+      [[1, 2, 3, 4, 7], 3, 3],
+      [[5, 4, 3, 2, 1, 100], 2, 99],
+      [[1, 2, 3], 3, 1]
+    ]
+  },
+  "split-array-largest-sum": {
+    "describe": "Split nums into k non-empty runs. Return the smallest possible largest run sum.",
+    "fn": "splitArray",
+    "params": [["nums", "int[]"], ["k", "int"]],
+    "returns": "int",
+    "examples": [
+      [[7, 2, 5, 10, 8], 2, 18],
+      [[1, 2, 3, 4, 5], 2, 9],
+      [[1, 4, 4], 3, 4]
+    ]
+  },
+  "median-of-two-sorted-arrays": {
+    "describe": "Return the median of the two sorted arrays together.",
+    "fn": "findMedianSortedArrays",
+    "params": [["nums1", "int[]"], ["nums2", "int[]"]],
+    "returns": "double",
+    "examples": [
+      [[1, 3], [2], 2],
+      [[1, 2], [3, 4], 2.5],
+      [[1, 3, 8, 9], [2, 4, 5, 7, 10], 5]
+    ]
+  },
+  "kth-smallest-pair-distance": {
+    "describe": "Return the kth smallest distance |nums[i] - nums[j]| over all pairs i < j.",
+    "fn": "smallestDistancePair",
+    "params": [["nums", "int[]"], ["k", "int"]],
+    "returns": "int",
+    "examples": [
+      [[1, 3, 1], 1, 0],
+      [[1, 1, 1], 2, 0],
+      [[1, 6, 1], 3, 5],
+      [[1, 3, 4, 8], 4, 4]
+    ]
   }
 }

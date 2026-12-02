@@ -2110,23 +2110,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minDays(bloomDay, m, k) {\n  if (m * k > bloomDay.length) return -1;          // not enough flowers, whatever the day\n  const bouquets = (day) => {\n    let made = 0, run = 0;\n    for (const d of bloomDay) {\n      run = d <= day ? run + 1 : 0;                // adjacent bloomed flowers so far\n      if (run === k) { made++; run = 0; }          // a full bouquet: start a new run\n    }\n    return made;\n  };\n  const days = [...new Set(bloomDay)].sort((a, b) => a - b);\n  for (const day of days) if (bouquets(day) >= m) return day;   // the answer is some bloom day\n  return -1;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def min_days(bloom_day, m, k):\n    if m * k > len(bloom_day):\n        return -1                         # not enough flowers, whatever the day\n    def bouquets(day):\n        made = run = 0\n        for d in bloom_day:\n            run = run + 1 if d <= day else 0   # adjacent bloomed flowers so far\n            if run == k:\n                made, run = made + 1, 0        # a full bouquet: start a new run\n        return made\n    for day in sorted(set(bloom_day)):    # the answer is some bloom day\n        if bouquets(day) >= m:\n            return day\n    return -1"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int minDays(int[] bloomDay, int m, int k) {\n    if ((long) m * k > bloomDay.length) return -1;   // not enough flowers, whatever the day\n    int[] days = Arrays.stream(bloomDay).distinct().sorted().toArray();\n    for (int day : days) if (bouquets(bloomDay, day, k) >= m) return day;   // some bloom day\n    return -1;\n}\n\nint bouquets(int[] bloomDay, int day, int k) {\n    int made = 0, run = 0;\n    for (int d : bloomDay) {\n        run = d <= day ? run + 1 : 0;             // adjacent bloomed flowers so far\n        if (run == k) { made++; run = 0; }        // a full bouquet: start a new run\n    }\n    return made;\n}"
+      "code": "class Solution {\n    public int minDays(int[] bloomDay, int m, int k) {\n        // Not enough flowers, whatever the day. (long: m * k can overflow an int.)\n        if ((long) m * k > bloomDay.length) {\n            return -1;\n        }\n\n        // The answer is some bloom day: try them from earliest to latest.\n        int[] days = bloomDay.clone();\n        Arrays.sort(days);\n        for (int day : days) {\n            if (bouquets(bloomDay, day, k) >= m) {\n                return day;\n            }\n        }\n        return -1;\n    }\n\n    // How many bouquets of k adjacent flowers have bloomed by this day.\n    private int bouquets(int[] bloomDay, int day, int k) {\n        int made = 0;\n        int run = 0;\n        for (int d : bloomDay) {\n            // Adjacent bloomed flowers so far.\n            if (d <= day) {\n                run++;\n            } else {\n                run = 0;\n            }\n\n            // A full bouquet: start a new run.\n            if (run == k) {\n                made++;\n                run = 0;\n            }\n        }\n        return made;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int bouquets(vector<int>& bloomDay, int day, int k) {\n    int made = 0, run = 0;\n    for (int d : bloomDay) {\n        run = d <= day ? run + 1 : 0;             // adjacent bloomed flowers so far\n        if (run == k) { made++; run = 0; }        // a full bouquet: start a new run\n    }\n    return made;\n}\n\nint minDays(vector<int>& bloomDay, int m, int k) {\n    if ((long long)m * k > (long long)bloomDay.size()) return -1;   // not enough flowers\n    vector<int> days = bloomDay;\n    sort(days.begin(), days.end());\n    for (int day : days) if (bouquets(bloomDay, day, k) >= m) return day;   // some bloom day\n    return -1;\n}"
+      "code": "class Solution {\npublic:\n    int minDays(vector<int>& bloomDay, int m, int k) {\n        // Not enough flowers, whatever the day. (long long: m * k can overflow an int.)\n        if ((long long)m * k > (long long)bloomDay.size()) {\n            return -1;\n        }\n\n        // The answer is some bloom day: try them from earliest to latest.\n        vector<int> days = bloomDay;\n        sort(days.begin(), days.end());\n        for (int day : days) {\n            if (bouquets(bloomDay, day, k) >= m) {\n                return day;\n            }\n        }\n        return -1;\n    }\n\nprivate:\n    // How many bouquets of k adjacent flowers have bloomed by this day.\n    int bouquets(vector<int>& bloomDay, int day, int k) {\n        int made = 0;\n        int run = 0;\n        for (int d : bloomDay) {\n            // Adjacent bloomed flowers so far.\n            if (d <= day) {\n                run++;\n            } else {\n                run = 0;\n            }\n\n            // A full bouquet: start a new run.\n            if (run == k) {\n                made++;\n                run = 0;\n            }\n        }\n        return made;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def min_days(bloom_day, m, k):\n    # Not enough flowers, whatever the day.\n    if m * k > len(bloom_day):\n        return -1\n\n    # The answer is some bloom day: try them from earliest to latest.\n    for day in sorted(set(bloom_day)):\n        if bouquets(bloom_day, day, k) >= m:\n            return day\n    return -1\n\n\ndef bouquets(bloom_day, day, k):\n    # How many bouquets of k adjacent flowers have bloomed by this day.\n    made = 0\n    run = 0\n    for d in bloom_day:\n        # Adjacent bloomed flowers so far.\n        if d <= day:\n            run += 1\n        else:\n            run = 0\n\n        # A full bouquet: start a new run.\n        if run == k:\n            made += 1\n            run = 0\n    return made"
     },
     {
       "type": "paragraph",
@@ -2143,23 +2138,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minDays(bloomDay, m, k) {\n  if (m * k > bloomDay.length) return -1;          // not enough flowers, whatever the day\n  const bouquets = (day) => {\n    let made = 0, run = 0;\n    for (const d of bloomDay) {\n      run = d <= day ? run + 1 : 0;                // adjacent bloomed flowers so far\n      if (run === k) { made++; run = 0; }          // a full bouquet: start a new run\n    }\n    return made;\n  };\n  let low = Math.min(...bloomDay);\n  let high = Math.max(...bloomDay);                // by then every flower has bloomed\n  while (low < high) {\n    const mid = low + Math.floor((high - low) / 2);\n    if (bouquets(mid) >= m) high = mid;            // enough by day mid: try earlier\n    else low = mid + 1;                            // not yet: wait longer\n  }\n  return low;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def min_days(bloom_day, m, k):\n    if m * k > len(bloom_day):\n        return -1                         # not enough flowers, whatever the day\n    def bouquets(day):\n        made = run = 0\n        for d in bloom_day:\n            run = run + 1 if d <= day else 0   # adjacent bloomed flowers so far\n            if run == k:\n                made, run = made + 1, 0        # a full bouquet: start a new run\n        return made\n    low, high = min(bloom_day), max(bloom_day)  # by the last day every flower has bloomed\n    while low < high:\n        mid = (low + high) // 2\n        if bouquets(mid) >= m:\n            high = mid                    # enough by day mid: try earlier\n        else:\n            low = mid + 1                 # not yet: wait longer\n    return low"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int minDays(int[] bloomDay, int m, int k) {\n    if ((long) m * k > bloomDay.length) return -1;   // m * k can overflow an int\n    int low = Integer.MAX_VALUE, high = 0;\n    for (int d : bloomDay) { low = Math.min(low, d); high = Math.max(high, d); }\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (bouquets(bloomDay, mid, k) >= m) high = mid;   // enough by day mid: try earlier\n        else low = mid + 1;                                // not yet: wait longer\n    }\n    return low;\n}\n\nint bouquets(int[] bloomDay, int day, int k) {\n    int made = 0, run = 0;\n    for (int d : bloomDay) {\n        run = d <= day ? run + 1 : 0;             // adjacent bloomed flowers so far\n        if (run == k) { made++; run = 0; }        // a full bouquet: start a new run\n    }\n    return made;\n}"
+      "code": "class Solution {\n    public int minDays(int[] bloomDay, int m, int k) {\n        // Not enough flowers, whatever the day. (long: m * k can overflow an int.)\n        if ((long) m * k > bloomDay.length) {\n            return -1;\n        }\n\n        // By the last bloom day every flower is out.\n        int low = Integer.MAX_VALUE;\n        int high = 0;\n        for (int d : bloomDay) {\n            low = Math.min(low, d);\n            high = Math.max(high, d);\n        }\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (bouquets(bloomDay, mid, k) >= m) {\n                // Enough by day mid: try earlier.\n                high = mid;\n            } else {\n                // Not yet: wait longer.\n                low = mid + 1;\n            }\n        }\n        return low;\n    }\n\n    // How many bouquets of k adjacent flowers have bloomed by this day.\n    private int bouquets(int[] bloomDay, int day, int k) {\n        int made = 0;\n        int run = 0;\n        for (int d : bloomDay) {\n            // Adjacent bloomed flowers so far.\n            if (d <= day) {\n                run++;\n            } else {\n                run = 0;\n            }\n\n            // A full bouquet: start a new run.\n            if (run == k) {\n                made++;\n                run = 0;\n            }\n        }\n        return made;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int bouquets(vector<int>& bloomDay, int day, int k) {\n    int made = 0, run = 0;\n    for (int d : bloomDay) {\n        run = d <= day ? run + 1 : 0;             // adjacent bloomed flowers so far\n        if (run == k) { made++; run = 0; }        // a full bouquet: start a new run\n    }\n    return made;\n}\n\nint minDays(vector<int>& bloomDay, int m, int k) {\n    if ((long long)m * k > (long long)bloomDay.size()) return -1;   // m * k can overflow an int\n    int low = *min_element(bloomDay.begin(), bloomDay.end());\n    int high = *max_element(bloomDay.begin(), bloomDay.end());\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (bouquets(bloomDay, mid, k) >= m) high = mid;   // enough by day mid: try earlier\n        else low = mid + 1;                                // not yet: wait longer\n    }\n    return low;\n}"
+      "code": "class Solution {\npublic:\n    int minDays(vector<int>& bloomDay, int m, int k) {\n        // Not enough flowers, whatever the day. (long long: m * k can overflow an int.)\n        if ((long long)m * k > (long long)bloomDay.size()) {\n            return -1;\n        }\n\n        // By the last bloom day every flower is out.\n        int low = *min_element(bloomDay.begin(), bloomDay.end());\n        int high = *max_element(bloomDay.begin(), bloomDay.end());\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (bouquets(bloomDay, mid, k) >= m) {\n                // Enough by day mid: try earlier.\n                high = mid;\n            } else {\n                // Not yet: wait longer.\n                low = mid + 1;\n            }\n        }\n        return low;\n    }\n\nprivate:\n    // How many bouquets of k adjacent flowers have bloomed by this day.\n    int bouquets(vector<int>& bloomDay, int day, int k) {\n        int made = 0;\n        int run = 0;\n        for (int d : bloomDay) {\n            // Adjacent bloomed flowers so far.\n            if (d <= day) {\n                run++;\n            } else {\n                run = 0;\n            }\n\n            // A full bouquet: start a new run.\n            if (run == k) {\n                made++;\n                run = 0;\n            }\n        }\n        return made;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def min_days(bloom_day, m, k):\n    # Not enough flowers, whatever the day.\n    if m * k > len(bloom_day):\n        return -1\n\n    # By the last bloom day every flower is out.\n    low = min(bloom_day)\n    high = max(bloom_day)\n\n    while low < high:\n        mid = (low + high) // 2\n        if bouquets(bloom_day, mid, k) >= m:\n            # Enough by day mid: try earlier.\n            high = mid\n        else:\n            # Not yet: wait longer.\n            low = mid + 1\n    return low\n\n\ndef bouquets(bloom_day, day, k):\n    # How many bouquets of k adjacent flowers have bloomed by this day.\n    made = 0\n    run = 0\n    for d in bloom_day:\n        # Adjacent bloomed flowers so far.\n        if d <= day:\n            run += 1\n        else:\n            run = 0\n\n        # A full bouquet: start a new run.\n        if run == k:\n            made += 1\n            run = 0\n    return made"
     },
     {
       "type": "paragraph",
@@ -2216,5 +2206,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:15:52.193Z"
 }

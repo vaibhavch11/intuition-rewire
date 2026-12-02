@@ -963,23 +963,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function countInversions(nums) {\n  let count = 0;\n  for (let i = 0; i < nums.length; i++) {\n    for (let j = i + 1; j < nums.length; j++) {\n      if (nums[i] > nums[j]) count++;\n    }\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def count_inversions(nums):\n    n = len(nums)\n    return sum(1 for i in range(n) for j in range(i + 1, n) if nums[i] > nums[j])"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "long countInversions(int[] nums) {\n    long count = 0;\n    for (int i = 0; i < nums.length; i++) {\n        for (int j = i + 1; j < nums.length; j++) {\n            if (nums[i] > nums[j]) count++;\n        }\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public long countInversions(int[] nums) {\n        long count = 0;\n\n        // Every pair i < j where the bigger value comes first.\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = i + 1; j < nums.length; j++) {\n                if (nums[i] > nums[j]) {\n                    count++;\n                }\n            }\n        }\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long countInversions(vector<int>& nums) {\n    long long count = 0;\n    for (size_t i = 0; i < nums.size(); i++) {\n        for (size_t j = i + 1; j < nums.size(); j++) {\n            if (nums[i] > nums[j]) count++;\n        }\n    }\n    return count;\n}"
+      "code": "class Solution {\npublic:\n    long long countInversions(vector<int>& nums) {\n        long long count = 0;\n\n        // Every pair i < j where the bigger value comes first.\n        for (int i = 0; i < nums.size(); i++) {\n            for (int j = i + 1; j < nums.size(); j++) {\n                if (nums[i] > nums[j]) {\n                    count++;\n                }\n            }\n        }\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def count_inversions(nums):\n    count = 0\n\n    # Every pair i < j where the bigger value comes first.\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] > nums[j]:\n                count += 1\n    return count"
     },
     {
       "type": "paragraph",
@@ -996,23 +991,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function countInversions(nums) {\n  const a = [...nums];\n  const sortCount = (lo, hi) => {                 // sorts a[lo..hi), returns the inversions inside it\n    if (hi - lo <= 1) return 0;\n    const mid = (lo + hi) >> 1;\n    let count = sortCount(lo, mid) + sortCount(mid, hi);\n    const merged = [];\n    let i = lo, j = mid;\n    while (i < mid && j < hi) {\n      if (a[i] <= a[j]) merged.push(a[i++]);\n      else {\n        count += mid - i;                         // a[j] is smaller than everything left in the left half\n        merged.push(a[j++]);\n      }\n    }\n    while (i < mid) merged.push(a[i++]);\n    while (j < hi) merged.push(a[j++]);\n    for (let k = 0; k < merged.length; k++) a[lo + k] = merged[k];\n    return count;\n  };\n  return sortCount(0, a.length);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def count_inversions(nums):\n    a = list(nums)\n\n    def sort_count(lo, hi):               # sorts a[lo:hi], returns the inversions inside it\n        if hi - lo <= 1:\n            return 0\n        mid = (lo + hi) // 2\n        count = sort_count(lo, mid) + sort_count(mid, hi)\n        merged, i, j = [], lo, mid\n        while i < mid and j < hi:\n            if a[i] <= a[j]:\n                merged.append(a[i]); i += 1\n            else:\n                count += mid - i          # a[j] is smaller than everything left in the left half\n                merged.append(a[j]); j += 1\n        merged += a[i:mid] + a[j:hi]\n        a[lo:hi] = merged\n        return count\n\n    return sort_count(0, len(a))"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] a;\n\nlong countInversions(int[] nums) {\n    a = nums.clone();\n    return sortCount(0, a.length);\n}\n\nlong sortCount(int lo, int hi) {                  // sorts a[lo..hi), returns the inversions inside it\n    if (hi - lo <= 1) return 0;\n    int mid = (lo + hi) >>> 1;\n    long count = sortCount(lo, mid) + sortCount(mid, hi);\n    int[] merged = new int[hi - lo];\n    int i = lo, j = mid, k = 0;\n    while (i < mid && j < hi) {\n        if (a[i] <= a[j]) merged[k++] = a[i++];\n        else {\n            count += mid - i;                     // a[j] is smaller than everything left in the left half\n            merged[k++] = a[j++];\n        }\n    }\n    while (i < mid) merged[k++] = a[i++];\n    while (j < hi) merged[k++] = a[j++];\n    System.arraycopy(merged, 0, a, lo, merged.length);\n    return count;\n}"
+      "code": "class Solution {\n    private int[] a;\n\n    public long countInversions(int[] nums) {\n        a = nums.clone();\n        return sortCount(0, a.length);\n    }\n\n    // Sorts a[lo..hi) and returns the inversions inside it.\n    private long sortCount(int lo, int hi) {\n        if (hi - lo <= 1) {\n            return 0;\n        }\n\n        // Count inside each half (and sort them).\n        int mid = (lo + hi) / 2;\n        long count = sortCount(lo, mid) + sortCount(mid, hi);\n\n        // Merge the halves, counting pairs that cross them.\n        int[] merged = new int[hi - lo];\n        int i = lo;\n        int j = mid;\n        int k = 0;\n        while (i < mid && j < hi) {\n            if (a[i] <= a[j]) {\n                merged[k] = a[i];\n                i++;\n            } else {\n                // a[j] is smaller than everything left in the left half.\n                count += mid - i;\n                merged[k] = a[j];\n                j++;\n            }\n            k++;\n        }\n\n        // Copy what's left of either half.\n        while (i < mid) {\n            merged[k] = a[i];\n            i++;\n            k++;\n        }\n        while (j < hi) {\n            merged[k] = a[j];\n            j++;\n            k++;\n        }\n\n        // Put the merged run back.\n        for (int t = 0; t < merged.length; t++) {\n            a[lo + t] = merged[t];\n        }\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long sortCount(vector<int>& a, int lo, int hi) {   // sorts a[lo..hi), returns the inversions inside it\n    if (hi - lo <= 1) return 0;\n    int mid = (lo + hi) / 2;\n    long long count = sortCount(a, lo, mid) + sortCount(a, mid, hi);\n    vector<int> merged;\n    int i = lo, j = mid;\n    while (i < mid && j < hi) {\n        if (a[i] <= a[j]) merged.push_back(a[i++]);\n        else {\n            count += mid - i;                     // a[j] is smaller than everything left in the left half\n            merged.push_back(a[j++]);\n        }\n    }\n    while (i < mid) merged.push_back(a[i++]);\n    while (j < hi) merged.push_back(a[j++]);\n    copy(merged.begin(), merged.end(), a.begin() + lo);\n    return count;\n}\n\nlong long countInversions(vector<int> nums) {\n    return sortCount(nums, 0, nums.size());\n}"
+      "code": "class Solution {\npublic:\n    long long countInversions(vector<int>& nums) {\n        vector<int> a = nums;\n        return sortCount(a, 0, a.size());\n    }\n\nprivate:\n    // Sorts a[lo..hi) and returns the inversions inside it.\n    long long sortCount(vector<int>& a, int lo, int hi) {\n        if (hi - lo <= 1) {\n            return 0;\n        }\n\n        // Count inside each half (and sort them).\n        int mid = (lo + hi) / 2;\n        long long count = sortCount(a, lo, mid) + sortCount(a, mid, hi);\n\n        // Merge the halves, counting pairs that cross them.\n        vector<int> merged;\n        int i = lo;\n        int j = mid;\n        while (i < mid && j < hi) {\n            if (a[i] <= a[j]) {\n                merged.push_back(a[i]);\n                i++;\n            } else {\n                // a[j] is smaller than everything left in the left half.\n                count += mid - i;\n                merged.push_back(a[j]);\n                j++;\n            }\n        }\n\n        // Copy what's left of either half.\n        while (i < mid) {\n            merged.push_back(a[i]);\n            i++;\n        }\n        while (j < hi) {\n            merged.push_back(a[j]);\n            j++;\n        }\n\n        // Put the merged run back.\n        for (int t = 0; t < merged.size(); t++) {\n            a[lo + t] = merged[t];\n        }\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def count_inversions(nums):\n    a = list(nums)\n    return sort_count(a, 0, len(a))\n\n\ndef sort_count(a, lo, hi):\n    # Sorts a[lo:hi] and returns the inversions inside it.\n    if hi - lo <= 1:\n        return 0\n\n    # Count inside each half (and sort them).\n    mid = (lo + hi) // 2\n    count = sort_count(a, lo, mid) + sort_count(a, mid, hi)\n\n    # Merge the halves, counting pairs that cross them.\n    merged = []\n    i = lo\n    j = mid\n    while i < mid and j < hi:\n        if a[i] <= a[j]:\n            merged.append(a[i])\n            i += 1\n        else:\n            # a[j] is smaller than everything left in the left half.\n            count += mid - i\n            merged.append(a[j])\n            j += 1\n\n    # Copy what's left of either half, and put the merged run back.\n    merged += a[i:mid] + a[j:hi]\n    a[lo:hi] = merged\n    return count"
     },
     {
       "type": "paragraph",
@@ -1073,5 +1063,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:57:15.610Z"
 }

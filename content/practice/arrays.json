@@ -66,5 +66,119 @@
       [[[1, 4], [4, 5]], [[1, 5]]],
       [[[1, 4], [0, 4]], [[0, 4]]]
     ]
+  },
+  "sa-move-zeroes": {
+    "describe": "Move every 0 to the end, keeping the other numbers in order. Change nums in place.",
+    "fn": "moveZeroes",
+    "params": [["nums", "int[]"]],
+    "returns": "void",
+    "show": "nums",
+    "examples": [
+      [[0, 1, 0, 3, 12], [1, 3, 12, 0, 0]],
+      [[0], [0]],
+      [[4, 0, 0, 5], [4, 5, 0, 0]]
+    ]
+  },
+  "sa-majority-element": {
+    "describe": "Return the value that appears more than n / 2 times (it always exists).",
+    "fn": "majorityElement",
+    "params": [["nums", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[3, 2, 3], 3],
+      [[2, 2, 1, 1, 1, 2, 2], 2],
+      [[5], 5]
+    ]
+  },
+  "sa-sort-colors": {
+    "describe": "nums holds only 0s, 1s and 2s. Sort it in place.",
+    "fn": "sortColors",
+    "params": [["nums", "int[]"]],
+    "returns": "void",
+    "show": "nums",
+    "examples": [
+      [[2, 0, 2, 1, 1, 0], [0, 0, 1, 1, 2, 2]],
+      [[2, 0, 1], [0, 1, 2]],
+      [[1], [1]]
+    ]
+  },
+  "sa-rotate-array": {
+    "describe": "Rotate nums to the right by k steps, in place.",
+    "fn": "rotate",
+    "params": [["nums", "int[]"], ["k", "int"]],
+    "returns": "void",
+    "show": "nums",
+    "examples": [
+      [[1, 2, 3, 4, 5, 6, 7], 3, [5, 6, 7, 1, 2, 3, 4]],
+      [[-1, -100, 3, 99], 2, [3, 99, -1, -100]],
+      [[1, 2], 5, [2, 1]]
+    ]
+  },
+  "find-all-duplicates": {
+    "describe": "Values are 1..n and each appears once or twice. Return every value that appears twice (any order).",
+    "fn": "findDuplicates",
+    "params": [["nums", "int[]"]],
+    "returns": "List<int>",
+    "order": "any",
+    "examples": [
+      [[4, 3, 2, 7, 8, 2, 3, 1], [2, 3]],
+      [[1, 1, 2], [1]],
+      [[1], []]
+    ]
+  },
+  "sa-peak-element": {
+    "describe": "Return the index of a peak: a value bigger than its neighbours (outside the array counts as -infinity).",
+    "fn": "findPeakElement",
+    "params": [["nums", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[1, 2, 3, 1], 2],
+      [[5, 4, 3], 0],
+      [[1, 2, 3], 2]
+    ]
+  },
+  "tp-container-with-most-water": {
+    "describe": "Pick two walls that hold the most water between them. Return that amount.",
+    "fn": "maxArea",
+    "params": [["height", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[1, 8, 6, 2, 5, 4, 8, 3, 7], 49],
+      [[1, 1], 1],
+      [[4, 3, 2, 1, 4], 16]
+    ]
+  },
+  "ps-subarray-sum-equals-k": {
+    "describe": "Return how many runs of neighbouring numbers add up to exactly k.",
+    "fn": "subarraySum",
+    "params": [["nums", "int[]"], ["k", "int"]],
+    "returns": "int",
+    "examples": [
+      [[1, 1, 1], 2, 2],
+      [[1, 2, 3], 3, 2],
+      [[1, -1, 0], 0, 3]
+    ]
+  },
+  "increasing-triplet": {
+    "describe": "Return true if there are indexes i < j < k with nums[i] < nums[j] < nums[k].",
+    "fn": "increasingTriplet",
+    "params": [["nums", "int[]"]],
+    "returns": "bool",
+    "examples": [
+      [[1, 2, 3, 4, 5], true],
+      [[5, 4, 3, 2, 1], false],
+      [[2, 1, 5, 0, 4, 6], true]
+    ]
+  },
+  "kth-largest-element": {
+    "describe": "Return the kth largest number in nums (duplicates count).",
+    "fn": "findKthLargest",
+    "params": [["nums", "int[]"], ["k", "int"]],
+    "returns": "int",
+    "examples": [
+      [[3, 2, 1, 5, 6, 4], 2, 5],
+      [[3, 2, 3, 1, 2, 4, 5, 5, 6], 4, 4],
+      [[1], 1, 1]
+    ]
   }
 }

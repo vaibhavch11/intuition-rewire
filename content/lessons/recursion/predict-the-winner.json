@@ -1144,23 +1144,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function predictTheWinner(nums) {\n  const lead = (l, r) => {                       // best lead for whoever moves on nums[l..r]\n    if (l === r) return nums[l];                 // one number left: take it\n    const takeLeft = nums[l] - lead(l + 1, r);   // the opponent then leads by lead(l+1, r)\n    const takeRight = nums[r] - lead(l, r - 1);\n    return Math.max(takeLeft, takeRight);\n  };\n  return lead(0, nums.length - 1) >= 0;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def predict_the_winner(nums):\n    def lead(l, r):                       # best lead for whoever moves on nums[l..r]\n        if l == r:\n            return nums[l]                # one number left: take it\n        take_left = nums[l] - lead(l + 1, r)    # the opponent then leads by lead(l+1, r)\n        take_right = nums[r] - lead(l, r - 1)\n        return max(take_left, take_right)\n    return lead(0, len(nums) - 1) >= 0"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean predictTheWinner(int[] nums) {\n    return lead(nums, 0, nums.length - 1) >= 0;\n}\n\nint lead(int[] nums, int l, int r) {             // best lead for whoever moves on nums[l..r]\n    if (l == r) return nums[l];                  // one number left: take it\n    int takeLeft = nums[l] - lead(nums, l + 1, r);   // the opponent then leads by lead(l+1, r)\n    int takeRight = nums[r] - lead(nums, l, r - 1);\n    return Math.max(takeLeft, takeRight);\n}"
+      "code": "class Solution {\n    public boolean predictTheWinner(int[] nums) {\n        // Player 1 wins (or ties) if their best lead is not negative.\n        return lead(nums, 0, nums.length - 1) >= 0;\n    }\n\n    // The best lead for whoever moves next on nums[l..r].\n    private int lead(int[] nums, int l, int r) {\n        // One number left: take it.\n        if (l == r) {\n            return nums[l];\n        }\n\n        // Take an end; then the opponent leads by lead() of what's left.\n        int takeLeft = nums[l] - lead(nums, l + 1, r);\n        int takeRight = nums[r] - lead(nums, l, r - 1);\n        return Math.max(takeLeft, takeRight);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int lead(vector<int>& nums, int l, int r) {      // best lead for whoever moves on nums[l..r]\n    if (l == r) return nums[l];                  // one number left: take it\n    int takeLeft = nums[l] - lead(nums, l + 1, r);   // the opponent then leads by lead(l+1, r)\n    int takeRight = nums[r] - lead(nums, l, r - 1);\n    return max(takeLeft, takeRight);\n}\n\nbool predictTheWinner(vector<int>& nums) {\n    return lead(nums, 0, nums.size() - 1) >= 0;\n}"
+      "code": "class Solution {\npublic:\n    bool predictTheWinner(vector<int>& nums) {\n        // Player 1 wins (or ties) if their best lead is not negative.\n        return lead(nums, 0, nums.size() - 1) >= 0;\n    }\n\nprivate:\n    // The best lead for whoever moves next on nums[l..r].\n    int lead(vector<int>& nums, int l, int r) {\n        // One number left: take it.\n        if (l == r) {\n            return nums[l];\n        }\n\n        // Take an end; then the opponent leads by lead() of what's left.\n        int takeLeft = nums[l] - lead(nums, l + 1, r);\n        int takeRight = nums[r] - lead(nums, l, r - 1);\n        return max(takeLeft, takeRight);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def predict_the_winner(nums):\n    # Player 1 wins (or ties) if their best lead is not negative.\n    return lead(nums, 0, len(nums) - 1) >= 0\n\n\ndef lead(nums, l, r):\n    # The best lead for whoever moves next on nums[l..r].\n    # One number left: take it.\n    if l == r:\n        return nums[l]\n\n    # Take an end; then the opponent leads by lead() of what's left.\n    take_left = nums[l] - lead(nums, l + 1, r)\n    take_right = nums[r] - lead(nums, l, r - 1)\n    return max(take_left, take_right)"
     },
     {
       "type": "paragraph",
@@ -1176,23 +1171,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function predictTheWinner(nums) {\n  const n = nums.length;\n  const memo = Array.from({ length: n }, () => new Array(n).fill(null));\n  const lead = (l, r) => {\n    if (l === r) return nums[l];\n    if (memo[l][r] !== null) return memo[l][r];  // this range was solved before\n    memo[l][r] = Math.max(nums[l] - lead(l + 1, r), nums[r] - lead(l, r - 1));\n    return memo[l][r];\n  };\n  return lead(0, n - 1) >= 0;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from functools import cache\n\ndef predict_the_winner(nums):\n    @cache                                # each range (l, r) is solved once\n    def lead(l, r):\n        if l == r:\n            return nums[l]\n        return max(nums[l] - lead(l + 1, r), nums[r] - lead(l, r - 1))\n    return lead(0, len(nums) - 1) >= 0"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Integer[][] memo;\n\nboolean predictTheWinner(int[] nums) {\n    memo = new Integer[nums.length][nums.length];\n    return lead(nums, 0, nums.length - 1) >= 0;\n}\n\nint lead(int[] nums, int l, int r) {\n    if (l == r) return nums[l];\n    if (memo[l][r] != null) return memo[l][r];   // this range was solved before\n    memo[l][r] = Math.max(nums[l] - lead(nums, l + 1, r), nums[r] - lead(nums, l, r - 1));\n    return memo[l][r];\n}"
+      "code": "class Solution {\n    // memo[l][r]: the best lead on nums[l..r], once worked out (null until then).\n    private Integer[][] memo;\n\n    public boolean predictTheWinner(int[] nums) {\n        memo = new Integer[nums.length][nums.length];\n        return lead(nums, 0, nums.length - 1) >= 0;\n    }\n\n    private int lead(int[] nums, int l, int r) {\n        if (l == r) {\n            return nums[l];\n        }\n\n        // This range was solved before.\n        if (memo[l][r] != null) {\n            return memo[l][r];\n        }\n\n        int takeLeft = nums[l] - lead(nums, l + 1, r);\n        int takeRight = nums[r] - lead(nums, l, r - 1);\n        memo[l][r] = Math.max(takeLeft, takeRight);\n        return memo[l][r];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int lead(vector<int>& nums, vector<vector<int>>& memo, vector<vector<bool>>& done, int l, int r) {\n    if (l == r) return nums[l];\n    if (done[l][r]) return memo[l][r];           // this range was solved before\n    done[l][r] = true;\n    return memo[l][r] = max(nums[l] - lead(nums, memo, done, l + 1, r), nums[r] - lead(nums, memo, done, l, r - 1));\n}\n\nbool predictTheWinner(vector<int>& nums) {\n    int n = nums.size();\n    vector<vector<int>> memo(n, vector<int>(n));\n    vector<vector<bool>> done(n, vector<bool>(n));\n    return lead(nums, memo, done, 0, n - 1) >= 0;\n}"
+      "code": "class Solution {\npublic:\n    bool predictTheWinner(vector<int>& nums) {\n        int n = nums.size();\n        memo.assign(n, vector<int>(n, 0));\n        done.assign(n, vector<bool>(n, false));\n        return lead(nums, 0, n - 1) >= 0;\n    }\n\nprivate:\n    // memo[l][r]: the best lead on nums[l..r], once done[l][r] is true.\n    vector<vector<int>> memo;\n    vector<vector<bool>> done;\n\n    int lead(vector<int>& nums, int l, int r) {\n        if (l == r) {\n            return nums[l];\n        }\n\n        // This range was solved before.\n        if (done[l][r]) {\n            return memo[l][r];\n        }\n\n        int takeLeft = nums[l] - lead(nums, l + 1, r);\n        int takeRight = nums[r] - lead(nums, l, r - 1);\n        memo[l][r] = max(takeLeft, takeRight);\n        done[l][r] = true;\n        return memo[l][r];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def predict_the_winner(nums):\n    # memo[(l, r)]: the best lead on nums[l..r], once worked out.\n    memo = {}\n    return lead(nums, 0, len(nums) - 1, memo) >= 0\n\n\ndef lead(nums, l, r, memo):\n    if l == r:\n        return nums[l]\n\n    # This range was solved before.\n    if (l, r) in memo:\n        return memo[(l, r)]\n\n    take_left = nums[l] - lead(nums, l + 1, r, memo)\n    take_right = nums[r] - lead(nums, l, r - 1, memo)\n    memo[(l, r)] = max(take_left, take_right)\n    return memo[(l, r)]"
     },
     {
       "type": "paragraph",
@@ -1249,5 +1239,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:25:31.314Z"
 }

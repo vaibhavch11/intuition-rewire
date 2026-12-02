@@ -824,7 +824,7 @@
       "ordered": false,
       "items": [
         "**Characters are numbers underneath.** `'a'` is stored as 97, and an **encoding** decides how each character becomes bytes. That's why `c - 'a'` turns a letter into a position 0–25. Next lesson.",
-        "**Most languages make strings immutable.** In JavaScript, Python and Java you can't change a character in place; every \"change\" builds a new string. That has a cost, and a fix. The lesson after.",
+        "**Most languages make strings immutable.** In Java and Python you can't change a character in place; every \"change\" builds a new string. That has a cost, and a fix. The lesson after.",
         "**Strings come with a big toolbox** — slicing, searching, splitting, joining, comparing — and each tool has a price you should know before you use it inside a loop."
       ]
     },
@@ -875,5 +875,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-10-15T10:10:27.405Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

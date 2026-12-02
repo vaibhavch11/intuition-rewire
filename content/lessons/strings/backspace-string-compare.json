@@ -1495,23 +1495,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function backspaceCompare(s, t) {\n  const build = (str) => {\n    const stack = [];\n    for (const ch of str) {\n      if (ch === \"#\") stack.pop();            // backspace: remove the last character typed\n      else stack.push(ch);                    // (popping an empty stack does nothing)\n    }\n    return stack.join(\"\");\n  };\n  return build(s) === build(t);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def backspace_compare(s, t):\n    def build(text):\n        stack = []\n        for ch in text:\n            if ch == \"#\":\n                if stack:\n                    stack.pop()           # backspace: remove the last character typed\n            else:\n                stack.append(ch)\n        return \"\".join(stack)\n\n    return build(s) == build(t)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean backspaceCompare(String s, String t) {\n    return build(s).equals(build(t));\n}\n\nString build(String text) {\n    StringBuilder stack = new StringBuilder();   // a StringBuilder makes a fine stack of chars\n    for (char ch : text.toCharArray()) {\n        if (ch != '#') stack.append(ch);\n        else if (stack.length() > 0) stack.deleteCharAt(stack.length() - 1);   // backspace\n    }\n    return stack.toString();\n}"
+      "code": "class Solution {\n    public boolean backspaceCompare(String s, String t) {\n        return build(s).equals(build(t));\n    }\n\n    // Replay the typing. A StringBuilder makes a fine stack of characters.\n    private String build(String text) {\n        StringBuilder stack = new StringBuilder();\n        for (char ch : text.toCharArray()) {\n            if (ch != '#') {\n                stack.append(ch);\n            } else if (stack.length() > 0) {\n                // Backspace: remove the last character typed.\n                stack.deleteCharAt(stack.length() - 1);\n            }\n        }\n        return stack.toString();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "string build(const string& text) {\n    string stack;                                // a std::string makes a fine stack of chars\n    for (char ch : text) {\n        if (ch != '#') stack.push_back(ch);\n        else if (!stack.empty()) stack.pop_back();   // backspace\n    }\n    return stack;\n}\n\nbool backspaceCompare(string s, string t) {\n    return build(s) == build(t);\n}"
+      "code": "class Solution {\npublic:\n    bool backspaceCompare(string s, string t) {\n        return build(s) == build(t);\n    }\n\nprivate:\n    // Replay the typing. A std::string makes a fine stack of characters.\n    string build(const string& text) {\n        string stack;\n        for (char ch : text) {\n            if (ch != '#') {\n                stack.push_back(ch);\n            } else if (!stack.empty()) {\n                // Backspace: remove the last character typed.\n                stack.pop_back();\n            }\n        }\n        return stack;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def backspace_compare(s, t):\n    return build(s) == build(t)\n\n\ndef build(text):\n    # Replay the typing on a stack.\n    stack = []\n    for ch in text:\n        if ch != \"#\":\n            stack.append(ch)\n        elif stack:\n            # Backspace: remove the last character typed.\n            stack.pop()\n    return \"\".join(stack)"
     },
     {
       "type": "paragraph",
@@ -1527,23 +1522,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function backspaceCompare(s, t) {\n  let i = s.length - 1, j = t.length - 1;\n  let skipS = 0, skipT = 0;                   // backspaces still to apply\n  while (i >= 0 || j >= 0) {\n    while (i >= 0) {                          // find the next character of s that survives\n      if (s[i] === \"#\") { skipS++; i--; }\n      else if (skipS > 0) { skipS--; i--; }\n      else break;\n    }\n    while (j >= 0) {                          // ...and the next one of t\n      if (t[j] === \"#\") { skipT++; j--; }\n      else if (skipT > 0) { skipT--; j--; }\n      else break;\n    }\n    if (i >= 0 && j >= 0 && s[i] !== t[j]) return false;   // different surviving characters\n    if ((i >= 0) !== (j >= 0)) return false;               // one string has more left\n    i--;\n    j--;\n  }\n  return true;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def backspace_compare(s, t):\n    i, j = len(s) - 1, len(t) - 1\n    skip_s = skip_t = 0                   # backspaces still to apply\n    while i >= 0 or j >= 0:\n        while i >= 0:                     # find the next character of s that survives\n            if s[i] == \"#\":\n                skip_s += 1\n            elif skip_s > 0:\n                skip_s -= 1\n            else:\n                break\n            i -= 1\n        while j >= 0:                     # ...and the next one of t\n            if t[j] == \"#\":\n                skip_t += 1\n            elif skip_t > 0:\n                skip_t -= 1\n            else:\n                break\n            j -= 1\n        if i >= 0 and j >= 0 and s[i] != t[j]:\n            return False                  # different surviving characters\n        if (i >= 0) != (j >= 0):\n            return False                  # one string has more left\n        i -= 1\n        j -= 1\n    return True"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean backspaceCompare(String s, String t) {\n    int i = s.length() - 1, j = t.length() - 1;\n    int skipS = 0, skipT = 0;                    // backspaces still to apply\n    while (i >= 0 || j >= 0) {\n        while (i >= 0) {                         // find the next character of s that survives\n            if (s.charAt(i) == '#') { skipS++; i--; }\n            else if (skipS > 0) { skipS--; i--; }\n            else break;\n        }\n        while (j >= 0) {                         // ...and the next one of t\n            if (t.charAt(j) == '#') { skipT++; j--; }\n            else if (skipT > 0) { skipT--; j--; }\n            else break;\n        }\n        if (i >= 0 && j >= 0 && s.charAt(i) != t.charAt(j)) return false;   // different survivors\n        if ((i >= 0) != (j >= 0)) return false;  // one string has more left\n        i--;\n        j--;\n    }\n    return true;\n}"
+      "code": "class Solution {\n    public boolean backspaceCompare(String s, String t) {\n        int i = s.length() - 1;\n        int j = t.length() - 1;\n\n        // Backspaces still to apply in each string.\n        int skipS = 0;\n        int skipT = 0;\n\n        while (i >= 0 || j >= 0) {\n            // Find the next character of s that survives.\n            while (i >= 0) {\n                if (s.charAt(i) == '#') {\n                    skipS++;\n                } else if (skipS > 0) {\n                    skipS--;\n                } else {\n                    break;\n                }\n                i--;\n            }\n\n            // ...and the next one of t.\n            while (j >= 0) {\n                if (t.charAt(j) == '#') {\n                    skipT++;\n                } else if (skipT > 0) {\n                    skipT--;\n                } else {\n                    break;\n                }\n                j--;\n            }\n\n            // Different surviving characters.\n            if (i >= 0 && j >= 0 && s.charAt(i) != t.charAt(j)) {\n                return false;\n            }\n\n            // One string has characters left and the other doesn't.\n            if ((i >= 0) != (j >= 0)) {\n                return false;\n            }\n            i--;\n            j--;\n        }\n        return true;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool backspaceCompare(string s, string t) {\n    int i = (int)s.size() - 1, j = (int)t.size() - 1;\n    int skipS = 0, skipT = 0;                    // backspaces still to apply\n    while (i >= 0 || j >= 0) {\n        while (i >= 0) {                         // find the next character of s that survives\n            if (s[i] == '#') { skipS++; i--; }\n            else if (skipS > 0) { skipS--; i--; }\n            else break;\n        }\n        while (j >= 0) {                         // ...and the next one of t\n            if (t[j] == '#') { skipT++; j--; }\n            else if (skipT > 0) { skipT--; j--; }\n            else break;\n        }\n        if (i >= 0 && j >= 0 && s[i] != t[j]) return false;   // different surviving characters\n        if ((i >= 0) != (j >= 0)) return false;  // one string has more left\n        i--;\n        j--;\n    }\n    return true;\n}"
+      "code": "class Solution {\npublic:\n    bool backspaceCompare(string s, string t) {\n        int i = s.size() - 1;\n        int j = t.size() - 1;\n\n        // Backspaces still to apply in each string.\n        int skipS = 0;\n        int skipT = 0;\n\n        while (i >= 0 || j >= 0) {\n            // Find the next character of s that survives.\n            while (i >= 0) {\n                if (s[i] == '#') {\n                    skipS++;\n                } else if (skipS > 0) {\n                    skipS--;\n                } else {\n                    break;\n                }\n                i--;\n            }\n\n            // ...and the next one of t.\n            while (j >= 0) {\n                if (t[j] == '#') {\n                    skipT++;\n                } else if (skipT > 0) {\n                    skipT--;\n                } else {\n                    break;\n                }\n                j--;\n            }\n\n            // Different surviving characters.\n            if (i >= 0 && j >= 0 && s[i] != t[j]) {\n                return false;\n            }\n\n            // One string has characters left and the other doesn't.\n            if ((i >= 0) != (j >= 0)) {\n                return false;\n            }\n            i--;\n            j--;\n        }\n        return true;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def backspace_compare(s, t):\n    i = len(s) - 1\n    j = len(t) - 1\n\n    # Backspaces still to apply in each string.\n    skip_s = 0\n    skip_t = 0\n\n    while i >= 0 or j >= 0:\n        # Find the next character of s that survives.\n        while i >= 0:\n            if s[i] == \"#\":\n                skip_s += 1\n            elif skip_s > 0:\n                skip_s -= 1\n            else:\n                break\n            i -= 1\n\n        # ...and the next one of t.\n        while j >= 0:\n            if t[j] == \"#\":\n                skip_t += 1\n            elif skip_t > 0:\n                skip_t -= 1\n            else:\n                break\n            j -= 1\n\n        # Different surviving characters.\n        if i >= 0 and j >= 0 and s[i] != t[j]:\n            return False\n\n        # One string has characters left and the other doesn't.\n        if (i >= 0) != (j >= 0):\n            return False\n        i -= 1\n        j -= 1\n    return True"
     },
     {
       "type": "paragraph",
@@ -1604,5 +1594,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:11:58.321Z"
 }

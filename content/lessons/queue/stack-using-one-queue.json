@@ -1797,23 +1797,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class MyStack {\n  constructor() {\n    this.q = [];                     // the items, oldest at the front\n  }\n  push(x) {\n    this.q.push(x);                  // O(1)\n  }\n  pop() {\n    for (let i = 0; i < this.q.length - 1; i++) {\n      this.q.push(this.q.shift());   // rotate the older items behind the newest\n    }\n    return this.q.shift();           // the newest is now at the front\n  }\n  top() {\n    for (let i = 0; i < this.q.length - 1; i++) {\n      this.q.push(this.q.shift());   // rotate the newest to the front...\n    }\n    const x = this.q[0];\n    this.q.push(this.q.shift());     // ...and one more step puts the order back\n    return x;\n  }\n  empty() {\n    return this.q.length === 0;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import deque\n\nclass MyStack:\n    def __init__(self):\n        self.q = deque()                     # the items, oldest at the front\n\n    def push(self, x: int) -> None:\n        self.q.append(x)                     # O(1)\n\n    def pop(self) -> int:\n        for _ in range(len(self.q) - 1):\n            self.q.append(self.q.popleft())  # rotate the older items behind the newest\n        return self.q.popleft()              # the newest is now at the front\n\n    def top(self) -> int:\n        for _ in range(len(self.q) - 1):\n            self.q.append(self.q.popleft())  # rotate the newest to the front...\n        x = self.q[0]\n        self.q.append(self.q.popleft())      # ...and one more step puts the order back\n        return x\n\n    def empty(self) -> bool:\n        return not self.q"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class MyStack {\n    private final Queue<Integer> q = new ArrayDeque<>();   // the items, oldest at the front\n\n    public void push(int x) {\n        q.offer(x);                                        // O(1)\n    }\n\n    public int pop() {\n        for (int i = 0; i < q.size() - 1; i++) {\n            q.offer(q.poll());                             // rotate the older items behind the newest\n        }\n        return q.poll();                                   // the newest is now at the front\n    }\n\n    public int top() {\n        for (int i = 0; i < q.size() - 1; i++) {\n            q.offer(q.poll());                             // rotate the newest to the front...\n        }\n        int x = q.peek();\n        q.offer(q.poll());                                 // ...and one more step puts the order back\n        return x;\n    }\n\n    public boolean empty() {\n        return q.isEmpty();\n    }\n}"
+      "code": "class MyStack {\n    // The items, oldest at the front.\n    private Queue<Integer> q = new ArrayDeque<>();\n\n    public void push(int x) {\n        // O(1).\n        q.offer(x);\n    }\n\n    public int pop() {\n        // Rotate the older items behind the newest one ...\n        for (int i = 0; i < q.size() - 1; i++) {\n            q.offer(q.poll());\n        }\n        // ... so the newest is now at the front.\n        return q.poll();\n    }\n\n    public int top() {\n        // Rotate the newest to the front ...\n        for (int i = 0; i < q.size() - 1; i++) {\n            q.offer(q.poll());\n        }\n        int x = q.peek();\n        // ... and one more step puts everything back in order.\n        q.offer(q.poll());\n        return x;\n    }\n\n    public boolean empty() {\n        return q.isEmpty();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class MyStack {\n    queue<int> q;                            // the items, oldest at the front\n\n    void rotate() {\n        q.push(q.front());                   // the front item goes to the back\n        q.pop();\n    }\n\npublic:\n    void push(int x) {\n        q.push(x);                           // O(1)\n    }\n\n    int pop() {\n        for (size_t i = 0; i + 1 < q.size(); i++) rotate();   // older items behind the newest\n        int x = q.front();                   // the newest is now at the front\n        q.pop();\n        return x;\n    }\n\n    int top() {\n        for (size_t i = 0; i + 1 < q.size(); i++) rotate();   // the newest to the front...\n        int x = q.front();\n        rotate();                            // ...and one more step puts the order back\n        return x;\n    }\n\n    bool empty() {\n        return q.empty();\n    }\n};"
+      "code": "class MyStack {\n    // The items, oldest at the front.\n    queue<int> q;\n\n    // Move the front item to the back.\n    void rotateOnce() {\n        q.push(q.front());\n        q.pop();\n    }\n\npublic:\n    void push(int x) {\n        // O(1).\n        q.push(x);\n    }\n\n    int pop() {\n        // Rotate the older items behind the newest one ...\n        for (int i = 0; i + 1 < q.size(); i++) {\n            rotateOnce();\n        }\n        // ... so the newest is now at the front.\n        int x = q.front();\n        q.pop();\n        return x;\n    }\n\n    int top() {\n        // Rotate the newest to the front ...\n        for (int i = 0; i + 1 < q.size(); i++) {\n            rotateOnce();\n        }\n        int x = q.front();\n        // ... and one more step puts everything back in order.\n        rotateOnce();\n        return x;\n    }\n\n    bool empty() {\n        return q.empty();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from collections import deque\n\nclass MyStack:\n    def __init__(self):\n        # The items, oldest at the front.\n        self.q = deque()\n\n    def push(self, x):\n        # O(1).\n        self.q.append(x)\n\n    def pop(self):\n        # Rotate the older items behind the newest one ...\n        for i in range(len(self.q) - 1):\n            self.q.append(self.q.popleft())\n        # ... so the newest is now at the front.\n        return self.q.popleft()\n\n    def top(self):\n        # Rotate the newest to the front ...\n        for i in range(len(self.q) - 1):\n            self.q.append(self.q.popleft())\n        x = self.q[0]\n        # ... and one more step puts everything back in order.\n        self.q.append(self.q.popleft())\n        return x\n\n    def empty(self):\n        return len(self.q) == 0"
     },
     {
       "type": "paragraph",
@@ -1829,23 +1824,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class MyStack {\n  constructor() {\n    this.q = [];                     // the items, oldest at the front\n    this.topVal = null;              // the newest item, remembered\n  }\n  push(x) {\n    this.q.push(x);                  // O(1)\n    this.topVal = x;\n  }\n  pop() {\n    for (let i = 0; i < this.q.length - 1; i++) {\n      this.topVal = this.q.shift();  // the last item rotated is the next-newest:\n      this.q.push(this.topVal);      // it becomes the new top\n    }\n    return this.q.shift();           // the newest is now at the front\n  }\n  top() {\n    return this.topVal;              // O(1): no rotating\n  }\n  empty() {\n    return this.q.length === 0;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import deque\n\nclass MyStack:\n    def __init__(self):\n        self.q = deque()                     # the items, oldest at the front\n        self.top_val = None                  # the newest item, remembered\n\n    def push(self, x: int) -> None:\n        self.q.append(x)                     # O(1)\n        self.top_val = x\n\n    def pop(self) -> int:\n        for _ in range(len(self.q) - 1):\n            self.top_val = self.q.popleft()  # the last item rotated is the next-newest:\n            self.q.append(self.top_val)      # it becomes the new top\n        return self.q.popleft()              # the newest is now at the front\n\n    def top(self) -> int:\n        return self.top_val                  # O(1): no rotating\n\n    def empty(self) -> bool:\n        return not self.q"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class MyStack {\n    private final Queue<Integer> q = new ArrayDeque<>();   // the items, oldest at the front\n    private int topVal;                                    // the newest item, remembered\n\n    public void push(int x) {\n        q.offer(x);                                        // O(1)\n        topVal = x;\n    }\n\n    public int pop() {\n        for (int i = 0; i < q.size() - 1; i++) {\n            topVal = q.poll();                             // the last item rotated is the next-newest:\n            q.offer(topVal);                               // it becomes the new top\n        }\n        return q.poll();                                   // the newest is now at the front\n    }\n\n    public int top() {\n        return topVal;                                     // O(1): no rotating\n    }\n\n    public boolean empty() {\n        return q.isEmpty();\n    }\n}"
+      "code": "class MyStack {\n    // The items, oldest at the front.\n    private Queue<Integer> q = new ArrayDeque<>();\n    // The newest item, remembered so top() never has to rotate.\n    private int topVal;\n\n    public void push(int x) {\n        // O(1).\n        q.offer(x);\n        topVal = x;\n    }\n\n    public int pop() {\n        // Rotate the older items behind the newest one.\n        // The last item rotated is the next-newest: it becomes the new top.\n        for (int i = 0; i < q.size() - 1; i++) {\n            topVal = q.poll();\n            q.offer(topVal);\n        }\n        return q.poll();\n    }\n\n    public int top() {\n        // O(1): no rotating.\n        return topVal;\n    }\n\n    public boolean empty() {\n        return q.isEmpty();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class MyStack {\n    queue<int> q;                            // the items, oldest at the front\n    int topVal = 0;                          // the newest item, remembered\n\npublic:\n    void push(int x) {\n        q.push(x);                           // O(1)\n        topVal = x;\n    }\n\n    int pop() {\n        for (size_t i = 0; i + 1 < q.size(); i++) {\n            topVal = q.front();              // the last item rotated is the next-newest:\n            q.pop();\n            q.push(topVal);                  // it becomes the new top\n        }\n        int x = q.front();                   // the newest is now at the front\n        q.pop();\n        return x;\n    }\n\n    int top() {\n        return topVal;                       // O(1): no rotating\n    }\n\n    bool empty() {\n        return q.empty();\n    }\n};"
+      "code": "class MyStack {\n    // The items, oldest at the front.\n    queue<int> q;\n    // The newest item, remembered so top() never has to rotate.\n    int topVal = 0;\n\npublic:\n    void push(int x) {\n        // O(1).\n        q.push(x);\n        topVal = x;\n    }\n\n    int pop() {\n        // Rotate the older items behind the newest one.\n        // The last item rotated is the next-newest: it becomes the new top.\n        for (int i = 0; i + 1 < q.size(); i++) {\n            topVal = q.front();\n            q.pop();\n            q.push(topVal);\n        }\n        int x = q.front();\n        q.pop();\n        return x;\n    }\n\n    int top() {\n        // O(1): no rotating.\n        return topVal;\n    }\n\n    bool empty() {\n        return q.empty();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from collections import deque\n\nclass MyStack:\n    def __init__(self):\n        # The items, oldest at the front.\n        self.q = deque()\n        # The newest item, remembered so top() never has to rotate.\n        self.top_val = None\n\n    def push(self, x):\n        # O(1).\n        self.q.append(x)\n        self.top_val = x\n\n    def pop(self):\n        # Rotate the older items behind the newest one.\n        # The last item rotated is the next-newest: it becomes the new top.\n        for i in range(len(self.q) - 1):\n            self.top_val = self.q.popleft()\n            self.q.append(self.top_val)\n        return self.q.popleft()\n\n    def top(self):\n        # O(1): no rotating.\n        return self.top_val\n\n    def empty(self):\n        return len(self.q) == 0"
     },
     {
       "type": "paragraph",
@@ -3075,23 +3065,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class MyStack {\n  constructor() {\n    this.q = [];                     // a queue: push at the back, shift from the front\n  }\n  push(x) {\n    this.q.push(x);\n    for (let i = 0; i < this.q.length - 1; i++) {\n      this.q.push(this.q.shift());   // rotate: older items go behind x\n    }\n  }\n  pop() {\n    return this.q.shift();           // the front is always the newest item\n  }\n  top() {\n    return this.q[0];\n  }\n  empty() {\n    return this.q.length === 0;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import deque\n\nclass MyStack:\n    def __init__(self):\n        self.q = deque()\n\n    def push(self, x: int) -> None:\n        self.q.append(x)\n        for _ in range(len(self.q) - 1):\n            self.q.append(self.q.popleft())   # rotate: older items go behind x\n\n    def pop(self) -> int:\n        return self.q.popleft()               # the front is always the newest item\n\n    def top(self) -> int:\n        return self.q[0]\n\n    def empty(self) -> bool:\n        return not self.q"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class MyStack {\n    private final Queue<Integer> q = new ArrayDeque<>();\n\n    public void push(int x) {\n        q.offer(x);\n        for (int i = 0; i < q.size() - 1; i++) {\n            q.offer(q.poll());          // rotate: older items go behind x\n        }\n    }\n\n    public int pop() {\n        return q.poll();                // the front is always the newest item\n    }\n\n    public int top() {\n        return q.peek();\n    }\n\n    public boolean empty() {\n        return q.isEmpty();\n    }\n}"
+      "code": "class MyStack {\n    // One queue, kept so its front is always the newest item.\n    private Queue<Integer> q = new ArrayDeque<>();\n\n    public void push(int x) {\n        q.offer(x);\n\n        // Rotate: move every older item from the front to the back,\n        // so x ends up at the front.\n        for (int i = 0; i < q.size() - 1; i++) {\n            q.offer(q.poll());\n        }\n    }\n\n    public int pop() {\n        // The front is always the newest item.\n        return q.poll();\n    }\n\n    public int top() {\n        return q.peek();\n    }\n\n    public boolean empty() {\n        return q.isEmpty();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class MyStack {\n    queue<int> q;\n\npublic:\n    void push(int x) {\n        q.push(x);\n        for (size_t i = 0; i + 1 < q.size(); i++) {\n            q.push(q.front());          // rotate: older items go behind x\n            q.pop();\n        }\n    }\n\n    int pop() {\n        int x = q.front();              // the front is always the newest item\n        q.pop();\n        return x;\n    }\n\n    int top() {\n        return q.front();\n    }\n\n    bool empty() {\n        return q.empty();\n    }\n};"
+      "code": "class MyStack {\n    // One queue, kept so its front is always the newest item.\n    queue<int> q;\n\npublic:\n    void push(int x) {\n        q.push(x);\n\n        // Rotate: move every older item from the front to the back,\n        // so x ends up at the front.\n        for (int i = 0; i + 1 < q.size(); i++) {\n            q.push(q.front());\n            q.pop();\n        }\n    }\n\n    int pop() {\n        // The front is always the newest item.\n        int x = q.front();\n        q.pop();\n        return x;\n    }\n\n    int top() {\n        return q.front();\n    }\n\n    bool empty() {\n        return q.empty();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from collections import deque\n\nclass MyStack:\n    def __init__(self):\n        # One queue, kept so its front is always the newest item.\n        self.q = deque()\n\n    def push(self, x):\n        self.q.append(x)\n\n        # Rotate: move every older item from the front to the back,\n        # so x ends up at the front.\n        for i in range(len(self.q) - 1):\n            self.q.append(self.q.popleft())\n\n    def pop(self):\n        # The front is always the newest item.\n        return self.q.popleft()\n\n    def top(self):\n        return self.q[0]\n\n    def empty(self):\n        return len(self.q) == 0"
     },
     {
       "type": "paragraph",
@@ -3160,5 +3145,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:26:26.329Z"
 }

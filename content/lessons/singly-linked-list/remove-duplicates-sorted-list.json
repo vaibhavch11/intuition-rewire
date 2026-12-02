@@ -1697,23 +1697,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function deleteDuplicates(head) {\n  for (let curr = head; curr !== null; curr = curr.next) {\n    let runner = curr;   // removes every later copy of curr.val\n    while (runner.next !== null) {\n      if (runner.next.val === curr.val) runner.next = runner.next.next;\n      else runner = runner.next;\n    }\n  }\n  return head;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def delete_duplicates(head):\n    curr = head\n    while curr is not None:\n        runner = curr   # removes every later copy of curr.val\n        while runner.next is not None:\n            if runner.next.val == curr.val:\n                runner.next = runner.next.next\n            else:\n                runner = runner.next\n        curr = curr.next\n    return head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode deleteDuplicates(ListNode head) {\n        for (ListNode curr = head; curr != null; curr = curr.next) {\n            ListNode runner = curr;   // removes every later copy of curr.val\n            while (runner.next != null) {\n                if (runner.next.val == curr.val) runner.next = runner.next.next;\n                else runner = runner.next;\n            }\n        }\n        return head;\n    }\n}"
+      "code": "class Solution {\n    public ListNode deleteDuplicates(ListNode head) {\n        for (ListNode curr = head; curr != null; curr = curr.next) {\n            // runner removes every later copy of curr.val.\n            ListNode runner = curr;\n            while (runner.next != null) {\n                if (runner.next.val == curr.val) {\n                    runner.next = runner.next.next;\n                } else {\n                    runner = runner.next;\n                }\n            }\n        }\n        return head;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* deleteDuplicates(ListNode* head) {\n        for (ListNode* curr = head; curr != nullptr; curr = curr->next) {\n            ListNode* runner = curr;   // removes every later copy of curr->val\n            while (runner->next != nullptr) {\n                if (runner->next->val == curr->val) runner->next = runner->next->next;\n                else runner = runner->next;\n            }\n        }\n        return head;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* deleteDuplicates(ListNode* head) {\n        for (ListNode* curr = head; curr != nullptr; curr = curr->next) {\n            // runner removes every later copy of curr->val.\n            ListNode* runner = curr;\n            while (runner->next != nullptr) {\n                if (runner->next->val == curr->val) {\n                    runner->next = runner->next->next;\n                } else {\n                    runner = runner->next;\n                }\n            }\n        }\n        return head;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def delete_duplicates(head):\n    curr = head\n    while curr is not None:\n        # runner removes every later copy of curr.val.\n        runner = curr\n        while runner.next is not None:\n            if runner.next.val == curr.val:\n                runner.next = runner.next.next\n            else:\n                runner = runner.next\n        curr = curr.next\n    return head"
     },
     {
       "type": "paragraph",
@@ -1729,23 +1724,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function deleteDuplicates(head) {\n  if (head === null) return null;\n  const seen = new Set([head.val]);\n  let prev = head;\n  while (prev.next !== null) {\n    if (seen.has(prev.next.val)) {\n      prev.next = prev.next.next;   // seen before: unlink it\n    } else {\n      seen.add(prev.next.val);\n      prev = prev.next;\n    }\n  }\n  return head;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def delete_duplicates(head):\n    if head is None:\n        return None\n    seen = {head.val}\n    prev = head\n    while prev.next is not None:\n        if prev.next.val in seen:\n            prev.next = prev.next.next   # seen before: unlink it\n        else:\n            seen.add(prev.next.val)\n            prev = prev.next\n    return head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode deleteDuplicates(ListNode head) {\n        if (head == null) return null;\n        Set<Integer> seen = new HashSet<>();\n        seen.add(head.val);\n        ListNode prev = head;\n        while (prev.next != null) {\n            if (seen.contains(prev.next.val)) {\n                prev.next = prev.next.next;   // seen before: unlink it\n            } else {\n                seen.add(prev.next.val);\n                prev = prev.next;\n            }\n        }\n        return head;\n    }\n}"
+      "code": "class Solution {\n    public ListNode deleteDuplicates(ListNode head) {\n        if (head == null) {\n            return null;\n        }\n\n        // The values seen so far.\n        Set<Integer> seen = new HashSet<>();\n        seen.add(head.val);\n\n        ListNode prev = head;\n        while (prev.next != null) {\n            if (seen.contains(prev.next.val)) {\n                // Seen before: unlink it.\n                prev.next = prev.next.next;\n            } else {\n                seen.add(prev.next.val);\n                prev = prev.next;\n            }\n        }\n        return head;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* deleteDuplicates(ListNode* head) {\n        if (head == nullptr) return nullptr;\n        unordered_set<int> seen{head->val};\n        ListNode* prev = head;\n        while (prev->next != nullptr) {\n            if (seen.count(prev->next->val)) {\n                prev->next = prev->next->next;   // seen before: unlink it\n            } else {\n                seen.insert(prev->next->val);\n                prev = prev->next;\n            }\n        }\n        return head;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* deleteDuplicates(ListNode* head) {\n        if (head == nullptr) {\n            return nullptr;\n        }\n\n        // The values seen so far.\n        unordered_set<int> seen;\n        seen.insert(head->val);\n\n        ListNode* prev = head;\n        while (prev->next != nullptr) {\n            if (seen.count(prev->next->val)) {\n                // Seen before: unlink it.\n                prev->next = prev->next->next;\n            } else {\n                seen.insert(prev->next->val);\n                prev = prev->next;\n            }\n        }\n        return head;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def delete_duplicates(head):\n    if head is None:\n        return None\n\n    # The values seen so far.\n    seen = {head.val}\n\n    prev = head\n    while prev.next is not None:\n        if prev.next.val in seen:\n            # Seen before: unlink it.\n            prev.next = prev.next.next\n        else:\n            seen.add(prev.next.val)\n            prev = prev.next\n    return head"
     },
     {
       "type": "paragraph",
@@ -2740,23 +2730,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function deleteDuplicates(head) {\n  let curr = head;\n  while (curr !== null && curr.next !== null) {\n    if (curr.val === curr.next.val) {\n      curr.next = curr.next.next;   // skip the copy, stay on curr\n    } else {\n      curr = curr.next;\n    }\n  }\n  return head;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def delete_duplicates(head):\n    curr = head\n    while curr is not None and curr.next is not None:\n        if curr.val == curr.next.val:\n            curr.next = curr.next.next   # skip the copy, stay on curr\n        else:\n            curr = curr.next\n    return head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode deleteDuplicates(ListNode head) {\n        ListNode curr = head;\n        while (curr != null && curr.next != null) {\n            if (curr.val == curr.next.val) {\n                curr.next = curr.next.next;   // skip the copy, stay on curr\n            } else {\n                curr = curr.next;\n            }\n        }\n        return head;\n    }\n}"
+      "code": "class Solution {\n    public ListNode deleteDuplicates(ListNode head) {\n        ListNode curr = head;\n        while (curr != null && curr.next != null) {\n            if (curr.val == curr.next.val) {\n                // Skip the copy, and stay on curr in case there are more.\n                curr.next = curr.next.next;\n            } else {\n                curr = curr.next;\n            }\n        }\n        return head;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* deleteDuplicates(ListNode* head) {\n        ListNode* curr = head;\n        while (curr != nullptr && curr->next != nullptr) {\n            if (curr->val == curr->next->val) {\n                curr->next = curr->next->next;   // skip the copy, stay on curr\n            } else {\n                curr = curr->next;\n            }\n        }\n        return head;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* deleteDuplicates(ListNode* head) {\n        ListNode* curr = head;\n        while (curr != nullptr && curr->next != nullptr) {\n            if (curr->val == curr->next->val) {\n                // Skip the copy, and stay on curr in case there are more.\n                curr->next = curr->next->next;\n            } else {\n                curr = curr->next;\n            }\n        }\n        return head;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def delete_duplicates(head):\n    curr = head\n    while curr is not None and curr.next is not None:\n        if curr.val == curr.next.val:\n            # Skip the copy, and stay on curr in case there are more.\n            curr.next = curr.next.next\n        else:\n            curr = curr.next\n    return head"
     },
     {
       "type": "paragraph",
@@ -2811,5 +2796,5 @@
       "text": "A harder follow-up removes **every** node that has a duplicate (`[1, 1, 2, 3, 3]` → `[2]`). That one needs a dummy node, because the head itself may disappear."
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:36:04.174Z"
 }

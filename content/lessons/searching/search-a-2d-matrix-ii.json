@@ -2677,23 +2677,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function searchMatrix(matrix, target) {\n  return matrix.some((row) => row.includes(target));\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def search_matrix(matrix, target):\n    return any(target in row for row in matrix)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean searchMatrix(int[][] matrix, int target) {\n    for (int[] row : matrix) {\n        for (int value : row) if (value == target) return true;\n    }\n    return false;\n}"
+      "code": "class Solution {\n    public boolean searchMatrix(int[][] matrix, int target) {\n        // Check every cell.\n        for (int[] row : matrix) {\n            for (int value : row) {\n                if (value == target) {\n                    return true;\n                }\n            }\n        }\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool searchMatrix(vector<vector<int>>& matrix, int target) {\n    for (auto& row : matrix) {\n        for (int value : row) if (value == target) return true;\n    }\n    return false;\n}"
+      "code": "class Solution {\npublic:\n    bool searchMatrix(vector<vector<int>>& matrix, int target) {\n        // Check every cell.\n        for (vector<int>& row : matrix) {\n            for (int value : row) {\n                if (value == target) {\n                    return true;\n                }\n            }\n        }\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def search_matrix(matrix, target):\n    # Check every cell.\n    for row in matrix:\n        for value in row:\n            if value == target:\n                return True\n    return False"
     },
     {
       "type": "paragraph",
@@ -2705,23 +2700,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function searchMatrix(matrix, target) {\n  for (const row of matrix) {\n    if (row[0] > target) break;                 // this row and every one below start too high\n    let low = 0, high = row.length - 1;\n    while (low <= high) {\n      const mid = low + Math.floor((high - low) / 2);\n      if (row[mid] === target) return true;\n      if (row[mid] < target) low = mid + 1;\n      else high = mid - 1;\n    }\n  }\n  return false;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from bisect import bisect_left\n\ndef search_matrix(matrix, target):\n    for row in matrix:\n        if row[0] > target:\n            break                         # this row and every one below start too high\n        i = bisect_left(row, target)\n        if i < len(row) and row[i] == target:\n            return True\n    return False"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean searchMatrix(int[][] matrix, int target) {\n    for (int[] row : matrix) {\n        if (row[0] > target) break;                // this row and every one below start too high\n        if (Arrays.binarySearch(row, target) >= 0) return true;\n    }\n    return false;\n}"
+      "code": "class Solution {\n    public boolean searchMatrix(int[][] matrix, int target) {\n        for (int[] row : matrix) {\n            // This row and every one below start too high.\n            if (row[0] > target) {\n                break;\n            }\n\n            // Binary search the row (a result >= 0 means found).\n            if (Arrays.binarySearch(row, target) >= 0) {\n                return true;\n            }\n        }\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool searchMatrix(vector<vector<int>>& matrix, int target) {\n    for (auto& row : matrix) {\n        if (row[0] > target) break;                // this row and every one below start too high\n        if (binary_search(row.begin(), row.end(), target)) return true;\n    }\n    return false;\n}"
+      "code": "class Solution {\npublic:\n    bool searchMatrix(vector<vector<int>>& matrix, int target) {\n        for (vector<int>& row : matrix) {\n            // This row and every one below start too high.\n            if (row[0] > target) {\n                break;\n            }\n\n            // Binary search the row.\n            if (binary_search(row.begin(), row.end(), target)) {\n                return true;\n            }\n        }\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from bisect import bisect_left\n\ndef search_matrix(matrix, target):\n    for row in matrix:\n        # This row and every one below start too high.\n        if row[0] > target:\n            break\n\n        # Binary search the row.\n        i = bisect_left(row, target)\n        if i < len(row) and row[i] == target:\n            return True\n    return False"
     },
     {
       "type": "paragraph",
@@ -2738,23 +2728,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function searchMatrix(matrix, target) {\n  let r = 0;\n  let c = matrix[0].length - 1;                // start at the top-right corner\n  while (r < matrix.length && c >= 0) {\n    const value = matrix[r][c];\n    if (value === target) return true;\n    if (value > target) c--;                   // everything below it is bigger still: drop the column\n    else r++;                                  // everything left of it is smaller still: drop the row\n  }\n  return false;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def search_matrix(matrix, target):\n    r, c = 0, len(matrix[0]) - 1          # start at the top-right corner\n    while r < len(matrix) and c >= 0:\n        value = matrix[r][c]\n        if value == target:\n            return True\n        if value > target:\n            c -= 1                        # everything below it is bigger still: drop the column\n        else:\n            r += 1                        # everything left of it is smaller still: drop the row\n    return False"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean searchMatrix(int[][] matrix, int target) {\n    int r = 0, c = matrix[0].length - 1;      // start at the top-right corner\n    while (r < matrix.length && c >= 0) {\n        int value = matrix[r][c];\n        if (value == target) return true;\n        if (value > target) c--;              // everything below it is bigger still: drop the column\n        else r++;                             // everything left of it is smaller still: drop the row\n    }\n    return false;\n}"
+      "code": "class Solution {\n    public boolean searchMatrix(int[][] matrix, int target) {\n        // Start at the top-right corner.\n        int r = 0;\n        int c = matrix[0].length - 1;\n\n        while (r < matrix.length && c >= 0) {\n            int value = matrix[r][c];\n            if (value == target) {\n                return true;\n            }\n\n            if (value > target) {\n                // Everything below it is bigger still: drop the column.\n                c--;\n            } else {\n                // Everything left of it is smaller still: drop the row.\n                r++;\n            }\n        }\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool searchMatrix(vector<vector<int>>& matrix, int target) {\n    int r = 0, c = matrix[0].size() - 1;      // start at the top-right corner\n    while (r < (int)matrix.size() && c >= 0) {\n        int value = matrix[r][c];\n        if (value == target) return true;\n        if (value > target) c--;              // everything below it is bigger still: drop the column\n        else r++;                             // everything left of it is smaller still: drop the row\n    }\n    return false;\n}"
+      "code": "class Solution {\npublic:\n    bool searchMatrix(vector<vector<int>>& matrix, int target) {\n        // Start at the top-right corner.\n        int r = 0;\n        int c = matrix[0].size() - 1;\n\n        while (r < matrix.size() && c >= 0) {\n            int value = matrix[r][c];\n            if (value == target) {\n                return true;\n            }\n\n            if (value > target) {\n                // Everything below it is bigger still: drop the column.\n                c--;\n            } else {\n                // Everything left of it is smaller still: drop the row.\n                r++;\n            }\n        }\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def search_matrix(matrix, target):\n    # Start at the top-right corner.\n    r = 0\n    c = len(matrix[0]) - 1\n\n    while r < len(matrix) and c >= 0:\n        value = matrix[r][c]\n        if value == target:\n            return True\n\n        if value > target:\n            # Everything below it is bigger still: drop the column.\n            c -= 1\n        else:\n            # Everything left of it is smaller still: drop the row.\n            r += 1\n    return False"
     },
     {
       "type": "paragraph",
@@ -2818,5 +2803,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:15:51.690Z"
 }

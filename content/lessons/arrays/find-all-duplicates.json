@@ -1081,23 +1081,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findDuplicates(nums) {\n  const result = [];\n  for (let i = 0; i < nums.length; i++) {\n    for (let j = i + 1; j < nums.length; j++) {\n      if (nums[i] === nums[j]) result.push(nums[i]);   // values appear at most twice\n    }\n  }\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_duplicates(nums):\n    result = []\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] == nums[j]:   # values appear at most twice\n                result.append(nums[i])\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public List<Integer> findDuplicates(int[] nums) {\n        List<Integer> result = new ArrayList<>();\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = i + 1; j < nums.length; j++) {\n                if (nums[i] == nums[j]) result.add(nums[i]);   // values appear at most twice\n            }\n        }\n        return result;\n    }\n}"
+      "code": "class Solution {\n    public List<Integer> findDuplicates(int[] nums) {\n        List<Integer> result = new ArrayList<>();\n\n        // Compare every pair (i, j). Each value appears at most twice,\n        // so a matching pair means a duplicate.\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = i + 1; j < nums.length; j++) {\n                if (nums[i] == nums[j]) {\n                    result.add(nums[i]);\n                }\n            }\n        }\n\n        return result;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    vector<int> findDuplicates(vector<int>& nums) {\n        vector<int> result;\n        int n = nums.size();\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                if (nums[i] == nums[j]) result.push_back(nums[i]);   // values appear at most twice\n            }\n        }\n        return result;\n    }\n};"
+      "code": "class Solution {\npublic:\n    vector<int> findDuplicates(vector<int>& nums) {\n        vector<int> result;\n        int n = nums.size();\n\n        // Compare every pair (i, j). Each value appears at most twice,\n        // so a matching pair means a duplicate.\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                if (nums[i] == nums[j]) {\n                    result.push_back(nums[i]);\n                }\n            }\n        }\n\n        return result;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_duplicates(nums):\n    result = []\n\n    # Compare every pair (i, j). Each value appears at most twice,\n    # so a matching pair means a duplicate.\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] == nums[j]:\n                result.append(nums[i])\n\n    return result"
     },
     {
       "type": "paragraph",
@@ -1113,23 +1108,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findDuplicates(nums) {\n  const seen = new Set();\n  const result = [];\n  for (const x of nums) {\n    if (seen.has(x)) result.push(x);\n    else seen.add(x);\n  }\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_duplicates(nums):\n    seen = set()\n    result = []\n    for x in nums:\n        if x in seen:\n            result.append(x)\n        else:\n            seen.add(x)\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public List<Integer> findDuplicates(int[] nums) {\n        Set<Integer> seen = new HashSet<>();\n        List<Integer> result = new ArrayList<>();\n        for (int x : nums) {\n            if (!seen.add(x)) result.add(x);   // add() returns false if x was already there\n        }\n        return result;\n    }\n}"
+      "code": "class Solution {\n    public List<Integer> findDuplicates(int[] nums) {\n        // Every value we've passed so far.\n        Set<Integer> seen = new HashSet<>();\n        List<Integer> result = new ArrayList<>();\n\n        for (int x : nums) {\n            if (seen.contains(x)) {\n                // Seen it before: a duplicate.\n                result.add(x);\n            } else {\n                seen.add(x);\n            }\n        }\n\n        return result;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    vector<int> findDuplicates(vector<int>& nums) {\n        unordered_set<int> seen;\n        vector<int> result;\n        for (int x : nums) {\n            if (!seen.insert(x).second) result.push_back(x);   // insert fails if x was already there\n        }\n        return result;\n    }\n};"
+      "code": "class Solution {\npublic:\n    vector<int> findDuplicates(vector<int>& nums) {\n        // Every value we've passed so far.\n        unordered_set<int> seen;\n        vector<int> result;\n\n        for (int x : nums) {\n            if (seen.count(x)) {\n                // Seen it before: a duplicate.\n                result.push_back(x);\n            } else {\n                seen.insert(x);\n            }\n        }\n\n        return result;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_duplicates(nums):\n    # Every value we've passed so far.\n    seen = set()\n    result = []\n\n    for x in nums:\n        if x in seen:\n            # Seen it before: a duplicate.\n            result.append(x)\n        else:\n            seen.add(x)\n\n    return result"
     },
     {
       "type": "paragraph",
@@ -3278,23 +3268,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findDuplicates(nums) {\n  const result = [];\n  for (let i = 0; i < nums.length; i++) {\n    const home = Math.abs(nums[i]) - 1;   // value v lives at index v - 1\n    if (nums[home] < 0) {\n      result.push(home + 1);              // already marked: seen before\n    } else {\n      nums[home] = -nums[home];           // first visit: mark it\n    }\n  }\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_duplicates(nums):\n    result = []\n    for x in nums:\n        home = abs(x) - 1              # value v lives at index v - 1\n        if nums[home] < 0:\n            result.append(home + 1)    # already marked: seen before\n        else:\n            nums[home] = -nums[home]   # first visit: mark it\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public List<Integer> findDuplicates(int[] nums) {\n        List<Integer> result = new ArrayList<>();\n        for (int i = 0; i < nums.length; i++) {\n            int home = Math.abs(nums[i]) - 1;   // value v lives at index v - 1\n            if (nums[home] < 0) {\n                result.add(home + 1);           // already marked: seen before\n            } else {\n                nums[home] = -nums[home];       // first visit: mark it\n            }\n        }\n        return result;\n    }\n}"
+      "code": "class Solution {\n    public List<Integer> findDuplicates(int[] nums) {\n        List<Integer> result = new ArrayList<>();\n\n        for (int i = 0; i < nums.length; i++) {\n            // The values are 1..n, so value v has a \"home\" at index v - 1.\n            // (abs, because the value here may already be marked negative.)\n            int home = Math.abs(nums[i]) - 1;\n\n            if (nums[home] < 0) {\n                // Its home is already marked: we've seen this value before.\n                result.add(home + 1);\n            } else {\n                // First visit: mark its home by making it negative.\n                nums[home] = -nums[home];\n            }\n        }\n\n        return result;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    vector<int> findDuplicates(vector<int>& nums) {\n        vector<int> result;\n        for (int i = 0; i < (int)nums.size(); i++) {\n            int home = abs(nums[i]) - 1;   // value v lives at index v - 1\n            if (nums[home] < 0) {\n                result.push_back(home + 1);   // already marked: seen before\n            } else {\n                nums[home] = -nums[home];     // first visit: mark it\n            }\n        }\n        return result;\n    }\n};"
+      "code": "class Solution {\npublic:\n    vector<int> findDuplicates(vector<int>& nums) {\n        vector<int> result;\n\n        for (int i = 0; i < nums.size(); i++) {\n            // The values are 1..n, so value v has a \"home\" at index v - 1.\n            // (abs, because the value here may already be marked negative.)\n            int home = abs(nums[i]) - 1;\n\n            if (nums[home] < 0) {\n                // Its home is already marked: we've seen this value before.\n                result.push_back(home + 1);\n            } else {\n                // First visit: mark its home by making it negative.\n                nums[home] = -nums[home];\n            }\n        }\n\n        return result;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_duplicates(nums):\n    result = []\n\n    for i in range(len(nums)):\n        # The values are 1..n, so value v has a \"home\" at index v - 1.\n        # (abs, because the value here may already be marked negative.)\n        home = abs(nums[i]) - 1\n\n        if nums[home] < 0:\n            # Its home is already marked: we've seen this value before.\n            result.append(home + 1)\n        else:\n            # First visit: mark its home by making it negative.\n            nums[home] = -nums[home]\n\n    return result"
     },
     {
       "type": "paragraph",
@@ -3349,5 +3334,5 @@
       "text": "The same \"value points at an index\" trick finds the **missing** numbers too: after the pass, every slot that is still positive is a value that never appeared (here 5 and 6). It only works because the values are limited to 1..n — always check the constraints for that hint."
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:14:57.146Z"
 }

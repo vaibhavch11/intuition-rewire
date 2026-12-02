@@ -980,23 +980,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findMaxLength(nums) {\n  let best = 0;\n  for (let i = 0; i < nums.length; i++) {\n    for (let j = i; j < nums.length; j++) {\n      let zeros = 0, ones = 0;\n      for (let t = i; t <= j; t++) {                 // recount nums[i..j]\n        if (nums[t] === 0) zeros++;\n        else ones++;\n      }\n      if (zeros === ones) best = Math.max(best, j - i + 1);\n    }\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_max_length(nums):\n    best = 0\n    for i in range(len(nums)):\n        for j in range(i, len(nums)):\n            part = nums[i:j + 1]\n            if part.count(0) == part.count(1):   # recount nums[i..j]\n                best = max(best, j - i + 1)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findMaxLength(int[] nums) {\n    int best = 0;\n    for (int i = 0; i < nums.length; i++) {\n        for (int j = i; j < nums.length; j++) {\n            int zeros = 0, ones = 0;\n            for (int t = i; t <= j; t++) {               // recount nums[i..j]\n                if (nums[t] == 0) zeros++;\n                else ones++;\n            }\n            if (zeros == ones) best = Math.max(best, j - i + 1);\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int findMaxLength(int[] nums) {\n        int best = 0;\n\n        // Every subarray nums[i..j].\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = i; j < nums.length; j++) {\n\n                // Count its 0s and 1s from scratch.\n                int zeros = 0;\n                int ones = 0;\n                for (int t = i; t <= j; t++) {\n                    if (nums[t] == 0) {\n                        zeros++;\n                    } else {\n                        ones++;\n                    }\n                }\n\n                if (zeros == ones) {\n                    best = Math.max(best, j - i + 1);\n                }\n            }\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int findMaxLength(vector<int>& nums) {\n    int best = 0;\n    for (int i = 0; i < (int)nums.size(); i++) {\n        for (int j = i; j < (int)nums.size(); j++) {\n            int zeros = 0, ones = 0;\n            for (int t = i; t <= j; t++) {               // recount nums[i..j]\n                if (nums[t] == 0) zeros++;\n                else ones++;\n            }\n            if (zeros == ones) best = max(best, j - i + 1);\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int findMaxLength(vector<int>& nums) {\n        int n = nums.size();\n        int best = 0;\n\n        // Every subarray nums[i..j].\n        for (int i = 0; i < n; i++) {\n            for (int j = i; j < n; j++) {\n\n                // Count its 0s and 1s from scratch.\n                int zeros = 0;\n                int ones = 0;\n                for (int t = i; t <= j; t++) {\n                    if (nums[t] == 0) {\n                        zeros++;\n                    } else {\n                        ones++;\n                    }\n                }\n\n                if (zeros == ones) {\n                    best = max(best, j - i + 1);\n                }\n            }\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_max_length(nums):\n    best = 0\n\n    # Every subarray nums[i..j].\n    for i in range(len(nums)):\n        for j in range(i, len(nums)):\n\n            # Count its 0s and 1s from scratch.\n            zeros = 0\n            ones = 0\n            for t in range(i, j + 1):\n                if nums[t] == 0:\n                    zeros += 1\n                else:\n                    ones += 1\n\n            if zeros == ones:\n                best = max(best, j - i + 1)\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -1012,23 +1007,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findMaxLength(nums) {\n  let best = 0;\n  for (let i = 0; i < nums.length; i++) {\n    let zeros = 0, ones = 0;\n    for (let j = i; j < nums.length; j++) {\n      if (nums[j] === 0) zeros++;                    // extend by one element\n      else ones++;\n      if (zeros === ones) best = Math.max(best, j - i + 1);\n    }\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_max_length(nums):\n    best = 0\n    for i in range(len(nums)):\n        zeros = ones = 0\n        for j in range(i, len(nums)):\n            if nums[j] == 0:                     # extend by one element\n                zeros += 1\n            else:\n                ones += 1\n            if zeros == ones:\n                best = max(best, j - i + 1)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findMaxLength(int[] nums) {\n    int best = 0;\n    for (int i = 0; i < nums.length; i++) {\n        int zeros = 0, ones = 0;\n        for (int j = i; j < nums.length; j++) {\n            if (nums[j] == 0) zeros++;                   // extend by one element\n            else ones++;\n            if (zeros == ones) best = Math.max(best, j - i + 1);\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int findMaxLength(int[] nums) {\n        int best = 0;\n\n        for (int i = 0; i < nums.length; i++) {\n            // The counts for nums[i..j], grown one number at a time.\n            int zeros = 0;\n            int ones = 0;\n\n            for (int j = i; j < nums.length; j++) {\n                if (nums[j] == 0) {\n                    zeros++;\n                } else {\n                    ones++;\n                }\n\n                if (zeros == ones) {\n                    best = Math.max(best, j - i + 1);\n                }\n            }\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int findMaxLength(vector<int>& nums) {\n    int best = 0;\n    for (int i = 0; i < (int)nums.size(); i++) {\n        int zeros = 0, ones = 0;\n        for (int j = i; j < (int)nums.size(); j++) {\n            if (nums[j] == 0) zeros++;                   // extend by one element\n            else ones++;\n            if (zeros == ones) best = max(best, j - i + 1);\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int findMaxLength(vector<int>& nums) {\n        int n = nums.size();\n        int best = 0;\n\n        for (int i = 0; i < n; i++) {\n            // The counts for nums[i..j], grown one number at a time.\n            int zeros = 0;\n            int ones = 0;\n\n            for (int j = i; j < n; j++) {\n                if (nums[j] == 0) {\n                    zeros++;\n                } else {\n                    ones++;\n                }\n\n                if (zeros == ones) {\n                    best = max(best, j - i + 1);\n                }\n            }\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_max_length(nums):\n    best = 0\n\n    for i in range(len(nums)):\n        # The counts for nums[i..j], grown one number at a time.\n        zeros = 0\n        ones = 0\n\n        for j in range(i, len(nums)):\n            if nums[j] == 0:\n                zeros += 1\n            else:\n                ones += 1\n\n            if zeros == ones:\n                best = max(best, j - i + 1)\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -2464,23 +2454,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findMaxLength(nums) {\n  const first = new Map([[0, -1]]);                  // balance -> first index it appeared\n  let balance = 0, best = 0;\n  for (let i = 0; i < nums.length; i++) {\n    balance += nums[i] === 1 ? 1 : -1;                // a 0 counts as -1\n    if (first.has(balance)) {\n      best = Math.max(best, i - first.get(balance));  // same balance: equal 0s and 1s between\n    } else {\n      first.set(balance, i);\n    }\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_max_length(nums):\n    first = {0: -1}                              # balance -> first index it appeared\n    balance = best = 0\n    for i, x in enumerate(nums):\n        balance += 1 if x == 1 else -1           # a 0 counts as -1\n        if balance in first:\n            best = max(best, i - first[balance]) # same balance: equal 0s and 1s between\n        else:\n            first[balance] = i\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findMaxLength(int[] nums) {\n    Map<Integer, Integer> first = new HashMap<>();      // balance -> first index it appeared\n    first.put(0, -1);\n    int balance = 0, best = 0;\n    for (int i = 0; i < nums.length; i++) {\n        balance += nums[i] == 1 ? 1 : -1;               // a 0 counts as -1\n        if (first.containsKey(balance)) {\n            best = Math.max(best, i - first.get(balance));   // same balance: equal 0s and 1s between\n        } else {\n            first.put(balance, i);\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int findMaxLength(int[] nums) {\n        // Count a 1 as +1 and a 0 as -1: equal 0s and 1s means a balance of 0.\n        // Each balance -> the FIRST index where it appeared (balance 0 at index -1).\n        Map<Integer, Integer> first = new HashMap<>();\n        first.put(0, -1);\n\n        int balance = 0;\n        int best = 0;\n\n        for (int i = 0; i < nums.length; i++) {\n            if (nums[i] == 1) {\n                balance++;\n            } else {\n                balance--;\n            }\n\n            if (first.containsKey(balance)) {\n                // The same balance again: equal 0s and 1s in between.\n                best = Math.max(best, i - first.get(balance));\n            } else {\n                first.put(balance, i);\n            }\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int findMaxLength(vector<int>& nums) {\n    unordered_map<int, int> first{{0, -1}};            // balance -> first index it appeared\n    int balance = 0, best = 0;\n    for (int i = 0; i < (int)nums.size(); i++) {\n        balance += nums[i] == 1 ? 1 : -1;               // a 0 counts as -1\n        auto it = first.find(balance);\n        if (it != first.end()) {\n            best = max(best, i - it->second);           // same balance: equal 0s and 1s between\n        } else {\n            first[balance] = i;\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int findMaxLength(vector<int>& nums) {\n        // Count a 1 as +1 and a 0 as -1: equal 0s and 1s means a balance of 0.\n        // Each balance -> the FIRST index where it appeared (balance 0 at index -1).\n        unordered_map<int, int> first;\n        first[0] = -1;\n\n        int balance = 0;\n        int best = 0;\n\n        for (int i = 0; i < nums.size(); i++) {\n            if (nums[i] == 1) {\n                balance++;\n            } else {\n                balance--;\n            }\n\n            if (first.count(balance)) {\n                // The same balance again: equal 0s and 1s in between.\n                best = max(best, i - first[balance]);\n            } else {\n                first[balance] = i;\n            }\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_max_length(nums):\n    # Count a 1 as +1 and a 0 as -1: equal 0s and 1s means a balance of 0.\n    # Each balance -> the FIRST index where it appeared (balance 0 at index -1).\n    first = {0: -1}\n\n    balance = 0\n    best = 0\n\n    for i in range(len(nums)):\n        if nums[i] == 1:\n            balance += 1\n        else:\n            balance -= 1\n\n        if balance in first:\n            # The same balance again: equal 0s and 1s in between.\n            best = max(best, i - first[balance])\n        else:\n            first[balance] = i\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -2545,5 +2530,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:31:20.023Z"
 }

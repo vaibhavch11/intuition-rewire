@@ -1180,23 +1180,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function uniquePathsWithObstacles(grid) {\n  const m = grid.length, n = grid[0].length;\n  const memo = new Map();\n  const paths = (r, c) => {\n    if (r < 0 || c < 0 || grid[r][c] === 1) return 0;    // off the grid or blocked\n    if (r === 0 && c === 0) return 1;\n    const key = r * n + c;\n    if (!memo.has(key)) memo.set(key, paths(r - 1, c) + paths(r, c - 1));\n    return memo.get(key);\n  };\n  return paths(m - 1, n - 1);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from functools import cache\n\ndef unique_paths_with_obstacles(grid):\n    @cache\n    def paths(r, c):\n        if r < 0 or c < 0 or grid[r][c] == 1:\n            return 0                      # off the grid or blocked\n        if r == 0 and c == 0:\n            return 1\n        return paths(r - 1, c) + paths(r, c - 1)\n    return paths(len(grid) - 1, len(grid[0]) - 1)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Integer[][] memo;\n\nint uniquePathsWithObstacles(int[][] grid) {\n    memo = new Integer[grid.length][grid[0].length];\n    return paths(grid, grid.length - 1, grid[0].length - 1);\n}\n\nint paths(int[][] grid, int r, int c) {\n    if (r < 0 || c < 0 || grid[r][c] == 1) return 0;     // off the grid or blocked\n    if (r == 0 && c == 0) return 1;\n    if (memo[r][c] != null) return memo[r][c];\n    return memo[r][c] = paths(grid, r - 1, c) + paths(grid, r, c - 1);\n}"
+      "code": "class Solution {\n    // memo[r][c]: the paths from the start to (r, c) (null = not worked out yet).\n    private Integer[][] memo;\n\n    public int uniquePathsWithObstacles(int[][] grid) {\n        memo = new Integer[grid.length][grid[0].length];\n        return paths(grid, grid.length - 1, grid[0].length - 1);\n    }\n\n    private int paths(int[][] grid, int r, int c) {\n        // Off the grid, or blocked.\n        if (r < 0 || c < 0 || grid[r][c] == 1) {\n            return 0;\n        }\n        if (r == 0 && c == 0) {\n            return 1;\n        }\n        if (memo[r][c] != null) {\n            return memo[r][c];\n        }\n\n        // Arrive from above or from the left.\n        memo[r][c] = paths(grid, r - 1, c) + paths(grid, r, c - 1);\n        return memo[r][c];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int paths(vector<vector<int>>& grid, vector<vector<int>>& memo, int r, int c) {\n    if (r < 0 || c < 0 || grid[r][c] == 1) return 0;     // off the grid or blocked\n    if (r == 0 && c == 0) return 1;\n    if (memo[r][c] != -1) return memo[r][c];\n    return memo[r][c] = paths(grid, memo, r - 1, c) + paths(grid, memo, r, c - 1);\n}\n\nint uniquePathsWithObstacles(vector<vector<int>>& grid) {\n    vector<vector<int>> memo(grid.size(), vector<int>(grid[0].size(), -1));\n    return paths(grid, memo, grid.size() - 1, grid[0].size() - 1);\n}"
+      "code": "class Solution {\npublic:\n    int uniquePathsWithObstacles(vector<vector<int>>& grid) {\n        memo.assign(grid.size(), vector<int>(grid[0].size(), -1));\n        return paths(grid, grid.size() - 1, grid[0].size() - 1);\n    }\n\nprivate:\n    // memo[r][c]: the paths from the start to (r, c) (-1 = not worked out yet).\n    vector<vector<int>> memo;\n\n    int paths(vector<vector<int>>& grid, int r, int c) {\n        // Off the grid, or blocked.\n        if (r < 0 || c < 0 || grid[r][c] == 1) {\n            return 0;\n        }\n        if (r == 0 && c == 0) {\n            return 1;\n        }\n        if (memo[r][c] != -1) {\n            return memo[r][c];\n        }\n\n        // Arrive from above or from the left.\n        memo[r][c] = paths(grid, r - 1, c) + paths(grid, r, c - 1);\n        return memo[r][c];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from functools import cache\n\ndef unique_paths_with_obstacles(grid):\n    # The paths from the start to (r, c). @cache remembers each answer.\n    @cache\n    def paths(r, c):\n        # Off the grid, or blocked.\n        if r < 0 or c < 0 or grid[r][c] == 1:\n            return 0\n        if r == 0 and c == 0:\n            return 1\n\n        # Arrive from above or from the left.\n        return paths(r - 1, c) + paths(r, c - 1)\n\n    return paths(len(grid) - 1, len(grid[0]) - 1)"
     },
     {
       "type": "paragraph",
@@ -1213,23 +1208,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function uniquePathsWithObstacles(grid) {\n  const m = grid.length, n = grid[0].length;\n  const paths = Array.from({ length: m }, () => new Array(n).fill(0));\n  for (let r = 0; r < m; r++) {\n    for (let c = 0; c < n; c++) {\n      if (grid[r][c] === 1) continue;                     // blocked: 0 paths\n      if (r === 0 && c === 0) { paths[r][c] = 1; continue; }\n      paths[r][c] = (r > 0 ? paths[r - 1][c] : 0) + (c > 0 ? paths[r][c - 1] : 0);   // above + left\n    }\n  }\n  return paths[m - 1][n - 1];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def unique_paths_with_obstacles(grid):\n    m, n = len(grid), len(grid[0])\n    paths = [[0] * n for _ in range(m)]\n    for r in range(m):\n        for c in range(n):\n            if grid[r][c] == 1:\n                continue                  # blocked: 0 paths\n            if r == 0 and c == 0:\n                paths[r][c] = 1\n                continue\n            paths[r][c] = (paths[r - 1][c] if r > 0 else 0) + (paths[r][c - 1] if c > 0 else 0)   # above + left\n    return paths[m - 1][n - 1]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int uniquePathsWithObstacles(int[][] grid) {\n    int m = grid.length, n = grid[0].length;\n    int[][] paths = new int[m][n];\n    for (int r = 0; r < m; r++) {\n        for (int c = 0; c < n; c++) {\n            if (grid[r][c] == 1) continue;               // blocked: 0 paths\n            if (r == 0 && c == 0) { paths[r][c] = 1; continue; }\n            paths[r][c] = (r > 0 ? paths[r - 1][c] : 0) + (c > 0 ? paths[r][c - 1] : 0);   // above + left\n        }\n    }\n    return paths[m - 1][n - 1];\n}"
+      "code": "class Solution {\n    public int uniquePathsWithObstacles(int[][] grid) {\n        int m = grid.length;\n        int n = grid[0].length;\n\n        // paths[r][c]: the paths from the start to (r, c).\n        int[][] paths = new int[m][n];\n\n        for (int r = 0; r < m; r++) {\n            for (int c = 0; c < n; c++) {\n                // Blocked: 0 paths.\n                if (grid[r][c] == 1) {\n                    continue;\n                }\n                if (r == 0 && c == 0) {\n                    paths[r][c] = 1;\n                    continue;\n                }\n\n                // From above, plus from the left.\n                int above = r > 0 ? paths[r - 1][c] : 0;\n                int left = c > 0 ? paths[r][c - 1] : 0;\n                paths[r][c] = above + left;\n            }\n        }\n        return paths[m - 1][n - 1];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int uniquePathsWithObstacles(vector<vector<int>>& grid) {\n    int m = grid.size(), n = grid[0].size();\n    vector<vector<int>> paths(m, vector<int>(n, 0));\n    for (int r = 0; r < m; r++) {\n        for (int c = 0; c < n; c++) {\n            if (grid[r][c] == 1) continue;               // blocked: 0 paths\n            if (r == 0 && c == 0) { paths[r][c] = 1; continue; }\n            paths[r][c] = (r > 0 ? paths[r - 1][c] : 0) + (c > 0 ? paths[r][c - 1] : 0);   // above + left\n        }\n    }\n    return paths[m - 1][n - 1];\n}"
+      "code": "class Solution {\npublic:\n    int uniquePathsWithObstacles(vector<vector<int>>& grid) {\n        int m = grid.size();\n        int n = grid[0].size();\n\n        // paths[r][c]: the paths from the start to (r, c).\n        vector<vector<int>> paths(m, vector<int>(n, 0));\n\n        for (int r = 0; r < m; r++) {\n            for (int c = 0; c < n; c++) {\n                // Blocked: 0 paths.\n                if (grid[r][c] == 1) {\n                    continue;\n                }\n                if (r == 0 && c == 0) {\n                    paths[r][c] = 1;\n                    continue;\n                }\n\n                // From above, plus from the left.\n                int above = r > 0 ? paths[r - 1][c] : 0;\n                int left = c > 0 ? paths[r][c - 1] : 0;\n                paths[r][c] = above + left;\n            }\n        }\n        return paths[m - 1][n - 1];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def unique_paths_with_obstacles(grid):\n    m = len(grid)\n    n = len(grid[0])\n\n    # paths[r][c]: the paths from the start to (r, c).\n    paths = [[0] * n for _ in range(m)]\n\n    for r in range(m):\n        for c in range(n):\n            # Blocked: 0 paths.\n            if grid[r][c] == 1:\n                continue\n            if r == 0 and c == 0:\n                paths[r][c] = 1\n                continue\n\n            # From above, plus from the left.\n            above = paths[r - 1][c] if r > 0 else 0\n            left = paths[r][c - 1] if c > 0 else 0\n            paths[r][c] = above + left\n    return paths[m - 1][n - 1]"
     },
     {
       "type": "paragraph",
@@ -1241,23 +1231,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function uniquePathsWithObstacles(grid) {\n  const n = grid[0].length;\n  const row = new Array(n).fill(0);\n  row[0] = 1;                                            // the start (if open)\n  for (const cells of grid) {\n    for (let c = 0; c < n; c++) {\n      if (cells[c] === 1) row[c] = 0;                    // blocked\n      else if (c > 0) row[c] += row[c - 1];              // above (old row[c]) + left\n    }\n  }\n  return row[n - 1];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def unique_paths_with_obstacles(grid):\n    n = len(grid[0])\n    row = [0] * n\n    row[0] = 1                            # the start (if open)\n    for cells in grid:\n        for c in range(n):\n            if cells[c] == 1:\n                row[c] = 0                # blocked\n            elif c > 0:\n                row[c] += row[c - 1]      # above (old row[c]) + left\n    return row[n - 1]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int uniquePathsWithObstacles(int[][] grid) {\n    int n = grid[0].length;\n    int[] row = new int[n];\n    row[0] = 1;                                          // the start (if open)\n    for (int[] cells : grid) {\n        for (int c = 0; c < n; c++) {\n            if (cells[c] == 1) row[c] = 0;               // blocked\n            else if (c > 0) row[c] += row[c - 1];        // above (old row[c]) + left\n        }\n    }\n    return row[n - 1];\n}"
+      "code": "class Solution {\n    public int uniquePathsWithObstacles(int[][] grid) {\n        int n = grid[0].length;\n\n        // One row, updated in place: row[c] holds \"above\" until we overwrite it.\n        int[] row = new int[n];\n\n        // The start (if it's open).\n        row[0] = 1;\n\n        for (int[] cells : grid) {\n            for (int c = 0; c < n; c++) {\n                if (cells[c] == 1) {\n                    // Blocked.\n                    row[c] = 0;\n                } else if (c > 0) {\n                    // Above (the old row[c]) + left.\n                    row[c] += row[c - 1];\n                }\n            }\n        }\n        return row[n - 1];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int uniquePathsWithObstacles(vector<vector<int>>& grid) {\n    int n = grid[0].size();\n    vector<long long> row(n, 0);\n    row[0] = 1;                                          // the start (if open)\n    for (auto& cells : grid) {\n        for (int c = 0; c < n; c++) {\n            if (cells[c] == 1) row[c] = 0;               // blocked\n            else if (c > 0) row[c] += row[c - 1];        // above (old row[c]) + left\n        }\n    }\n    return (int)row[n - 1];\n}"
+      "code": "class Solution {\npublic:\n    int uniquePathsWithObstacles(vector<vector<int>>& grid) {\n        int n = grid[0].size();\n\n        // One row, updated in place: row[c] holds \"above\" until we overwrite it.\n        vector<long long> row(n, 0);\n\n        // The start (if it's open).\n        row[0] = 1;\n\n        for (vector<int>& cells : grid) {\n            for (int c = 0; c < n; c++) {\n                if (cells[c] == 1) {\n                    // Blocked.\n                    row[c] = 0;\n                } else if (c > 0) {\n                    // Above (the old row[c]) + left.\n                    row[c] += row[c - 1];\n                }\n            }\n        }\n        return (int)row[n - 1];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def unique_paths_with_obstacles(grid):\n    n = len(grid[0])\n\n    # One row, updated in place: row[c] holds \"above\" until we overwrite it.\n    row = [0] * n\n\n    # The start (if it's open).\n    row[0] = 1\n\n    for cells in grid:\n        for c in range(n):\n            if cells[c] == 1:\n                # Blocked.\n                row[c] = 0\n            elif c > 0:\n                # Above (the old row[c]) + left.\n                row[c] += row[c - 1]\n    return row[n - 1]"
     },
     {
       "type": "paragraph",
@@ -1321,5 +1306,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:52:00.473Z"
 }

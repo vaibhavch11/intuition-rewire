@@ -1851,23 +1851,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function rotate(nums, k) {\n  const n = nums.length;\n  k %= n;\n  for (let step = 0; step < k; step++) {\n    const last = nums[n - 1];\n    for (let i = n - 1; i > 0; i--) nums[i] = nums[i - 1];   // shift right by one\n    nums[0] = last;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def rotate(nums, k):\n    n = len(nums)\n    k %= n\n    for _ in range(k):\n        last = nums[-1]\n        for i in range(n - 1, 0, -1):   # shift right by one\n            nums[i] = nums[i - 1]\n        nums[0] = last"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public void rotate(int[] nums, int k) {\n        int n = nums.length;\n        k %= n;\n        for (int step = 0; step < k; step++) {\n            int last = nums[n - 1];\n            for (int i = n - 1; i > 0; i--) nums[i] = nums[i - 1];   // shift right by one\n            nums[0] = last;\n        }\n    }\n}"
+      "code": "class Solution {\n    public void rotate(int[] nums, int k) {\n        int n = nums.length;\n        // Rotating by n brings everything back, so only k % n steps matter.\n        k = k % n;\n\n        // Rotate one step at a time, k times.\n        for (int step = 0; step < k; step++) {\n            int last = nums[n - 1];\n\n            // Shift everything one place right ...\n            for (int i = n - 1; i > 0; i--) {\n                nums[i] = nums[i - 1];\n            }\n            // ... and the old last value wraps round to the front.\n            nums[0] = last;\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    void rotate(vector<int>& nums, int k) {\n        int n = nums.size();\n        k %= n;\n        for (int step = 0; step < k; step++) {\n            int last = nums[n - 1];\n            for (int i = n - 1; i > 0; i--) nums[i] = nums[i - 1];   // shift right by one\n            nums[0] = last;\n        }\n    }\n};"
+      "code": "class Solution {\npublic:\n    void rotate(vector<int>& nums, int k) {\n        int n = nums.size();\n        // Rotating by n brings everything back, so only k % n steps matter.\n        k = k % n;\n\n        // Rotate one step at a time, k times.\n        for (int step = 0; step < k; step++) {\n            int last = nums[n - 1];\n\n            // Shift everything one place right ...\n            for (int i = n - 1; i > 0; i--) {\n                nums[i] = nums[i - 1];\n            }\n            // ... and the old last value wraps round to the front.\n            nums[0] = last;\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def rotate(nums, k):\n    n = len(nums)\n    # Rotating by n brings everything back, so only k % n steps matter.\n    k = k % n\n\n    # Rotate one step at a time, k times.\n    for step in range(k):\n        last = nums[n - 1]\n\n        # Shift everything one place right ...\n        for i in range(n - 1, 0, -1):\n            nums[i] = nums[i - 1]\n        # ... and the old last value wraps round to the front.\n        nums[0] = last"
     },
     {
       "type": "paragraph",
@@ -1883,23 +1878,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function rotate(nums, k) {\n  const n = nums.length;\n  const result = new Array(n);\n  for (let i = 0; i < n; i++) result[(i + k) % n] = nums[i];   // i moves k steps right\n  for (let i = 0; i < n; i++) nums[i] = result[i];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def rotate(nums, k):\n    n = len(nums)\n    result = [0] * n\n    for i in range(n):\n        result[(i + k) % n] = nums[i]   # i moves k steps right\n    nums[:] = result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public void rotate(int[] nums, int k) {\n        int n = nums.length;\n        int[] result = new int[n];\n        for (int i = 0; i < n; i++) result[(i + k) % n] = nums[i];   // i moves k steps right\n        System.arraycopy(result, 0, nums, 0, n);\n    }\n}"
+      "code": "class Solution {\n    public void rotate(int[] nums, int k) {\n        int n = nums.length;\n\n        // Each value at index i moves k steps right, wrapping round the end.\n        int[] result = new int[n];\n        for (int i = 0; i < n; i++) {\n            result[(i + k) % n] = nums[i];\n        }\n\n        // Copy the answer back into nums.\n        for (int i = 0; i < n; i++) {\n            nums[i] = result[i];\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    void rotate(vector<int>& nums, int k) {\n        int n = nums.size();\n        vector<int> result(n);\n        for (int i = 0; i < n; i++) result[(i + k) % n] = nums[i];   // i moves k steps right\n        nums = result;\n    }\n};"
+      "code": "class Solution {\npublic:\n    void rotate(vector<int>& nums, int k) {\n        int n = nums.size();\n\n        // Each value at index i moves k steps right, wrapping round the end.\n        vector<int> result(n);\n        for (int i = 0; i < n; i++) {\n            result[(i + k) % n] = nums[i];\n        }\n\n        // Copy the answer back into nums.\n        nums = result;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def rotate(nums, k):\n    n = len(nums)\n\n    # Each value at index i moves k steps right, wrapping round the end.\n    result = [0] * n\n    for i in range(n):\n        result[(i + k) % n] = nums[i]\n\n    # Copy the answer back into nums (nums[:] changes the caller's list).\n    nums[:] = result"
     },
     {
       "type": "paragraph",
@@ -4193,23 +4183,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function rotate(nums, k) {\n  k %= nums.length;\n  reverse(nums, 0, nums.length - 1);   // 1. reverse everything\n  reverse(nums, 0, k - 1);             // 2. fix the first k\n  reverse(nums, k, nums.length - 1);   // 3. fix the rest\n}\n\nfunction reverse(nums, left, right) {\n  while (left < right) {\n    [nums[left], nums[right]] = [nums[right], nums[left]];\n    left++;\n    right--;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def rotate(nums, k):\n    k %= len(nums)\n    reverse(nums, 0, len(nums) - 1)    # 1. reverse everything\n    reverse(nums, 0, k - 1)            # 2. fix the first k\n    reverse(nums, k, len(nums) - 1)    # 3. fix the rest\n\ndef reverse(nums, left, right):\n    while left < right:\n        nums[left], nums[right] = nums[right], nums[left]\n        left += 1\n        right -= 1"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public void rotate(int[] nums, int k) {\n        k %= nums.length;\n        reverse(nums, 0, nums.length - 1);   // 1. reverse everything\n        reverse(nums, 0, k - 1);             // 2. fix the first k\n        reverse(nums, k, nums.length - 1);   // 3. fix the rest\n    }\n\n    private void reverse(int[] nums, int left, int right) {\n        while (left < right) {\n            int temp = nums[left];\n            nums[left] = nums[right];\n            nums[right] = temp;\n            left++;\n            right--;\n        }\n    }\n}"
+      "code": "class Solution {\n    public void rotate(int[] nums, int k) {\n        int n = nums.length;\n        k = k % n;\n\n        // 1. Reverse everything: the last k values come to the front, but backwards.\n        reverse(nums, 0, n - 1);\n        // 2. Put the first k back in order.\n        reverse(nums, 0, k - 1);\n        // 3. Put the rest back in order.\n        reverse(nums, k, n - 1);\n    }\n\n    // Reverse nums[left..right] in place.\n    void reverse(int[] nums, int left, int right) {\n        while (left < right) {\n            int temp = nums[left];\n            nums[left] = nums[right];\n            nums[right] = temp;\n            left++;\n            right--;\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    void rotate(vector<int>& nums, int k) {\n        int n = nums.size();\n        k %= n;\n        reverse(nums.begin(), nums.end());          // 1. reverse everything\n        reverse(nums.begin(), nums.begin() + k);    // 2. fix the first k\n        reverse(nums.begin() + k, nums.end());      // 3. fix the rest\n    }\n};"
+      "code": "class Solution {\npublic:\n    void rotate(vector<int>& nums, int k) {\n        int n = nums.size();\n        k = k % n;\n\n        // 1. Reverse everything: the last k values come to the front, but backwards.\n        reverseRange(nums, 0, n - 1);\n        // 2. Put the first k back in order.\n        reverseRange(nums, 0, k - 1);\n        // 3. Put the rest back in order.\n        reverseRange(nums, k, n - 1);\n    }\n\n    // Reverse nums[left..right] in place.\n    void reverseRange(vector<int>& nums, int left, int right) {\n        while (left < right) {\n            swap(nums[left], nums[right]);\n            left++;\n            right--;\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def rotate(nums, k):\n    n = len(nums)\n    k = k % n\n\n    # 1. Reverse everything: the last k values come to the front, but backwards.\n    reverse(nums, 0, n - 1)\n    # 2. Put the first k back in order.\n    reverse(nums, 0, k - 1)\n    # 3. Put the rest back in order.\n    reverse(nums, k, n - 1)\n\n\n# Reverse nums[left..right] in place.\ndef reverse(nums, left, right):\n    while left < right:\n        nums[left], nums[right] = nums[right], nums[left]\n        left += 1\n        right -= 1"
     },
     {
       "type": "paragraph",
@@ -4268,5 +4253,5 @@
       "text": "Rotating **left** by `k` uses the same three reversals in a different order (reverse the first k, reverse the rest, then reverse everything). The \"reverse, then reverse the parts\" trick also reverses the **words** of a sentence in place."
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:14:57.135Z"
 }

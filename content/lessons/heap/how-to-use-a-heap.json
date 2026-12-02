@@ -1419,7 +1419,7 @@
         "**Java: printing or looping over a `PriorityQueue`.** Iteration follows the internal **array**, not sorted order — only `poll()` hands values out in order. And `int x = heap.poll()` on an empty queue throws a `NullPointerException`.",
         "**C++: the default is a max-heap.** `top()` or `pop()` on an empty heap is undefined behaviour, and `pop()` returns nothing — read `top()` first.",
         "**C++: comparator direction.** The top is the element that no other element is **greater** than, judged by your comparator. So a comparator returning `a > b` gives a **min**-heap.",
-        "**JavaScript: re-sorting instead of a heap.** Sorting an array after every insert costs O(n log n) per operation. And `sort()` with no compare function sorts numbers as **text**: `[10, 9].sort()` stays `[10, 9]`.",
+        "**Re-sorting instead of a heap.** Sorting a list after every insert costs O(n log n) per operation; a heap does it in O(log n).",
         "**All of them: no decrease-key.** None of these heaps can change the priority of an item already inside. Push the item again with its new priority, and **skip stale copies** when they come out — Dijkstra's shortest-path algorithm does exactly this."
       ]
     },
@@ -1438,5 +1438,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-02T08:48:19.000Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

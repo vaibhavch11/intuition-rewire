@@ -525,23 +525,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function diffWaysToCompute(expression) {\n  const results = [];\n  for (let i = 0; i < expression.length; i++) {\n    const op = expression[i];\n    if (op !== \"+\" && op !== \"-\" && op !== \"*\") continue;\n    const left = diffWaysToCompute(expression.slice(0, i));    // every result of the left side\n    const right = diffWaysToCompute(expression.slice(i + 1));  // every result of the right side\n    for (const a of left) {\n      for (const b of right) results.push(op === \"+\" ? a + b : op === \"-\" ? a - b : a * b);\n    }\n  }\n  if (results.length === 0) results.push(Number(expression));  // no operator: just a number\n  return results;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def diff_ways_to_compute(expression):\n    results = []\n    for i, op in enumerate(expression):\n        if op not in \"+-*\":\n            continue\n        left = diff_ways_to_compute(expression[:i])        # every result of the left side\n        right = diff_ways_to_compute(expression[i + 1:])   # every result of the right side\n        for a in left:\n            for b in right:\n                results.append(a + b if op == \"+\" else a - b if op == \"-\" else a * b)\n    return results or [int(expression)]   # no operator: just a number"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<Integer> diffWaysToCompute(String expression) {\n    List<Integer> results = new ArrayList<>();\n    for (int i = 0; i < expression.length(); i++) {\n        char op = expression.charAt(i);\n        if (op != '+' && op != '-' && op != '*') continue;\n        List<Integer> left = diffWaysToCompute(expression.substring(0, i));    // the left side\n        List<Integer> right = diffWaysToCompute(expression.substring(i + 1));  // the right side\n        for (int a : left) {\n            for (int b : right) results.add(op == '+' ? a + b : op == '-' ? a - b : a * b);\n        }\n    }\n    if (results.isEmpty()) results.add(Integer.parseInt(expression));   // no operator: a number\n    return results;\n}"
+      "code": "class Solution {\n    public List<Integer> diffWaysToCompute(String expression) {\n        List<Integer> results = new ArrayList<>();\n\n        // Split at every operator.\n        for (int i = 0; i < expression.length(); i++) {\n            char op = expression.charAt(i);\n            if (op != '+' && op != '-' && op != '*') {\n                continue;\n            }\n\n            // Every result of the left side, and of the right side.\n            List<Integer> left = diffWaysToCompute(expression.substring(0, i));\n            List<Integer> right = diffWaysToCompute(expression.substring(i + 1));\n\n            // Combine each pair with this operator.\n            for (int a : left) {\n                for (int b : right) {\n                    results.add(apply(op, a, b));\n                }\n            }\n        }\n\n        // No operator: it's just a number.\n        if (results.isEmpty()) {\n            results.add(Integer.parseInt(expression));\n        }\n        return results;\n    }\n\n    private int apply(char op, int a, int b) {\n        if (op == '+') {\n            return a + b;\n        }\n        if (op == '-') {\n            return a - b;\n        }\n        return a * b;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> diffWaysToCompute(string expression) {\n    vector<int> results;\n    for (int i = 0; i < (int)expression.size(); i++) {\n        char op = expression[i];\n        if (op != '+' && op != '-' && op != '*') continue;\n        vector<int> left = diffWaysToCompute(expression.substr(0, i));    // the left side\n        vector<int> right = diffWaysToCompute(expression.substr(i + 1));  // the right side\n        for (int a : left)\n            for (int b : right) results.push_back(op == '+' ? a + b : op == '-' ? a - b : a * b);\n    }\n    if (results.empty()) results.push_back(stoi(expression));   // no operator: just a number\n    return results;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> diffWaysToCompute(string expression) {\n        vector<int> results;\n\n        // Split at every operator.\n        for (int i = 0; i < expression.size(); i++) {\n            char op = expression[i];\n            if (op != '+' && op != '-' && op != '*') {\n                continue;\n            }\n\n            // Every result of the left side, and of the right side.\n            vector<int> left = diffWaysToCompute(expression.substr(0, i));\n            vector<int> right = diffWaysToCompute(expression.substr(i + 1));\n\n            // Combine each pair with this operator.\n            for (int a : left) {\n                for (int b : right) {\n                    results.push_back(apply(op, a, b));\n                }\n            }\n        }\n\n        // No operator: it's just a number.\n        if (results.empty()) {\n            results.push_back(stoi(expression));\n        }\n        return results;\n    }\n\nprivate:\n    int apply(char op, int a, int b) {\n        if (op == '+') {\n            return a + b;\n        }\n        if (op == '-') {\n            return a - b;\n        }\n        return a * b;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def diff_ways_to_compute(expression):\n    results = []\n\n    # Split at every operator.\n    for i in range(len(expression)):\n        op = expression[i]\n        if op not in \"+-*\":\n            continue\n\n        # Every result of the left side, and of the right side.\n        left = diff_ways_to_compute(expression[:i])\n        right = diff_ways_to_compute(expression[i + 1:])\n\n        # Combine each pair with this operator.\n        for a in left:\n            for b in right:\n                results.append(apply(op, a, b))\n\n    # No operator: it's just a number.\n    if not results:\n        results.append(int(expression))\n    return results\n\n\ndef apply(op, a, b):\n    if op == \"+\":\n        return a + b\n    if op == \"-\":\n        return a - b\n    return a * b"
     },
     {
       "type": "paragraph",
@@ -557,23 +552,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function diffWaysToCompute(expression, memo = new Map()) {\n  if (memo.has(expression)) return memo.get(expression);   // solved before\n  const results = [];\n  for (let i = 0; i < expression.length; i++) {\n    const op = expression[i];\n    if (op !== \"+\" && op !== \"-\" && op !== \"*\") continue;\n    const left = diffWaysToCompute(expression.slice(0, i), memo);\n    const right = diffWaysToCompute(expression.slice(i + 1), memo);\n    for (const a of left) {\n      for (const b of right) results.push(op === \"+\" ? a + b : op === \"-\" ? a - b : a * b);\n    }\n  }\n  if (results.length === 0) results.push(Number(expression));\n  memo.set(expression, results);\n  return results;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from functools import cache\n\n@cache                                    # each sub-expression is solved once\ndef ways(expression):\n    results = []\n    for i, op in enumerate(expression):\n        if op in \"+-*\":\n            for a in ways(expression[:i]):\n                for b in ways(expression[i + 1:]):\n                    results.append(a + b if op == \"+\" else a - b if op == \"-\" else a * b)\n    return tuple(results) or (int(expression),)\n\ndef diff_ways_to_compute(expression):\n    return list(ways(expression))"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Map<String, List<Integer>> memo = new HashMap<>();\n\nList<Integer> diffWaysToCompute(String expression) {\n    if (memo.containsKey(expression)) return memo.get(expression);   // solved before\n    List<Integer> results = new ArrayList<>();\n    for (int i = 0; i < expression.length(); i++) {\n        char op = expression.charAt(i);\n        if (op != '+' && op != '-' && op != '*') continue;\n        for (int a : diffWaysToCompute(expression.substring(0, i)))\n            for (int b : diffWaysToCompute(expression.substring(i + 1)))\n                results.add(op == '+' ? a + b : op == '-' ? a - b : a * b);\n    }\n    if (results.isEmpty()) results.add(Integer.parseInt(expression));\n    memo.put(expression, results);\n    return results;\n}"
+      "code": "class Solution {\n    // Each sub-expression -> all its results, once worked out.\n    private Map<String, List<Integer>> memo;\n\n    public List<Integer> diffWaysToCompute(String expression) {\n        memo = new HashMap<>();\n        return ways(expression);\n    }\n\n    private List<Integer> ways(String expression) {\n        // Solved before.\n        if (memo.containsKey(expression)) {\n            return memo.get(expression);\n        }\n\n        List<Integer> results = new ArrayList<>();\n        for (int i = 0; i < expression.length(); i++) {\n            char op = expression.charAt(i);\n            if (op != '+' && op != '-' && op != '*') {\n                continue;\n            }\n            for (int a : ways(expression.substring(0, i))) {\n                for (int b : ways(expression.substring(i + 1))) {\n                    results.add(apply(op, a, b));\n                }\n            }\n        }\n\n        if (results.isEmpty()) {\n            results.add(Integer.parseInt(expression));\n        }\n        memo.put(expression, results);\n        return results;\n    }\n\n    private int apply(char op, int a, int b) {\n        if (op == '+') {\n            return a + b;\n        }\n        if (op == '-') {\n            return a - b;\n        }\n        return a * b;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "unordered_map<string, vector<int>> memo;\n\nvector<int> diffWaysToCompute(string expression) {\n    if (memo.count(expression)) return memo[expression];   // solved before\n    vector<int> results;\n    for (int i = 0; i < (int)expression.size(); i++) {\n        char op = expression[i];\n        if (op != '+' && op != '-' && op != '*') continue;\n        for (int a : diffWaysToCompute(expression.substr(0, i)))\n            for (int b : diffWaysToCompute(expression.substr(i + 1)))\n                results.push_back(op == '+' ? a + b : op == '-' ? a - b : a * b);\n    }\n    if (results.empty()) results.push_back(stoi(expression));\n    return memo[expression] = results;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> diffWaysToCompute(string expression) {\n        memo.clear();\n        return ways(expression);\n    }\n\nprivate:\n    // Each sub-expression -> all its results, once worked out.\n    unordered_map<string, vector<int>> memo;\n\n    vector<int> ways(const string& expression) {\n        // Solved before.\n        if (memo.count(expression)) {\n            return memo[expression];\n        }\n\n        vector<int> results;\n        for (int i = 0; i < expression.size(); i++) {\n            char op = expression[i];\n            if (op != '+' && op != '-' && op != '*') {\n                continue;\n            }\n            for (int a : ways(expression.substr(0, i))) {\n                for (int b : ways(expression.substr(i + 1))) {\n                    results.push_back(apply(op, a, b));\n                }\n            }\n        }\n\n        if (results.empty()) {\n            results.push_back(stoi(expression));\n        }\n        memo[expression] = results;\n        return results;\n    }\n\n    int apply(char op, int a, int b) {\n        if (op == '+') {\n            return a + b;\n        }\n        if (op == '-') {\n            return a - b;\n        }\n        return a * b;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def diff_ways_to_compute(expression):\n    # Each sub-expression -> all its results, once worked out.\n    memo = {}\n    return ways(expression, memo)\n\n\ndef ways(expression, memo):\n    # Solved before.\n    if expression in memo:\n        return memo[expression]\n\n    results = []\n    for i in range(len(expression)):\n        op = expression[i]\n        if op not in \"+-*\":\n            continue\n        for a in ways(expression[:i], memo):\n            for b in ways(expression[i + 1:], memo):\n                results.append(apply(op, a, b))\n\n    if not results:\n        results.append(int(expression))\n    memo[expression] = results\n    return results\n\n\ndef apply(op, a, b):\n    if op == \"+\":\n        return a + b\n    if op == \"-\":\n        return a - b\n    return a * b"
     },
     {
       "type": "paragraph",
@@ -630,5 +620,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:25:31.319Z"
 }

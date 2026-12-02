@@ -1864,7 +1864,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Most languages ship this combination: JavaScript's `Map` remembers insertion order (delete and re-set a key to refresh it), Python has `collections.OrderedDict` with `move_to_end`, and Java's `LinkedHashMap` takes an access-order flag and a `removeEldestEntry` hook. Each is a hash map threaded through a doubly linked list — the interview wants you to build it yourself."
+      "text": "Most languages ship this combination: Java's `LinkedHashMap` takes an access-order flag and a `removeEldestEntry` hook, and Python has `collections.OrderedDict` with `move_to_end`. Each is a hash map threaded through a doubly linked list — the interview wants you to build it yourself."
     },
     {
       "type": "heading",
@@ -1922,5 +1922,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-02T08:50:51.671Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

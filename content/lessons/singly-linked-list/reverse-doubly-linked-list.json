@@ -2312,23 +2312,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function reverseDLL(head) {\n  const values = [];\n  for (let curr = head; curr !== null; curr = curr.next) values.push(curr.val);\n  let i = values.length - 1;\n  for (let curr = head; curr !== null; curr = curr.next) curr.val = values[i--];   // write them back reversed\n  return head;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def reverse_dll(head):\n    values = []\n    curr = head\n    while curr is not None:\n        values.append(curr.val)\n        curr = curr.next\n    curr = head\n    while curr is not None:\n        curr.val = values.pop()          # write them back reversed\n        curr = curr.next\n    return head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Node reverseDLL(Node head) {\n    List<Integer> values = new ArrayList<>();\n    for (Node curr = head; curr != null; curr = curr.next) values.add(curr.val);\n    int i = values.size() - 1;\n    for (Node curr = head; curr != null; curr = curr.next) curr.val = values.get(i--);   // write them back reversed\n    return head;\n}"
+      "code": "// Node has val, prev and next.\nclass Solution {\n    public Node reverseDLL(Node head) {\n        // Copy the values out...\n        List<Integer> values = new ArrayList<>();\n        for (Node curr = head; curr != null; curr = curr.next) {\n            values.add(curr.val);\n        }\n\n        // ...and write them back reversed.\n        int i = values.size() - 1;\n        for (Node curr = head; curr != null; curr = curr.next) {\n            curr.val = values.get(i);\n            i--;\n        }\n        return head;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "Node* reverseDLL(Node* head) {\n    vector<int> values;\n    for (Node* curr = head; curr != nullptr; curr = curr->next) values.push_back(curr->val);\n    int i = values.size() - 1;\n    for (Node* curr = head; curr != nullptr; curr = curr->next) curr->val = values[i--];   // write them back reversed\n    return head;\n}"
+      "code": "// Node has val, prev and next.\nclass Solution {\npublic:\n    Node* reverseDLL(Node* head) {\n        // Copy the values out...\n        vector<int> values;\n        for (Node* curr = head; curr != nullptr; curr = curr->next) {\n            values.push_back(curr->val);\n        }\n\n        // ...and write them back reversed.\n        int i = values.size() - 1;\n        for (Node* curr = head; curr != nullptr; curr = curr->next) {\n            curr->val = values[i];\n            i--;\n        }\n        return head;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "# Node has val, prev and next.\ndef reverse_dll(head):\n    # Copy the values out...\n    values = []\n    curr = head\n    while curr is not None:\n        values.append(curr.val)\n        curr = curr.next\n\n    # ...and write them back reversed.\n    curr = head\n    while curr is not None:\n        curr.val = values.pop()\n        curr = curr.next\n    return head"
     },
     {
       "type": "paragraph",
@@ -2345,23 +2340,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function reverseDLL(head) {\n  let curr = head, newHead = null;\n  while (curr !== null) {\n    const next = curr.next;          // save it before the swap\n    curr.next = curr.prev;           // swap the two pointers\n    curr.prev = next;\n    newHead = curr;                  // the last node handled is the new head\n    curr = next;                     // move on (the old next)\n  }\n  return newHead;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def reverse_dll(head):\n    curr, new_head = head, None\n    while curr is not None:\n        nxt = curr.next                  # save it before the swap\n        curr.next, curr.prev = curr.prev, nxt   # swap the two pointers\n        new_head = curr                  # the last node handled is the new head\n        curr = nxt                       # move on (the old next)\n    return new_head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Node reverseDLL(Node head) {\n    Node curr = head, newHead = null;\n    while (curr != null) {\n        Node next = curr.next;           // save it before the swap\n        curr.next = curr.prev;           // swap the two pointers\n        curr.prev = next;\n        newHead = curr;                  // the last node handled is the new head\n        curr = next;                     // move on (the old next)\n    }\n    return newHead;\n}"
+      "code": "// Node has val, prev and next.\nclass Solution {\n    public Node reverseDLL(Node head) {\n        Node curr = head;\n        Node newHead = null;\n\n        while (curr != null) {\n            // Save next before the swap.\n            Node next = curr.next;\n\n            // Swap the two pointers.\n            curr.next = curr.prev;\n            curr.prev = next;\n\n            // The last node handled becomes the new head.\n            newHead = curr;\n\n            // Move on to the old next.\n            curr = next;\n        }\n        return newHead;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "Node* reverseDLL(Node* head) {\n    Node* curr = head;\n    Node* newHead = nullptr;\n    while (curr != nullptr) {\n        Node* next = curr->next;         // save it before the swap\n        curr->next = curr->prev;         // swap the two pointers\n        curr->prev = next;\n        newHead = curr;                  // the last node handled is the new head\n        curr = next;                     // move on (the old next)\n    }\n    return newHead;\n}"
+      "code": "// Node has val, prev and next.\nclass Solution {\npublic:\n    Node* reverseDLL(Node* head) {\n        Node* curr = head;\n        Node* newHead = nullptr;\n\n        while (curr != nullptr) {\n            // Save next before the swap.\n            Node* next = curr->next;\n\n            // Swap the two pointers.\n            curr->next = curr->prev;\n            curr->prev = next;\n\n            // The last node handled becomes the new head.\n            newHead = curr;\n\n            // Move on to the old next.\n            curr = next;\n        }\n        return newHead;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "# Node has val, prev and next.\ndef reverse_dll(head):\n    curr = head\n    new_head = None\n\n    while curr is not None:\n        # Save next before the swap.\n        nxt = curr.next\n\n        # Swap the two pointers.\n        curr.next = curr.prev\n        curr.prev = nxt\n\n        # The last node handled becomes the new head.\n        new_head = curr\n\n        # Move on to the old next.\n        curr = nxt\n    return new_head"
     },
     {
       "type": "paragraph",
@@ -2423,5 +2413,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:36:04.404Z"
 }

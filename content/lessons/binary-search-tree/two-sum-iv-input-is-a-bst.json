@@ -1482,23 +1482,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findTarget(root, k) {\n  const search = (node, target) => {\n    while (node !== null && node.val !== target) node = target < node.val ? node.left : node.right;\n    return node;\n  };\n  const visit = (node) => {\n    if (node === null) return false;\n    const partner = search(root, k - node.val);\n    if (partner !== null && partner !== node) return true;    // two different nodes\n    return visit(node.left) || visit(node.right);\n  };\n  return visit(root);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_target(root, k):\n    def search(node, target):\n        while node is not None and node.val != target:\n            node = node.left if target < node.val else node.right\n        return node\n\n    def visit(node):\n        if node is None:\n            return False\n        partner = search(root, k - node.val)\n        if partner is not None and partner is not node:\n            return True                   # two different nodes\n        return visit(node.left) or visit(node.right)\n\n    return visit(root)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "TreeNode root;\n\nboolean findTarget(TreeNode root, int k) {\n    this.root = root;\n    return visit(root, k);\n}\n\nboolean visit(TreeNode node, int k) {\n    if (node == null) return false;\n    TreeNode partner = search(root, k - node.val);\n    if (partner != null && partner != node) return true;    // two different nodes\n    return visit(node.left, k) || visit(node.right, k);\n}\n\nTreeNode search(TreeNode node, int target) {\n    while (node != null && node.val != target) node = target < node.val ? node.left : node.right;\n    return node;\n}"
+      "code": "class Solution {\n    public boolean findTarget(TreeNode root, int k) {\n        return visit(root, root, k);\n    }\n\n    // For every node, search the whole tree for its partner k - node.val.\n    private boolean visit(TreeNode root, TreeNode node, int k) {\n        if (node == null) {\n            return false;\n        }\n        TreeNode partner = search(root, k - node.val);\n\n        // It must be a different node.\n        if (partner != null && partner != node) {\n            return true;\n        }\n        return visit(root, node.left, k) || visit(root, node.right, k);\n    }\n\n    // A normal BST search.\n    private TreeNode search(TreeNode node, int target) {\n        while (node != null && node.val != target) {\n            if (target < node.val) {\n                node = node.left;\n            } else {\n                node = node.right;\n            }\n        }\n        return node;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* search(TreeNode* node, int target) {\n    while (node != nullptr && node->val != target) node = target < node->val ? node->left : node->right;\n    return node;\n}\n\nbool visit(TreeNode* root, TreeNode* node, int k) {\n    if (node == nullptr) return false;\n    TreeNode* partner = search(root, k - node->val);\n    if (partner != nullptr && partner != node) return true;   // two different nodes\n    return visit(root, node->left, k) || visit(root, node->right, k);\n}\n\nbool findTarget(TreeNode* root, int k) {\n    return visit(root, root, k);\n}"
+      "code": "class Solution {\npublic:\n    bool findTarget(TreeNode* root, int k) {\n        return visit(root, root, k);\n    }\n\nprivate:\n    // For every node, search the whole tree for its partner k - node->val.\n    bool visit(TreeNode* root, TreeNode* node, int k) {\n        if (node == nullptr) {\n            return false;\n        }\n        TreeNode* partner = search(root, k - node->val);\n\n        // It must be a different node.\n        if (partner != nullptr && partner != node) {\n            return true;\n        }\n        return visit(root, node->left, k) || visit(root, node->right, k);\n    }\n\n    // A normal BST search.\n    TreeNode* search(TreeNode* node, int target) {\n        while (node != nullptr && node->val != target) {\n            if (target < node->val) {\n                node = node->left;\n            } else {\n                node = node->right;\n            }\n        }\n        return node;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_target(root, k):\n    return visit(root, root, k)\n\n\ndef visit(root, node, k):\n    # For every node, search the whole tree for its partner k - node.val.\n    if node is None:\n        return False\n    partner = search(root, k - node.val)\n\n    # It must be a different node.\n    if partner is not None and partner is not node:\n        return True\n    return visit(root, node.left, k) or visit(root, node.right, k)\n\n\ndef search(node, target):\n    # A normal BST search.\n    while node is not None and node.val != target:\n        if target < node.val:\n            node = node.left\n        else:\n            node = node.right\n    return node"
     },
     {
       "type": "paragraph",
@@ -1514,23 +1509,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findTarget(root, k) {\n  const seen = new Set();\n  const visit = (node) => {\n    if (node === null) return false;\n    if (seen.has(k - node.val)) return true;   // its partner came earlier\n    seen.add(node.val);\n    return visit(node.left) || visit(node.right);\n  };\n  return visit(root);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_target(root, k):\n    seen = set()\n\n    def visit(node):\n        if node is None:\n            return False\n        if k - node.val in seen:\n            return True                   # its partner came earlier\n        seen.add(node.val)\n        return visit(node.left) or visit(node.right)\n\n    return visit(root)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean findTarget(TreeNode root, int k) {\n    return visit(root, k, new HashSet<>());\n}\n\nboolean visit(TreeNode node, int k, Set<Integer> seen) {\n    if (node == null) return false;\n    if (seen.contains(k - node.val)) return true;   // its partner came earlier\n    seen.add(node.val);\n    return visit(node.left, k, seen) || visit(node.right, k, seen);\n}"
+      "code": "class Solution {\n    public boolean findTarget(TreeNode root, int k) {\n        return visit(root, k, new HashSet<>());\n    }\n\n    // seen: the values visited so far.\n    private boolean visit(TreeNode node, int k, Set<Integer> seen) {\n        if (node == null) {\n            return false;\n        }\n\n        // Its partner came earlier.\n        if (seen.contains(k - node.val)) {\n            return true;\n        }\n        seen.add(node.val);\n        return visit(node.left, k, seen) || visit(node.right, k, seen);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool visit(TreeNode* node, int k, unordered_set<int>& seen) {\n    if (node == nullptr) return false;\n    if (seen.count(k - node->val)) return true;     // its partner came earlier\n    seen.insert(node->val);\n    return visit(node->left, k, seen) || visit(node->right, k, seen);\n}\n\nbool findTarget(TreeNode* root, int k) {\n    unordered_set<int> seen;\n    return visit(root, k, seen);\n}"
+      "code": "class Solution {\npublic:\n    bool findTarget(TreeNode* root, int k) {\n        unordered_set<int> seen;\n        return visit(root, k, seen);\n    }\n\nprivate:\n    // seen: the values visited so far.\n    bool visit(TreeNode* node, int k, unordered_set<int>& seen) {\n        if (node == nullptr) {\n            return false;\n        }\n\n        // Its partner came earlier.\n        if (seen.count(k - node->val)) {\n            return true;\n        }\n        seen.insert(node->val);\n        return visit(node->left, k, seen) || visit(node->right, k, seen);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_target(root, k):\n    return visit(root, k, set())\n\n\ndef visit(node, k, seen):\n    # seen: the values visited so far.\n    if node is None:\n        return False\n\n    # Its partner came earlier.\n    if k - node.val in seen:\n        return True\n    seen.add(node.val)\n    return visit(node.left, k, seen) or visit(node.right, k, seen)"
     },
     {
       "type": "paragraph",
@@ -1547,23 +1537,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findTarget(root, k) {\n  const values = [];\n  const inorder = (node) => {\n    if (node === null) return;\n    inorder(node.left);\n    values.push(node.val);\n    inorder(node.right);\n  };\n  inorder(root);\n  let i = 0, j = values.length - 1;\n  while (i < j) {\n    const sum = values[i] + values[j];\n    if (sum === k) return true;\n    if (sum < k) i++;                      // need a bigger sum\n    else j--;                              // need a smaller sum\n  }\n  return false;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_target(root, k):\n    values = []\n\n    def inorder(node):\n        if node is None:\n            return\n        inorder(node.left)\n        values.append(node.val)\n        inorder(node.right)\n\n    inorder(root)\n    i, j = 0, len(values) - 1\n    while i < j:\n        total = values[i] + values[j]\n        if total == k:\n            return True\n        if total < k:\n            i += 1                        # need a bigger sum\n        else:\n            j -= 1                        # need a smaller sum\n    return False"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean findTarget(TreeNode root, int k) {\n    List<Integer> values = new ArrayList<>();\n    inorder(root, values);\n    int i = 0, j = values.size() - 1;\n    while (i < j) {\n        int sum = values.get(i) + values.get(j);\n        if (sum == k) return true;\n        if (sum < k) i++;                            // need a bigger sum\n        else j--;                                    // need a smaller sum\n    }\n    return false;\n}\n\nvoid inorder(TreeNode node, List<Integer> values) {\n    if (node == null) return;\n    inorder(node.left, values);\n    values.add(node.val);\n    inorder(node.right, values);\n}"
+      "code": "class Solution {\n    public boolean findTarget(TreeNode root, int k) {\n        List<Integer> values = new ArrayList<>();\n        inorder(root, values);\n\n        // Two pointers on the sorted values.\n        int i = 0;\n        int j = values.size() - 1;\n        while (i < j) {\n            int sum = values.get(i) + values.get(j);\n            if (sum == k) {\n                return true;\n            }\n            if (sum < k) {\n                // Need a bigger sum.\n                i++;\n            } else {\n                // Need a smaller sum.\n                j--;\n            }\n        }\n        return false;\n    }\n\n    // In-order: the values come out sorted.\n    private void inorder(TreeNode node, List<Integer> values) {\n        if (node == null) {\n            return;\n        }\n        inorder(node.left, values);\n        values.add(node.val);\n        inorder(node.right, values);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void inorder(TreeNode* node, vector<int>& values) {\n    if (node == nullptr) return;\n    inorder(node->left, values);\n    values.push_back(node->val);\n    inorder(node->right, values);\n}\n\nbool findTarget(TreeNode* root, int k) {\n    vector<int> values;\n    inorder(root, values);\n    int i = 0, j = (int)values.size() - 1;\n    while (i < j) {\n        int sum = values[i] + values[j];\n        if (sum == k) return true;\n        if (sum < k) i++;                            // need a bigger sum\n        else j--;                                    // need a smaller sum\n    }\n    return false;\n}"
+      "code": "class Solution {\npublic:\n    bool findTarget(TreeNode* root, int k) {\n        vector<int> values;\n        inorder(root, values);\n\n        // Two pointers on the sorted values.\n        int i = 0;\n        int j = values.size() - 1;\n        while (i < j) {\n            int sum = values[i] + values[j];\n            if (sum == k) {\n                return true;\n            }\n            if (sum < k) {\n                // Need a bigger sum.\n                i++;\n            } else {\n                // Need a smaller sum.\n                j--;\n            }\n        }\n        return false;\n    }\n\nprivate:\n    // In-order: the values come out sorted.\n    void inorder(TreeNode* node, vector<int>& values) {\n        if (node == nullptr) {\n            return;\n        }\n        inorder(node->left, values);\n        values.push_back(node->val);\n        inorder(node->right, values);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_target(root, k):\n    values = []\n    inorder(root, values)\n\n    # Two pointers on the sorted values.\n    i = 0\n    j = len(values) - 1\n    while i < j:\n        total = values[i] + values[j]\n        if total == k:\n            return True\n        if total < k:\n            # Need a bigger sum.\n            i += 1\n        else:\n            # Need a smaller sum.\n            j -= 1\n    return False\n\n\ndef inorder(node, values):\n    # In-order: the values come out sorted.\n    if node is None:\n        return\n    inorder(node.left, values)\n    values.append(node.val)\n    inorder(node.right, values)"
     },
     {
       "type": "paragraph",
@@ -1630,5 +1615,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:43:13.966Z"
 }

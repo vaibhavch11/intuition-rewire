@@ -5180,7 +5180,7 @@
     },
     {
       "type": "paragraph",
-      "text": "**The safe midpoint.** `(low + high) / 2` overflows a 32-bit int when both are near 2³¹ — a bug that sat in Java's own library for nine years. `low + (high - low) / 2` gives the same middle without overflowing. (Python's integers can't overflow, and JavaScript's numbers are exact far beyond any array length.)"
+      "text": "**The safe midpoint.** `(low + high) / 2` overflows a 32-bit int when both are near 2³¹ — a bug that sat in Java's own library for nine years. `low + (high - low) / 2` gives the same middle without overflowing. (Python's integers can't overflow.)"
     },
     {
       "type": "heading",
@@ -5239,5 +5239,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-10-25T13:59:32.206Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

@@ -1499,7 +1499,7 @@
       "items": [
         "**Inserting or deleting in the middle is slow.** To make room at index 2, every value after it must shift one place right. For a big array that's a lot of moving.",
         "**Finding a value (not a position) means looking.** \"Where is 91?\" has no shortcut in an unsorted array: you check slots one by one.",
-        "**The size is fixed** in languages like Java and C, because the slots were reserved up front. \"Growable\" arrays (JavaScript arrays, Python lists, Java's `ArrayList`, C++'s `vector`) hide this by quietly moving everything to a bigger block when they fill up — you'll build one yourself at the end of this course."
+        "**The size is fixed** in languages like Java and C, because the slots were reserved up front. \"Growable\" arrays (Java's `ArrayList`, C++'s `vector`, Python lists) hide this by quietly moving everything to a bigger block when they fill up — you'll build one yourself at the end of this course."
       ]
     },
     {
@@ -1523,5 +1523,5 @@
       "text": "The rest of this chapter opens the box: how an array actually sits in your computer's memory, why that makes `marks[i]` so fast, and why inserting in the middle is slow. Then **Using arrays in code** shows the everyday syntax in four languages, and **Solving problems with arrays** teaches you when to reach for one."
     }
   ],
-  "updatedAt": "2026-12-02T08:19:49.232Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

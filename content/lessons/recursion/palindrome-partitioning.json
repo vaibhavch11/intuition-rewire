@@ -1207,23 +1207,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function partition(s) {\n  const result = [];\n  const path = [];\n  const isPal = (i, j) => {\n    while (i < j) if (s[i++] !== s[j--]) return false;\n    return true;\n  };\n  const cut = (start) => {\n    if (start === s.length) {                // the whole string is split\n      result.push([...path]);\n      return;\n    }\n    for (let end = start; end < s.length; end++) {\n      if (!isPal(start, end)) continue;      // prune: this piece isn't a palindrome\n      path.push(s.slice(start, end + 1));    // choose the piece s[start..end]\n      cut(end + 1);                          // split the rest\n      path.pop();\n    }\n  };\n  cut(0);\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def partition(s):\n    result, path = [], []\n\n    def cut(start):\n        if start == len(s):               # the whole string is split\n            result.append(path[:])\n            return\n        for end in range(start, len(s)):\n            piece = s[start:end + 1]\n            if piece != piece[::-1]:\n                continue                  # prune: this piece isn't a palindrome\n            path.append(piece)            # choose the piece s[start..end]\n            cut(end + 1)                  # split the rest\n            path.pop()\n\n    cut(0)\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<List<String>> partition(String s) {\n    List<List<String>> result = new ArrayList<>();\n    cut(s, 0, new ArrayList<>(), result);\n    return result;\n}\n\nvoid cut(String s, int start, List<String> path, List<List<String>> result) {\n    if (start == s.length()) {                   // the whole string is split\n        result.add(new ArrayList<>(path));\n        return;\n    }\n    for (int end = start; end < s.length(); end++) {\n        if (!isPal(s, start, end)) continue;     // prune: this piece isn't a palindrome\n        path.add(s.substring(start, end + 1));   // choose the piece s[start..end]\n        cut(s, end + 1, path, result);           // split the rest\n        path.remove(path.size() - 1);\n    }\n}\n\nboolean isPal(String s, int i, int j) {\n    while (i < j) if (s.charAt(i++) != s.charAt(j--)) return false;\n    return true;\n}"
+      "code": "class Solution {\n    public List<List<String>> partition(String s) {\n        List<List<String>> result = new ArrayList<>();\n        cut(s, 0, new ArrayList<>(), result);\n        return result;\n    }\n\n    // Split s[start..] into palindromes; path holds the pieces so far.\n    private void cut(String s, int start, List<String> path, List<List<String>> result) {\n        // The whole string is split.\n        if (start == s.length()) {\n            result.add(new ArrayList<>(path));\n            return;\n        }\n\n        for (int end = start; end < s.length(); end++) {\n            // Prune: this piece isn't a palindrome.\n            if (!isPal(s, start, end)) {\n                continue;\n            }\n\n            // Choose the piece s[start..end], then split the rest.\n            path.add(s.substring(start, end + 1));\n            cut(s, end + 1, path, result);\n            path.remove(path.size() - 1);\n        }\n    }\n\n    // Is s[i..j] a palindrome?\n    private boolean isPal(String s, int i, int j) {\n        while (i < j) {\n            if (s.charAt(i) != s.charAt(j)) {\n                return false;\n            }\n            i++;\n            j--;\n        }\n        return true;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool isPal(const string& s, int i, int j) {\n    while (i < j) if (s[i++] != s[j--]) return false;\n    return true;\n}\n\nvoid cut(const string& s, int start, vector<string>& path, vector<vector<string>>& result) {\n    if (start == (int)s.size()) {                // the whole string is split\n        result.push_back(path);\n        return;\n    }\n    for (int end = start; end < (int)s.size(); end++) {\n        if (!isPal(s, start, end)) continue;     // prune: this piece isn't a palindrome\n        path.push_back(s.substr(start, end - start + 1));   // choose the piece s[start..end]\n        cut(s, end + 1, path, result);           // split the rest\n        path.pop_back();\n    }\n}\n\nvector<vector<string>> partition(string s) {\n    vector<vector<string>> result;\n    vector<string> path;\n    cut(s, 0, path, result);\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<string>> partition(string s) {\n        vector<vector<string>> result;\n        vector<string> path;\n        cut(s, 0, path, result);\n        return result;\n    }\n\nprivate:\n    // Split s[start..] into palindromes; path holds the pieces so far.\n    void cut(const string& s, int start, vector<string>& path, vector<vector<string>>& result) {\n        // The whole string is split.\n        if (start == s.size()) {\n            result.push_back(path);\n            return;\n        }\n\n        for (int end = start; end < s.size(); end++) {\n            // Prune: this piece isn't a palindrome.\n            if (!isPal(s, start, end)) {\n                continue;\n            }\n\n            // Choose the piece s[start..end], then split the rest.\n            path.push_back(s.substr(start, end - start + 1));\n            cut(s, end + 1, path, result);\n            path.pop_back();\n        }\n    }\n\n    // Is s[i..j] a palindrome?\n    bool isPal(const string& s, int i, int j) {\n        while (i < j) {\n            if (s[i] != s[j]) {\n                return false;\n            }\n            i++;\n            j--;\n        }\n        return true;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def partition(s):\n    result = []\n    cut(s, 0, [], result)\n    return result\n\n\ndef cut(s, start, path, result):\n    # Split s[start:] into palindromes; path holds the pieces so far.\n    # The whole string is split.\n    if start == len(s):\n        result.append(path[:])\n        return\n\n    for end in range(start, len(s)):\n        piece = s[start:end + 1]\n\n        # Prune: this piece isn't a palindrome.\n        if piece != piece[::-1]:\n            continue\n\n        # Choose the piece s[start..end], then split the rest.\n        path.append(piece)\n        cut(s, end + 1, path, result)\n        path.pop()"
     },
     {
       "type": "paragraph",
@@ -1239,23 +1234,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function partition(s) {\n  const n = s.length;\n  const pal = Array.from({ length: n }, () => new Array(n).fill(false));\n  for (let i = n - 1; i >= 0; i--) {\n    for (let j = i; j < n; j++) {\n      pal[i][j] = s[i] === s[j] && (j - i < 2 || pal[i + 1][j - 1]);   // ends match, inside is a palindrome\n    }\n  }\n  const result = [];\n  const path = [];\n  const cut = (start) => {\n    if (start === n) {\n      result.push([...path]);\n      return;\n    }\n    for (let end = start; end < n; end++) {\n      if (!pal[start][end]) continue;        // O(1) check now\n      path.push(s.slice(start, end + 1));\n      cut(end + 1);\n      path.pop();\n    }\n  };\n  cut(0);\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def partition(s):\n    n = len(s)\n    pal = [[False] * n for _ in range(n)]\n    for i in range(n - 1, -1, -1):\n        for j in range(i, n):\n            pal[i][j] = s[i] == s[j] and (j - i < 2 or pal[i + 1][j - 1])   # ends match, inside too\n    result, path = [], []\n\n    def cut(start):\n        if start == n:\n            result.append(path[:])\n            return\n        for end in range(start, n):\n            if pal[start][end]:           # O(1) check now\n                path.append(s[start:end + 1])\n                cut(end + 1)\n                path.pop()\n\n    cut(0)\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<List<String>> partition(String s) {\n    int n = s.length();\n    boolean[][] pal = new boolean[n][n];\n    for (int i = n - 1; i >= 0; i--) {\n        for (int j = i; j < n; j++) {\n            pal[i][j] = s.charAt(i) == s.charAt(j) && (j - i < 2 || pal[i + 1][j - 1]);   // ends match, inside too\n        }\n    }\n    List<List<String>> result = new ArrayList<>();\n    cut(s, pal, 0, new ArrayList<>(), result);\n    return result;\n}\n\nvoid cut(String s, boolean[][] pal, int start, List<String> path, List<List<String>> result) {\n    if (start == s.length()) {\n        result.add(new ArrayList<>(path));\n        return;\n    }\n    for (int end = start; end < s.length(); end++) {\n        if (!pal[start][end]) continue;          // O(1) check now\n        path.add(s.substring(start, end + 1));\n        cut(s, pal, end + 1, path, result);\n        path.remove(path.size() - 1);\n    }\n}"
+      "code": "class Solution {\n    public List<List<String>> partition(String s) {\n        int n = s.length();\n\n        // pal[i][j]: is s[i..j] a palindrome? The ends match, and so does the inside.\n        boolean[][] pal = new boolean[n][n];\n        for (int i = n - 1; i >= 0; i--) {\n            for (int j = i; j < n; j++) {\n                pal[i][j] = s.charAt(i) == s.charAt(j) && (j - i < 2 || pal[i + 1][j - 1]);\n            }\n        }\n\n        List<List<String>> result = new ArrayList<>();\n        cut(s, pal, 0, new ArrayList<>(), result);\n        return result;\n    }\n\n    private void cut(String s, boolean[][] pal, int start, List<String> path, List<List<String>> result) {\n        if (start == s.length()) {\n            result.add(new ArrayList<>(path));\n            return;\n        }\n\n        for (int end = start; end < s.length(); end++) {\n            // An O(1) check now.\n            if (!pal[start][end]) {\n                continue;\n            }\n            path.add(s.substring(start, end + 1));\n            cut(s, pal, end + 1, path, result);\n            path.remove(path.size() - 1);\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void cut(const string& s, vector<vector<bool>>& pal, int start, vector<string>& path, vector<vector<string>>& result) {\n    if (start == (int)s.size()) {\n        result.push_back(path);\n        return;\n    }\n    for (int end = start; end < (int)s.size(); end++) {\n        if (!pal[start][end]) continue;          // O(1) check now\n        path.push_back(s.substr(start, end - start + 1));\n        cut(s, pal, end + 1, path, result);\n        path.pop_back();\n    }\n}\n\nvector<vector<string>> partition(string s) {\n    int n = s.size();\n    vector<vector<bool>> pal(n, vector<bool>(n, false));\n    for (int i = n - 1; i >= 0; i--)\n        for (int j = i; j < n; j++)\n            pal[i][j] = s[i] == s[j] && (j - i < 2 || pal[i + 1][j - 1]);   // ends match, inside too\n    vector<vector<string>> result;\n    vector<string> path;\n    cut(s, pal, 0, path, result);\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<string>> partition(string s) {\n        int n = s.size();\n\n        // pal[i][j]: is s[i..j] a palindrome? The ends match, and so does the inside.\n        vector<vector<bool>> pal(n, vector<bool>(n, false));\n        for (int i = n - 1; i >= 0; i--) {\n            for (int j = i; j < n; j++) {\n                pal[i][j] = s[i] == s[j] && (j - i < 2 || pal[i + 1][j - 1]);\n            }\n        }\n\n        vector<vector<string>> result;\n        vector<string> path;\n        cut(s, pal, 0, path, result);\n        return result;\n    }\n\nprivate:\n    void cut(const string& s, vector<vector<bool>>& pal, int start, vector<string>& path, vector<vector<string>>& result) {\n        if (start == s.size()) {\n            result.push_back(path);\n            return;\n        }\n\n        for (int end = start; end < s.size(); end++) {\n            // An O(1) check now.\n            if (!pal[start][end]) {\n                continue;\n            }\n            path.push_back(s.substr(start, end - start + 1));\n            cut(s, pal, end + 1, path, result);\n            path.pop_back();\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def partition(s):\n    n = len(s)\n\n    # pal[i][j]: is s[i..j] a palindrome? The ends match, and so does the inside.\n    pal = [[False] * n for _ in range(n)]\n    for i in range(n - 1, -1, -1):\n        for j in range(i, n):\n            pal[i][j] = s[i] == s[j] and (j - i < 2 or pal[i + 1][j - 1])\n\n    result = []\n    cut(s, pal, 0, [], result)\n    return result\n\n\ndef cut(s, pal, start, path, result):\n    if start == len(s):\n        result.append(path[:])\n        return\n\n    for end in range(start, len(s)):\n        # An O(1) check now.\n        if not pal[start][end]:\n            continue\n        path.append(s[start:end + 1])\n        cut(s, pal, end + 1, path, result)\n        path.pop()"
     },
     {
       "type": "paragraph",
@@ -1312,5 +1302,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:25:32.237Z"
 }

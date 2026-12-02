@@ -2476,23 +2476,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function longestCommonSubsequence(text1, text2) {\n  const lcs = (i, j) => {                       // LCS of text1[i..] and text2[j..]\n    if (i === text1.length || j === text2.length) return 0;\n    if (text1[i] === text2[j]) return 1 + lcs(i + 1, j + 1);\n    return Math.max(lcs(i + 1, j), lcs(i, j + 1));   // skip a letter of one string or the other\n  };\n  return lcs(0, 0);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def longest_common_subsequence(text1, text2):\n    def lcs(i, j):                        # LCS of text1[i:] and text2[j:]\n        if i == len(text1) or j == len(text2):\n            return 0\n        if text1[i] == text2[j]:\n            return 1 + lcs(i + 1, j + 1)\n        return max(lcs(i + 1, j), lcs(i, j + 1))   # skip a letter of one string or the other\n\n    return lcs(0, 0)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int longestCommonSubsequence(String text1, String text2) {\n    return lcs(text1, text2, 0, 0);\n}\n\nint lcs(String a, String b, int i, int j) {          // LCS of a[i..] and b[j..]\n    if (i == a.length() || j == b.length()) return 0;\n    if (a.charAt(i) == b.charAt(j)) return 1 + lcs(a, b, i + 1, j + 1);\n    return Math.max(lcs(a, b, i + 1, j), lcs(a, b, i, j + 1));   // skip a letter of one string or the other\n}"
+      "code": "class Solution {\n    public int longestCommonSubsequence(String text1, String text2) {\n        return lcs(text1, text2, 0, 0);\n    }\n\n    // The LCS of a[i..] and b[j..].\n    private int lcs(String a, String b, int i, int j) {\n        // One string is used up.\n        if (i == a.length() || j == b.length()) {\n            return 0;\n        }\n\n        // Equal first letters both join the LCS.\n        if (a.charAt(i) == b.charAt(j)) {\n            return 1 + lcs(a, b, i + 1, j + 1);\n        }\n\n        // Otherwise skip a letter of one string or the other.\n        return Math.max(lcs(a, b, i + 1, j), lcs(a, b, i, j + 1));\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int lcs(const string& a, const string& b, int i, int j) {   // LCS of a[i..] and b[j..]\n    if (i == (int)a.size() || j == (int)b.size()) return 0;\n    if (a[i] == b[j]) return 1 + lcs(a, b, i + 1, j + 1);\n    return max(lcs(a, b, i + 1, j), lcs(a, b, i, j + 1));    // skip a letter of one string or the other\n}\n\nint longestCommonSubsequence(string text1, string text2) {\n    return lcs(text1, text2, 0, 0);\n}"
+      "code": "class Solution {\npublic:\n    int longestCommonSubsequence(string text1, string text2) {\n        return lcs(text1, text2, 0, 0);\n    }\n\nprivate:\n    // The LCS of a[i..] and b[j..].\n    int lcs(const string& a, const string& b, int i, int j) {\n        // One string is used up.\n        if (i == a.size() || j == b.size()) {\n            return 0;\n        }\n\n        // Equal first letters both join the LCS.\n        if (a[i] == b[j]) {\n            return 1 + lcs(a, b, i + 1, j + 1);\n        }\n\n        // Otherwise skip a letter of one string or the other.\n        return max(lcs(a, b, i + 1, j), lcs(a, b, i, j + 1));\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def longest_common_subsequence(text1, text2):\n    return lcs(text1, text2, 0, 0)\n\n\ndef lcs(a, b, i, j):\n    # The LCS of a[i:] and b[j:].\n    # One string is used up.\n    if i == len(a) or j == len(b):\n        return 0\n\n    # Equal first letters both join the LCS.\n    if a[i] == b[j]:\n        return 1 + lcs(a, b, i + 1, j + 1)\n\n    # Otherwise skip a letter of one string or the other.\n    return max(lcs(a, b, i + 1, j), lcs(a, b, i, j + 1))"
     },
     {
       "type": "paragraph",
@@ -2504,23 +2499,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function longestCommonSubsequence(text1, text2) {\n  const memo = new Map();                       // \"i,j\" -> LCS of text1[i..] and text2[j..]\n  const lcs = (i, j) => {\n    if (i === text1.length || j === text2.length) return 0;\n    const key = i + \",\" + j;\n    if (memo.has(key)) return memo.get(key);\n    const best = text1[i] === text2[j] ? 1 + lcs(i + 1, j + 1) : Math.max(lcs(i + 1, j), lcs(i, j + 1));\n    memo.set(key, best);\n    return best;\n  };\n  return lcs(0, 0);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from functools import cache\n\ndef longest_common_subsequence(text1, text2):\n    @cache\n    def lcs(i, j):                        # LCS of text1[i:] and text2[j:]\n        if i == len(text1) or j == len(text2):\n            return 0\n        if text1[i] == text2[j]:\n            return 1 + lcs(i + 1, j + 1)\n        return max(lcs(i + 1, j), lcs(i, j + 1))\n\n    return lcs(0, 0)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Integer[][] memo;\n\nint longestCommonSubsequence(String text1, String text2) {\n    memo = new Integer[text1.length()][text2.length()];\n    return lcs(text1, text2, 0, 0);\n}\n\nint lcs(String a, String b, int i, int j) {          // LCS of a[i..] and b[j..]\n    if (i == a.length() || j == b.length()) return 0;\n    if (memo[i][j] != null) return memo[i][j];\n    int best = a.charAt(i) == b.charAt(j) ? 1 + lcs(a, b, i + 1, j + 1) : Math.max(lcs(a, b, i + 1, j), lcs(a, b, i, j + 1));\n    memo[i][j] = best;\n    return best;\n}"
+      "code": "class Solution {\n    // memo[i][j]: the LCS of text1[i..] and text2[j..] (null = not worked out yet).\n    private Integer[][] memo;\n\n    public int longestCommonSubsequence(String text1, String text2) {\n        memo = new Integer[text1.length()][text2.length()];\n        return lcs(text1, text2, 0, 0);\n    }\n\n    private int lcs(String a, String b, int i, int j) {\n        if (i == a.length() || j == b.length()) {\n            return 0;\n        }\n        if (memo[i][j] != null) {\n            return memo[i][j];\n        }\n\n        int best;\n        if (a.charAt(i) == b.charAt(j)) {\n            best = 1 + lcs(a, b, i + 1, j + 1);\n        } else {\n            best = Math.max(lcs(a, b, i + 1, j), lcs(a, b, i, j + 1));\n        }\n        memo[i][j] = best;\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<vector<int>> memo;                        // -1 = not solved yet\n\nint lcs(const string& a, const string& b, int i, int j) {   // LCS of a[i..] and b[j..]\n    if (i == (int)a.size() || j == (int)b.size()) return 0;\n    int& m = memo[i][j];\n    if (m == -1) m = a[i] == b[j] ? 1 + lcs(a, b, i + 1, j + 1) : max(lcs(a, b, i + 1, j), lcs(a, b, i, j + 1));\n    return m;\n}\n\nint longestCommonSubsequence(string text1, string text2) {\n    memo.assign(text1.size(), vector<int>(text2.size(), -1));\n    return lcs(text1, text2, 0, 0);\n}"
+      "code": "class Solution {\npublic:\n    int longestCommonSubsequence(string text1, string text2) {\n        memo.assign(text1.size(), vector<int>(text2.size(), -1));\n        return lcs(text1, text2, 0, 0);\n    }\n\nprivate:\n    // memo[i][j]: the LCS of a[i..] and b[j..] (-1 = not worked out yet).\n    vector<vector<int>> memo;\n\n    int lcs(const string& a, const string& b, int i, int j) {\n        if (i == a.size() || j == b.size()) {\n            return 0;\n        }\n        if (memo[i][j] != -1) {\n            return memo[i][j];\n        }\n\n        int best;\n        if (a[i] == b[j]) {\n            best = 1 + lcs(a, b, i + 1, j + 1);\n        } else {\n            best = max(lcs(a, b, i + 1, j), lcs(a, b, i, j + 1));\n        }\n        memo[i][j] = best;\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from functools import cache\n\ndef longest_common_subsequence(text1, text2):\n    # The LCS of text1[i:] and text2[j:]. @cache remembers each answer.\n    @cache\n    def lcs(i, j):\n        if i == len(text1) or j == len(text2):\n            return 0\n        if text1[i] == text2[j]:\n            return 1 + lcs(i + 1, j + 1)\n        return max(lcs(i + 1, j), lcs(i, j + 1))\n\n    return lcs(0, 0)"
     },
     {
       "type": "paragraph",
@@ -2537,23 +2527,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function longestCommonSubsequence(text1, text2) {\n  const n = text1.length, m = text2.length;\n  // dp[i][j]: the LCS length of text1[0..i) and text2[0..j)\n  const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));\n  for (let i = 1; i <= n; i++) {\n    for (let j = 1; j <= m; j++) {\n      if (text1[i - 1] === text2[j - 1]) dp[i][j] = dp[i - 1][j - 1] + 1;   // both letters join the LCS\n      else dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);              // drop one letter or the other\n    }\n  }\n  return dp[n][m];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def longest_common_subsequence(text1, text2):\n    n, m = len(text1), len(text2)\n    # dp[i][j]: the LCS length of text1[:i] and text2[:j]\n    dp = [[0] * (m + 1) for _ in range(n + 1)]\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            if text1[i - 1] == text2[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1              # both letters join the LCS\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])   # drop one letter or the other\n    return dp[n][m]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int longestCommonSubsequence(String text1, String text2) {\n    int n = text1.length(), m = text2.length();\n    // dp[i][j]: the LCS length of text1[0..i) and text2[0..j)\n    int[][] dp = new int[n + 1][m + 1];\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= m; j++) {\n            if (text1.charAt(i - 1) == text2.charAt(j - 1)) dp[i][j] = dp[i - 1][j - 1] + 1;   // both letters join the LCS\n            else dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);                            // drop one letter or the other\n        }\n    }\n    return dp[n][m];\n}"
+      "code": "class Solution {\n    public int longestCommonSubsequence(String text1, String text2) {\n        int n = text1.length();\n        int m = text2.length();\n\n        // dp[i][j]: the LCS length of text1[0..i) and text2[0..j).\n        int[][] dp = new int[n + 1][m + 1];\n\n        for (int i = 1; i <= n; i++) {\n            for (int j = 1; j <= m; j++) {\n                if (text1.charAt(i - 1) == text2.charAt(j - 1)) {\n                    // Both letters join the LCS.\n                    dp[i][j] = dp[i - 1][j - 1] + 1;\n                } else {\n                    // Drop one letter or the other.\n                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);\n                }\n            }\n        }\n        return dp[n][m];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int longestCommonSubsequence(string text1, string text2) {\n    int n = text1.size(), m = text2.size();\n    // dp[i][j]: the LCS length of text1[0..i) and text2[0..j)\n    vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= m; j++) {\n            if (text1[i - 1] == text2[j - 1]) dp[i][j] = dp[i - 1][j - 1] + 1;   // both letters join the LCS\n            else dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);                  // drop one letter or the other\n        }\n    }\n    return dp[n][m];\n}"
+      "code": "class Solution {\npublic:\n    int longestCommonSubsequence(string text1, string text2) {\n        int n = text1.size();\n        int m = text2.size();\n\n        // dp[i][j]: the LCS length of text1[0..i) and text2[0..j).\n        vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));\n\n        for (int i = 1; i <= n; i++) {\n            for (int j = 1; j <= m; j++) {\n                if (text1[i - 1] == text2[j - 1]) {\n                    // Both letters join the LCS.\n                    dp[i][j] = dp[i - 1][j - 1] + 1;\n                } else {\n                    // Drop one letter or the other.\n                    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);\n                }\n            }\n        }\n        return dp[n][m];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def longest_common_subsequence(text1, text2):\n    n = len(text1)\n    m = len(text2)\n\n    # dp[i][j]: the LCS length of text1[:i] and text2[:j].\n    dp = [[0] * (m + 1) for _ in range(n + 1)]\n\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            if text1[i - 1] == text2[j - 1]:\n                # Both letters join the LCS.\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                # Drop one letter or the other.\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n    return dp[n][m]"
     },
     {
       "type": "paragraph",
@@ -2569,23 +2554,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function longestCommonSubsequence(text1, text2) {\n  if (text2.length > text1.length) [text1, text2] = [text2, text1];   // keep the rows short\n  const m = text2.length;\n  let prev = new Array(m + 1).fill(0);\n  for (let i = 1; i <= text1.length; i++) {\n    const cur = new Array(m + 1).fill(0);\n    for (let j = 1; j <= m; j++) {\n      cur[j] = text1[i - 1] === text2[j - 1] ? prev[j - 1] + 1 : Math.max(prev[j], cur[j - 1]);\n    }\n    prev = cur;                                 // only the row above is ever needed\n  }\n  return prev[m];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def longest_common_subsequence(text1, text2):\n    if len(text2) > len(text1):\n        text1, text2 = text2, text1       # keep the rows short\n    m = len(text2)\n    prev = [0] * (m + 1)\n    for i in range(1, len(text1) + 1):\n        cur = [0] * (m + 1)\n        for j in range(1, m + 1):\n            if text1[i - 1] == text2[j - 1]:\n                cur[j] = prev[j - 1] + 1\n            else:\n                cur[j] = max(prev[j], cur[j - 1])\n        prev = cur                        # only the row above is ever needed\n    return prev[m]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int longestCommonSubsequence(String text1, String text2) {\n    if (text2.length() > text1.length()) {           // keep the rows short\n        String t = text1;\n        text1 = text2;\n        text2 = t;\n    }\n    int m = text2.length();\n    int[] prev = new int[m + 1];\n    for (int i = 1; i <= text1.length(); i++) {\n        int[] cur = new int[m + 1];\n        for (int j = 1; j <= m; j++) {\n            cur[j] = text1.charAt(i - 1) == text2.charAt(j - 1) ? prev[j - 1] + 1 : Math.max(prev[j], cur[j - 1]);\n        }\n        prev = cur;                                  // only the row above is ever needed\n    }\n    return prev[m];\n}"
+      "code": "class Solution {\n    public int longestCommonSubsequence(String text1, String text2) {\n        // Keep the rows short: text2 is the shorter string.\n        if (text2.length() > text1.length()) {\n            String t = text1;\n            text1 = text2;\n            text2 = t;\n        }\n        int m = text2.length();\n\n        // Only the row above is ever needed.\n        int[] prev = new int[m + 1];\n        for (int i = 1; i <= text1.length(); i++) {\n            int[] cur = new int[m + 1];\n            for (int j = 1; j <= m; j++) {\n                if (text1.charAt(i - 1) == text2.charAt(j - 1)) {\n                    cur[j] = prev[j - 1] + 1;\n                } else {\n                    cur[j] = Math.max(prev[j], cur[j - 1]);\n                }\n            }\n            prev = cur;\n        }\n        return prev[m];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int longestCommonSubsequence(string text1, string text2) {\n    if (text2.size() > text1.size()) swap(text1, text2);   // keep the rows short\n    int m = text2.size();\n    vector<int> prev(m + 1, 0);\n    for (int i = 1; i <= (int)text1.size(); i++) {\n        vector<int> cur(m + 1, 0);\n        for (int j = 1; j <= m; j++) {\n            cur[j] = text1[i - 1] == text2[j - 1] ? prev[j - 1] + 1 : max(prev[j], cur[j - 1]);\n        }\n        prev = cur;                                  // only the row above is ever needed\n    }\n    return prev[m];\n}"
+      "code": "class Solution {\npublic:\n    int longestCommonSubsequence(string text1, string text2) {\n        // Keep the rows short: text2 is the shorter string.\n        if (text2.size() > text1.size()) {\n            swap(text1, text2);\n        }\n        int m = text2.size();\n\n        // Only the row above is ever needed.\n        vector<int> prev(m + 1, 0);\n        for (int i = 1; i <= text1.size(); i++) {\n            vector<int> cur(m + 1, 0);\n            for (int j = 1; j <= m; j++) {\n                if (text1[i - 1] == text2[j - 1]) {\n                    cur[j] = prev[j - 1] + 1;\n                } else {\n                    cur[j] = max(prev[j], cur[j - 1]);\n                }\n            }\n            prev = cur;\n        }\n        return prev[m];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def longest_common_subsequence(text1, text2):\n    # Keep the rows short: text2 is the shorter string.\n    if len(text2) > len(text1):\n        text1, text2 = text2, text1\n    m = len(text2)\n\n    # Only the row above is ever needed.\n    prev = [0] * (m + 1)\n    for i in range(1, len(text1) + 1):\n        cur = [0] * (m + 1)\n        for j in range(1, m + 1):\n            if text1[i - 1] == text2[j - 1]:\n                cur[j] = prev[j - 1] + 1\n            else:\n                cur[j] = max(prev[j], cur[j - 1])\n        prev = cur\n    return prev[m]"
     },
     {
       "type": "paragraph",
@@ -2662,5 +2642,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:52:00.985Z"
 }

@@ -1778,23 +1778,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function numTrees(n) {\n  if (n <= 1) return 1;\n  let total = 0;\n  for (let r = 1; r <= n; r++) total += numTrees(r - 1) * numTrees(n - r);   // left shapes x right shapes\n  return total;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def num_trees(n):\n    if n <= 1:\n        return 1\n    total = 0\n    for r in range(1, n + 1):\n        total += num_trees(r - 1) * num_trees(n - r)   # left shapes x right shapes\n    return total"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int numTrees(int n) {\n    if (n <= 1) return 1;\n    int total = 0;\n    for (int r = 1; r <= n; r++) total += numTrees(r - 1) * numTrees(n - r);   // left x right\n    return total;\n}"
+      "code": "class Solution {\n    public int numTrees(int n) {\n        // 0 or 1 values: exactly one shape.\n        if (n <= 1) {\n            return 1;\n        }\n\n        // Try each value r as the root: (shapes of the left side) x (shapes of the right side).\n        int total = 0;\n        for (int r = 1; r <= n; r++) {\n            total += numTrees(r - 1) * numTrees(n - r);\n        }\n        return total;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int numTrees(int n) {\n    if (n <= 1) return 1;\n    int total = 0;\n    for (int r = 1; r <= n; r++) total += numTrees(r - 1) * numTrees(n - r);   // left x right\n    return total;\n}"
+      "code": "class Solution {\npublic:\n    int numTrees(int n) {\n        // 0 or 1 values: exactly one shape.\n        if (n <= 1) {\n            return 1;\n        }\n\n        // Try each value r as the root: (shapes of the left side) x (shapes of the right side).\n        int total = 0;\n        for (int r = 1; r <= n; r++) {\n            total += numTrees(r - 1) * numTrees(n - r);\n        }\n        return total;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def num_trees(n):\n    # 0 or 1 values: exactly one shape.\n    if n <= 1:\n        return 1\n\n    # Try each value r as the root: (shapes of the left side) x (shapes of the right side).\n    total = 0\n    for r in range(1, n + 1):\n        total += num_trees(r - 1) * num_trees(n - r)\n    return total"
     },
     {
       "type": "paragraph",
@@ -1811,23 +1806,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function numTrees(n) {\n  const G = new Array(n + 1).fill(0);\n  G[0] = 1;\n  G[1] = 1;\n  for (let k = 2; k <= n; k++) {           // k values\n    for (let r = 1; r <= k; r++) G[k] += G[r - 1] * G[k - r];\n  }\n  return G[n];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def num_trees(n):\n    G = [0] * (n + 1)\n    G[0] = 1\n    G[1] = 1\n    for k in range(2, n + 1):             # k values\n        for r in range(1, k + 1):\n            G[k] += G[r - 1] * G[k - r]\n    return G[n]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int numTrees(int n) {\n    long[] G = new long[n + 2];\n    G[0] = 1;\n    G[1] = 1;\n    for (int k = 2; k <= n; k++) {                   // k values\n        for (int r = 1; r <= k; r++) G[k] += G[r - 1] * G[k - r];\n    }\n    return (int) G[n];\n}"
+      "code": "class Solution {\n    public int numTrees(int n) {\n        // G[k]: the number of shapes with k values.\n        long[] G = new long[n + 2];\n        G[0] = 1;\n        G[1] = 1;\n\n        for (int k = 2; k <= n; k++) {\n            // Each value r as the root.\n            for (int r = 1; r <= k; r++) {\n                G[k] += G[r - 1] * G[k - r];\n            }\n        }\n        return (int) G[n];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int numTrees(int n) {\n    vector<long long> G(n + 2, 0);\n    G[0] = 1;\n    G[1] = 1;\n    for (int k = 2; k <= n; k++) {                   // k values\n        for (int r = 1; r <= k; r++) G[k] += G[r - 1] * G[k - r];\n    }\n    return (int)G[n];\n}"
+      "code": "class Solution {\npublic:\n    int numTrees(int n) {\n        // G[k]: the number of shapes with k values.\n        vector<long long> G(n + 2, 0);\n        G[0] = 1;\n        G[1] = 1;\n\n        for (int k = 2; k <= n; k++) {\n            // Each value r as the root.\n            for (int r = 1; r <= k; r++) {\n                G[k] += G[r - 1] * G[k - r];\n            }\n        }\n        return (int)G[n];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def num_trees(n):\n    # G[k]: the number of shapes with k values.\n    G = [0] * (n + 2)\n    G[0] = 1\n    G[1] = 1\n\n    for k in range(2, n + 1):\n        # Each value r as the root.\n        for r in range(1, k + 1):\n            G[k] += G[r - 1] * G[k - r]\n    return G[n]"
     },
     {
       "type": "paragraph",
@@ -1843,23 +1833,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function numTrees(n) {\n  let g = 1;                               // G(0)\n  for (let i = 0; i < n; i++) g = (g * 2 * (2 * i + 1)) / (i + 2);\n  return Math.round(g);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def num_trees(n):\n    g = 1                                 # G(0)\n    for i in range(n):\n        g = g * 2 * (2 * i + 1) // (i + 2)\n    return g"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int numTrees(int n) {\n    long g = 1;                                      // G(0)\n    for (int i = 0; i < n; i++) g = g * 2 * (2 * i + 1) / (i + 2);\n    return (int) g;\n}"
+      "code": "class Solution {\n    public int numTrees(int n) {\n        // The Catalan numbers: G(i + 1) = G(i) * 2(2i + 1) / (i + 2).\n        long g = 1;\n        for (int i = 0; i < n; i++) {\n            g = g * 2 * (2 * i + 1) / (i + 2);\n        }\n        return (int) g;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int numTrees(int n) {\n    long long g = 1;                                 // G(0)\n    for (int i = 0; i < n; i++) g = g * 2 * (2 * i + 1) / (i + 2);\n    return (int)g;\n}"
+      "code": "class Solution {\npublic:\n    int numTrees(int n) {\n        // The Catalan numbers: G(i + 1) = G(i) * 2(2i + 1) / (i + 2).\n        long long g = 1;\n        for (int i = 0; i < n; i++) {\n            g = g * 2 * (2 * i + 1) / (i + 2);\n        }\n        return (int)g;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def num_trees(n):\n    # The Catalan numbers: G(i + 1) = G(i) * 2(2i + 1) / (i + 2).\n    g = 1\n    for i in range(n):\n        g = g * 2 * (2 * i + 1) // (i + 2)\n    return g"
     },
     {
       "type": "paragraph",
@@ -1922,5 +1907,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:43:14.230Z"
 }

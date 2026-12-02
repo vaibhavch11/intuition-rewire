@@ -1270,23 +1270,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function singleNonDuplicate(nums) {\n  let x = 0;\n  for (const v of nums) x ^= v;   // pairs cancel out\n  return x;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def single_non_duplicate(nums):\n    x = 0\n    for v in nums:\n        x ^= v                            # pairs cancel out\n    return x"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int singleNonDuplicate(int[] nums) {\n    int x = 0;\n    for (int v : nums) x ^= v;            // pairs cancel out\n    return x;\n}"
+      "code": "class Solution {\n    public int singleNonDuplicate(int[] nums) {\n        // XOR everything: equal pairs cancel out, leaving the single value.\n        int x = 0;\n        for (int v : nums) {\n            x ^= v;\n        }\n        return x;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int singleNonDuplicate(vector<int>& nums) {\n    int x = 0;\n    for (int v : nums) x ^= v;            // pairs cancel out\n    return x;\n}"
+      "code": "class Solution {\npublic:\n    int singleNonDuplicate(vector<int>& nums) {\n        // XOR everything: equal pairs cancel out, leaving the single value.\n        int x = 0;\n        for (int v : nums) {\n            x ^= v;\n        }\n        return x;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def single_non_duplicate(nums):\n    # XOR everything: equal pairs cancel out, leaving the single value.\n    x = 0\n    for v in nums:\n        x ^= v\n    return x"
     },
     {
       "type": "paragraph",
@@ -1298,23 +1293,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function singleNonDuplicate(nums) {\n  for (let i = 0; i + 1 < nums.length; i += 2) {\n    if (nums[i] !== nums[i + 1]) return nums[i];   // the first broken pair starts with the single one\n  }\n  return nums[nums.length - 1];                    // no broken pair: it's the last value\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def single_non_duplicate(nums):\n    for i in range(0, len(nums) - 1, 2):\n        if nums[i] != nums[i + 1]:\n            return nums[i]                # the first broken pair starts with the single one\n    return nums[-1]                       # no broken pair: it's the last value"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int singleNonDuplicate(int[] nums) {\n    for (int i = 0; i + 1 < nums.length; i += 2) {\n        if (nums[i] != nums[i + 1]) return nums[i];   // the first broken pair starts with the single one\n    }\n    return nums[nums.length - 1];                     // no broken pair: it's the last value\n}"
+      "code": "class Solution {\n    public int singleNonDuplicate(int[] nums) {\n        // Walk the pairs: (0,1), (2,3), ...\n        for (int i = 0; i + 1 < nums.length; i += 2) {\n            // The first broken pair starts with the single value.\n            if (nums[i] != nums[i + 1]) {\n                return nums[i];\n            }\n        }\n\n        // No broken pair: it's the last value.\n        return nums[nums.length - 1];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int singleNonDuplicate(vector<int>& nums) {\n    for (int i = 0; i + 1 < (int)nums.size(); i += 2) {\n        if (nums[i] != nums[i + 1]) return nums[i];   // the first broken pair starts with the single one\n    }\n    return nums.back();                               // no broken pair: it's the last value\n}"
+      "code": "class Solution {\npublic:\n    int singleNonDuplicate(vector<int>& nums) {\n        // Walk the pairs: (0,1), (2,3), ...\n        for (int i = 0; i + 1 < nums.size(); i += 2) {\n            // The first broken pair starts with the single value.\n            if (nums[i] != nums[i + 1]) {\n                return nums[i];\n            }\n        }\n\n        // No broken pair: it's the last value.\n        return nums.back();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def single_non_duplicate(nums):\n    # Walk the pairs: (0,1), (2,3), ...\n    for i in range(0, len(nums) - 1, 2):\n        # The first broken pair starts with the single value.\n        if nums[i] != nums[i + 1]:\n            return nums[i]\n\n    # No broken pair: it's the last value.\n    return nums[-1]"
     },
     {
       "type": "paragraph",
@@ -1331,23 +1321,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function singleNonDuplicate(nums) {\n  let low = 0;\n  let high = nums.length - 1;\n  while (low < high) {\n    let mid = low + Math.floor((high - low) / 2);\n    if (mid % 2 === 1) mid--;                        // look at the start of a pair: an even index\n    if (nums[mid] === nums[mid + 1]) low = mid + 2;  // pair intact: the single one is further right\n    else high = mid;                                 // pair broken: the single one is at mid or before\n  }\n  return nums[low];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def single_non_duplicate(nums):\n    low, high = 0, len(nums) - 1\n    while low < high:\n        mid = (low + high) // 2\n        if mid % 2 == 1:\n            mid -= 1                      # look at the start of a pair: an even index\n        if nums[mid] == nums[mid + 1]:\n            low = mid + 2                 # pair intact: the single one is further right\n        else:\n            high = mid                    # pair broken: the single one is at mid or before\n    return nums[low]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int singleNonDuplicate(int[] nums) {\n    int low = 0, high = nums.length - 1;\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (mid % 2 == 1) mid--;                         // look at the start of a pair: an even index\n        if (nums[mid] == nums[mid + 1]) low = mid + 2;   // pair intact: the single one is further right\n        else high = mid;                                 // pair broken: the single one is at mid or before\n    }\n    return nums[low];\n}"
+      "code": "class Solution {\n    public int singleNonDuplicate(int[] nums) {\n        int low = 0;\n        int high = nums.length - 1;\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n\n            // Look at the start of a pair: an even index.\n            if (mid % 2 == 1) {\n                mid--;\n            }\n\n            if (nums[mid] == nums[mid + 1]) {\n                // Pair intact: the single value is further right.\n                low = mid + 2;\n            } else {\n                // Pair broken: the single value is at mid or before.\n                high = mid;\n            }\n        }\n        return nums[low];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int singleNonDuplicate(vector<int>& nums) {\n    int low = 0, high = nums.size() - 1;\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (mid % 2 == 1) mid--;                         // look at the start of a pair: an even index\n        if (nums[mid] == nums[mid + 1]) low = mid + 2;   // pair intact: the single one is further right\n        else high = mid;                                 // pair broken: the single one is at mid or before\n    }\n    return nums[low];\n}"
+      "code": "class Solution {\npublic:\n    int singleNonDuplicate(vector<int>& nums) {\n        int low = 0;\n        int high = nums.size() - 1;\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n\n            // Look at the start of a pair: an even index.\n            if (mid % 2 == 1) {\n                mid--;\n            }\n\n            if (nums[mid] == nums[mid + 1]) {\n                // Pair intact: the single value is further right.\n                low = mid + 2;\n            } else {\n                // Pair broken: the single value is at mid or before.\n                high = mid;\n            }\n        }\n        return nums[low];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def single_non_duplicate(nums):\n    low = 0\n    high = len(nums) - 1\n\n    while low < high:\n        mid = (low + high) // 2\n\n        # Look at the start of a pair: an even index.\n        if mid % 2 == 1:\n            mid -= 1\n\n        if nums[mid] == nums[mid + 1]:\n            # Pair intact: the single value is further right.\n            low = mid + 2\n        else:\n            # Pair broken: the single value is at mid or before.\n            high = mid\n    return nums[low]"
     },
     {
       "type": "paragraph",
@@ -1411,5 +1396,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:15:51.178Z"
 }

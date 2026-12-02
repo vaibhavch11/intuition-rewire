@@ -1136,23 +1136,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxLen(arr) {\n  let best = 0;\n  for (let i = 0; i < arr.length; i++) {\n    for (let j = i; j < arr.length; j++) {\n      let sum = 0;\n      for (let t = i; t <= j; t++) sum += arr[t];      // add up arr[i..j] from scratch\n      if (sum === 0) best = Math.max(best, j - i + 1);\n    }\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_len(arr):\n    best = 0\n    for i in range(len(arr)):\n        for j in range(i, len(arr)):\n            if sum(arr[i:j + 1]) == 0:               # add up arr[i..j] from scratch\n                best = max(best, j - i + 1)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int maxLen(int[] arr) {\n    int best = 0;\n    for (int i = 0; i < arr.length; i++) {\n        for (int j = i; j < arr.length; j++) {\n            int sum = 0;\n            for (int t = i; t <= j; t++) sum += arr[t];     // add up arr[i..j] from scratch\n            if (sum == 0) best = Math.max(best, j - i + 1);\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int maxLen(int[] arr) {\n        int best = 0;\n\n        // Every subarray arr[i..j].\n        for (int i = 0; i < arr.length; i++) {\n            for (int j = i; j < arr.length; j++) {\n\n                // Add up arr[i..j] from scratch.\n                int sum = 0;\n                for (int t = i; t <= j; t++) {\n                    sum += arr[t];\n                }\n\n                if (sum == 0) {\n                    best = Math.max(best, j - i + 1);\n                }\n            }\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int maxLen(vector<int>& arr) {\n    int best = 0;\n    for (int i = 0; i < (int)arr.size(); i++) {\n        for (int j = i; j < (int)arr.size(); j++) {\n            int sum = 0;\n            for (int t = i; t <= j; t++) sum += arr[t];     // add up arr[i..j] from scratch\n            if (sum == 0) best = max(best, j - i + 1);\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int maxLen(vector<int>& arr) {\n        int n = arr.size();\n        int best = 0;\n\n        // Every subarray arr[i..j].\n        for (int i = 0; i < n; i++) {\n            for (int j = i; j < n; j++) {\n\n                // Add up arr[i..j] from scratch.\n                int sum = 0;\n                for (int t = i; t <= j; t++) {\n                    sum += arr[t];\n                }\n\n                if (sum == 0) {\n                    best = max(best, j - i + 1);\n                }\n            }\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_len(arr):\n    best = 0\n\n    # Every subarray arr[i..j].\n    for i in range(len(arr)):\n        for j in range(i, len(arr)):\n\n            # Add up arr[i..j] from scratch.\n            total = 0\n            for t in range(i, j + 1):\n                total += arr[t]\n\n            if total == 0:\n                best = max(best, j - i + 1)\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -1168,23 +1163,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxLen(arr) {\n  let best = 0;\n  for (let i = 0; i < arr.length; i++) {\n    let sum = 0;\n    for (let j = i; j < arr.length; j++) {\n      sum += arr[j];                                    // extend arr[i..j-1] by one element\n      if (sum === 0) best = Math.max(best, j - i + 1);\n    }\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_len(arr):\n    best = 0\n    for i in range(len(arr)):\n        total = 0\n        for j in range(i, len(arr)):\n            total += arr[j]                          # extend arr[i..j-1] by one element\n            if total == 0:\n                best = max(best, j - i + 1)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int maxLen(int[] arr) {\n    int best = 0;\n    for (int i = 0; i < arr.length; i++) {\n        int sum = 0;\n        for (int j = i; j < arr.length; j++) {\n            sum += arr[j];                                  // extend arr[i..j-1] by one element\n            if (sum == 0) best = Math.max(best, j - i + 1);\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int maxLen(int[] arr) {\n        int best = 0;\n\n        for (int i = 0; i < arr.length; i++) {\n            // The sum of arr[i..j], grown one number at a time.\n            int sum = 0;\n\n            for (int j = i; j < arr.length; j++) {\n                sum += arr[j];\n                if (sum == 0) {\n                    best = Math.max(best, j - i + 1);\n                }\n            }\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int maxLen(vector<int>& arr) {\n    int best = 0;\n    for (int i = 0; i < (int)arr.size(); i++) {\n        int sum = 0;\n        for (int j = i; j < (int)arr.size(); j++) {\n            sum += arr[j];                                  // extend arr[i..j-1] by one element\n            if (sum == 0) best = max(best, j - i + 1);\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int maxLen(vector<int>& arr) {\n        int n = arr.size();\n        int best = 0;\n\n        for (int i = 0; i < n; i++) {\n            // The sum of arr[i..j], grown one number at a time.\n            int sum = 0;\n\n            for (int j = i; j < n; j++) {\n                sum += arr[j];\n                if (sum == 0) {\n                    best = max(best, j - i + 1);\n                }\n            }\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_len(arr):\n    best = 0\n\n    for i in range(len(arr)):\n        # The sum of arr[i..j], grown one number at a time.\n        total = 0\n\n        for j in range(i, len(arr)):\n            total += arr[j]\n            if total == 0:\n                best = max(best, j - i + 1)\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -4065,23 +4055,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxLen(arr) {\n  const first = new Map([[0, -1]]);                  // prefix sum -> first index it appeared\n  let sum = 0, best = 0;\n  for (let i = 0; i < arr.length; i++) {\n    sum += arr[i];\n    if (first.has(sum)) {\n      best = Math.max(best, i - first.get(sum));      // same sum again: zero in between\n    } else {\n      first.set(sum, i);                              // remember only the FIRST index\n    }\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_len(arr):\n    first = {0: -1}                              # prefix sum -> first index it appeared\n    total = best = 0\n    for i, x in enumerate(arr):\n        total += x\n        if total in first:\n            best = max(best, i - first[total])   # same sum again: zero in between\n        else:\n            first[total] = i                     # remember only the FIRST index\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int maxLen(int[] arr) {\n    Map<Integer, Integer> first = new HashMap<>();      // prefix sum -> first index it appeared\n    first.put(0, -1);\n    int sum = 0, best = 0;\n    for (int i = 0; i < arr.length; i++) {\n        sum += arr[i];\n        if (first.containsKey(sum)) {\n            best = Math.max(best, i - first.get(sum));  // same sum again: zero in between\n        } else {\n            first.put(sum, i);                          // remember only the FIRST index\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int maxLen(int[] arr) {\n        // Each running total (prefix sum) -> the FIRST index where it appeared.\n        // A total of 0 \"appears\" just before the array starts, at index -1.\n        Map<Integer, Integer> first = new HashMap<>();\n        first.put(0, -1);\n\n        int sum = 0;\n        int best = 0;\n\n        for (int i = 0; i < arr.length; i++) {\n            sum += arr[i];\n\n            if (first.containsKey(sum)) {\n                // The same total again: everything in between adds up to 0.\n                best = Math.max(best, i - first.get(sum));\n            } else {\n                // Remember only the first index, to keep the longest stretch.\n                first.put(sum, i);\n            }\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int maxLen(vector<int>& arr) {\n    unordered_map<int, int> first{{0, -1}};            // prefix sum -> first index it appeared\n    int sum = 0, best = 0;\n    for (int i = 0; i < (int)arr.size(); i++) {\n        sum += arr[i];\n        auto it = first.find(sum);\n        if (it != first.end()) {\n            best = max(best, i - it->second);           // same sum again: zero in between\n        } else {\n            first[sum] = i;                             // remember only the FIRST index\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int maxLen(vector<int>& arr) {\n        // Each running total (prefix sum) -> the FIRST index where it appeared.\n        // A total of 0 \"appears\" just before the array starts, at index -1.\n        unordered_map<int, int> first;\n        first[0] = -1;\n\n        int sum = 0;\n        int best = 0;\n\n        for (int i = 0; i < arr.size(); i++) {\n            sum += arr[i];\n\n            if (first.count(sum)) {\n                // The same total again: everything in between adds up to 0.\n                best = max(best, i - first[sum]);\n            } else {\n                // Remember only the first index, to keep the longest stretch.\n                first[sum] = i;\n            }\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_len(arr):\n    # Each running total (prefix sum) -> the FIRST index where it appeared.\n    # A total of 0 \"appears\" just before the list starts, at index -1.\n    first = {0: -1}\n\n    total = 0\n    best = 0\n\n    for i in range(len(arr)):\n        total += arr[i]\n\n        if total in first:\n            # The same total again: everything in between adds up to 0.\n            best = max(best, i - first[total])\n        else:\n            # Remember only the first index, to keep the longest stretch.\n            first[total] = i\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -4147,5 +4132,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:31:20.010Z"
 }

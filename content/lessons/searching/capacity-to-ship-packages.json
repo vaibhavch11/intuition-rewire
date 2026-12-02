@@ -1749,23 +1749,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function shipWithinDays(weights, days) {\n  const daysNeeded = (cap) => {\n    let count = 1, load = 0;\n    for (const w of weights) {\n      if (load + w > cap) { count++; load = 0; }   // this package starts a new day\n      load += w;\n    }\n    return count;\n  };\n  let cap = Math.max(...weights);\n  while (daysNeeded(cap) > days) cap++;          // grow the ship until it's enough\n  return cap;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def ship_within_days(weights, days):\n    def days_needed(cap):\n        count, load = 1, 0\n        for w in weights:\n            if load + w > cap:\n                count, load = count + 1, 0    # this package starts a new day\n            load += w\n        return count\n    cap = max(weights)\n    while days_needed(cap) > days:            # grow the ship until it's enough\n        cap += 1\n    return cap"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int shipWithinDays(int[] weights, int days) {\n    int cap = 0;\n    for (int w : weights) cap = Math.max(cap, w);\n    while (daysNeeded(weights, cap) > days) cap++;   // grow the ship until it's enough\n    return cap;\n}\n\nint daysNeeded(int[] weights, int cap) {\n    int count = 1, load = 0;\n    for (int w : weights) {\n        if (load + w > cap) { count++; load = 0; }   // this package starts a new day\n        load += w;\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public int shipWithinDays(int[] weights, int days) {\n        // The ship must at least carry the heaviest package.\n        int cap = 0;\n        for (int w : weights) {\n            cap = Math.max(cap, w);\n        }\n\n        // Grow the ship one unit at a time until it's enough.\n        while (daysNeeded(weights, cap) > days) {\n            cap++;\n        }\n        return cap;\n    }\n\n    // How many days a ship of this capacity needs, loading greedily in order.\n    private int daysNeeded(int[] weights, int cap) {\n        int count = 1;\n        int load = 0;\n        for (int w : weights) {\n            // This package doesn't fit today: it starts a new day.\n            if (load + w > cap) {\n                count++;\n                load = 0;\n            }\n            load += w;\n        }\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int daysNeeded(vector<int>& weights, int cap) {\n    int count = 1, load = 0;\n    for (int w : weights) {\n        if (load + w > cap) { count++; load = 0; }   // this package starts a new day\n        load += w;\n    }\n    return count;\n}\n\nint shipWithinDays(vector<int>& weights, int days) {\n    int cap = *max_element(weights.begin(), weights.end());\n    while (daysNeeded(weights, cap) > days) cap++;   // grow the ship until it's enough\n    return cap;\n}"
+      "code": "class Solution {\npublic:\n    int shipWithinDays(vector<int>& weights, int days) {\n        // The ship must at least carry the heaviest package.\n        int cap = *max_element(weights.begin(), weights.end());\n\n        // Grow the ship one unit at a time until it's enough.\n        while (daysNeeded(weights, cap) > days) {\n            cap++;\n        }\n        return cap;\n    }\n\nprivate:\n    // How many days a ship of this capacity needs, loading greedily in order.\n    int daysNeeded(vector<int>& weights, int cap) {\n        int count = 1;\n        int load = 0;\n        for (int w : weights) {\n            // This package doesn't fit today: it starts a new day.\n            if (load + w > cap) {\n                count++;\n                load = 0;\n            }\n            load += w;\n        }\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def ship_within_days(weights, days):\n    # The ship must at least carry the heaviest package.\n    cap = max(weights)\n\n    # Grow the ship one unit at a time until it's enough.\n    while days_needed(weights, cap) > days:\n        cap += 1\n    return cap\n\n\ndef days_needed(weights, cap):\n    # How many days a ship of this capacity needs, loading greedily in order.\n    count = 1\n    load = 0\n    for w in weights:\n        # This package doesn't fit today: it starts a new day.\n        if load + w > cap:\n            count += 1\n            load = 0\n        load += w\n    return count"
     },
     {
       "type": "paragraph",
@@ -1782,23 +1777,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function shipWithinDays(weights, days) {\n  const daysNeeded = (cap) => {\n    let count = 1, load = 0;\n    for (const w of weights) {\n      if (load + w > cap) { count++; load = 0; }   // this package starts a new day\n      load += w;\n    }\n    return count;\n  };\n  let low = Math.max(...weights);                  // the heaviest package must fit\n  let high = weights.reduce((a, b) => a + b, 0);   // everything in one day\n  while (low < high) {\n    const mid = low + Math.floor((high - low) / 2);\n    if (daysNeeded(mid) <= days) high = mid;       // big enough: try a smaller ship\n    else low = mid + 1;                            // too small: needs a bigger ship\n  }\n  return low;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def ship_within_days(weights, days):\n    def days_needed(cap):\n        count, load = 1, 0\n        for w in weights:\n            if load + w > cap:\n                count, load = count + 1, 0    # this package starts a new day\n            load += w\n        return count\n    low, high = max(weights), sum(weights)    # the heaviest package .. everything in one day\n    while low < high:\n        mid = (low + high) // 2\n        if days_needed(mid) <= days:\n            high = mid                        # big enough: try a smaller ship\n        else:\n            low = mid + 1                     # too small: needs a bigger ship\n    return low"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int shipWithinDays(int[] weights, int days) {\n    int low = 0, high = 0;\n    for (int w : weights) { low = Math.max(low, w); high += w; }   // heaviest .. total\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (daysNeeded(weights, mid) <= days) high = mid;   // big enough: try a smaller ship\n        else low = mid + 1;                                 // too small: needs a bigger ship\n    }\n    return low;\n}\n\nint daysNeeded(int[] weights, int cap) {\n    int count = 1, load = 0;\n    for (int w : weights) {\n        if (load + w > cap) { count++; load = 0; }   // this package starts a new day\n        load += w;\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public int shipWithinDays(int[] weights, int days) {\n        // The answer lies between the heaviest package and everything in one day.\n        int low = 0;\n        int high = 0;\n        for (int w : weights) {\n            low = Math.max(low, w);\n            high += w;\n        }\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (daysNeeded(weights, mid) <= days) {\n                // Big enough: try a smaller ship.\n                high = mid;\n            } else {\n                // Too small: needs a bigger ship.\n                low = mid + 1;\n            }\n        }\n        return low;\n    }\n\n    // How many days a ship of this capacity needs, loading greedily in order.\n    private int daysNeeded(int[] weights, int cap) {\n        int count = 1;\n        int load = 0;\n        for (int w : weights) {\n            // This package doesn't fit today: it starts a new day.\n            if (load + w > cap) {\n                count++;\n                load = 0;\n            }\n            load += w;\n        }\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int daysNeeded(vector<int>& weights, int cap) {\n    int count = 1, load = 0;\n    for (int w : weights) {\n        if (load + w > cap) { count++; load = 0; }   // this package starts a new day\n        load += w;\n    }\n    return count;\n}\n\nint shipWithinDays(vector<int>& weights, int days) {\n    int low = *max_element(weights.begin(), weights.end());       // the heaviest package\n    int high = accumulate(weights.begin(), weights.end(), 0);      // everything in one day\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (daysNeeded(weights, mid) <= days) high = mid;   // big enough: try a smaller ship\n        else low = mid + 1;                                 // too small: needs a bigger ship\n    }\n    return low;\n}"
+      "code": "class Solution {\npublic:\n    int shipWithinDays(vector<int>& weights, int days) {\n        // The answer lies between the heaviest package and everything in one day.\n        int low = *max_element(weights.begin(), weights.end());\n        int high = accumulate(weights.begin(), weights.end(), 0);\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (daysNeeded(weights, mid) <= days) {\n                // Big enough: try a smaller ship.\n                high = mid;\n            } else {\n                // Too small: needs a bigger ship.\n                low = mid + 1;\n            }\n        }\n        return low;\n    }\n\nprivate:\n    // How many days a ship of this capacity needs, loading greedily in order.\n    int daysNeeded(vector<int>& weights, int cap) {\n        int count = 1;\n        int load = 0;\n        for (int w : weights) {\n            // This package doesn't fit today: it starts a new day.\n            if (load + w > cap) {\n                count++;\n                load = 0;\n            }\n            load += w;\n        }\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def ship_within_days(weights, days):\n    # The answer lies between the heaviest package and everything in one day.\n    low = max(weights)\n    high = sum(weights)\n\n    while low < high:\n        mid = (low + high) // 2\n        if days_needed(weights, mid) <= days:\n            # Big enough: try a smaller ship.\n            high = mid\n        else:\n            # Too small: needs a bigger ship.\n            low = mid + 1\n    return low\n\n\ndef days_needed(weights, cap):\n    # How many days a ship of this capacity needs, loading greedily in order.\n    count = 1\n    load = 0\n    for w in weights:\n        # This package doesn't fit today: it starts a new day.\n        if load + w > cap:\n            count += 1\n            load = 0\n        load += w\n    return count"
     },
     {
       "type": "paragraph",
@@ -1855,5 +1845,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:15:52.171Z"
 }

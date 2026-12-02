@@ -1081,23 +1081,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function leastInterval(tasks, n) {\n  const left = new Array(26).fill(0);        // copies left of each letter\n  const nextFree = new Array(26).fill(0);    // the earliest time each letter may run again\n  for (const t of tasks) left[t.charCodeAt(0) - 65]++;\n  let remaining = tasks.length, time = 0;\n  while (remaining > 0) {\n    let best = -1;\n    for (let i = 0; i < 26; i++)             // the allowed task with the most copies left\n      if (left[i] > 0 && nextFree[i] <= time && (best < 0 || left[i] > left[best])) best = i;\n    if (best >= 0) {\n      left[best]--;\n      remaining--;\n      nextFree[best] = time + n + 1;         // n units must pass before it runs again\n    }                                        // otherwise the CPU idles for this unit\n    time++;\n  }\n  return time;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def least_interval(tasks, n):\n    left = [0] * 26                          # copies left of each letter\n    next_free = [0] * 26                     # the earliest time each letter may run again\n    for t in tasks:\n        left[ord(t) - 65] += 1\n    remaining, time = len(tasks), 0\n    while remaining > 0:\n        best = -1\n        for i in range(26):                  # the allowed task with the most copies left\n            if left[i] > 0 and next_free[i] <= time and (best < 0 or left[i] > left[best]):\n                best = i\n        if best >= 0:\n            left[best] -= 1\n            remaining -= 1\n            next_free[best] = time + n + 1   # n units must pass before it runs again\n        time += 1                            # (if nothing was allowed, the CPU idled)\n    return time"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int leastInterval(char[] tasks, int n) {\n    int[] left = new int[26];                // copies left of each letter\n    int[] nextFree = new int[26];            // the earliest time each letter may run again\n    for (char t : tasks) left[t - 'A']++;\n    int remaining = tasks.length, time = 0;\n    while (remaining > 0) {\n        int best = -1;\n        for (int i = 0; i < 26; i++)         // the allowed task with the most copies left\n            if (left[i] > 0 && nextFree[i] <= time && (best < 0 || left[i] > left[best])) best = i;\n        if (best >= 0) {\n            left[best]--;\n            remaining--;\n            nextFree[best] = time + n + 1;   // n units must pass before it runs again\n        }                                    // otherwise the CPU idles for this unit\n        time++;\n    }\n    return time;\n}"
+      "code": "class Solution {\n    public int leastInterval(char[] tasks, int n) {\n        // Copies left of each letter, and the earliest time each may run again.\n        int[] left = new int[26];\n        int[] nextFree = new int[26];\n        for (char t : tasks) {\n            left[t - 'A']++;\n        }\n\n        int remaining = tasks.length;\n        int time = 0;\n\n        while (remaining > 0) {\n            // The allowed task with the most copies left.\n            int best = -1;\n            for (int i = 0; i < 26; i++) {\n                if (left[i] > 0 && nextFree[i] <= time && (best < 0 || left[i] > left[best])) {\n                    best = i;\n                }\n            }\n\n            // Run it (if nothing was allowed, the CPU idles for this unit).\n            if (best >= 0) {\n                left[best]--;\n                remaining--;\n\n                // n units must pass before it runs again.\n                nextFree[best] = time + n + 1;\n            }\n            time++;\n        }\n\n        return time;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int leastInterval(vector<char>& tasks, int n) {\n    int left[26] = {0};                      // copies left of each letter\n    int nextFree[26] = {0};                  // the earliest time each letter may run again\n    for (char t : tasks) left[t - 'A']++;\n    int remaining = tasks.size(), time = 0;\n    while (remaining > 0) {\n        int best = -1;\n        for (int i = 0; i < 26; i++)         // the allowed task with the most copies left\n            if (left[i] > 0 && nextFree[i] <= time && (best < 0 || left[i] > left[best])) best = i;\n        if (best >= 0) {\n            left[best]--;\n            remaining--;\n            nextFree[best] = time + n + 1;   // n units must pass before it runs again\n        }                                    // otherwise the CPU idles for this unit\n        time++;\n    }\n    return time;\n}"
+      "code": "class Solution {\npublic:\n    int leastInterval(vector<char>& tasks, int n) {\n        // Copies left of each letter, and the earliest time each may run again.\n        int left[26] = {0};\n        int nextFree[26] = {0};\n        for (char t : tasks) {\n            left[t - 'A']++;\n        }\n\n        int remaining = tasks.size();\n        int time = 0;\n\n        while (remaining > 0) {\n            // The allowed task with the most copies left.\n            int best = -1;\n            for (int i = 0; i < 26; i++) {\n                if (left[i] > 0 && nextFree[i] <= time && (best < 0 || left[i] > left[best])) {\n                    best = i;\n                }\n            }\n\n            // Run it (if nothing was allowed, the CPU idles for this unit).\n            if (best >= 0) {\n                left[best]--;\n                remaining--;\n\n                // n units must pass before it runs again.\n                nextFree[best] = time + n + 1;\n            }\n            time++;\n        }\n\n        return time;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def least_interval(tasks, n):\n    # Copies left of each letter, and the earliest time each may run again.\n    left = [0] * 26\n    next_free = [0] * 26\n    for t in tasks:\n        left[ord(t) - ord(\"A\")] += 1\n\n    remaining = len(tasks)\n    time = 0\n\n    while remaining > 0:\n        # The allowed task with the most copies left.\n        best = -1\n        for i in range(26):\n            if left[i] > 0 and next_free[i] <= time and (best < 0 or left[i] > left[best]):\n                best = i\n\n        # Run it (if nothing was allowed, the CPU idles for this unit).\n        if best >= 0:\n            left[best] -= 1\n            remaining -= 1\n\n            # n units must pass before it runs again.\n            next_free[best] = time + n + 1\n        time += 1\n\n    return time"
     },
     {
       "type": "paragraph",
@@ -1644,23 +1639,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function leastInterval(tasks, n) {\n  const count = new Map();\n  for (const t of tasks) count.set(t, (count.get(t) ?? 0) + 1);\n  const ready = Heap.from([...count.values()], (a, b) => b - a);   // copies left per task, most first\n  const cooling = [];                        // [copies left, time it may run again], oldest first\n  let time = 0;\n  while (ready.size() > 0 || cooling.length > 0) {\n    time++;\n    if (ready.size() > 0) {\n      const left = ready.pop() - 1;          // run the task with the most copies left\n      if (left > 0) cooling.push([left, time + n]);\n    }                                        // otherwise the CPU idles for this unit\n    if (cooling.length > 0 && cooling[0][1] === time) ready.push(cooling.shift()[0]);\n  }\n  return time;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\nfrom collections import Counter, deque\n\ndef least_interval(tasks, n):\n    ready = [-c for c in Counter(tasks).values()]   # copies left per task, negated: most first\n    heapq.heapify(ready)\n    cooling = deque()                        # (copies left, time it may run again), oldest first\n    time = 0\n    while ready or cooling:\n        time += 1\n        if ready:\n            left = -heapq.heappop(ready) - 1 # run the task with the most copies left\n            if left > 0:\n                cooling.append((left, time + n))\n        if cooling and cooling[0][1] == time:   # (if ready was empty, the CPU idled)\n            heapq.heappush(ready, -cooling.popleft()[0])\n    return time"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int leastInterval(char[] tasks, int n) {\n    int[] count = new int[26];\n    for (char t : tasks) count[t - 'A']++;\n    PriorityQueue<Integer> ready = new PriorityQueue<>(Collections.reverseOrder());   // copies left, most first\n    for (int c : count) if (c > 0) ready.offer(c);\n    ArrayDeque<int[]> cooling = new ArrayDeque<>();   // {copies left, time it may run again}\n    int time = 0;\n    while (!ready.isEmpty() || !cooling.isEmpty()) {\n        time++;\n        if (!ready.isEmpty()) {\n            int left = ready.poll() - 1;              // run the task with the most copies left\n            if (left > 0) cooling.offer(new int[]{left, time + n});\n        }                                             // otherwise the CPU idles for this unit\n        if (!cooling.isEmpty() && cooling.peek()[1] == time) ready.offer(cooling.poll()[0]);\n    }\n    return time;\n}"
+      "code": "class Solution {\n    public int leastInterval(char[] tasks, int n) {\n        int[] count = new int[26];\n        for (char t : tasks) {\n            count[t - 'A']++;\n        }\n\n        // Tasks that may run now: copies left, most first (a max-heap).\n        PriorityQueue<Integer> ready = new PriorityQueue<>(Collections.reverseOrder());\n        for (int c : count) {\n            if (c > 0) {\n                ready.offer(c);\n            }\n        }\n\n        // Tasks cooling down: {copies left, time it may run again}, oldest first.\n        ArrayDeque<int[]> cooling = new ArrayDeque<>();\n        int time = 0;\n\n        while (!ready.isEmpty() || !cooling.isEmpty()) {\n            time++;\n\n            // Run the task with the most copies left (otherwise the CPU idles).\n            if (!ready.isEmpty()) {\n                int left = ready.poll() - 1;\n                if (left > 0) {\n                    cooling.offer(new int[]{left, time + n});\n                }\n            }\n\n            // A task whose cooldown ends now may run again.\n            if (!cooling.isEmpty() && cooling.peek()[1] == time) {\n                ready.offer(cooling.poll()[0]);\n            }\n        }\n\n        return time;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int leastInterval(vector<char>& tasks, int n) {\n    int count[26] = {0};\n    for (char t : tasks) count[t - 'A']++;\n    priority_queue<int> ready;                        // copies left per task, most first\n    for (int c : count) if (c > 0) ready.push(c);\n    queue<pair<int, int>> cooling;                    // (copies left, time it may run again)\n    int time = 0;\n    while (!ready.empty() || !cooling.empty()) {\n        time++;\n        if (!ready.empty()) {\n            int left = ready.top() - 1;               // run the task with the most copies left\n            ready.pop();\n            if (left > 0) cooling.push({left, time + n});\n        }                                             // otherwise the CPU idles for this unit\n        if (!cooling.empty() && cooling.front().second == time) {\n            ready.push(cooling.front().first);\n            cooling.pop();\n        }\n    }\n    return time;\n}"
+      "code": "class Solution {\npublic:\n    int leastInterval(vector<char>& tasks, int n) {\n        int count[26] = {0};\n        for (char t : tasks) {\n            count[t - 'A']++;\n        }\n\n        // Tasks that may run now: copies left, most first (a max-heap).\n        priority_queue<int> ready;\n        for (int c : count) {\n            if (c > 0) {\n                ready.push(c);\n            }\n        }\n\n        // Tasks cooling down: (copies left, time it may run again), oldest first.\n        queue<pair<int, int>> cooling;\n        int time = 0;\n\n        while (!ready.empty() || !cooling.empty()) {\n            time++;\n\n            // Run the task with the most copies left (otherwise the CPU idles).\n            if (!ready.empty()) {\n                int left = ready.top() - 1;\n                ready.pop();\n                if (left > 0) {\n                    cooling.push({left, time + n});\n                }\n            }\n\n            // A task whose cooldown ends now may run again.\n            if (!cooling.empty() && cooling.front().second == time) {\n                ready.push(cooling.front().first);\n                cooling.pop();\n            }\n        }\n\n        return time;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\nfrom collections import Counter, deque\n\ndef least_interval(tasks, n):\n    # Copies of each task.\n    count = Counter(tasks)\n\n    # Tasks that may run now: copies left, negated so heapq gives the most first.\n    ready = [-c for c in count.values()]\n    heapq.heapify(ready)\n\n    # Tasks cooling down: (copies left, time it may run again), oldest first.\n    cooling = deque()\n    time = 0\n\n    while ready or cooling:\n        time += 1\n\n        # Run the task with the most copies left (otherwise the CPU idles).\n        if ready:\n            left = -heapq.heappop(ready) - 1\n            if left > 0:\n                cooling.append((left, time + n))\n\n        # A task whose cooldown ends now may run again.\n        if cooling and cooling[0][1] == time:\n            heapq.heappush(ready, -cooling.popleft()[0])\n\n    return time"
     },
     {
       "type": "paragraph",
@@ -2769,23 +2759,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function leastInterval(tasks, n) {\n  const count = new Array(26).fill(0);\n  for (const t of tasks) count[t.charCodeAt(0) - 65]++;\n  const most = Math.max(...count);                     // copies of the busiest task\n  const tied = count.filter((c) => c === most).length; // tasks that share that count\n  return Math.max(tasks.length, (most - 1) * (n + 1) + tied);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import Counter\n\ndef least_interval(tasks, n):\n    counts = Counter(tasks).values()\n    most = max(counts)                                 # copies of the busiest task\n    tied = sum(1 for c in counts if c == most)         # tasks that share that count\n    return max(len(tasks), (most - 1) * (n + 1) + tied)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int leastInterval(char[] tasks, int n) {\n    int[] count = new int[26];\n    for (char t : tasks) count[t - 'A']++;\n    int most = 0, tied = 0;\n    for (int c : count) {\n        if (c > most) { most = c; tied = 1; }          // a new busiest task\n        else if (c == most) tied++;                    // another task with that count\n    }\n    return Math.max(tasks.length, (most - 1) * (n + 1) + tied);\n}"
+      "code": "class Solution {\n    public int leastInterval(char[] tasks, int n) {\n        int[] count = new int[26];\n        for (char t : tasks) {\n            count[t - 'A']++;\n        }\n\n        // Copies of the busiest task, and how many tasks share that count.\n        int most = 0;\n        int tied = 0;\n        for (int c : count) {\n            if (c > most) {\n                most = c;\n                tied = 1;\n            } else if (c == most) {\n                tied++;\n            }\n        }\n\n        // (most - 1) full rounds of n + 1 slots, then one last round of the tied tasks.\n        // If there are more tasks than slots, there is no idling at all.\n        return Math.max(tasks.length, (most - 1) * (n + 1) + tied);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int leastInterval(vector<char>& tasks, int n) {\n    int count[26] = {0};\n    for (char t : tasks) count[t - 'A']++;\n    int most = 0, tied = 0;\n    for (int c : count) {\n        if (c > most) { most = c; tied = 1; }          // a new busiest task\n        else if (c == most) tied++;                    // another task with that count\n    }\n    return max((int)tasks.size(), (most - 1) * (n + 1) + tied);\n}"
+      "code": "class Solution {\npublic:\n    int leastInterval(vector<char>& tasks, int n) {\n        int count[26] = {0};\n        for (char t : tasks) {\n            count[t - 'A']++;\n        }\n\n        // Copies of the busiest task, and how many tasks share that count.\n        int most = 0;\n        int tied = 0;\n        for (int c : count) {\n            if (c > most) {\n                most = c;\n                tied = 1;\n            } else if (c == most) {\n                tied++;\n            }\n        }\n\n        // (most - 1) full rounds of n + 1 slots, then one last round of the tied tasks.\n        // If there are more tasks than slots, there is no idling at all.\n        return max((int)tasks.size(), (most - 1) * (n + 1) + tied);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from collections import Counter\n\ndef least_interval(tasks, n):\n    counts = Counter(tasks).values()\n\n    # Copies of the busiest task, and how many tasks share that count.\n    most = max(counts)\n    tied = 0\n    for c in counts:\n        if c == most:\n            tied += 1\n\n    # (most - 1) full rounds of n + 1 slots, then one last round of the tied tasks.\n    # If there are more tasks than slots, there is no idling at all.\n    return max(len(tasks), (most - 1) * (n + 1) + tied)"
     },
     {
       "type": "paragraph",
@@ -2849,5 +2834,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:48:18.638Z"
 }

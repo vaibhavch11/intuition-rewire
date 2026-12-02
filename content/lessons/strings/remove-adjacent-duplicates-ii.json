@@ -1321,23 +1321,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function removeDuplicates(s, k) {\n  let changed = true;\n  while (changed) {                           // repeat until a pass removes nothing\n    changed = false;\n    for (let i = 0; i + k <= s.length; i++) {\n      let j = i;\n      while (j < s.length && s[j] === s[i] && j - i < k) j++;\n      if (j - i === k) {                      // k equal letters start at i\n        s = s.slice(0, i) + s.slice(i + k);   // cut them out and start again\n        changed = true;\n        break;\n      }\n    }\n  }\n  return s;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def remove_duplicates(s, k):\n    changed = True\n    while changed:                        # repeat until a pass removes nothing\n        changed = False\n        for i in range(len(s) - k + 1):\n            if s[i:i + k] == s[i] * k:    # k equal letters start at i\n                s = s[:i] + s[i + k:]     # cut them out and start again\n                changed = True\n                break\n    return s"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "String removeDuplicates(String s, int k) {\n    boolean changed = true;\n    while (changed) {                            // repeat until a pass removes nothing\n        changed = false;\n        for (int i = 0; i + k <= s.length(); i++) {\n            int j = i;\n            while (j < s.length() && s.charAt(j) == s.charAt(i) && j - i < k) j++;\n            if (j - i == k) {                    // k equal letters start at i\n                s = s.substring(0, i) + s.substring(i + k);   // cut them out and start again\n                changed = true;\n                break;\n            }\n        }\n    }\n    return s;\n}"
+      "code": "class Solution {\n    public String removeDuplicates(String s, int k) {\n        // Repeat until a pass removes nothing.\n        boolean changed = true;\n        while (changed) {\n            changed = false;\n\n            for (int i = 0; i + k <= s.length(); i++) {\n                // How many equal letters start at i (up to k)?\n                int j = i;\n                while (j < s.length() && s.charAt(j) == s.charAt(i) && j - i < k) {\n                    j++;\n                }\n\n                // k in a row: cut them out and start again.\n                if (j - i == k) {\n                    s = s.substring(0, i) + s.substring(i + k);\n                    changed = true;\n                    break;\n                }\n            }\n        }\n        return s;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "string removeDuplicates(string s, int k) {\n    bool changed = true;\n    while (changed) {                            // repeat until a pass removes nothing\n        changed = false;\n        for (size_t i = 0; i + k <= s.size(); i++) {\n            size_t j = i;\n            while (j < s.size() && s[j] == s[i] && (int)(j - i) < k) j++;\n            if ((int)(j - i) == k) {             // k equal letters start at i\n                s.erase(i, k);                   // cut them out and start again\n                changed = true;\n                break;\n            }\n        }\n    }\n    return s;\n}"
+      "code": "class Solution {\npublic:\n    string removeDuplicates(string s, int k) {\n        // Repeat until a pass removes nothing.\n        bool changed = true;\n        while (changed) {\n            changed = false;\n\n            for (int i = 0; i + k <= (int)s.size(); i++) {\n                // How many equal letters start at i (up to k)?\n                int j = i;\n                while (j < s.size() && s[j] == s[i] && j - i < k) {\n                    j++;\n                }\n\n                // k in a row: cut them out and start again.\n                if (j - i == k) {\n                    s.erase(i, k);\n                    changed = true;\n                    break;\n                }\n            }\n        }\n        return s;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def remove_duplicates(s, k):\n    # Repeat until a pass removes nothing.\n    changed = True\n    while changed:\n        changed = False\n\n        for i in range(len(s) - k + 1):\n            # k equal letters start at i: cut them out and start again.\n            if s[i:i + k] == s[i] * k:\n                s = s[:i] + s[i + k:]\n                changed = True\n                break\n    return s"
     },
     {
       "type": "paragraph",
@@ -1354,23 +1349,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function removeDuplicates(s, k) {\n  const stack = [];                           // [character, how many in a row]\n  for (const ch of s) {\n    const top = stack[stack.length - 1];\n    if (top && top[0] === ch) {\n      top[1]++;                               // one more of the same letter\n      if (top[1] === k) stack.pop();          // k in a row: they vanish together\n    } else {\n      stack.push([ch, 1]);\n    }\n  }\n  return stack.map(([ch, n]) => ch.repeat(n)).join(\"\");\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def remove_duplicates(s, k):\n    stack = []                            # [character, how many in a row]\n    for ch in s:\n        if stack and stack[-1][0] == ch:\n            stack[-1][1] += 1             # one more of the same letter\n            if stack[-1][1] == k:\n                stack.pop()               # k in a row: they vanish together\n        else:\n            stack.append([ch, 1])\n    return \"\".join(ch * n for ch, n in stack)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "String removeDuplicates(String s, int k) {\n    Deque<int[]> stack = new ArrayDeque<>();     // {character, how many in a row}\n    for (char ch : s.toCharArray()) {\n        if (!stack.isEmpty() && stack.peek()[0] == ch) {\n            if (++stack.peek()[1] == k) stack.pop();   // k in a row: they vanish together\n        } else {\n            stack.push(new int[]{ch, 1});\n        }\n    }\n    StringBuilder out = new StringBuilder();\n    Iterator<int[]> it = stack.descendingIterator();   // bottom of the stack first\n    while (it.hasNext()) {\n        int[] run = it.next();\n        for (int i = 0; i < run[1]; i++) out.append((char) run[0]);\n    }\n    return out.toString();\n}"
+      "code": "class Solution {\n    public String removeDuplicates(String s, int k) {\n        // A stack of runs: {character, how many in a row}.\n        Deque<int[]> stack = new ArrayDeque<>();\n\n        for (char ch : s.toCharArray()) {\n            // The run on top (null when the stack is empty).\n            int[] top = stack.peek();\n\n            if (top != null && top[0] == ch) {\n                // One more of the same letter.\n                top[1]++;\n\n                // k in a row: they vanish together.\n                if (top[1] == k) {\n                    stack.pop();\n                }\n            } else {\n                stack.push(new int[]{ch, 1});\n            }\n        }\n\n        // Rebuild the text, bottom of the stack first.\n        StringBuilder out = new StringBuilder();\n        Iterator<int[]> it = stack.descendingIterator();\n        while (it.hasNext()) {\n            int[] run = it.next();\n            for (int i = 0; i < run[1]; i++) {\n                out.append((char) run[0]);\n            }\n        }\n        return out.toString();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "string removeDuplicates(string s, int k) {\n    vector<pair<char, int>> stack;               // {character, how many in a row}\n    for (char ch : s) {\n        if (!stack.empty() && stack.back().first == ch) {\n            if (++stack.back().second == k) stack.pop_back();   // k in a row: they vanish together\n        } else {\n            stack.push_back({ch, 1});\n        }\n    }\n    string out;\n    for (auto& [ch, n] : stack) out.append(n, ch);\n    return out;\n}"
+      "code": "class Solution {\npublic:\n    string removeDuplicates(string s, int k) {\n        // A stack of runs: (character, how many in a row).\n        vector<pair<char, int>> stack;\n\n        for (char ch : s) {\n            if (!stack.empty() && stack.back().first == ch) {\n                // The run on top.\n                pair<char, int>& top = stack.back();\n\n                // One more of the same letter.\n                top.second++;\n\n                // k in a row: they vanish together.\n                if (top.second == k) {\n                    stack.pop_back();\n                }\n            } else {\n                stack.push_back({ch, 1});\n            }\n        }\n\n        // Rebuild the text, bottom of the stack first.\n        string out;\n        for (auto& [ch, n] : stack) {\n            out.append(n, ch);\n        }\n        return out;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def remove_duplicates(s, k):\n    # A stack of runs: [character, how many in a row].\n    stack = []\n\n    for ch in s:\n        # The run on top (None when the stack is empty).\n        top = stack[-1] if stack else None\n\n        if top and top[0] == ch:\n            # One more of the same letter.\n            top[1] += 1\n\n            # k in a row: they vanish together.\n            if top[1] == k:\n                stack.pop()\n        else:\n            stack.append([ch, 1])\n\n    # Rebuild the text, bottom of the stack first.\n    return \"\".join(ch * n for ch, n in stack)"
     },
     {
       "type": "paragraph",
@@ -1431,5 +1421,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:11:58.379Z"
 }

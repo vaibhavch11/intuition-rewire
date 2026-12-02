@@ -966,23 +966,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function numDecodings(s) {\n  const memo = new Map();\n  const count = (i) => {                         // decodings of s[i..]\n    if (i === s.length) return 1;                // nothing left: one way\n    if (s[i] === \"0\") return 0;                  // no letter starts with 0\n    if (memo.has(i)) return memo.get(i);\n    let total = count(i + 1);                    // one digit\n    if (i + 1 < s.length && Number(s.slice(i, i + 2)) <= 26) total += count(i + 2);   // two digits\n    memo.set(i, total);\n    return total;\n  };\n  return count(0);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from functools import cache\n\ndef num_decodings(s):\n    @cache\n    def count(i):                         # decodings of s[i:]\n        if i == len(s):\n            return 1                      # nothing left: one way\n        if s[i] == \"0\":\n            return 0                      # no letter starts with 0\n        total = count(i + 1)              # one digit\n        if i + 1 < len(s) and int(s[i:i + 2]) <= 26:\n            total += count(i + 2)         # two digits\n        return total\n    return count(0)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Integer[] memo;\n\nint numDecodings(String s) {\n    memo = new Integer[s.length() + 1];\n    return count(s, 0);\n}\n\nint count(String s, int i) {                     // decodings of s[i..]\n    if (i == s.length()) return 1;               // nothing left: one way\n    if (s.charAt(i) == '0') return 0;            // no letter starts with 0\n    if (memo[i] != null) return memo[i];\n    int total = count(s, i + 1);                 // one digit\n    if (i + 1 < s.length() && Integer.parseInt(s.substring(i, i + 2)) <= 26) total += count(s, i + 2);   // two digits\n    return memo[i] = total;\n}"
+      "code": "class Solution {\n    // memo[i]: the decodings of s[i..] (null = not worked out yet).\n    private Integer[] memo;\n\n    public int numDecodings(String s) {\n        memo = new Integer[s.length() + 1];\n        return count(s, 0);\n    }\n\n    private int count(String s, int i) {\n        // Nothing left: one way.\n        if (i == s.length()) {\n            return 1;\n        }\n\n        // No letter's code starts with 0.\n        if (s.charAt(i) == '0') {\n            return 0;\n        }\n        if (memo[i] != null) {\n            return memo[i];\n        }\n\n        // Use one digit...\n        int total = count(s, i + 1);\n\n        // ...or two digits, if they make 10-26.\n        if (i + 1 < s.length() && Integer.parseInt(s.substring(i, i + 2)) <= 26) {\n            total += count(s, i + 2);\n        }\n\n        memo[i] = total;\n        return total;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int count(const string& s, vector<int>& memo, int i) {   // decodings of s[i..]\n    if (i == (int)s.size()) return 1;            // nothing left: one way\n    if (s[i] == '0') return 0;                   // no letter starts with 0\n    if (memo[i] != -1) return memo[i];\n    int total = count(s, memo, i + 1);           // one digit\n    if (i + 1 < (int)s.size() && stoi(s.substr(i, 2)) <= 26) total += count(s, memo, i + 2);   // two digits\n    return memo[i] = total;\n}\n\nint numDecodings(string s) {\n    vector<int> memo(s.size() + 1, -1);\n    return count(s, memo, 0);\n}"
+      "code": "class Solution {\npublic:\n    int numDecodings(string s) {\n        memo.assign(s.size() + 1, -1);\n        return count(s, 0);\n    }\n\nprivate:\n    // memo[i]: the decodings of s[i..] (-1 = not worked out yet).\n    vector<int> memo;\n\n    int count(const string& s, int i) {\n        // Nothing left: one way.\n        if (i == s.size()) {\n            return 1;\n        }\n\n        // No letter's code starts with 0.\n        if (s[i] == '0') {\n            return 0;\n        }\n        if (memo[i] != -1) {\n            return memo[i];\n        }\n\n        // Use one digit...\n        int total = count(s, i + 1);\n\n        // ...or two digits, if they make 10-26.\n        if (i + 1 < s.size() && stoi(s.substr(i, 2)) <= 26) {\n            total += count(s, i + 2);\n        }\n\n        memo[i] = total;\n        return total;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from functools import cache\n\ndef num_decodings(s):\n    # The decodings of s[i:]. @cache remembers each answer.\n    @cache\n    def count(i):\n        # Nothing left: one way.\n        if i == len(s):\n            return 1\n\n        # No letter's code starts with 0.\n        if s[i] == \"0\":\n            return 0\n\n        # Use one digit...\n        total = count(i + 1)\n\n        # ...or two digits, if they make 10-26.\n        if i + 1 < len(s) and int(s[i:i + 2]) <= 26:\n            total += count(i + 2)\n        return total\n\n    return count(0)"
     },
     {
       "type": "paragraph",
@@ -999,23 +994,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function numDecodings(s) {\n  const n = s.length;\n  const ways = new Array(n + 1).fill(0);         // ways[i]: decodings of the first i digits\n  ways[0] = 1;                                   // the empty prefix\n  for (let i = 1; i <= n; i++) {\n    if (s[i - 1] !== \"0\") ways[i] += ways[i - 1];             // last letter: one digit, 1-9\n    const two = i >= 2 ? Number(s.slice(i - 2, i)) : 0;\n    if (two >= 10 && two <= 26) ways[i] += ways[i - 2];       // last letter: two digits, 10-26\n  }\n  return ways[n];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def num_decodings(s):\n    n = len(s)\n    ways = [0] * (n + 1)                  # ways[i]: decodings of the first i digits\n    ways[0] = 1                           # the empty prefix\n    for i in range(1, n + 1):\n        if s[i - 1] != \"0\":\n            ways[i] += ways[i - 1]        # last letter: one digit, 1-9\n        if i >= 2 and 10 <= int(s[i - 2:i]) <= 26:\n            ways[i] += ways[i - 2]        # last letter: two digits, 10-26\n    return ways[n]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int numDecodings(String s) {\n    int n = s.length();\n    int[] ways = new int[n + 1];                 // ways[i]: decodings of the first i digits\n    ways[0] = 1;                                 // the empty prefix\n    for (int i = 1; i <= n; i++) {\n        if (s.charAt(i - 1) != '0') ways[i] += ways[i - 1];      // last letter: one digit, 1-9\n        int two = i >= 2 ? Integer.parseInt(s.substring(i - 2, i)) : 0;\n        if (two >= 10 && two <= 26) ways[i] += ways[i - 2];      // last letter: two digits, 10-26\n    }\n    return ways[n];\n}"
+      "code": "class Solution {\n    public int numDecodings(String s) {\n        int n = s.length();\n\n        // ways[i]: the decodings of the first i digits.\n        int[] ways = new int[n + 1];\n\n        // The empty prefix: one way.\n        ways[0] = 1;\n\n        for (int i = 1; i <= n; i++) {\n            // The last letter used one digit (1-9).\n            if (s.charAt(i - 1) != '0') {\n                ways[i] += ways[i - 1];\n            }\n\n            // The last letter used two digits (10-26).\n            if (i >= 2) {\n                int two = Integer.parseInt(s.substring(i - 2, i));\n                if (two >= 10 && two <= 26) {\n                    ways[i] += ways[i - 2];\n                }\n            }\n        }\n        return ways[n];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int numDecodings(string s) {\n    int n = s.size();\n    vector<int> ways(n + 1, 0);                  // ways[i]: decodings of the first i digits\n    ways[0] = 1;                                 // the empty prefix\n    for (int i = 1; i <= n; i++) {\n        if (s[i - 1] != '0') ways[i] += ways[i - 1];             // last letter: one digit, 1-9\n        int two = i >= 2 ? stoi(s.substr(i - 2, 2)) : 0;\n        if (two >= 10 && two <= 26) ways[i] += ways[i - 2];      // last letter: two digits, 10-26\n    }\n    return ways[n];\n}"
+      "code": "class Solution {\npublic:\n    int numDecodings(string s) {\n        int n = s.size();\n\n        // ways[i]: the decodings of the first i digits.\n        vector<int> ways(n + 1, 0);\n\n        // The empty prefix: one way.\n        ways[0] = 1;\n\n        for (int i = 1; i <= n; i++) {\n            // The last letter used one digit (1-9).\n            if (s[i - 1] != '0') {\n                ways[i] += ways[i - 1];\n            }\n\n            // The last letter used two digits (10-26).\n            if (i >= 2) {\n                int two = stoi(s.substr(i - 2, 2));\n                if (two >= 10 && two <= 26) {\n                    ways[i] += ways[i - 2];\n                }\n            }\n        }\n        return ways[n];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def num_decodings(s):\n    n = len(s)\n\n    # ways[i]: the decodings of the first i digits.\n    ways = [0] * (n + 1)\n\n    # The empty prefix: one way.\n    ways[0] = 1\n\n    for i in range(1, n + 1):\n        # The last letter used one digit (1-9).\n        if s[i - 1] != \"0\":\n            ways[i] += ways[i - 1]\n\n        # The last letter used two digits (10-26).\n        if i >= 2 and 10 <= int(s[i - 2:i]) <= 26:\n            ways[i] += ways[i - 2]\n    return ways[n]"
     },
     {
       "type": "paragraph",
@@ -1072,5 +1062,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:52:00.467Z"
 }

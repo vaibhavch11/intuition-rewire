@@ -673,7 +673,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The call stack is small — a few megabytes. Go too deep and the program crashes: **RangeError: Maximum call stack size exceeded** in JavaScript, **RecursionError** in Python (whose default limit is only 1,000 calls), **StackOverflowError** in Java, and a segmentation fault in C++. Roughly 10,000 frames is a safe ceiling in most languages. That's why recursion over a list of a million values is a bad idea, while recursion over a balanced tree (depth about 20) is fine."
+      "text": "The call stack is small — a few megabytes. Go too deep and the program crashes: **StackOverflowError** in Java, a segmentation fault in C++, and **RecursionError** in Python (whose default limit is only 1,000 calls). Roughly 10,000 frames is a safe ceiling in most languages. That's why recursion over a list of a million values is a bad idea, while recursion over a balanced tree (depth about 20) is fine."
     },
     {
       "type": "heading",
@@ -745,7 +745,7 @@
     },
     {
       "type": "paragraph",
-      "text": "A tail call leaves nothing for the caller to do, so a compiler **could** reuse the caller's frame and run it in O(1) space. Scheme and some C++ optimisers do; **JavaScript engines, Python and Java don't**. In those languages, a tail-recursive function is still O(n) deep — rewrite it as a loop when the depth can be large."
+      "text": "A tail call leaves nothing for the caller to do, so a compiler **could** reuse the caller's frame and run it in O(1) space. Scheme and some C++ optimisers do; **Java and Python don't**. In those languages, a tail-recursive function is still O(n) deep — rewrite it as a loop when the depth can be large."
     },
     {
       "type": "drawing",
@@ -1778,9 +1778,9 @@
         "Every call pushes a **frame**; every return pops one. Only the top frame runs.",
         "Recursion's extra space is the **maximum depth** × the frame size — not the total number of calls.",
         "Deep recursion overflows the stack: keep depth to a few thousand, or use a loop or an explicit stack.",
-        "Tail recursion only saves memory in languages that optimise it — not JavaScript, Python or Java."
+        "Tail recursion only saves memory in languages that optimise it — not Java or Python."
       ]
     }
   ],
-  "updatedAt": "2026-10-26T20:31:26.507Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

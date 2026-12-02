@@ -1435,23 +1435,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function moveZeroes(nums) {\n  let n = nums.length;   // slots before n are still unsettled\n  let i = 0;\n  while (i < n) {\n    if (nums[i] === 0) {\n      for (let j = i; j < n - 1; j++) nums[j] = nums[j + 1];   // shift the rest left\n      nums[n - 1] = 0;\n      n--;               // that last slot is now a settled zero\n    } else {\n      i++;\n    }\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def move_zeroes(nums):\n    n = len(nums)   # slots before n are still unsettled\n    i = 0\n    while i < n:\n        if nums[i] == 0:\n            for j in range(i, n - 1):   # shift the rest left\n                nums[j] = nums[j + 1]\n            nums[n - 1] = 0\n            n -= 1      # that last slot is now a settled zero\n        else:\n            i += 1"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public void moveZeroes(int[] nums) {\n        int n = nums.length, i = 0;   // slots before n are still unsettled\n        while (i < n) {\n            if (nums[i] == 0) {\n                for (int j = i; j < n - 1; j++) nums[j] = nums[j + 1];   // shift the rest left\n                nums[n - 1] = 0;\n                n--;                  // that last slot is now a settled zero\n            } else {\n                i++;\n            }\n        }\n    }\n}"
+      "code": "class Solution {\n    public void moveZeroes(int[] nums) {\n        // Slots before n still need sorting out; slots from n on are settled zeroes.\n        int n = nums.length;\n        int i = 0;\n\n        while (i < n) {\n            if (nums[i] == 0) {\n                // Shift everything after i one place left ...\n                for (int j = i; j < n - 1; j++) {\n                    nums[j] = nums[j + 1];\n                }\n                // ... and put the zero at the end.\n                nums[n - 1] = 0;\n                n--;\n            } else {\n                i++;\n            }\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    void moveZeroes(vector<int>& nums) {\n        int n = nums.size(), i = 0;   // slots before n are still unsettled\n        while (i < n) {\n            if (nums[i] == 0) {\n                for (int j = i; j < n - 1; j++) nums[j] = nums[j + 1];   // shift the rest left\n                nums[n - 1] = 0;\n                n--;                  // that last slot is now a settled zero\n            } else {\n                i++;\n            }\n        }\n    }\n};"
+      "code": "class Solution {\npublic:\n    void moveZeroes(vector<int>& nums) {\n        // Slots before n still need sorting out; slots from n on are settled zeroes.\n        int n = nums.size();\n        int i = 0;\n\n        while (i < n) {\n            if (nums[i] == 0) {\n                // Shift everything after i one place left ...\n                for (int j = i; j < n - 1; j++) {\n                    nums[j] = nums[j + 1];\n                }\n                // ... and put the zero at the end.\n                nums[n - 1] = 0;\n                n--;\n            } else {\n                i++;\n            }\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def move_zeroes(nums):\n    # Slots before n still need sorting out; slots from n on are settled zeroes.\n    n = len(nums)\n    i = 0\n\n    while i < n:\n        if nums[i] == 0:\n            # Shift everything after i one place left ...\n            for j in range(i, n - 1):\n                nums[j] = nums[j + 1]\n            # ... and put the zero at the end.\n            nums[n - 1] = 0\n            n -= 1\n        else:\n            i += 1"
     },
     {
       "type": "paragraph",
@@ -1467,23 +1462,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function moveZeroes(nums) {\n  const temp = nums.filter((x) => x !== 0);   // non-zeroes, in order\n  for (let i = 0; i < nums.length; i++) {\n    nums[i] = i < temp.length ? temp[i] : 0;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def move_zeroes(nums):\n    temp = [x for x in nums if x != 0]   # non-zeroes, in order\n    for i in range(len(nums)):\n        nums[i] = temp[i] if i < len(temp) else 0"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public void moveZeroes(int[] nums) {\n        int[] temp = new int[nums.length];   // starts as all zeroes\n        int count = 0;\n        for (int x : nums) {\n            if (x != 0) temp[count++] = x;   // non-zeroes, in order\n        }\n        for (int i = 0; i < nums.length; i++) nums[i] = temp[i];\n    }\n}"
+      "code": "class Solution {\n    public void moveZeroes(int[] nums) {\n        // Copy the non-zero values out, in order.\n        // A new int array starts as all zeroes, so the rest stay 0.\n        int[] temp = new int[nums.length];\n        int count = 0;\n        for (int x : nums) {\n            if (x != 0) {\n                temp[count] = x;\n                count++;\n            }\n        }\n\n        // Write them back.\n        for (int i = 0; i < nums.length; i++) {\n            nums[i] = temp[i];\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    void moveZeroes(vector<int>& nums) {\n        vector<int> temp;\n        for (int x : nums) {\n            if (x != 0) temp.push_back(x);   // non-zeroes, in order\n        }\n        for (int i = 0; i < (int)nums.size(); i++) {\n            nums[i] = i < (int)temp.size() ? temp[i] : 0;\n        }\n    }\n};"
+      "code": "class Solution {\npublic:\n    void moveZeroes(vector<int>& nums) {\n        // Copy the non-zero values out, in order.\n        vector<int> temp;\n        for (int x : nums) {\n            if (x != 0) {\n                temp.push_back(x);\n            }\n        }\n\n        // Write them back, then fill the rest with zeroes.\n        for (int i = 0; i < nums.size(); i++) {\n            if (i < temp.size()) {\n                nums[i] = temp[i];\n            } else {\n                nums[i] = 0;\n            }\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def move_zeroes(nums):\n    # Copy the non-zero values out, in order.\n    temp = []\n    for x in nums:\n        if x != 0:\n            temp.append(x)\n\n    # Write them back, then fill the rest with zeroes.\n    for i in range(len(nums)):\n        if i < len(temp):\n            nums[i] = temp[i]\n        else:\n            nums[i] = 0"
     },
     {
       "type": "paragraph",
@@ -4483,23 +4473,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function moveZeroes(nums) {\n  let write = 0;   // next slot for a non-zero value\n  for (let read = 0; read < nums.length; read++) {\n    if (nums[read] !== 0) {\n      [nums[write], nums[read]] = [nums[read], nums[write]];\n      write++;\n    }\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def move_zeroes(nums):\n    write = 0   # next slot for a non-zero value\n    for read in range(len(nums)):\n        if nums[read] != 0:\n            nums[write], nums[read] = nums[read], nums[write]\n            write += 1"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public void moveZeroes(int[] nums) {\n        int write = 0;   // next slot for a non-zero value\n        for (int read = 0; read < nums.length; read++) {\n            if (nums[read] != 0) {\n                int temp = nums[write];\n                nums[write] = nums[read];\n                nums[read] = temp;\n                write++;\n            }\n        }\n    }\n}"
+      "code": "class Solution {\n    public void moveZeroes(int[] nums) {\n        // write: the next slot for a non-zero value.\n        int write = 0;\n\n        // read walks over every value.\n        for (int read = 0; read < nums.length; read++) {\n            if (nums[read] != 0) {\n                // Swap the non-zero value into place; a zero moves back.\n                int temp = nums[write];\n                nums[write] = nums[read];\n                nums[read] = temp;\n                write++;\n            }\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    void moveZeroes(vector<int>& nums) {\n        int write = 0;   // next slot for a non-zero value\n        for (int read = 0; read < (int)nums.size(); read++) {\n            if (nums[read] != 0) {\n                swap(nums[write], nums[read]);\n                write++;\n            }\n        }\n    }\n};"
+      "code": "class Solution {\npublic:\n    void moveZeroes(vector<int>& nums) {\n        // write: the next slot for a non-zero value.\n        int write = 0;\n\n        // read walks over every value.\n        for (int read = 0; read < nums.size(); read++) {\n            if (nums[read] != 0) {\n                // Swap the non-zero value into place; a zero moves back.\n                swap(nums[write], nums[read]);\n                write++;\n            }\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def move_zeroes(nums):\n    # write: the next slot for a non-zero value.\n    write = 0\n\n    # read walks over every value.\n    for read in range(len(nums)):\n        if nums[read] != 0:\n            # Swap the non-zero value into place; a zero moves back.\n            nums[write], nums[read] = nums[read], nums[write]\n            write += 1"
     },
     {
       "type": "paragraph",
@@ -4554,5 +4539,5 @@
       "text": "The reader/writer pair is the workhorse of in-place array problems — removing values, removing duplicates, partitioning around a pivot. Whenever a problem says **in place** and asks you to keep some elements and drop others, reach for it first."
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:14:57.054Z"
 }

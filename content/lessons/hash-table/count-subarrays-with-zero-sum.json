@@ -984,23 +984,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function countZeroSum(arr) {\n  let count = 0;\n  for (let i = 0; i < arr.length; i++) {\n    for (let j = i; j < arr.length; j++) {\n      let sum = 0;\n      for (let t = i; t <= j; t++) sum += arr[t];     // add up arr[i..j] from scratch\n      if (sum === 0) count++;\n    }\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def count_zero_sum(arr):\n    count = 0\n    for i in range(len(arr)):\n        for j in range(i, len(arr)):\n            if sum(arr[i:j + 1]) == 0:               # add up arr[i..j] from scratch\n                count += 1\n    return count"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "long countZeroSum(int[] arr) {\n    long count = 0;\n    for (int i = 0; i < arr.length; i++) {\n        for (int j = i; j < arr.length; j++) {\n            long sum = 0;\n            for (int t = i; t <= j; t++) sum += arr[t];    // add up arr[i..j] from scratch\n            if (sum == 0) count++;\n        }\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public long countZeroSum(int[] arr) {\n        long count = 0;\n\n        // Every subarray arr[i..j].\n        for (int i = 0; i < arr.length; i++) {\n            for (int j = i; j < arr.length; j++) {\n\n                // Add up arr[i..j] from scratch.\n                long sum = 0;\n                for (int t = i; t <= j; t++) {\n                    sum += arr[t];\n                }\n\n                if (sum == 0) {\n                    count++;\n                }\n            }\n        }\n\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long countZeroSum(vector<int>& arr) {\n    long long count = 0;\n    for (int i = 0; i < (int)arr.size(); i++) {\n        for (int j = i; j < (int)arr.size(); j++) {\n            long long sum = 0;\n            for (int t = i; t <= j; t++) sum += arr[t];    // add up arr[i..j] from scratch\n            if (sum == 0) count++;\n        }\n    }\n    return count;\n}"
+      "code": "class Solution {\npublic:\n    long long countZeroSum(vector<int>& arr) {\n        int n = arr.size();\n        long long count = 0;\n\n        // Every subarray arr[i..j].\n        for (int i = 0; i < n; i++) {\n            for (int j = i; j < n; j++) {\n\n                // Add up arr[i..j] from scratch.\n                long long sum = 0;\n                for (int t = i; t <= j; t++) {\n                    sum += arr[t];\n                }\n\n                if (sum == 0) {\n                    count++;\n                }\n            }\n        }\n\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def count_zero_sum(arr):\n    count = 0\n\n    # Every subarray arr[i..j].\n    for i in range(len(arr)):\n        for j in range(i, len(arr)):\n\n            # Add up arr[i..j] from scratch.\n            total = 0\n            for t in range(i, j + 1):\n                total += arr[t]\n\n            if total == 0:\n                count += 1\n\n    return count"
     },
     {
       "type": "paragraph",
@@ -1012,23 +1007,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function countZeroSum(arr) {\n  let count = 0;\n  for (let i = 0; i < arr.length; i++) {\n    let sum = 0;\n    for (let j = i; j < arr.length; j++) {\n      sum += arr[j];                                  // extend arr[i..j-1] by one element\n      if (sum === 0) count++;\n    }\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def count_zero_sum(arr):\n    count = 0\n    for i in range(len(arr)):\n        total = 0\n        for j in range(i, len(arr)):\n            total += arr[j]                          # extend arr[i..j-1] by one element\n            if total == 0:\n                count += 1\n    return count"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "long countZeroSum(int[] arr) {\n    long count = 0;\n    for (int i = 0; i < arr.length; i++) {\n        long sum = 0;\n        for (int j = i; j < arr.length; j++) {\n            sum += arr[j];                                 // extend arr[i..j-1] by one element\n            if (sum == 0) count++;\n        }\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public long countZeroSum(int[] arr) {\n        long count = 0;\n\n        for (int i = 0; i < arr.length; i++) {\n            // The sum of arr[i..j], grown one number at a time.\n            long sum = 0;\n\n            for (int j = i; j < arr.length; j++) {\n                sum += arr[j];\n                if (sum == 0) {\n                    count++;\n                }\n            }\n        }\n\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long countZeroSum(vector<int>& arr) {\n    long long count = 0;\n    for (int i = 0; i < (int)arr.size(); i++) {\n        long long sum = 0;\n        for (int j = i; j < (int)arr.size(); j++) {\n            sum += arr[j];                                 // extend arr[i..j-1] by one element\n            if (sum == 0) count++;\n        }\n    }\n    return count;\n}"
+      "code": "class Solution {\npublic:\n    long long countZeroSum(vector<int>& arr) {\n        int n = arr.size();\n        long long count = 0;\n\n        for (int i = 0; i < n; i++) {\n            // The sum of arr[i..j], grown one number at a time.\n            long long sum = 0;\n\n            for (int j = i; j < n; j++) {\n                sum += arr[j];\n                if (sum == 0) {\n                    count++;\n                }\n            }\n        }\n\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def count_zero_sum(arr):\n    count = 0\n\n    for i in range(len(arr)):\n        # The sum of arr[i..j], grown one number at a time.\n        total = 0\n\n        for j in range(i, len(arr)):\n            total += arr[j]\n            if total == 0:\n                count += 1\n\n    return count"
     },
     {
       "type": "paragraph",
@@ -3076,23 +3066,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function countZeroSum(arr) {\n  const seen = new Map([[0, 1]]);                    // prefix sum -> times seen so far\n  let sum = 0, count = 0;\n  for (const x of arr) {\n    sum += x;\n    count += seen.get(sum) ?? 0;                      // each earlier equal sum = one zero-sum subarray\n    seen.set(sum, (seen.get(sum) ?? 0) + 1);\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import defaultdict\n\ndef count_zero_sum(arr):\n    seen = defaultdict(int)                      # prefix sum -> times seen so far\n    seen[0] = 1\n    total = count = 0\n    for x in arr:\n        total += x\n        count += seen[total]                     # each earlier equal sum = one zero-sum subarray\n        seen[total] += 1\n    return count"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "long countZeroSum(int[] arr) {\n    Map<Long, Integer> seen = new HashMap<>();          // prefix sum -> times seen so far\n    seen.put(0L, 1);\n    long sum = 0, count = 0;\n    for (int x : arr) {\n        sum += x;\n        count += seen.getOrDefault(sum, 0);              // each earlier equal sum = one zero-sum subarray\n        seen.merge(sum, 1, Integer::sum);\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public long countZeroSum(int[] arr) {\n        // How many times each running total (prefix sum) has appeared so far.\n        // The empty prefix has total 0, once.\n        Map<Long, Integer> seen = new HashMap<>();\n        seen.put(0L, 1);\n\n        long sum = 0;\n        long count = 0;\n\n        for (int x : arr) {\n            sum += x;\n\n            // Every earlier prefix with the same total starts a zero-sum subarray here.\n            count += seen.getOrDefault(sum, 0);\n\n            seen.put(sum, seen.getOrDefault(sum, 0) + 1);\n        }\n\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long countZeroSum(vector<int>& arr) {\n    unordered_map<long long, int> seen{{0, 1}};        // prefix sum -> times seen so far\n    long long sum = 0, count = 0;\n    for (int x : arr) {\n        sum += x;\n        auto it = seen.find(sum);\n        if (it != seen.end()) count += it->second;      // each earlier equal sum = one zero-sum subarray\n        seen[sum]++;\n    }\n    return count;\n}"
+      "code": "class Solution {\npublic:\n    long long countZeroSum(vector<int>& arr) {\n        // How many times each running total (prefix sum) has appeared so far.\n        // The empty prefix has total 0, once.\n        unordered_map<long long, int> seen;\n        seen[0] = 1;\n\n        long long sum = 0;\n        long long count = 0;\n\n        for (int x : arr) {\n            sum += x;\n\n            // Every earlier prefix with the same total starts a zero-sum subarray here.\n            if (seen.count(sum)) {\n                count += seen[sum];\n            }\n\n            seen[sum]++;\n        }\n\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def count_zero_sum(arr):\n    # How many times each running total (prefix sum) has appeared so far.\n    # The empty prefix has total 0, once.\n    seen = {0: 1}\n\n    total = 0\n    count = 0\n\n    for x in arr:\n        total += x\n\n        # Every earlier prefix with the same total starts a zero-sum subarray here.\n        count += seen.get(total, 0)\n\n        seen[total] = seen.get(total, 0) + 1\n\n    return count"
     },
     {
       "type": "paragraph",
@@ -3157,5 +3142,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:31:20.035Z"
 }

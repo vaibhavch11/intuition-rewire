@@ -1865,23 +1865,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function compress(chars) {\n  const parts = [];\n  let i = 0;\n  while (i < chars.length) {\n    let j = i;\n    while (j < chars.length && chars[j] === chars[i]) j++;   // chars[i..j-1] is one run\n    parts.push(chars[i]);\n    if (j - i > 1) parts.push(String(j - i));\n    i = j;\n  }\n  const result = parts.join(\"\");              // O(n) extra memory\n  for (let k = 0; k < result.length; k++) chars[k] = result[k];   // copy back into chars\n  return result.length;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def compress(chars):\n    parts = []\n    i = 0\n    while i < len(chars):\n        j = i\n        while j < len(chars) and chars[j] == chars[i]:\n            j += 1                        # chars[i..j-1] is one run\n        parts.append(chars[i])\n        if j - i > 1:\n            parts.append(str(j - i))\n        i = j\n    result = \"\".join(parts)               # O(n) extra memory\n    chars[:len(result)] = list(result)    # copy back into chars\n    return len(result)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int compress(char[] chars) {\n    StringBuilder sb = new StringBuilder();\n    int i = 0;\n    while (i < chars.length) {\n        int j = i;\n        while (j < chars.length && chars[j] == chars[i]) j++;   // chars[i..j-1] is one run\n        sb.append(chars[i]);\n        if (j - i > 1) sb.append(j - i);\n        i = j;\n    }\n    for (int k = 0; k < sb.length(); k++) chars[k] = sb.charAt(k);   // copy back into chars\n    return sb.length();\n}"
+      "code": "class Solution {\n    public int compress(char[] chars) {\n        // Build the compressed text separately: O(n) extra memory.\n        StringBuilder sb = new StringBuilder();\n\n        int i = 0;\n        while (i < chars.length) {\n            // chars[i..j-1] is one run of the same character.\n            int j = i;\n            while (j < chars.length && chars[j] == chars[i]) {\n                j++;\n            }\n\n            // The character, then its count if more than 1.\n            sb.append(chars[i]);\n            if (j - i > 1) {\n                sb.append(j - i);\n            }\n            i = j;\n        }\n\n        // Copy it back into chars.\n        for (int k = 0; k < sb.length(); k++) {\n            chars[k] = sb.charAt(k);\n        }\n        return sb.length();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int compress(vector<char>& chars) {\n    string result;\n    size_t i = 0;\n    while (i < chars.size()) {\n        size_t j = i;\n        while (j < chars.size() && chars[j] == chars[i]) j++;   // chars[i..j-1] is one run\n        result += chars[i];\n        if (j - i > 1) result += to_string(j - i);\n        i = j;\n    }\n    for (size_t k = 0; k < result.size(); k++) chars[k] = result[k];   // copy back into chars\n    return result.size();\n}"
+      "code": "class Solution {\npublic:\n    int compress(vector<char>& chars) {\n        // Build the compressed text separately: O(n) extra memory.\n        string result;\n        int n = chars.size();\n\n        int i = 0;\n        while (i < n) {\n            // chars[i..j-1] is one run of the same character.\n            int j = i;\n            while (j < n && chars[j] == chars[i]) {\n                j++;\n            }\n\n            // The character, then its count if more than 1.\n            result += chars[i];\n            if (j - i > 1) {\n                result += to_string(j - i);\n            }\n            i = j;\n        }\n\n        // Copy it back into chars.\n        for (int k = 0; k < result.size(); k++) {\n            chars[k] = result[k];\n        }\n        return result.size();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def compress(chars):\n    # Build the compressed text separately: O(n) extra memory.\n    parts = []\n\n    i = 0\n    while i < len(chars):\n        # chars[i..j-1] is one run of the same character.\n        j = i\n        while j < len(chars) and chars[j] == chars[i]:\n            j += 1\n\n        # The character, then its count if more than 1.\n        parts.append(chars[i])\n        if j - i > 1:\n            parts.append(str(j - i))\n        i = j\n\n    # Copy it back into chars.\n    result = \"\".join(parts)\n    for k in range(len(result)):\n        chars[k] = result[k]\n    return len(result)"
     },
     {
       "type": "paragraph",
@@ -1898,23 +1893,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function compress(chars) {\n  let write = 0, read = 0;\n  while (read < chars.length) {\n    const ch = chars[read];\n    let run = 0;\n    while (read < chars.length && chars[read] === ch) {   // measure the run of ch\n      read++;\n      run++;\n    }\n    chars[write++] = ch;                        // write the character once...\n    if (run > 1) {\n      for (const digit of String(run)) chars[write++] = digit;   // ...then its count, digit by digit\n    }\n  }\n  return write;                                 // the compressed length\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def compress(chars):\n    write = read = 0\n    while read < len(chars):\n        ch = chars[read]\n        run = 0\n        while read < len(chars) and chars[read] == ch:\n            read += 1                     # measure the run of ch\n            run += 1\n        chars[write] = ch                 # write the character once...\n        write += 1\n        if run > 1:\n            for digit in str(run):        # ...then its count, digit by digit\n                chars[write] = digit\n                write += 1\n    return write                          # the compressed length"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int compress(char[] chars) {\n    int write = 0, read = 0;\n    while (read < chars.length) {\n        char ch = chars[read];\n        int run = 0;\n        while (read < chars.length && chars[read] == ch) {   // measure the run of ch\n            read++;\n            run++;\n        }\n        chars[write++] = ch;                     // write the character once...\n        if (run > 1) {\n            for (char digit : String.valueOf(run).toCharArray()) chars[write++] = digit;   // ...then its count\n        }\n    }\n    return write;                                // the compressed length\n}"
+      "code": "class Solution {\n    public int compress(char[] chars) {\n        int write = 0;\n        int read = 0;\n\n        while (read < chars.length) {\n            char ch = chars[read];\n\n            // Measure the run of ch.\n            int run = 0;\n            while (read < chars.length && chars[read] == ch) {\n                read++;\n                run++;\n            }\n\n            // Write the character once...\n            chars[write] = ch;\n            write++;\n\n            // ...then its count, digit by digit.\n            if (run > 1) {\n                for (char digit : String.valueOf(run).toCharArray()) {\n                    chars[write] = digit;\n                    write++;\n                }\n            }\n        }\n\n        // The compressed length.\n        return write;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int compress(vector<char>& chars) {\n    int write = 0, read = 0, n = chars.size();\n    while (read < n) {\n        char ch = chars[read];\n        int run = 0;\n        while (read < n && chars[read] == ch) {  // measure the run of ch\n            read++;\n            run++;\n        }\n        chars[write++] = ch;                     // write the character once...\n        if (run > 1) {\n            for (char digit : to_string(run)) chars[write++] = digit;   // ...then its count\n        }\n    }\n    return write;                                // the compressed length\n}"
+      "code": "class Solution {\npublic:\n    int compress(vector<char>& chars) {\n        int n = chars.size();\n        int write = 0;\n        int read = 0;\n\n        while (read < n) {\n            char ch = chars[read];\n\n            // Measure the run of ch.\n            int run = 0;\n            while (read < n && chars[read] == ch) {\n                read++;\n                run++;\n            }\n\n            // Write the character once...\n            chars[write] = ch;\n            write++;\n\n            // ...then its count, digit by digit.\n            if (run > 1) {\n                for (char digit : to_string(run)) {\n                    chars[write] = digit;\n                    write++;\n                }\n            }\n        }\n\n        // The compressed length.\n        return write;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def compress(chars):\n    write = 0\n    read = 0\n\n    while read < len(chars):\n        ch = chars[read]\n\n        # Measure the run of ch.\n        run = 0\n        while read < len(chars) and chars[read] == ch:\n            read += 1\n            run += 1\n\n        # Write the character once...\n        chars[write] = ch\n        write += 1\n\n        # ...then its count, digit by digit.\n        if run > 1:\n            for digit in str(run):\n                chars[write] = digit\n                write += 1\n\n    # The compressed length.\n    return write"
     },
     {
       "type": "paragraph",
@@ -1975,5 +1965,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:04:14.075Z"
 }

@@ -2075,23 +2075,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function relativeSortArray(arr1, arr2) {\n  const rank = new Map(arr2.map((v, i) => [v, i]));                    // where each value of arr2 comes\n  const key = (v) => (rank.has(v) ? rank.get(v) : arr2.length + v);   // the rest go after, ascending\n  return [...arr1].sort((a, b) => key(a) - key(b));\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def relative_sort_array(arr1, arr2):\n    rank = {v: i for i, v in enumerate(arr2)}          # where each value of arr2 comes\n    return sorted(arr1, key=lambda v: rank.get(v, len(arr2) + v))   # the rest go after, ascending"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] relativeSortArray(int[] arr1, int[] arr2) {\n    Map<Integer, Integer> rank = new HashMap<>();\n    for (int i = 0; i < arr2.length; i++) rank.put(arr2[i], i);       // where each value of arr2 comes\n    Integer[] boxed = Arrays.stream(arr1).boxed().toArray(Integer[]::new);\n    Arrays.sort(boxed, Comparator.comparingInt(v -> rank.getOrDefault(v, arr2.length + v)));   // the rest go after\n    return Arrays.stream(boxed).mapToInt(Integer::intValue).toArray();\n}"
+      "code": "class Solution {\n    public int[] relativeSortArray(int[] arr1, int[] arr2) {\n        // Where each value of arr2 comes in the order.\n        Map<Integer, Integer> rank = new HashMap<>();\n        for (int i = 0; i < arr2.length; i++) {\n            rank.put(arr2[i], i);\n        }\n\n        // The sort key: its rank, or (arr2.length + v) so the rest go after, ascending.\n        Function<Integer, Integer> key = v -> rank.getOrDefault(v, arr2.length + v);\n\n        Integer[] boxed = new Integer[arr1.length];\n        for (int i = 0; i < arr1.length; i++) {\n            boxed[i] = arr1[i];\n        }\n        Arrays.sort(boxed, (a, b) -> key.apply(a) - key.apply(b));\n\n        int[] out = new int[arr1.length];\n        for (int i = 0; i < out.length; i++) {\n            out[i] = boxed[i];\n        }\n        return out;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> relativeSortArray(vector<int>& arr1, vector<int>& arr2) {\n    unordered_map<int, int> rank;\n    for (int i = 0; i < (int)arr2.size(); i++) rank[arr2[i]] = i;    // where each value of arr2 comes\n    auto key = [&](int v) { return rank.count(v) ? rank[v] : (int)arr2.size() + v; };   // the rest go after\n    vector<int> out = arr1;\n    sort(out.begin(), out.end(), [&](int a, int b) { return key(a) < key(b); });\n    return out;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> relativeSortArray(vector<int>& arr1, vector<int>& arr2) {\n        // Where each value of arr2 comes in the order.\n        unordered_map<int, int> rank;\n        for (int i = 0; i < arr2.size(); i++) {\n            rank[arr2[i]] = i;\n        }\n\n        // The sort key: its rank, or (arr2.size() + v) so the rest go after, ascending.\n        auto key = [&](int v) { return rank.count(v) ? rank[v] : (int)arr2.size() + v; };\n\n        vector<int> out = arr1;\n        sort(out.begin(), out.end(), [&](int a, int b) { return key(a) < key(b); });\n        return out;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def relative_sort_array(arr1, arr2):\n    # Where each value of arr2 comes in the order.\n    rank = {}\n    for i in range(len(arr2)):\n        rank[arr2[i]] = i\n\n    # The sort key: its rank, or (len(arr2) + v) so the rest go after, ascending.\n    def key(v):\n        return rank.get(v, len(arr2) + v)\n\n    return sorted(arr1, key=key)"
     },
     {
       "type": "paragraph",
@@ -2107,23 +2102,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function relativeSortArray(arr1, arr2) {\n  const count = new Array(1001).fill(0);\n  for (const x of arr1) count[x]++;\n  const out = [];\n  for (const v of arr2) while (count[v]-- > 0) out.push(v);              // arr2's values first, in its order\n  for (let v = 0; v <= 1000; v++) while (count[v]-- > 0) out.push(v);    // then the rest, ascending\n  return out;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def relative_sort_array(arr1, arr2):\n    count = [0] * 1001\n    for x in arr1:\n        count[x] += 1\n    out = []\n    for v in arr2:                        # arr2's values first, in its order\n        out += [v] * count[v]\n        count[v] = 0\n    for v in range(1001):                 # then the rest, ascending\n        out += [v] * count[v]\n    return out"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] relativeSortArray(int[] arr1, int[] arr2) {\n    int[] count = new int[1001];\n    for (int x : arr1) count[x]++;\n    int[] out = new int[arr1.length];\n    int k = 0;\n    for (int v : arr2) while (count[v]-- > 0) out[k++] = v;             // arr2's values first, in its order\n    for (int v = 0; v <= 1000; v++) while (count[v]-- > 0) out[k++] = v;   // then the rest, ascending\n    return out;\n}"
+      "code": "class Solution {\n    public int[] relativeSortArray(int[] arr1, int[] arr2) {\n        // Values are 0..1000: count how many of each.\n        int[] count = new int[1001];\n        for (int x : arr1) {\n            count[x]++;\n        }\n\n        int[] out = new int[arr1.length];\n        int k = 0;\n\n        // arr2's values first, in its order.\n        for (int v : arr2) {\n            while (count[v] > 0) {\n                out[k] = v;\n                k++;\n                count[v]--;\n            }\n        }\n\n        // Then the rest, ascending.\n        for (int v = 0; v <= 1000; v++) {\n            while (count[v] > 0) {\n                out[k] = v;\n                k++;\n                count[v]--;\n            }\n        }\n        return out;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> relativeSortArray(vector<int>& arr1, vector<int>& arr2) {\n    vector<int> count(1001, 0);\n    for (int x : arr1) count[x]++;\n    vector<int> out;\n    for (int v : arr2) while (count[v]-- > 0) out.push_back(v);              // arr2's values first, in its order\n    for (int v = 0; v <= 1000; v++) while (count[v]-- > 0) out.push_back(v); // then the rest, ascending\n    return out;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> relativeSortArray(vector<int>& arr1, vector<int>& arr2) {\n        // Values are 0..1000: count how many of each.\n        vector<int> count(1001, 0);\n        for (int x : arr1) {\n            count[x]++;\n        }\n\n        vector<int> out;\n\n        // arr2's values first, in its order.\n        for (int v : arr2) {\n            while (count[v] > 0) {\n                out.push_back(v);\n                count[v]--;\n            }\n        }\n\n        // Then the rest, ascending.\n        for (int v = 0; v <= 1000; v++) {\n            while (count[v] > 0) {\n                out.push_back(v);\n                count[v]--;\n            }\n        }\n        return out;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def relative_sort_array(arr1, arr2):\n    # Values are 0..1000: count how many of each.\n    count = [0] * 1001\n    for x in arr1:\n        count[x] += 1\n\n    out = []\n\n    # arr2's values first, in its order.\n    for v in arr2:\n        out += [v] * count[v]\n        count[v] = 0\n\n    # Then the rest, ascending.\n    for v in range(1001):\n        out += [v] * count[v]\n    return out"
     },
     {
       "type": "paragraph",
@@ -2180,5 +2170,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:57:08.702Z"
 }

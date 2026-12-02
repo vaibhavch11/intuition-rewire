@@ -1558,23 +1558,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function bstFromPreorder(preorder) {\n  const insert = (node, val) => {\n    if (node === null) return new TreeNode(val);\n    if (val < node.val) node.left = insert(node.left, val);\n    else node.right = insert(node.right, val);\n    return node;\n  };\n  let root = null;\n  for (const v of preorder) root = insert(root, v);\n  return root;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def bst_from_preorder(preorder):\n    def insert(node, val):\n        if node is None:\n            return TreeNode(val)\n        if val < node.val:\n            node.left = insert(node.left, val)\n        else:\n            node.right = insert(node.right, val)\n        return node\n\n    root = None\n    for v in preorder:\n        root = insert(root, v)\n    return root"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "TreeNode bstFromPreorder(int[] preorder) {\n    TreeNode root = null;\n    for (int v : preorder) root = insert(root, v);\n    return root;\n}\n\nTreeNode insert(TreeNode node, int val) {\n    if (node == null) return new TreeNode(val);\n    if (val < node.val) node.left = insert(node.left, val);\n    else node.right = insert(node.right, val);\n    return node;\n}"
+      "code": "class Solution {\n    public TreeNode bstFromPreorder(int[] preorder) {\n        // Insert the values one by one, in the given order.\n        TreeNode root = null;\n        for (int v : preorder) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n\n    private TreeNode insert(TreeNode node, int val) {\n        if (node == null) {\n            return new TreeNode(val);\n        }\n        if (val < node.val) {\n            node.left = insert(node.left, val);\n        } else {\n            node.right = insert(node.right, val);\n        }\n        return node;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* insert(TreeNode* node, int val) {\n    if (node == nullptr) return new TreeNode(val);\n    if (val < node->val) node->left = insert(node->left, val);\n    else node->right = insert(node->right, val);\n    return node;\n}\n\nTreeNode* bstFromPreorder(vector<int>& preorder) {\n    TreeNode* root = nullptr;\n    for (int v : preorder) root = insert(root, v);\n    return root;\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* bstFromPreorder(vector<int>& preorder) {\n        // Insert the values one by one, in the given order.\n        TreeNode* root = nullptr;\n        for (int v : preorder) {\n            root = insert(root, v);\n        }\n        return root;\n    }\n\nprivate:\n    TreeNode* insert(TreeNode* node, int val) {\n        if (node == nullptr) {\n            return new TreeNode(val);\n        }\n        if (val < node->val) {\n            node->left = insert(node->left, val);\n        } else {\n            node->right = insert(node->right, val);\n        }\n        return node;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def bst_from_preorder(preorder):\n    # Insert the values one by one, in the given order.\n    root = None\n    for v in preorder:\n        root = insert(root, v)\n    return root\n\n\ndef insert(node, val):\n    if node is None:\n        return TreeNode(val)\n    if val < node.val:\n        node.left = insert(node.left, val)\n    else:\n        node.right = insert(node.right, val)\n    return node"
     },
     {
       "type": "paragraph",
@@ -1595,23 +1590,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function bstFromPreorder(preorder) {\n  let i = 0;\n  const build = (bound) => {               // the next subtree: values below bound\n    if (i === preorder.length || preorder[i] > bound) return null;\n    const node = new TreeNode(preorder[i++]);\n    node.left = build(node.val);           // smaller than this node\n    node.right = build(bound);             // bigger than it, but still below bound\n    return node;\n  };\n  return build(Infinity);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def bst_from_preorder(preorder):\n    i = 0\n\n    def build(bound):                     # the next subtree: values below bound\n        nonlocal i\n        if i == len(preorder) or preorder[i] > bound:\n            return None\n        node = TreeNode(preorder[i])\n        i += 1\n        node.left = build(node.val)       # smaller than this node\n        node.right = build(bound)         # bigger than it, but still below bound\n        return node\n\n    return build(float(\"inf\"))"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int i;\n\nTreeNode bstFromPreorder(int[] preorder) {\n    i = 0;\n    return build(preorder, Integer.MAX_VALUE);\n}\n\nTreeNode build(int[] preorder, int bound) {          // the next subtree: values below bound\n    if (i == preorder.length || preorder[i] > bound) return null;\n    TreeNode node = new TreeNode(preorder[i++]);\n    node.left = build(preorder, node.val);           // smaller than this node\n    node.right = build(preorder, bound);             // bigger than it, but still below bound\n    return node;\n}"
+      "code": "class Solution {\n    // The next value of preorder to use.\n    private int i;\n\n    public TreeNode bstFromPreorder(int[] preorder) {\n        i = 0;\n        return build(preorder, Integer.MAX_VALUE);\n    }\n\n    // Build the next subtree: only values below bound belong in it.\n    private TreeNode build(int[] preorder, int bound) {\n        if (i == preorder.length || preorder[i] > bound) {\n            return null;\n        }\n        TreeNode node = new TreeNode(preorder[i]);\n        i++;\n\n        // Smaller than this node.\n        node.left = build(preorder, node.val);\n\n        // Bigger than it, but still below bound.\n        node.right = build(preorder, bound);\n        return node;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* build(vector<int>& preorder, int& i, int bound) {   // values below bound\n    if (i == (int)preorder.size() || preorder[i] > bound) return nullptr;\n    TreeNode* node = new TreeNode(preorder[i++]);\n    node->left = build(preorder, i, node->val);      // smaller than this node\n    node->right = build(preorder, i, bound);         // bigger than it, but still below bound\n    return node;\n}\n\nTreeNode* bstFromPreorder(vector<int>& preorder) {\n    int i = 0;\n    return build(preorder, i, INT_MAX);\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* bstFromPreorder(vector<int>& preorder) {\n        i = 0;\n        return build(preorder, INT_MAX);\n    }\n\nprivate:\n    // The next value of preorder to use.\n    int i;\n\n    // Build the next subtree: only values below bound belong in it.\n    TreeNode* build(vector<int>& preorder, int bound) {\n        if (i == preorder.size() || preorder[i] > bound) {\n            return nullptr;\n        }\n        TreeNode* node = new TreeNode(preorder[i]);\n        i++;\n\n        // Smaller than this node.\n        node->left = build(preorder, node->val);\n\n        // Bigger than it, but still below bound.\n        node->right = build(preorder, bound);\n        return node;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def bst_from_preorder(preorder):\n    # i: the next value of preorder to use.\n    i = 0\n\n    # Build the next subtree: only values below bound belong in it.\n    def build(bound):\n        nonlocal i\n        if i == len(preorder) or preorder[i] > bound:\n            return None\n        node = TreeNode(preorder[i])\n        i += 1\n\n        # Smaller than this node.\n        node.left = build(node.val)\n\n        # Bigger than it, but still below bound.\n        node.right = build(bound)\n        return node\n\n    return build(float(\"inf\"))"
     },
     {
       "type": "paragraph",
@@ -1627,23 +1617,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function bstFromPreorder(preorder) {\n  const root = new TreeNode(preorder[0]);\n  const stack = [root];\n  for (let k = 1; k < preorder.length; k++) {\n    const node = new TreeNode(preorder[k]);\n    let parent = stack[stack.length - 1];\n    while (stack.length > 0 && stack[stack.length - 1].val < node.val) parent = stack.pop();\n    if (parent.val < node.val) parent.right = node;   // the last smaller node popped\n    else parent.left = node;                          // smaller than the top\n    stack.push(node);\n  }\n  return root;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def bst_from_preorder(preorder):\n    root = TreeNode(preorder[0])\n    stack = [root]\n    for v in preorder[1:]:\n        node = TreeNode(v)\n        parent = stack[-1]\n        while stack and stack[-1].val < v:\n            parent = stack.pop()\n        if parent.val < v:\n            parent.right = node           # the last smaller node popped\n        else:\n            parent.left = node            # smaller than the top\n        stack.append(node)\n    return root"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "TreeNode bstFromPreorder(int[] preorder) {\n    TreeNode root = new TreeNode(preorder[0]);\n    Deque<TreeNode> stack = new ArrayDeque<>();\n    stack.push(root);\n    for (int k = 1; k < preorder.length; k++) {\n        TreeNode node = new TreeNode(preorder[k]);\n        TreeNode parent = stack.peek();\n        while (!stack.isEmpty() && stack.peek().val < node.val) parent = stack.pop();\n        if (parent.val < node.val) parent.right = node;   // the last smaller node popped\n        else parent.left = node;                          // smaller than the top\n        stack.push(node);\n    }\n    return root;\n}"
+      "code": "class Solution {\n    public TreeNode bstFromPreorder(int[] preorder) {\n        TreeNode root = new TreeNode(preorder[0]);\n\n        // A stack of nodes whose right side may still be filled.\n        Deque<TreeNode> stack = new ArrayDeque<>();\n        stack.push(root);\n\n        for (int k = 1; k < preorder.length; k++) {\n            TreeNode node = new TreeNode(preorder[k]);\n\n            // Pop every smaller node; the last one popped is the parent.\n            TreeNode parent = stack.peek();\n            while (!stack.isEmpty() && stack.peek().val < node.val) {\n                parent = stack.pop();\n            }\n\n            if (parent.val < node.val) {\n                parent.right = node;\n            } else {\n                // Smaller than the top: its left child.\n                parent.left = node;\n            }\n            stack.push(node);\n        }\n        return root;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* bstFromPreorder(vector<int>& preorder) {\n    TreeNode* root = new TreeNode(preorder[0]);\n    vector<TreeNode*> stack = {root};\n    for (size_t k = 1; k < preorder.size(); k++) {\n        TreeNode* node = new TreeNode(preorder[k]);\n        TreeNode* parent = stack.back();\n        while (!stack.empty() && stack.back()->val < node->val) {\n            parent = stack.back();\n            stack.pop_back();\n        }\n        if (parent->val < node->val) parent->right = node;   // the last smaller node popped\n        else parent->left = node;                            // smaller than the top\n        stack.push_back(node);\n    }\n    return root;\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* bstFromPreorder(vector<int>& preorder) {\n        TreeNode* root = new TreeNode(preorder[0]);\n\n        // A stack of nodes whose right side may still be filled.\n        stack<TreeNode*> st;\n        st.push(root);\n\n        for (int k = 1; k < preorder.size(); k++) {\n            TreeNode* node = new TreeNode(preorder[k]);\n\n            // Pop every smaller node; the last one popped is the parent.\n            TreeNode* parent = st.top();\n            while (!st.empty() && st.top()->val < node->val) {\n                parent = st.top();\n                st.pop();\n            }\n\n            if (parent->val < node->val) {\n                parent->right = node;\n            } else {\n                // Smaller than the top: its left child.\n                parent->left = node;\n            }\n            st.push(node);\n        }\n        return root;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def bst_from_preorder(preorder):\n    root = TreeNode(preorder[0])\n\n    # A stack of nodes whose right side may still be filled.\n    stack = [root]\n\n    for v in preorder[1:]:\n        node = TreeNode(v)\n\n        # Pop every smaller node; the last one popped is the parent.\n        parent = stack[-1]\n        while stack and stack[-1].val < v:\n            parent = stack.pop()\n\n        if parent.val < v:\n            parent.right = node\n        else:\n            # Smaller than the top: its left child.\n            parent.left = node\n        stack.append(node)\n    return root"
     },
     {
       "type": "paragraph",
@@ -1706,5 +1691,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:43:13.987Z"
 }

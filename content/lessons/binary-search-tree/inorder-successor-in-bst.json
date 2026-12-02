@@ -1156,23 +1156,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function inorderSuccessor(root, p) {\n  let prev = null, answer = null;\n  const inorder = (node) => {\n    if (node === null || answer !== null) return;\n    inorder(node.left);\n    if (answer === null && prev === p) answer = node;   // the node right after p\n    prev = node;\n    inorder(node.right);\n  };\n  inorder(root);\n  return answer;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def inorder_successor(root, p):\n    prev = answer = None\n\n    def inorder(node):\n        nonlocal prev, answer\n        if node is None or answer is not None:\n            return\n        inorder(node.left)\n        if answer is None and prev is p:\n            answer = node                 # the node right after p\n        prev = node\n        inorder(node.right)\n\n    inorder(root)\n    return answer"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "TreeNode prev, answer;\n\nTreeNode inorderSuccessor(TreeNode root, TreeNode p) {\n    prev = answer = null;\n    inorder(root, p);\n    return answer;\n}\n\nvoid inorder(TreeNode node, TreeNode p) {\n    if (node == null || answer != null) return;\n    inorder(node.left, p);\n    if (answer == null && prev == p) answer = node;   // the node right after p\n    prev = node;\n    inorder(node.right, p);\n}"
+      "code": "class Solution {\n    // The node visited just before, and the answer once found.\n    private TreeNode prev;\n    private TreeNode answer;\n\n    public TreeNode inorderSuccessor(TreeNode root, TreeNode p) {\n        prev = null;\n        answer = null;\n        inorder(root, p);\n        return answer;\n    }\n\n    private void inorder(TreeNode node, TreeNode p) {\n        if (node == null || answer != null) {\n            return;\n        }\n        inorder(node.left, p);\n\n        // The node right after p in sorted order.\n        if (answer == null && prev == p) {\n            answer = node;\n        }\n        prev = node;\n        inorder(node.right, p);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void inorder(TreeNode* node, TreeNode* p, TreeNode*& prev, TreeNode*& answer) {\n    if (node == nullptr || answer != nullptr) return;\n    inorder(node->left, p, prev, answer);\n    if (answer == nullptr && prev == p) answer = node;   // the node right after p\n    prev = node;\n    inorder(node->right, p, prev, answer);\n}\n\nTreeNode* inorderSuccessor(TreeNode* root, TreeNode* p) {\n    TreeNode *prev = nullptr, *answer = nullptr;\n    inorder(root, p, prev, answer);\n    return answer;\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* inorderSuccessor(TreeNode* root, TreeNode* p) {\n        prev = nullptr;\n        answer = nullptr;\n        inorder(root, p);\n        return answer;\n    }\n\nprivate:\n    // The node visited just before, and the answer once found.\n    TreeNode* prev;\n    TreeNode* answer;\n\n    void inorder(TreeNode* node, TreeNode* p) {\n        if (node == nullptr || answer != nullptr) {\n            return;\n        }\n        inorder(node->left, p);\n\n        // The node right after p in sorted order.\n        if (answer == nullptr && prev == p) {\n            answer = node;\n        }\n        prev = node;\n        inorder(node->right, p);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def inorder_successor(root, p):\n    # The node visited just before, and the answer once found.\n    prev = None\n    answer = None\n\n    def inorder(node):\n        nonlocal prev, answer\n        if node is None or answer is not None:\n            return\n        inorder(node.left)\n\n        # The node right after p in sorted order.\n        if answer is None and prev is p:\n            answer = node\n        prev = node\n        inorder(node.right)\n\n    inorder(root)\n    return answer"
     },
     {
       "type": "paragraph",
@@ -1188,23 +1183,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function inorderSuccessor(root, p) {\n  if (p.right !== null) {                  // leftmost node of the right subtree\n    let node = p.right;\n    while (node.left !== null) node = node.left;\n    return node;\n  }\n  let answer = null, node = root;          // search for p; remember the last left turn\n  while (node !== p) {\n    if (p.val < node.val) {\n      answer = node;\n      node = node.left;\n    } else node = node.right;\n  }\n  return answer;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def inorder_successor(root, p):\n    if p.right is not None:               # leftmost node of the right subtree\n        node = p.right\n        while node.left is not None:\n            node = node.left\n        return node\n    answer, node = None, root             # search for p; remember the last left turn\n    while node is not p:\n        if p.val < node.val:\n            answer = node\n            node = node.left\n        else:\n            node = node.right\n    return answer"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "TreeNode inorderSuccessor(TreeNode root, TreeNode p) {\n    if (p.right != null) {                           // leftmost node of the right subtree\n        TreeNode node = p.right;\n        while (node.left != null) node = node.left;\n        return node;\n    }\n    TreeNode answer = null, node = root;             // search for p; remember the last left turn\n    while (node != p) {\n        if (p.val < node.val) {\n            answer = node;\n            node = node.left;\n        } else node = node.right;\n    }\n    return answer;\n}"
+      "code": "class Solution {\n    public TreeNode inorderSuccessor(TreeNode root, TreeNode p) {\n        // p has a right subtree: the answer is its leftmost node.\n        if (p.right != null) {\n            TreeNode node = p.right;\n            while (node.left != null) {\n                node = node.left;\n            }\n            return node;\n        }\n\n        // Otherwise search for p, remembering the last node where we turned left.\n        TreeNode answer = null;\n        TreeNode node = root;\n        while (node != p) {\n            if (p.val < node.val) {\n                answer = node;\n                node = node.left;\n            } else {\n                node = node.right;\n            }\n        }\n        return answer;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* inorderSuccessor(TreeNode* root, TreeNode* p) {\n    if (p->right != nullptr) {                       // leftmost node of the right subtree\n        TreeNode* node = p->right;\n        while (node->left != nullptr) node = node->left;\n        return node;\n    }\n    TreeNode *answer = nullptr, *node = root;        // search for p; remember the last left turn\n    while (node != p) {\n        if (p->val < node->val) {\n            answer = node;\n            node = node->left;\n        } else node = node->right;\n    }\n    return answer;\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* inorderSuccessor(TreeNode* root, TreeNode* p) {\n        // p has a right subtree: the answer is its leftmost node.\n        if (p->right != nullptr) {\n            TreeNode* node = p->right;\n            while (node->left != nullptr) {\n                node = node->left;\n            }\n            return node;\n        }\n\n        // Otherwise search for p, remembering the last node where we turned left.\n        TreeNode* answer = nullptr;\n        TreeNode* node = root;\n        while (node != p) {\n            if (p->val < node->val) {\n                answer = node;\n                node = node->left;\n            } else {\n                node = node->right;\n            }\n        }\n        return answer;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def inorder_successor(root, p):\n    # p has a right subtree: the answer is its leftmost node.\n    if p.right is not None:\n        node = p.right\n        while node.left is not None:\n            node = node.left\n        return node\n\n    # Otherwise search for p, remembering the last node where we turned left.\n    answer = None\n    node = root\n    while node is not p:\n        if p.val < node.val:\n            answer = node\n            node = node.left\n        else:\n            node = node.right\n    return answer"
     },
     {
       "type": "paragraph",
@@ -1225,23 +1215,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function inorderSuccessor(root, p) {\n  let answer = null;\n  let node = root;\n  while (node !== null) {\n    if (node.val > p.val) {\n      answer = node;                       // bigger than p: a candidate, look for a smaller one\n      node = node.left;\n    } else {\n      node = node.right;                   // not bigger: the successor is to the right\n    }\n  }\n  return answer;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def inorder_successor(root, p):\n    answer = None\n    node = root\n    while node is not None:\n        if node.val > p.val:\n            answer = node                 # bigger than p: a candidate, look for a smaller one\n            node = node.left\n        else:\n            node = node.right             # not bigger: the successor is to the right\n    return answer"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "TreeNode inorderSuccessor(TreeNode root, TreeNode p) {\n    TreeNode answer = null;\n    TreeNode node = root;\n    while (node != null) {\n        if (node.val > p.val) {\n            answer = node;                           // bigger than p: a candidate, look for a smaller one\n            node = node.left;\n        } else {\n            node = node.right;                       // not bigger: the successor is to the right\n        }\n    }\n    return answer;\n}"
+      "code": "class Solution {\n    public TreeNode inorderSuccessor(TreeNode root, TreeNode p) {\n        // The smallest value bigger than p.val.\n        TreeNode answer = null;\n        TreeNode node = root;\n        while (node != null) {\n            if (node.val > p.val) {\n                // Bigger than p: a candidate. Look left for a smaller one.\n                answer = node;\n                node = node.left;\n            } else {\n                // Not bigger: the successor is to the right.\n                node = node.right;\n            }\n        }\n        return answer;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* inorderSuccessor(TreeNode* root, TreeNode* p) {\n    TreeNode* answer = nullptr;\n    TreeNode* node = root;\n    while (node != nullptr) {\n        if (node->val > p->val) {\n            answer = node;                           // bigger than p: a candidate, look for a smaller one\n            node = node->left;\n        } else {\n            node = node->right;                      // not bigger: the successor is to the right\n        }\n    }\n    return answer;\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* inorderSuccessor(TreeNode* root, TreeNode* p) {\n        // The smallest value bigger than p->val.\n        TreeNode* answer = nullptr;\n        TreeNode* node = root;\n        while (node != nullptr) {\n            if (node->val > p->val) {\n                // Bigger than p: a candidate. Look left for a smaller one.\n                answer = node;\n                node = node->left;\n            } else {\n                // Not bigger: the successor is to the right.\n                node = node->right;\n            }\n        }\n        return answer;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def inorder_successor(root, p):\n    # The smallest value bigger than p.val.\n    answer = None\n    node = root\n    while node is not None:\n        if node.val > p.val:\n            # Bigger than p: a candidate. Look left for a smaller one.\n            answer = node\n            node = node.left\n        else:\n            # Not bigger: the successor is to the right.\n            node = node.right\n    return answer"
     },
     {
       "type": "paragraph",
@@ -1305,5 +1290,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:43:14.240Z"
 }

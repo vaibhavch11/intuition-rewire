@@ -1133,23 +1133,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function reversePairs(nums) {\n  let count = 0;\n  for (let i = 0; i < nums.length; i++) {\n    for (let j = i + 1; j < nums.length; j++) {\n      if (nums[i] > 2 * nums[j]) count++;\n    }\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def reverse_pairs(nums):\n    n = len(nums)\n    return sum(1 for i in range(n) for j in range(i + 1, n) if nums[i] > 2 * nums[j])"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int reversePairs(int[] nums) {\n    int count = 0;\n    for (int i = 0; i < nums.length; i++) {\n        for (int j = i + 1; j < nums.length; j++) {\n            if ((long) nums[i] > 2L * nums[j]) count++;   // 2 * nums[j] can overflow an int\n        }\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public int reversePairs(int[] nums) {\n        int count = 0;\n\n        // Every pair i < j with nums[i] > 2 * nums[j].\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = i + 1; j < nums.length; j++) {\n                // long, because 2 * nums[j] can overflow an int.\n                if ((long) nums[i] > 2L * nums[j]) {\n                    count++;\n                }\n            }\n        }\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int reversePairs(vector<int>& nums) {\n    int count = 0;\n    for (size_t i = 0; i < nums.size(); i++) {\n        for (size_t j = i + 1; j < nums.size(); j++) {\n            if ((long long)nums[i] > 2LL * nums[j]) count++;   // 2 * nums[j] can overflow an int\n        }\n    }\n    return count;\n}"
+      "code": "class Solution {\npublic:\n    int reversePairs(vector<int>& nums) {\n        int count = 0;\n\n        // Every pair i < j with nums[i] > 2 * nums[j].\n        for (int i = 0; i < nums.size(); i++) {\n            for (int j = i + 1; j < nums.size(); j++) {\n                // long long, because 2 * nums[j] can overflow an int.\n                if ((long long)nums[i] > 2LL * nums[j]) {\n                    count++;\n                }\n            }\n        }\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def reverse_pairs(nums):\n    count = 0\n\n    # Every pair i < j with nums[i] > 2 * nums[j].\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] > 2 * nums[j]:\n                count += 1\n    return count"
     },
     {
       "type": "paragraph",
@@ -1166,23 +1161,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function reversePairs(nums) {\n  const a = [...nums];\n  const sortCount = (lo, hi) => {                 // sorts a[lo..hi), returns the reverse pairs inside it\n    if (hi - lo <= 1) return 0;\n    const mid = (lo + hi) >> 1;\n    let count = sortCount(lo, mid) + sortCount(mid, hi);\n    let j = mid;\n    for (let i = lo; i < mid; i++) {              // both halves are sorted: j only moves forward\n      while (j < hi && a[i] > 2 * a[j]) j++;\n      count += j - mid;                           // a[mid..j) are all small enough for a[i]\n    }\n    const merged = [];\n    let p = lo, q = mid;\n    while (p < mid && q < hi) merged.push(a[p] <= a[q] ? a[p++] : a[q++]);\n    while (p < mid) merged.push(a[p++]);\n    while (q < hi) merged.push(a[q++]);\n    for (let k = 0; k < merged.length; k++) a[lo + k] = merged[k];\n    return count;\n  };\n  return sortCount(0, a.length);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def reverse_pairs(nums):\n    a = list(nums)\n\n    def sort_count(lo, hi):               # sorts a[lo:hi], returns the reverse pairs inside it\n        if hi - lo <= 1:\n            return 0\n        mid = (lo + hi) // 2\n        count = sort_count(lo, mid) + sort_count(mid, hi)\n        j = mid\n        for i in range(lo, mid):          # both halves are sorted: j only moves forward\n            while j < hi and a[i] > 2 * a[j]:\n                j += 1\n            count += j - mid              # a[mid:j] are all small enough for a[i]\n        a[lo:hi] = sorted(a[lo:hi])       # merge (sorted() on two sorted runs is linear in Timsort)\n        return count\n\n    return sort_count(0, len(a))"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] a;\n\nint reversePairs(int[] nums) {\n    a = nums.clone();\n    return sortCount(0, a.length);\n}\n\nint sortCount(int lo, int hi) {                   // sorts a[lo..hi), returns the reverse pairs inside it\n    if (hi - lo <= 1) return 0;\n    int mid = (lo + hi) >>> 1;\n    int count = sortCount(lo, mid) + sortCount(mid, hi);\n    int j = mid;\n    for (int i = lo; i < mid; i++) {              // both halves are sorted: j only moves forward\n        while (j < hi && (long) a[i] > 2L * a[j]) j++;\n        count += j - mid;                         // a[mid..j) are all small enough for a[i]\n    }\n    int[] merged = new int[hi - lo];\n    int p = lo, q = mid, k = 0;\n    while (p < mid && q < hi) merged[k++] = a[p] <= a[q] ? a[p++] : a[q++];\n    while (p < mid) merged[k++] = a[p++];\n    while (q < hi) merged[k++] = a[q++];\n    System.arraycopy(merged, 0, a, lo, merged.length);\n    return count;\n}"
+      "code": "class Solution {\n    private int[] a;\n\n    public int reversePairs(int[] nums) {\n        a = nums.clone();\n        return sortCount(0, a.length);\n    }\n\n    // Sorts a[lo..hi) and returns the reverse pairs inside it.\n    private int sortCount(int lo, int hi) {\n        if (hi - lo <= 1) {\n            return 0;\n        }\n\n        // Count inside each half (and sort them).\n        int mid = (lo + hi) / 2;\n        int count = sortCount(lo, mid) + sortCount(mid, hi);\n\n        // Both halves are sorted, so j only ever moves forward.\n        int j = mid;\n        for (int i = lo; i < mid; i++) {\n            while (j < hi && (long) a[i] > 2L * a[j]) {\n                j++;\n            }\n            // a[mid..j) are all small enough for a[i].\n            count += j - mid;\n        }\n\n        // The usual merge.\n        int[] merged = new int[hi - lo];\n        int p = lo;\n        int q = mid;\n        int k = 0;\n        while (p < mid && q < hi) {\n            if (a[p] <= a[q]) {\n                merged[k] = a[p];\n                p++;\n            } else {\n                merged[k] = a[q];\n                q++;\n            }\n            k++;\n        }\n        while (p < mid) {\n            merged[k] = a[p];\n            p++;\n            k++;\n        }\n        while (q < hi) {\n            merged[k] = a[q];\n            q++;\n            k++;\n        }\n        for (int t = 0; t < merged.length; t++) {\n            a[lo + t] = merged[t];\n        }\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int sortCount(vector<int>& a, int lo, int hi) {   // sorts a[lo..hi), returns the reverse pairs inside it\n    if (hi - lo <= 1) return 0;\n    int mid = (lo + hi) / 2;\n    int count = sortCount(a, lo, mid) + sortCount(a, mid, hi);\n    int j = mid;\n    for (int i = lo; i < mid; i++) {              // both halves are sorted: j only moves forward\n        while (j < hi && (long long)a[i] > 2LL * a[j]) j++;\n        count += j - mid;                         // a[mid..j) are all small enough for a[i]\n    }\n    inplace_merge(a.begin() + lo, a.begin() + mid, a.begin() + hi);   // the usual merge\n    return count;\n}\n\nint reversePairs(vector<int>& nums) {\n    vector<int> a = nums;\n    return sortCount(a, 0, a.size());\n}"
+      "code": "class Solution {\npublic:\n    int reversePairs(vector<int>& nums) {\n        vector<int> a = nums;\n        return sortCount(a, 0, a.size());\n    }\n\nprivate:\n    // Sorts a[lo..hi) and returns the reverse pairs inside it.\n    int sortCount(vector<int>& a, int lo, int hi) {\n        if (hi - lo <= 1) {\n            return 0;\n        }\n\n        // Count inside each half (and sort them).\n        int mid = (lo + hi) / 2;\n        int count = sortCount(a, lo, mid) + sortCount(a, mid, hi);\n\n        // Both halves are sorted, so j only ever moves forward.\n        int j = mid;\n        for (int i = lo; i < mid; i++) {\n            while (j < hi && (long long)a[i] > 2LL * a[j]) {\n                j++;\n            }\n            // a[mid..j) are all small enough for a[i].\n            count += j - mid;\n        }\n\n        // The usual merge of two sorted runs.\n        inplace_merge(a.begin() + lo, a.begin() + mid, a.begin() + hi);\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def reverse_pairs(nums):\n    a = list(nums)\n    return sort_count(a, 0, len(a))\n\n\ndef sort_count(a, lo, hi):\n    # Sorts a[lo:hi] and returns the reverse pairs inside it.\n    if hi - lo <= 1:\n        return 0\n\n    # Count inside each half (and sort them).\n    mid = (lo + hi) // 2\n    count = sort_count(a, lo, mid) + sort_count(a, mid, hi)\n\n    # Both halves are sorted, so j only ever moves forward.\n    j = mid\n    for i in range(lo, mid):\n        while j < hi and a[i] > 2 * a[j]:\n            j += 1\n        # a[mid:j] are all small enough for a[i].\n        count += j - mid\n\n    # The usual merge.\n    merged = []\n    p = lo\n    q = mid\n    while p < mid and q < hi:\n        if a[p] <= a[q]:\n            merged.append(a[p])\n            p += 1\n        else:\n            merged.append(a[q])\n            q += 1\n    merged += a[p:mid] + a[q:hi]\n    a[lo:hi] = merged\n    return count"
     },
     {
       "type": "paragraph",
@@ -1243,5 +1233,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:57:15.612Z"
 }

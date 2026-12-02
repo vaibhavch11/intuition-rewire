@@ -892,7 +892,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Other names for the same idea: **hash table**, **dictionary** (Python's `dict`), **map** (`Map` in JavaScript, `HashMap` in Java, `unordered_map` in C++), or **associative array**. They all mean: keys in, values out, fast."
+      "text": "Other names for the same idea: **hash table**, **dictionary** (Python's `dict`), **map** (`HashMap` in Java, `unordered_map` in C++), or **associative array**. They all mean: keys in, values out, fast."
     },
     {
       "type": "heading",
@@ -2276,7 +2276,7 @@
       "items": [
         "**put(key, value)** — store a pair. If the key is already there, its old value is **replaced**.",
         "**get(key)** — return the value for a key (or nothing, if the key isn't there).",
-        "**contains(key)** — is this key in the map? (`has` in JavaScript, `in` in Python, `containsKey` in Java, `count` in C++.)",
+        "**contains(key)** — is this key in the map? (`containsKey` in Java, `count` in C++, `in` in Python.)",
         "**remove(key)** — delete a key together with its value."
       ]
     },
@@ -2323,7 +2323,7 @@
       "items": [
         "**Keys are unique.** One key, one value. Putting an existing key **overwrites** — that is exactly how counting works: `count[x] = count[x] + 1`.",
         "**Values can repeat.** Many keys may share the same value (pear and kiwi could both cost 2).",
-        "**No positions, no guaranteed order.** Java's `HashMap` and C++'s `unordered_map` keep keys in no particular order. JavaScript's `Map` and Python's `dict` do remember insertion order — but there is still no \"index 3\" to ask for.",
+        "**No positions, no guaranteed order.** Java's `HashMap` and C++'s `unordered_map` keep keys in no particular order. Python's `dict` does remember insertion order — but there is still no \"index 3\" to ask for.",
         "**Keys must be hashable.** Numbers and strings always work. Python tuples work; lists don't, because they can change."
       ]
     },
@@ -2496,5 +2496,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-10-05T08:57:34.450Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

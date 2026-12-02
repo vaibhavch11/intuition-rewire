@@ -68,5 +68,230 @@
       ["racecar", "racecar"],
       ["a", "a"]
     ]
+  },
+  "reverse-string": {
+    "describe": "Reverse the array of characters in place.",
+    "fn": "reverseString",
+    "params": [["s", "char[]"]],
+    "returns": "void",
+    "show": "s",
+    "examples": [
+      [["h", "e", "l", "l", "o"], ["o", "l", "l", "e", "h"]],
+      [["H", "a", "n", "n", "a", "h"], ["h", "a", "n", "n", "a", "H"]]
+    ]
+  },
+  "valid-palindrome-ii": {
+    "describe": "Can s become a palindrome by deleting at most one character?",
+    "fn": "validPalindrome",
+    "params": [["s", "string"]],
+    "returns": "bool",
+    "examples": [
+      ["aba", true],
+      ["abca", true],
+      ["abc", false]
+    ]
+  },
+  "first-unique-character": {
+    "describe": "Return the index of the first letter that appears only once, or -1.",
+    "fn": "firstUniqChar",
+    "params": [["s", "string"]],
+    "returns": "int",
+    "examples": [
+      ["leetcode", 0],
+      ["loveleetcode", 2],
+      ["aabb", -1]
+    ]
+  },
+  "string-compression": {
+    "describe": "Compress runs in place (a letter, then its count if more than 1) and return the new length.",
+    "fn": "compress",
+    "params": [["chars", "char[]"]],
+    "returns": "int",
+    "examples": [
+      [["a", "a", "b", "b", "c", "c", "c"], 6],
+      [["a"], 1],
+      [["a", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b"], 4]
+    ]
+  },
+  "string-to-integer-atoi": {
+    "describe": "Read a 32-bit signed integer from s: skip spaces, an optional sign, then digits. Clamp on overflow.",
+    "fn": "myAtoi",
+    "params": [["s", "string"]],
+    "returns": "int",
+    "examples": [
+      ["42", 42],
+      ["   -042abc", -42],
+      ["1337c0d3", 1337],
+      ["words and 987", 0],
+      ["-91283472332", -2147483648]
+    ]
+  },
+  "backspace-string-compare": {
+    "describe": "'#' is a backspace. Do s and t end up as the same text?",
+    "fn": "backspaceCompare",
+    "params": [["s", "string"], ["t", "string"]],
+    "returns": "bool",
+    "examples": [
+      ["ab#c", "ad#c", true],
+      ["ab##", "c#d#", true],
+      ["a#c", "b", false]
+    ]
+  },
+  "remove-adjacent-duplicates-ii": {
+    "describe": "Repeatedly remove k equal letters in a row until none are left, and return the result.",
+    "fn": "removeDuplicates",
+    "params": [["s", "string"], ["k", "int"]],
+    "returns": "string",
+    "examples": [
+      ["abcd", 2, "abcd"],
+      ["deeedbbcccbdaa", 3, "aa"],
+      ["pbbcggttciiippooaais", 2, "ps"]
+    ]
+  },
+  "minimum-remove-to-make-valid-parentheses": {
+    "describe": "Remove the fewest brackets so every bracket is matched, and return the result.",
+    "fn": "minRemoveToMakeValid",
+    "params": [["s", "string"]],
+    "returns": "string",
+    "examples": [
+      ["lee(t(c)o)de)", "lee(t(c)o)de"],
+      ["a)b(c)d(", "ab(c)d"],
+      ["))((", ""]
+    ]
+  },
+  "find-all-anagrams": {
+    "describe": "Return every index in s where an anagram of p starts.",
+    "fn": "findAnagrams",
+    "params": [["s", "string"], ["p", "string"]],
+    "returns": "List<int>",
+    "examples": [
+      ["cbaebabacd", "abc", [0, 6]],
+      ["abab", "ab", [0, 1, 2]],
+      ["a", "ab", []]
+    ]
+  },
+  "longest-repeating-character-replacement": {
+    "describe": "s is uppercase. Change up to k letters; return the longest run of one letter you can make.",
+    "fn": "characterReplacement",
+    "params": [["s", "string"], ["k", "int"]],
+    "returns": "int",
+    "examples": [
+      ["ABAB", 2, 4],
+      ["AABABBA", 1, 4],
+      ["AABBBCC", 0, 3]
+    ]
+  },
+  "minimum-window-substring": {
+    "describe": "Return the shortest part of s that contains every character of t (with repeats), or \"\".",
+    "fn": "minWindow",
+    "params": [["s", "string"], ["t", "string"]],
+    "returns": "string",
+    "examples": [
+      ["ADOBECODEBANC", "ABC", "BANC"],
+      ["a", "a", "a"],
+      ["a", "aa", ""]
+    ]
+  },
+  "palindromic-substrings": {
+    "describe": "Count the substrings of s that are palindromes (each position counts separately).",
+    "fn": "countSubstrings",
+    "params": [["s", "string"]],
+    "returns": "int",
+    "examples": [
+      ["abc", 3],
+      ["aaa", 6],
+      ["abba", 6]
+    ]
+  },
+  "letter-combinations-of-a-phone-number": {
+    "describe": "Return every letter combination the digits 2-9 could spell on a phone keypad.",
+    "fn": "letterCombinations",
+    "params": [["digits", "string"]],
+    "returns": "List<string>",
+    "order": "any",
+    "examples": [
+      ["23", ["ad", "ae", "af", "bd", "be", "bf", "cd", "ce", "cf"]],
+      ["2", ["a", "b", "c"]],
+      ["", []]
+    ]
+  },
+  "generate-parentheses": {
+    "describe": "Return every string of n pairs of correctly matched brackets.",
+    "fn": "generateParenthesis",
+    "params": [["n", "int"]],
+    "returns": "List<string>",
+    "order": "any",
+    "examples": [
+      [1, ["()"]],
+      [2, ["(())", "()()"]],
+      [3, ["((()))", "(()())", "(())()", "()(())", "()()()"]]
+    ]
+  },
+  "find-the-first-occurrence": {
+    "describe": "Return the index where needle first appears in haystack, or -1.",
+    "fn": "strStr",
+    "params": [["haystack", "string"], ["needle", "string"]],
+    "returns": "int",
+    "examples": [
+      ["sadbutsad", "sad", 0],
+      ["leetcode", "leeto", -1],
+      ["abababca", "ababca", 2]
+    ]
+  },
+  "repeated-substring-pattern": {
+    "describe": "Is s made of one block repeated two or more times?",
+    "fn": "repeatedSubstringPattern",
+    "params": [["s", "string"]],
+    "returns": "bool",
+    "examples": [
+      ["abab", true],
+      ["aba", false],
+      ["abcabcabcabc", true],
+      ["abacaba", false]
+    ]
+  },
+  "shortest-palindrome": {
+    "describe": "Add the fewest letters to the front of s to make a palindrome, and return it.",
+    "fn": "shortestPalindrome",
+    "params": [["s", "string"]],
+    "returns": "string",
+    "examples": [
+      ["aacecaaa", "aaacecaaa"],
+      ["abcd", "dcbabcd"],
+      ["racecar", "racecar"]
+    ]
+  },
+  "longest-common-subsequence": {
+    "describe": "Return the length of the longest subsequence the two strings share.",
+    "fn": "longestCommonSubsequence",
+    "params": [["text1", "string"], ["text2", "string"]],
+    "returns": "int",
+    "examples": [
+      ["abcde", "ace", 3],
+      ["abc", "abc", 3],
+      ["abc", "def", 0]
+    ]
+  },
+  "word-break": {
+    "describe": "Can s be split into words from wordDict (each word may be reused)?",
+    "fn": "wordBreak",
+    "params": [["s", "string"], ["wordDict", "List<string>"]],
+    "returns": "bool",
+    "examples": [
+      ["leetcode", ["leet", "code"], true],
+      ["applepenapple", ["apple", "pen"], true],
+      ["catsandog", ["cats", "dog", "sand", "and", "cat"], false]
+    ]
+  },
+  "edit-distance": {
+    "describe": "Return the fewest inserts, deletes and replacements to turn word1 into word2.",
+    "fn": "minDistance",
+    "params": [["word1", "string"], ["word2", "string"]],
+    "returns": "int",
+    "examples": [
+      ["horse", "ros", 3],
+      ["intention", "execution", 5],
+      ["cat", "cut", 1]
+    ]
   }
 }

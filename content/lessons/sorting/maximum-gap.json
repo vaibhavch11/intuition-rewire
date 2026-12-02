@@ -1207,23 +1207,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maximumGap(nums) {\n  const a = [...nums].sort((x, y) => x - y);\n  let best = 0;\n  for (let i = 1; i < a.length; i++) best = Math.max(best, a[i] - a[i - 1]);\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def maximum_gap(nums):\n    a = sorted(nums)\n    return max((a[i] - a[i - 1] for i in range(1, len(a))), default=0)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int maximumGap(int[] nums) {\n    int[] a = nums.clone();\n    Arrays.sort(a);\n    int best = 0;\n    for (int i = 1; i < a.length; i++) best = Math.max(best, a[i] - a[i - 1]);\n    return best;\n}"
+      "code": "class Solution {\n    public int maximumGap(int[] nums) {\n        int[] a = nums.clone();\n        Arrays.sort(a);\n\n        // Once sorted, the biggest gap is between some pair of neighbours.\n        int best = 0;\n        for (int i = 1; i < a.length; i++) {\n            best = Math.max(best, a[i] - a[i - 1]);\n        }\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int maximumGap(vector<int>& nums) {\n    vector<int> a = nums;\n    sort(a.begin(), a.end());\n    int best = 0;\n    for (size_t i = 1; i < a.size(); i++) best = max(best, a[i] - a[i - 1]);\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int maximumGap(vector<int>& nums) {\n        vector<int> a = nums;\n        sort(a.begin(), a.end());\n\n        // Once sorted, the biggest gap is between some pair of neighbours.\n        int best = 0;\n        for (int i = 1; i < a.size(); i++) {\n            best = max(best, a[i] - a[i - 1]);\n        }\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def maximum_gap(nums):\n    a = sorted(nums)\n\n    # Once sorted, the biggest gap is between some pair of neighbours.\n    best = 0\n    for i in range(1, len(a)):\n        best = max(best, a[i] - a[i - 1])\n    return best"
     },
     {
       "type": "paragraph",
@@ -1240,23 +1235,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maximumGap(nums) {\n  const n = nums.length;\n  if (n < 2) return 0;\n  const lo = Math.min(...nums), hi = Math.max(...nums);\n  if (lo === hi) return 0;\n  const size = Math.max(1, Math.floor((hi - lo) / (n - 1)));   // the biggest gap is at least this wide\n  const count = Math.floor((hi - lo) / size) + 1;\n  const bucketMin = new Array(count).fill(Infinity);\n  const bucketMax = new Array(count).fill(-Infinity);\n  for (const x of nums) {\n    const b = Math.floor((x - lo) / size);\n    bucketMin[b] = Math.min(bucketMin[b], x);\n    bucketMax[b] = Math.max(bucketMax[b], x);\n  }\n  let best = 0, prevMax = lo;\n  for (let b = 0; b < count; b++) {\n    if (bucketMin[b] === Infinity) continue;          // empty bucket\n    best = Math.max(best, bucketMin[b] - prevMax);    // gaps inside a bucket are never the biggest\n    prevMax = bucketMax[b];\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def maximum_gap(nums):\n    n = len(nums)\n    if n < 2:\n        return 0\n    lo, hi = min(nums), max(nums)\n    if lo == hi:\n        return 0\n    size = max(1, (hi - lo) // (n - 1))   # the biggest gap is at least this wide\n    count = (hi - lo) // size + 1\n    bucket_min = [None] * count\n    bucket_max = [None] * count\n    for x in nums:\n        b = (x - lo) // size\n        bucket_min[b] = x if bucket_min[b] is None else min(bucket_min[b], x)\n        bucket_max[b] = x if bucket_max[b] is None else max(bucket_max[b], x)\n    best, prev_max = 0, lo\n    for b in range(count):\n        if bucket_min[b] is None:\n            continue                      # empty bucket\n        best = max(best, bucket_min[b] - prev_max)   # gaps inside a bucket are never the biggest\n        prev_max = bucket_max[b]\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int maximumGap(int[] nums) {\n    int n = nums.length;\n    if (n < 2) return 0;\n    int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;\n    for (int x : nums) { lo = Math.min(lo, x); hi = Math.max(hi, x); }\n    if (lo == hi) return 0;\n    int size = Math.max(1, (int) (((long) hi - lo) / (n - 1)));   // the biggest gap is at least this wide\n    int count = (int) (((long) hi - lo) / size) + 1;\n    int[] bucketMin = new int[count], bucketMax = new int[count];\n    Arrays.fill(bucketMin, Integer.MAX_VALUE);\n    Arrays.fill(bucketMax, Integer.MIN_VALUE);\n    for (int x : nums) {\n        int b = (int) (((long) x - lo) / size);\n        bucketMin[b] = Math.min(bucketMin[b], x);\n        bucketMax[b] = Math.max(bucketMax[b], x);\n    }\n    int best = 0, prevMax = lo;\n    for (int b = 0; b < count; b++) {\n        if (bucketMin[b] == Integer.MAX_VALUE) continue;   // empty bucket\n        best = Math.max(best, bucketMin[b] - prevMax);     // gaps inside a bucket are never the biggest\n        prevMax = bucketMax[b];\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int maximumGap(int[] nums) {\n        int n = nums.length;\n        if (n < 2) {\n            return 0;\n        }\n\n        int lo = Integer.MAX_VALUE;\n        int hi = Integer.MIN_VALUE;\n        for (int x : nums) {\n            lo = Math.min(lo, x);\n            hi = Math.max(hi, x);\n        }\n        if (lo == hi) {\n            return 0;\n        }\n\n        // The biggest gap is at least this wide, so make each bucket this wide.\n        // (long, because hi - lo can overflow an int.)\n        int size = Math.max(1, (int) (((long) hi - lo) / (n - 1)));\n        int count = (int) (((long) hi - lo) / size) + 1;\n\n        // Each bucket only needs its smallest and largest value.\n        int[] bucketMin = new int[count];\n        int[] bucketMax = new int[count];\n        Arrays.fill(bucketMin, Integer.MAX_VALUE);\n        Arrays.fill(bucketMax, Integer.MIN_VALUE);\n        for (int x : nums) {\n            int b = (int) (((long) x - lo) / size);\n            bucketMin[b] = Math.min(bucketMin[b], x);\n            bucketMax[b] = Math.max(bucketMax[b], x);\n        }\n\n        // Gaps inside a bucket are never the biggest: compare across buckets.\n        int best = 0;\n        int prevMax = lo;\n        for (int b = 0; b < count; b++) {\n            // Skip empty buckets.\n            if (bucketMin[b] == Integer.MAX_VALUE) {\n                continue;\n            }\n            best = Math.max(best, bucketMin[b] - prevMax);\n            prevMax = bucketMax[b];\n        }\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int maximumGap(vector<int>& nums) {\n    int n = nums.size();\n    if (n < 2) return 0;\n    int lo = *min_element(nums.begin(), nums.end()), hi = *max_element(nums.begin(), nums.end());\n    if (lo == hi) return 0;\n    long long size = max(1LL, ((long long)hi - lo) / (n - 1));   // the biggest gap is at least this wide\n    int count = ((long long)hi - lo) / size + 1;\n    vector<int> bucketMin(count, INT_MAX), bucketMax(count, INT_MIN);\n    for (int x : nums) {\n        int b = ((long long)x - lo) / size;\n        bucketMin[b] = min(bucketMin[b], x);\n        bucketMax[b] = max(bucketMax[b], x);\n    }\n    int best = 0, prevMax = lo;\n    for (int b = 0; b < count; b++) {\n        if (bucketMin[b] == INT_MAX) continue;            // empty bucket\n        best = max(best, bucketMin[b] - prevMax);         // gaps inside a bucket are never the biggest\n        prevMax = bucketMax[b];\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int maximumGap(vector<int>& nums) {\n        int n = nums.size();\n        if (n < 2) {\n            return 0;\n        }\n\n        int lo = *min_element(nums.begin(), nums.end());\n        int hi = *max_element(nums.begin(), nums.end());\n        if (lo == hi) {\n            return 0;\n        }\n\n        // The biggest gap is at least this wide, so make each bucket this wide.\n        // (long long, because hi - lo can overflow an int.)\n        long long size = max(1LL, ((long long)hi - lo) / (n - 1));\n        int count = ((long long)hi - lo) / size + 1;\n\n        // Each bucket only needs its smallest and largest value.\n        vector<int> bucketMin(count, INT_MAX);\n        vector<int> bucketMax(count, INT_MIN);\n        for (int x : nums) {\n            int b = ((long long)x - lo) / size;\n            bucketMin[b] = min(bucketMin[b], x);\n            bucketMax[b] = max(bucketMax[b], x);\n        }\n\n        // Gaps inside a bucket are never the biggest: compare across buckets.\n        int best = 0;\n        int prevMax = lo;\n        for (int b = 0; b < count; b++) {\n            // Skip empty buckets.\n            if (bucketMin[b] == INT_MAX) {\n                continue;\n            }\n            best = max(best, bucketMin[b] - prevMax);\n            prevMax = bucketMax[b];\n        }\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def maximum_gap(nums):\n    n = len(nums)\n    if n < 2:\n        return 0\n\n    lo = min(nums)\n    hi = max(nums)\n    if lo == hi:\n        return 0\n\n    # The biggest gap is at least this wide, so make each bucket this wide.\n    size = max(1, (hi - lo) // (n - 1))\n    count = (hi - lo) // size + 1\n\n    # Each bucket only needs its smallest and largest value (None = empty).\n    bucket_min = [None] * count\n    bucket_max = [None] * count\n    for x in nums:\n        b = (x - lo) // size\n        if bucket_min[b] is None:\n            bucket_min[b] = x\n            bucket_max[b] = x\n        else:\n            bucket_min[b] = min(bucket_min[b], x)\n            bucket_max[b] = max(bucket_max[b], x)\n\n    # Gaps inside a bucket are never the biggest: compare across buckets.\n    best = 0\n    prev_max = lo\n    for b in range(count):\n        # Skip empty buckets.\n        if bucket_min[b] is None:\n            continue\n        best = max(best, bucket_min[b] - prev_max)\n        prev_max = bucket_max[b]\n    return best"
     },
     {
       "type": "paragraph",
@@ -1317,5 +1307,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:57:15.602Z"
 }

@@ -804,23 +804,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findTheWinner(n, k) {\n  const head = new ListNode(1);        // friends 1..n sitting in a ring\n  let tail = head;\n  for (let i = 2; i <= n; i++) {\n    tail.next = new ListNode(i);\n    tail = tail.next;\n  }\n  tail.next = head;\n  let prev = tail;                     // the node before whoever counts \"1\"\n  while (prev.next !== prev) {         // until one friend is left\n    for (let i = 0; i < k - 1; i++) prev = prev.next;   // count k - 1 friends\n    prev.next = prev.next.next;        // the k-th friend leaves the circle\n  }\n  return prev.val;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_the_winner(n, k):\n    head = ListNode(1)                   # friends 1..n sitting in a ring\n    tail = head\n    for i in range(2, n + 1):\n        tail.next = ListNode(i)\n        tail = tail.next\n    tail.next = head\n    prev = tail                          # the node before whoever counts \"1\"\n    while prev.next is not prev:         # until one friend is left\n        for _ in range(k - 1):           # count k - 1 friends\n            prev = prev.next\n        prev.next = prev.next.next       # the k-th friend leaves the circle\n    return prev.val"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findTheWinner(int n, int k) {\n    ListNode head = new ListNode(1);     // friends 1..n sitting in a ring\n    ListNode tail = head;\n    for (int i = 2; i <= n; i++) {\n        tail.next = new ListNode(i);\n        tail = tail.next;\n    }\n    tail.next = head;\n    ListNode prev = tail;                // the node before whoever counts \"1\"\n    while (prev.next != prev) {          // until one friend is left\n        for (int i = 0; i < k - 1; i++) prev = prev.next;   // count k - 1 friends\n        prev.next = prev.next.next;      // the k-th friend leaves the circle\n    }\n    return prev.val;\n}"
+      "code": "class Solution {\n    public int findTheWinner(int n, int k) {\n        // Friends 1..n sitting in a ring.\n        ListNode head = new ListNode(1);\n        ListNode tail = head;\n        for (int i = 2; i <= n; i++) {\n            tail.next = new ListNode(i);\n            tail = tail.next;\n        }\n        tail.next = head;\n\n        // prev is the node just before whoever counts \"1\".\n        ListNode prev = tail;\n\n        // Until one friend is left.\n        while (prev.next != prev) {\n            // Count k - 1 friends...\n            for (int i = 0; i < k - 1; i++) {\n                prev = prev.next;\n            }\n\n            // ...and the k-th friend leaves the circle.\n            prev.next = prev.next.next;\n        }\n        return prev.val;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int findTheWinner(int n, int k) {\n    ListNode* head = new ListNode(1);    // friends 1..n sitting in a ring\n    ListNode* tail = head;\n    for (int i = 2; i <= n; i++) {\n        tail->next = new ListNode(i);\n        tail = tail->next;\n    }\n    tail->next = head;\n    ListNode* prev = tail;               // the node before whoever counts \"1\"\n    while (prev->next != prev) {         // until one friend is left\n        for (int i = 0; i < k - 1; i++) prev = prev->next;   // count k - 1 friends\n        ListNode* gone = prev->next;\n        prev->next = gone->next;         // the k-th friend leaves the circle\n        delete gone;\n    }\n    int winner = prev->val;\n    delete prev;\n    return winner;\n}"
+      "code": "class Solution {\npublic:\n    int findTheWinner(int n, int k) {\n        // Friends 1..n sitting in a ring.\n        ListNode* head = new ListNode(1);\n        ListNode* tail = head;\n        for (int i = 2; i <= n; i++) {\n            tail->next = new ListNode(i);\n            tail = tail->next;\n        }\n        tail->next = head;\n\n        // prev is the node just before whoever counts \"1\".\n        ListNode* prev = tail;\n\n        // Until one friend is left.\n        while (prev->next != prev) {\n            // Count k - 1 friends...\n            for (int i = 0; i < k - 1; i++) {\n                prev = prev->next;\n            }\n\n            // ...and the k-th friend leaves the circle (and its memory is freed).\n            ListNode* gone = prev->next;\n            prev->next = gone->next;\n            delete gone;\n        }\n\n        int winner = prev->val;\n        delete prev;\n        return winner;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_the_winner(n, k):\n    # Friends 1..n sitting in a ring.\n    head = ListNode(1)\n    tail = head\n    for i in range(2, n + 1):\n        tail.next = ListNode(i)\n        tail = tail.next\n    tail.next = head\n\n    # prev is the node just before whoever counts \"1\".\n    prev = tail\n\n    # Until one friend is left.\n    while prev.next is not prev:\n        # Count k - 1 friends...\n        for _ in range(k - 1):\n            prev = prev.next\n\n        # ...and the k-th friend leaves the circle.\n        prev.next = prev.next.next\n    return prev.val"
     },
     {
       "type": "paragraph",
@@ -836,23 +831,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findTheWinner(n, k) {\n  const friends = Array.from({ length: n }, (_, i) => i + 1);\n  let start = 0;\n  while (friends.length > 1) {\n    const out = (start + k - 1) % friends.length;   // jump straight to the k-th friend\n    friends.splice(out, 1);                          // the next friend slides into out\n    start = out % friends.length;\n  }\n  return friends[0];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_the_winner(n, k):\n    friends = list(range(1, n + 1))\n    start = 0\n    while len(friends) > 1:\n        out = (start + k - 1) % len(friends)    # jump straight to the k-th friend\n        friends.pop(out)                        # the next friend slides into out\n        start = out % len(friends)\n    return friends[0]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findTheWinner(int n, int k) {\n    List<Integer> friends = new ArrayList<>();\n    for (int i = 1; i <= n; i++) friends.add(i);\n    int start = 0;\n    while (friends.size() > 1) {\n        int out = (start + k - 1) % friends.size();   // jump straight to the k-th friend\n        friends.remove(out);                           // the next friend slides into out\n        start = out % friends.size();\n    }\n    return friends.get(0);\n}"
+      "code": "class Solution {\n    public int findTheWinner(int n, int k) {\n        List<Integer> friends = new ArrayList<>();\n        for (int i = 1; i <= n; i++) {\n            friends.add(i);\n        }\n\n        int start = 0;\n        while (friends.size() > 1) {\n            // Jump straight to the k-th friend from start.\n            int out = (start + k - 1) % friends.size();\n            friends.remove(out);\n\n            // The next friend slides into position out.\n            start = out % friends.size();\n        }\n        return friends.get(0);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int findTheWinner(int n, int k) {\n    vector<int> friends;\n    for (int i = 1; i <= n; i++) friends.push_back(i);\n    int start = 0;\n    while (friends.size() > 1) {\n        int out = (start + k - 1) % friends.size();   // jump straight to the k-th friend\n        friends.erase(friends.begin() + out);          // the next friend slides into out\n        start = out % friends.size();\n    }\n    return friends[0];\n}"
+      "code": "class Solution {\npublic:\n    int findTheWinner(int n, int k) {\n        vector<int> friends;\n        for (int i = 1; i <= n; i++) {\n            friends.push_back(i);\n        }\n\n        int start = 0;\n        while (friends.size() > 1) {\n            // Jump straight to the k-th friend from start.\n            int out = (start + k - 1) % friends.size();\n            friends.erase(friends.begin() + out);\n\n            // The next friend slides into position out.\n            start = out % friends.size();\n        }\n        return friends[0];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_the_winner(n, k):\n    friends = list(range(1, n + 1))\n\n    start = 0\n    while len(friends) > 1:\n        # Jump straight to the k-th friend from start.\n        out = (start + k - 1) % len(friends)\n        friends.pop(out)\n\n        # The next friend slides into position out.\n        start = out % len(friends)\n    return friends[0]"
     },
     {
       "type": "paragraph",
@@ -868,23 +858,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findTheWinner(n, k) {\n  let winner = 0;                        // with 1 friend, the winner is seat 0\n  for (let size = 2; size <= n; size++) {\n    winner = (winner + k) % size;        // shift the smaller game's winner by k\n  }\n  return winner + 1;                     // seats are 0-based, friends 1-based\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_the_winner(n, k):\n    winner = 0                           # with 1 friend, the winner is seat 0\n    for size in range(2, n + 1):\n        winner = (winner + k) % size     # shift the smaller game's winner by k\n    return winner + 1                    # seats are 0-based, friends 1-based"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findTheWinner(int n, int k) {\n    int winner = 0;                      // with 1 friend, the winner is seat 0\n    for (int size = 2; size <= n; size++) {\n        winner = (winner + k) % size;    // shift the smaller game's winner by k\n    }\n    return winner + 1;                   // seats are 0-based, friends 1-based\n}"
+      "code": "class Solution {\n    public int findTheWinner(int n, int k) {\n        // With 1 friend, the winner sits in seat 0.\n        int winner = 0;\n\n        // Grow the game one friend at a time:\n        // the smaller game's winner shifts by k seats.\n        for (int size = 2; size <= n; size++) {\n            winner = (winner + k) % size;\n        }\n\n        // Seats are 0-based, friends 1-based.\n        return winner + 1;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int findTheWinner(int n, int k) {\n    int winner = 0;                      // with 1 friend, the winner is seat 0\n    for (int size = 2; size <= n; size++) {\n        winner = (winner + k) % size;    // shift the smaller game's winner by k\n    }\n    return winner + 1;                   // seats are 0-based, friends 1-based\n}"
+      "code": "class Solution {\npublic:\n    int findTheWinner(int n, int k) {\n        // With 1 friend, the winner sits in seat 0.\n        int winner = 0;\n\n        // Grow the game one friend at a time:\n        // the smaller game's winner shifts by k seats.\n        for (int size = 2; size <= n; size++) {\n            winner = (winner + k) % size;\n        }\n\n        // Seats are 0-based, friends 1-based.\n        return winner + 1;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_the_winner(n, k):\n    # With 1 friend, the winner sits in seat 0.\n    winner = 0\n\n    # Grow the game one friend at a time:\n    # the smaller game's winner shifts by k seats.\n    for size in range(2, n + 1):\n        winner = (winner + k) % size\n\n    # Seats are 0-based, friends 1-based.\n    return winner + 1"
     },
     {
       "type": "paragraph",
@@ -952,5 +937,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:36:04.619Z"
 }

@@ -1346,23 +1346,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function rob(nums) {\n  const n = nums.length;\n  if (n === 1) return nums[0];\n  const memo = new Map();\n  const best = (i, firstRobbed) => {             // the most from houses i..n-1\n    if (i >= n) return 0;\n    if (i === n - 1 && firstRobbed) return 0;    // the last house touches the first\n    const key = i * 2 + (firstRobbed ? 1 : 0);\n    if (memo.has(key)) return memo.get(key);\n    const value = Math.max(best(i + 1, firstRobbed), nums[i] + best(i + 2, firstRobbed));\n    memo.set(key, value);\n    return value;\n  };\n  return Math.max(nums[0] + best(2, true), best(1, false));   // rob house 0, or don't\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from functools import cache\n\ndef rob(nums):\n    n = len(nums)\n    if n == 1:\n        return nums[0]\n\n    @cache\n    def best(i, first_robbed):            # the most from houses i..n-1\n        if i >= n or (i == n - 1 and first_robbed):\n            return 0                      # the last house touches the first\n        return max(best(i + 1, first_robbed), nums[i] + best(i + 2, first_robbed))\n\n    return max(nums[0] + best(2, True), best(1, False))   # rob house 0, or don't"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Integer[][] memo;\n\nint rob(int[] nums) {\n    int n = nums.length;\n    if (n == 1) return nums[0];\n    memo = new Integer[n + 2][2];\n    return Math.max(nums[0] + best(nums, 2, 1), best(nums, 1, 0));   // rob house 0, or don't\n}\n\nint best(int[] nums, int i, int firstRobbed) {   // the most from houses i..n-1\n    int n = nums.length;\n    if (i >= n || (i == n - 1 && firstRobbed == 1)) return 0;   // the last house touches the first\n    if (memo[i][firstRobbed] != null) return memo[i][firstRobbed];\n    return memo[i][firstRobbed] = Math.max(best(nums, i + 1, firstRobbed), nums[i] + best(nums, i + 2, firstRobbed));\n}"
+      "code": "class Solution {\n    // memo[i][f]: the most from houses i..n-1, where f = 1 if house 0 was robbed.\n    private Integer[][] memo;\n\n    public int rob(int[] nums) {\n        int n = nums.length;\n        if (n == 1) {\n            return nums[0];\n        }\n        memo = new Integer[n + 2][2];\n\n        // Rob house 0 (then skip house 1), or don't.\n        return Math.max(nums[0] + best(nums, 2, 1), best(nums, 1, 0));\n    }\n\n    private int best(int[] nums, int i, int firstRobbed) {\n        int n = nums.length;\n\n        // Past the end; or at the last house, which touches house 0.\n        if (i >= n || (i == n - 1 && firstRobbed == 1)) {\n            return 0;\n        }\n        if (memo[i][firstRobbed] != null) {\n            return memo[i][firstRobbed];\n        }\n\n        // Skip house i, or rob it and skip the next.\n        memo[i][firstRobbed] = Math.max(best(nums, i + 1, firstRobbed), nums[i] + best(nums, i + 2, firstRobbed));\n        return memo[i][firstRobbed];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int best(vector<int>& nums, vector<vector<int>>& memo, int i, int firstRobbed) {   // houses i..n-1\n    int n = nums.size();\n    if (i >= n || (i == n - 1 && firstRobbed)) return 0;   // the last house touches the first\n    if (memo[i][firstRobbed] != -1) return memo[i][firstRobbed];\n    return memo[i][firstRobbed] = max(best(nums, memo, i + 1, firstRobbed), nums[i] + best(nums, memo, i + 2, firstRobbed));\n}\n\nint rob(vector<int>& nums) {\n    int n = nums.size();\n    if (n == 1) return nums[0];\n    vector<vector<int>> memo(n + 2, vector<int>(2, -1));\n    return max(nums[0] + best(nums, memo, 2, 1), best(nums, memo, 1, 0));   // rob house 0, or don't\n}"
+      "code": "class Solution {\npublic:\n    int rob(vector<int>& nums) {\n        int n = nums.size();\n        if (n == 1) {\n            return nums[0];\n        }\n        memo.assign(n + 2, vector<int>(2, -1));\n\n        // Rob house 0 (then skip house 1), or don't.\n        return max(nums[0] + best(nums, 2, 1), best(nums, 1, 0));\n    }\n\nprivate:\n    // memo[i][f]: the most from houses i..n-1, where f = 1 if house 0 was robbed.\n    vector<vector<int>> memo;\n\n    int best(vector<int>& nums, int i, int firstRobbed) {\n        int n = nums.size();\n\n        // Past the end; or at the last house, which touches house 0.\n        if (i >= n || (i == n - 1 && firstRobbed == 1)) {\n            return 0;\n        }\n        if (memo[i][firstRobbed] != -1) {\n            return memo[i][firstRobbed];\n        }\n\n        // Skip house i, or rob it and skip the next.\n        memo[i][firstRobbed] = max(best(nums, i + 1, firstRobbed), nums[i] + best(nums, i + 2, firstRobbed));\n        return memo[i][firstRobbed];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from functools import cache\n\ndef rob(nums):\n    n = len(nums)\n    if n == 1:\n        return nums[0]\n\n    # The most from houses i..n-1. @cache remembers each answer.\n    @cache\n    def best(i, first_robbed):\n        # Past the end; or at the last house, which touches house 0.\n        if i >= n or (i == n - 1 and first_robbed):\n            return 0\n\n        # Skip house i, or rob it and skip the next.\n        return max(best(i + 1, first_robbed), nums[i] + best(i + 2, first_robbed))\n\n    # Rob house 0 (then skip house 1), or don't.\n    return max(nums[0] + best(2, True), best(1, False))"
     },
     {
       "type": "paragraph",
@@ -1379,23 +1374,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function rob(nums) {\n  const n = nums.length;\n  if (n === 1) return nums[0];\n  const straight = (lo, hi) => {                 // House Robber on nums[lo..hi]\n    let twoBack = 0, oneBack = 0;\n    for (let i = lo; i <= hi; i++) {\n      [twoBack, oneBack] = [oneBack, Math.max(oneBack, twoBack + nums[i])];\n    }\n    return oneBack;\n  };\n  return Math.max(straight(0, n - 2), straight(1, n - 1));   // skip the last, or skip the first\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def rob(nums):\n    n = len(nums)\n    if n == 1:\n        return nums[0]\n\n    def straight(lo, hi):                 # House Robber on nums[lo..hi]\n        two_back = one_back = 0\n        for i in range(lo, hi + 1):\n            two_back, one_back = one_back, max(one_back, two_back + nums[i])\n        return one_back\n\n    return max(straight(0, n - 2), straight(1, n - 1))   # skip the last, or skip the first"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int rob(int[] nums) {\n    int n = nums.length;\n    if (n == 1) return nums[0];\n    return Math.max(straight(nums, 0, n - 2), straight(nums, 1, n - 1));   // skip the last, or the first\n}\n\nint straight(int[] nums, int lo, int hi) {       // House Robber on nums[lo..hi]\n    int twoBack = 0, oneBack = 0;\n    for (int i = lo; i <= hi; i++) {\n        int cur = Math.max(oneBack, twoBack + nums[i]);\n        twoBack = oneBack;\n        oneBack = cur;\n    }\n    return oneBack;\n}"
+      "code": "class Solution {\n    public int rob(int[] nums) {\n        int n = nums.length;\n        if (n == 1) {\n            return nums[0];\n        }\n\n        // The first and last houses can't both be robbed:\n        // skip the last house, or skip the first.\n        return Math.max(straight(nums, 0, n - 2), straight(nums, 1, n - 1));\n    }\n\n    // House Robber on a straight street nums[lo..hi].\n    private int straight(int[] nums, int lo, int hi) {\n        int twoBack = 0;\n        int oneBack = 0;\n        for (int i = lo; i <= hi; i++) {\n            // Skip house i, or rob it on top of the best two houses back.\n            int cur = Math.max(oneBack, twoBack + nums[i]);\n            twoBack = oneBack;\n            oneBack = cur;\n        }\n        return oneBack;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int straight(vector<int>& nums, int lo, int hi) {   // House Robber on nums[lo..hi]\n    int twoBack = 0, oneBack = 0;\n    for (int i = lo; i <= hi; i++) {\n        int cur = max(oneBack, twoBack + nums[i]);\n        twoBack = oneBack;\n        oneBack = cur;\n    }\n    return oneBack;\n}\n\nint rob(vector<int>& nums) {\n    int n = nums.size();\n    if (n == 1) return nums[0];\n    return max(straight(nums, 0, n - 2), straight(nums, 1, n - 1));   // skip the last, or the first\n}"
+      "code": "class Solution {\npublic:\n    int rob(vector<int>& nums) {\n        int n = nums.size();\n        if (n == 1) {\n            return nums[0];\n        }\n\n        // The first and last houses can't both be robbed:\n        // skip the last house, or skip the first.\n        return max(straight(nums, 0, n - 2), straight(nums, 1, n - 1));\n    }\n\nprivate:\n    // House Robber on a straight street nums[lo..hi].\n    int straight(vector<int>& nums, int lo, int hi) {\n        int twoBack = 0;\n        int oneBack = 0;\n        for (int i = lo; i <= hi; i++) {\n            // Skip house i, or rob it on top of the best two houses back.\n            int cur = max(oneBack, twoBack + nums[i]);\n            twoBack = oneBack;\n            oneBack = cur;\n        }\n        return oneBack;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def rob(nums):\n    n = len(nums)\n    if n == 1:\n        return nums[0]\n\n    # The first and last houses can't both be robbed:\n    # skip the last house, or skip the first.\n    return max(straight(nums, 0, n - 2), straight(nums, 1, n - 1))\n\n\ndef straight(nums, lo, hi):\n    # House Robber on a straight street nums[lo..hi].\n    two_back = 0\n    one_back = 0\n    for i in range(lo, hi + 1):\n        # Skip house i, or rob it on top of the best two houses back.\n        cur = max(one_back, two_back + nums[i])\n        two_back = one_back\n        one_back = cur\n    return one_back"
     },
     {
       "type": "paragraph",
@@ -1451,5 +1441,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:52:00.464Z"
 }

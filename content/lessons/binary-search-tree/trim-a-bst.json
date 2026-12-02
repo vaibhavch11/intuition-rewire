@@ -1129,23 +1129,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function trimBST(root, low, high) {\n  const kept = [];\n  const walk = (node) => {\n    if (node === null) return;\n    if (node.val >= low && node.val <= high) kept.push(node.val);   // pre-order\n    walk(node.left);\n    walk(node.right);\n  };\n  walk(root);\n  const insert = (node, val) => {\n    if (node === null) return new TreeNode(val);\n    if (val < node.val) node.left = insert(node.left, val);\n    else node.right = insert(node.right, val);\n    return node;\n  };\n  let result = null;\n  for (const v of kept) result = insert(result, v);\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def trim_bst(root, low, high):\n    kept = []\n\n    def walk(node):\n        if node is None:\n            return\n        if low <= node.val <= high:\n            kept.append(node.val)         # pre-order\n        walk(node.left)\n        walk(node.right)\n\n    def insert(node, val):\n        if node is None:\n            return TreeNode(val)\n        if val < node.val:\n            node.left = insert(node.left, val)\n        else:\n            node.right = insert(node.right, val)\n        return node\n\n    walk(root)\n    result = None\n    for v in kept:\n        result = insert(result, v)\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "TreeNode trimBST(TreeNode root, int low, int high) {\n    List<Integer> kept = new ArrayList<>();\n    walk(root, low, high, kept);\n    TreeNode result = null;\n    for (int v : kept) result = insert(result, v);\n    return result;\n}\n\nvoid walk(TreeNode node, int low, int high, List<Integer> kept) {\n    if (node == null) return;\n    if (node.val >= low && node.val <= high) kept.add(node.val);   // pre-order\n    walk(node.left, low, high, kept);\n    walk(node.right, low, high, kept);\n}\n\nTreeNode insert(TreeNode node, int val) {\n    if (node == null) return new TreeNode(val);\n    if (val < node.val) node.left = insert(node.left, val);\n    else node.right = insert(node.right, val);\n    return node;\n}"
+      "code": "class Solution {\n    public TreeNode trimBST(TreeNode root, int low, int high) {\n        // Collect the values in range, in pre-order (so the shape is kept)...\n        List<Integer> kept = new ArrayList<>();\n        walk(root, low, high, kept);\n\n        // ...and insert them into a fresh tree.\n        TreeNode result = null;\n        for (int v : kept) {\n            result = insert(result, v);\n        }\n        return result;\n    }\n\n    private void walk(TreeNode node, int low, int high, List<Integer> kept) {\n        if (node == null) {\n            return;\n        }\n        if (node.val >= low && node.val <= high) {\n            kept.add(node.val);\n        }\n        walk(node.left, low, high, kept);\n        walk(node.right, low, high, kept);\n    }\n\n    // Put val where a search for it would fall off the tree.\n    private TreeNode insert(TreeNode node, int val) {\n        if (node == null) {\n            return new TreeNode(val);\n        }\n        if (val < node.val) {\n            node.left = insert(node.left, val);\n        } else {\n            node.right = insert(node.right, val);\n        }\n        return node;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void walk(TreeNode* node, int low, int high, vector<int>& kept) {\n    if (node == nullptr) return;\n    if (node->val >= low && node->val <= high) kept.push_back(node->val);   // pre-order\n    walk(node->left, low, high, kept);\n    walk(node->right, low, high, kept);\n}\n\nTreeNode* insert(TreeNode* node, int val) {\n    if (node == nullptr) return new TreeNode(val);\n    if (val < node->val) node->left = insert(node->left, val);\n    else node->right = insert(node->right, val);\n    return node;\n}\n\nTreeNode* trimBST(TreeNode* root, int low, int high) {\n    vector<int> kept;\n    walk(root, low, high, kept);\n    TreeNode* result = nullptr;\n    for (int v : kept) result = insert(result, v);\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* trimBST(TreeNode* root, int low, int high) {\n        // Collect the values in range, in pre-order (so the shape is kept)...\n        vector<int> kept;\n        walk(root, low, high, kept);\n\n        // ...and insert them into a fresh tree.\n        TreeNode* result = nullptr;\n        for (int v : kept) {\n            result = insert(result, v);\n        }\n        return result;\n    }\n\nprivate:\n    void walk(TreeNode* node, int low, int high, vector<int>& kept) {\n        if (node == nullptr) {\n            return;\n        }\n        if (node->val >= low && node->val <= high) {\n            kept.push_back(node->val);\n        }\n        walk(node->left, low, high, kept);\n        walk(node->right, low, high, kept);\n    }\n\n    // Put val where a search for it would fall off the tree.\n    TreeNode* insert(TreeNode* node, int val) {\n        if (node == nullptr) {\n            return new TreeNode(val);\n        }\n        if (val < node->val) {\n            node->left = insert(node->left, val);\n        } else {\n            node->right = insert(node->right, val);\n        }\n        return node;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def trim_bst(root, low, high):\n    # Collect the values in range, in pre-order (so the shape is kept)...\n    kept = []\n    walk(root, low, high, kept)\n\n    # ...and insert them into a fresh tree.\n    result = None\n    for v in kept:\n        result = insert(result, v)\n    return result\n\n\ndef walk(node, low, high, kept):\n    if node is None:\n        return\n    if low <= node.val <= high:\n        kept.append(node.val)\n    walk(node.left, low, high, kept)\n    walk(node.right, low, high, kept)\n\n\ndef insert(node, val):\n    # Put val where a search for it would fall off the tree.\n    if node is None:\n        return TreeNode(val)\n    if val < node.val:\n        node.left = insert(node.left, val)\n    else:\n        node.right = insert(node.right, val)\n    return node"
     },
     {
       "type": "paragraph",
@@ -1162,23 +1157,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function trimBST(root, low, high) {\n  if (root === null) return null;\n  if (root.val < low) return trimBST(root.right, low, high);    // root and its left side are too small\n  if (root.val > high) return trimBST(root.left, low, high);    // root and its right side are too big\n  root.left = trimBST(root.left, low, high);\n  root.right = trimBST(root.right, low, high);\n  return root;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def trim_bst(root, low, high):\n    if root is None:\n        return None\n    if root.val < low:\n        return trim_bst(root.right, low, high)   # root and its left side are too small\n    if root.val > high:\n        return trim_bst(root.left, low, high)    # root and its right side are too big\n    root.left = trim_bst(root.left, low, high)\n    root.right = trim_bst(root.right, low, high)\n    return root"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "TreeNode trimBST(TreeNode root, int low, int high) {\n    if (root == null) return null;\n    if (root.val < low) return trimBST(root.right, low, high);     // root and its left side are too small\n    if (root.val > high) return trimBST(root.left, low, high);     // root and its right side are too big\n    root.left = trimBST(root.left, low, high);\n    root.right = trimBST(root.right, low, high);\n    return root;\n}"
+      "code": "class Solution {\n    public TreeNode trimBST(TreeNode root, int low, int high) {\n        if (root == null) {\n            return null;\n        }\n\n        // root and its left side are too small: keep only the trimmed right side.\n        if (root.val < low) {\n            return trimBST(root.right, low, high);\n        }\n\n        // root and its right side are too big: keep only the trimmed left side.\n        if (root.val > high) {\n            return trimBST(root.left, low, high);\n        }\n\n        // root stays; trim both sides.\n        root.left = trimBST(root.left, low, high);\n        root.right = trimBST(root.right, low, high);\n        return root;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* trimBST(TreeNode* root, int low, int high) {\n    if (root == nullptr) return nullptr;\n    if (root->val < low) return trimBST(root->right, low, high);   // root and its left side are too small\n    if (root->val > high) return trimBST(root->left, low, high);   // root and its right side are too big\n    root->left = trimBST(root->left, low, high);\n    root->right = trimBST(root->right, low, high);\n    return root;\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* trimBST(TreeNode* root, int low, int high) {\n        if (root == nullptr) {\n            return nullptr;\n        }\n\n        // root and its left side are too small: keep only the trimmed right side.\n        if (root->val < low) {\n            return trimBST(root->right, low, high);\n        }\n\n        // root and its right side are too big: keep only the trimmed left side.\n        if (root->val > high) {\n            return trimBST(root->left, low, high);\n        }\n\n        // root stays; trim both sides.\n        root->left = trimBST(root->left, low, high);\n        root->right = trimBST(root->right, low, high);\n        return root;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def trim_bst(root, low, high):\n    if root is None:\n        return None\n\n    # root and its left side are too small: keep only the trimmed right side.\n    if root.val < low:\n        return trim_bst(root.right, low, high)\n\n    # root and its right side are too big: keep only the trimmed left side.\n    if root.val > high:\n        return trim_bst(root.left, low, high)\n\n    # root stays; trim both sides.\n    root.left = trim_bst(root.left, low, high)\n    root.right = trim_bst(root.right, low, high)\n    return root"
     },
     {
       "type": "paragraph",
@@ -1235,5 +1225,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:43:13.679Z"
 }

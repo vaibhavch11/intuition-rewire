@@ -1209,23 +1209,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function validPalindrome(s) {\n  const isPal = (t) => t === [...t].reverse().join(\"\");\n  if (isPal(s)) return true;                 // no deletion needed\n  for (let i = 0; i < s.length; i++) {\n    if (isPal(s.slice(0, i) + s.slice(i + 1))) return true;   // try deleting s[i]\n  }\n  return false;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def valid_palindrome(s):\n    if s == s[::-1]:\n        return True                       # no deletion needed\n    for i in range(len(s)):\n        t = s[:i] + s[i + 1:]             # try deleting s[i]\n        if t == t[::-1]:\n            return True\n    return False"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean validPalindrome(String s) {\n    if (isPal(s)) return true;                   // no deletion needed\n    for (int i = 0; i < s.length(); i++) {\n        if (isPal(s.substring(0, i) + s.substring(i + 1))) return true;   // try deleting s[i]\n    }\n    return false;\n}\n\nboolean isPal(String t) {\n    return new StringBuilder(t).reverse().toString().equals(t);\n}"
+      "code": "class Solution {\n    public boolean validPalindrome(String s) {\n        // No deletion needed.\n        if (isPal(s)) {\n            return true;\n        }\n\n        // Try deleting each character in turn.\n        for (int i = 0; i < s.length(); i++) {\n            String t = s.substring(0, i) + s.substring(i + 1);\n            if (isPal(t)) {\n                return true;\n            }\n        }\n        return false;\n    }\n\n    // Does t read the same backwards?\n    private boolean isPal(String t) {\n        String reversed = new StringBuilder(t).reverse().toString();\n        return reversed.equals(t);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool isPal(const string& t) {\n    return equal(t.begin(), t.end(), t.rbegin());\n}\n\nbool validPalindrome(string s) {\n    if (isPal(s)) return true;                   // no deletion needed\n    for (size_t i = 0; i < s.size(); i++) {\n        if (isPal(s.substr(0, i) + s.substr(i + 1))) return true;   // try deleting s[i]\n    }\n    return false;\n}"
+      "code": "class Solution {\npublic:\n    bool validPalindrome(string s) {\n        // No deletion needed.\n        if (isPal(s)) {\n            return true;\n        }\n\n        // Try deleting each character in turn.\n        for (int i = 0; i < s.size(); i++) {\n            string t = s.substr(0, i) + s.substr(i + 1);\n            if (isPal(t)) {\n                return true;\n            }\n        }\n        return false;\n    }\n\nprivate:\n    // Does t read the same backwards?\n    bool isPal(const string& t) {\n        string reversed(t.rbegin(), t.rend());\n        return reversed == t;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def valid_palindrome(s):\n    # No deletion needed.\n    if s == s[::-1]:\n        return True\n\n    # Try deleting each character in turn.\n    for i in range(len(s)):\n        t = s[:i] + s[i + 1:]\n        if t == t[::-1]:\n            return True\n    return False"
     },
     {
       "type": "paragraph",
@@ -1246,23 +1241,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function validPalindrome(s) {\n  const isPal = (i, j) => {                  // is s[i..j] a palindrome?\n    while (i < j) {\n      if (s[i] !== s[j]) return false;\n      i++;\n      j--;\n    }\n    return true;\n  };\n  let left = 0, right = s.length - 1;\n  while (left < right) {\n    if (s[left] !== s[right]) {\n      // One deletion allowed: drop the left character or the right one, and check the rest.\n      return isPal(left + 1, right) || isPal(left, right - 1);\n    }\n    left++;\n    right--;\n  }\n  return true;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def valid_palindrome(s):\n    def is_pal(i, j):                     # is s[i..j] a palindrome?\n        while i < j:\n            if s[i] != s[j]:\n                return False\n            i += 1\n            j -= 1\n        return True\n\n    left, right = 0, len(s) - 1\n    while left < right:\n        if s[left] != s[right]:\n            # One deletion allowed: drop the left character or the right one, and check the rest.\n            return is_pal(left + 1, right) or is_pal(left, right - 1)\n        left += 1\n        right -= 1\n    return True"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean validPalindrome(String s) {\n    int left = 0, right = s.length() - 1;\n    while (left < right) {\n        if (s.charAt(left) != s.charAt(right)) {\n            // One deletion allowed: drop the left character or the right one, and check the rest.\n            return isPal(s, left + 1, right) || isPal(s, left, right - 1);\n        }\n        left++;\n        right--;\n    }\n    return true;\n}\n\nboolean isPal(String s, int i, int j) {          // is s[i..j] a palindrome?\n    while (i < j) {\n        if (s.charAt(i) != s.charAt(j)) return false;\n        i++;\n        j--;\n    }\n    return true;\n}"
+      "code": "class Solution {\n    public boolean validPalindrome(String s) {\n        int left = 0;\n        int right = s.length() - 1;\n\n        while (left < right) {\n            if (s.charAt(left) != s.charAt(right)) {\n                // One deletion allowed: drop the left character or the right one,\n                // and check that the rest is a palindrome.\n                return isPal(s, left + 1, right) || isPal(s, left, right - 1);\n            }\n            left++;\n            right--;\n        }\n        return true;\n    }\n\n    // Is s[i..j] a palindrome?\n    private boolean isPal(String s, int i, int j) {\n        while (i < j) {\n            if (s.charAt(i) != s.charAt(j)) {\n                return false;\n            }\n            i++;\n            j--;\n        }\n        return true;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool isPal(const string& s, int i, int j) {      // is s[i..j] a palindrome?\n    while (i < j) {\n        if (s[i] != s[j]) return false;\n        i++;\n        j--;\n    }\n    return true;\n}\n\nbool validPalindrome(string s) {\n    int left = 0, right = (int)s.size() - 1;\n    while (left < right) {\n        if (s[left] != s[right]) {\n            // One deletion allowed: drop the left character or the right one, and check the rest.\n            return isPal(s, left + 1, right) || isPal(s, left, right - 1);\n        }\n        left++;\n        right--;\n    }\n    return true;\n}"
+      "code": "class Solution {\npublic:\n    bool validPalindrome(string s) {\n        int left = 0;\n        int right = s.size() - 1;\n\n        while (left < right) {\n            if (s[left] != s[right]) {\n                // One deletion allowed: drop the left character or the right one,\n                // and check that the rest is a palindrome.\n                return isPal(s, left + 1, right) || isPal(s, left, right - 1);\n            }\n            left++;\n            right--;\n        }\n        return true;\n    }\n\nprivate:\n    // Is s[i..j] a palindrome?\n    bool isPal(const string& s, int i, int j) {\n        while (i < j) {\n            if (s[i] != s[j]) {\n                return false;\n            }\n            i++;\n            j--;\n        }\n        return true;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def valid_palindrome(s):\n    left = 0\n    right = len(s) - 1\n\n    while left < right:\n        if s[left] != s[right]:\n            # One deletion allowed: drop the left character or the right one,\n            # and check that the rest is a palindrome.\n            return is_pal(s, left + 1, right) or is_pal(s, left, right - 1)\n        left += 1\n        right -= 1\n    return True\n\n\ndef is_pal(s, i, j):\n    # Is s[i..j] a palindrome?\n    while i < j:\n        if s[i] != s[j]:\n            return False\n        i += 1\n        j -= 1\n    return True"
     },
     {
       "type": "paragraph",
@@ -1323,5 +1313,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:04:14.054Z"
 }

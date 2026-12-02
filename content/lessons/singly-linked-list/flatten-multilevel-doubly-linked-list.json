@@ -2488,23 +2488,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function flatten(head) {\n  const order = [];\n  const visit = (node) => {                    // node, then its child level, then the rest\n    for (let curr = node; curr !== null; curr = curr.next) {\n      order.push(curr);\n      if (curr.child !== null) visit(curr.child);\n    }\n  };\n  visit(head);\n  for (let i = 0; i < order.length; i++) {     // relink everything in that order\n    order[i].prev = i > 0 ? order[i - 1] : null;\n    order[i].next = i + 1 < order.length ? order[i + 1] : null;\n    order[i].child = null;\n  }\n  return head;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def flatten(head):\n    order = []\n\n    def visit(node):                      # node, then its child level, then the rest\n        while node is not None:\n            order.append(node)\n            if node.child is not None:\n                visit(node.child)\n            node = node.next\n\n    visit(head)\n    for i, node in enumerate(order):      # relink everything in that order\n        node.prev = order[i - 1] if i > 0 else None\n        node.next = order[i + 1] if i + 1 < len(order) else None\n        node.child = None\n    return head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Node flatten(Node head) {\n    List<Node> order = new ArrayList<>();\n    visit(head, order);\n    for (int i = 0; i < order.size(); i++) {     // relink everything in that order\n        Node node = order.get(i);\n        node.prev = i > 0 ? order.get(i - 1) : null;\n        node.next = i + 1 < order.size() ? order.get(i + 1) : null;\n        node.child = null;\n    }\n    return head;\n}\n\nvoid visit(Node node, List<Node> order) {        // node, then its child level, then the rest\n    for (Node curr = node; curr != null; curr = curr.next) {\n        order.add(curr);\n        if (curr.child != null) visit(curr.child, order);\n    }\n}"
+      "code": "// Node has val, prev, next and child.\nclass Solution {\n    public Node flatten(Node head) {\n        // The nodes in depth-first order.\n        List<Node> order = new ArrayList<>();\n        visit(head, order);\n\n        // Relink everything in that order.\n        for (int i = 0; i < order.size(); i++) {\n            Node node = order.get(i);\n            node.prev = i > 0 ? order.get(i - 1) : null;\n            node.next = i + 1 < order.size() ? order.get(i + 1) : null;\n            node.child = null;\n        }\n        return head;\n    }\n\n    // Each node, then its whole child level, then the rest of its level.\n    private void visit(Node node, List<Node> order) {\n        for (Node curr = node; curr != null; curr = curr.next) {\n            order.add(curr);\n            if (curr.child != null) {\n                visit(curr.child, order);\n            }\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void visit(Node* node, vector<Node*>& order) {   // node, then its child level, then the rest\n    for (Node* curr = node; curr != nullptr; curr = curr->next) {\n        order.push_back(curr);\n        if (curr->child != nullptr) visit(curr->child, order);\n    }\n}\n\nNode* flatten(Node* head) {\n    vector<Node*> order;\n    visit(head, order);\n    for (size_t i = 0; i < order.size(); i++) {  // relink everything in that order\n        order[i]->prev = i > 0 ? order[i - 1] : nullptr;\n        order[i]->next = i + 1 < order.size() ? order[i + 1] : nullptr;\n        order[i]->child = nullptr;\n    }\n    return head;\n}"
+      "code": "// Node has val, prev, next and child.\nclass Solution {\npublic:\n    Node* flatten(Node* head) {\n        // The nodes in depth-first order.\n        vector<Node*> order;\n        visit(head, order);\n\n        // Relink everything in that order.\n        int n = order.size();\n        for (int i = 0; i < n; i++) {\n            order[i]->prev = i > 0 ? order[i - 1] : nullptr;\n            order[i]->next = i + 1 < n ? order[i + 1] : nullptr;\n            order[i]->child = nullptr;\n        }\n        return head;\n    }\n\nprivate:\n    // Each node, then its whole child level, then the rest of its level.\n    void visit(Node* node, vector<Node*>& order) {\n        for (Node* curr = node; curr != nullptr; curr = curr->next) {\n            order.push_back(curr);\n            if (curr->child != nullptr) {\n                visit(curr->child, order);\n            }\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "# Node has val, prev, next and child.\ndef flatten(head):\n    # The nodes in depth-first order.\n    order = []\n    visit(head, order)\n\n    # Relink everything in that order.\n    for i in range(len(order)):\n        node = order[i]\n        node.prev = order[i - 1] if i > 0 else None\n        node.next = order[i + 1] if i + 1 < len(order) else None\n        node.child = None\n    return head\n\n\ndef visit(node, order):\n    # Each node, then its whole child level, then the rest of its level.\n    while node is not None:\n        order.append(node)\n        if node.child is not None:\n            visit(node.child, order)\n        node = node.next"
     },
     {
       "type": "paragraph",
@@ -2516,23 +2511,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function flatten(head) {\n  if (head === null) return null;\n  const stack = [head];\n  let prev = null;\n  while (stack.length > 0) {\n    const curr = stack.pop();\n    if (prev !== null) {                       // link in visiting order\n      prev.next = curr;\n      curr.prev = prev;\n    }\n    if (curr.next !== null) stack.push(curr.next);   // comes after the whole child level\n    if (curr.child !== null) {\n      stack.push(curr.child);                  // ...so the child level goes on top\n      curr.child = null;\n    }\n    prev = curr;\n  }\n  return head;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def flatten(head):\n    if head is None:\n        return None\n    stack, prev = [head], None\n    while stack:\n        curr = stack.pop()\n        if prev is not None:              # link in visiting order\n            prev.next = curr\n            curr.prev = prev\n        if curr.next is not None:\n            stack.append(curr.next)       # comes after the whole child level\n        if curr.child is not None:\n            stack.append(curr.child)      # ...so the child level goes on top\n            curr.child = None\n        prev = curr\n    return head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Node flatten(Node head) {\n    if (head == null) return null;\n    Deque<Node> stack = new ArrayDeque<>();\n    stack.push(head);\n    Node prev = null;\n    while (!stack.isEmpty()) {\n        Node curr = stack.pop();\n        if (prev != null) {                      // link in visiting order\n            prev.next = curr;\n            curr.prev = prev;\n        }\n        if (curr.next != null) stack.push(curr.next);   // comes after the whole child level\n        if (curr.child != null) {\n            stack.push(curr.child);              // ...so the child level goes on top\n            curr.child = null;\n        }\n        prev = curr;\n    }\n    return head;\n}"
+      "code": "// Node has val, prev, next and child.\nclass Solution {\n    public Node flatten(Node head) {\n        if (head == null) {\n            return null;\n        }\n\n        Deque<Node> stack = new ArrayDeque<>();\n        stack.push(head);\n        Node prev = null;\n\n        while (!stack.isEmpty()) {\n            Node curr = stack.pop();\n\n            // Link the nodes in the order they are visited.\n            if (prev != null) {\n                prev.next = curr;\n                curr.prev = prev;\n            }\n\n            // next waits until the whole child level is done...\n            if (curr.next != null) {\n                stack.push(curr.next);\n            }\n\n            // ...so the child goes on top of it.\n            if (curr.child != null) {\n                stack.push(curr.child);\n                curr.child = null;\n            }\n            prev = curr;\n        }\n        return head;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "Node* flatten(Node* head) {\n    if (head == nullptr) return nullptr;\n    stack<Node*> st;\n    st.push(head);\n    Node* prev = nullptr;\n    while (!st.empty()) {\n        Node* curr = st.top();\n        st.pop();\n        if (prev != nullptr) {                   // link in visiting order\n            prev->next = curr;\n            curr->prev = prev;\n        }\n        if (curr->next != nullptr) st.push(curr->next);   // comes after the whole child level\n        if (curr->child != nullptr) {\n            st.push(curr->child);                // ...so the child level goes on top\n            curr->child = nullptr;\n        }\n        prev = curr;\n    }\n    return head;\n}"
+      "code": "// Node has val, prev, next and child.\nclass Solution {\npublic:\n    Node* flatten(Node* head) {\n        if (head == nullptr) {\n            return nullptr;\n        }\n\n        stack<Node*> st;\n        st.push(head);\n        Node* prev = nullptr;\n\n        while (!st.empty()) {\n            Node* curr = st.top();\n            st.pop();\n\n            // Link the nodes in the order they are visited.\n            if (prev != nullptr) {\n                prev->next = curr;\n                curr->prev = prev;\n            }\n\n            // next waits until the whole child level is done...\n            if (curr->next != nullptr) {\n                st.push(curr->next);\n            }\n\n            // ...so the child goes on top of it.\n            if (curr->child != nullptr) {\n                st.push(curr->child);\n                curr->child = nullptr;\n            }\n            prev = curr;\n        }\n        return head;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "# Node has val, prev, next and child.\ndef flatten(head):\n    if head is None:\n        return None\n\n    stack = [head]\n    prev = None\n\n    while stack:\n        curr = stack.pop()\n\n        # Link the nodes in the order they are visited.\n        if prev is not None:\n            prev.next = curr\n            curr.prev = prev\n\n        # next waits until the whole child level is done...\n        if curr.next is not None:\n            stack.append(curr.next)\n\n        # ...so the child goes on top of it.\n        if curr.child is not None:\n            stack.append(curr.child)\n            curr.child = None\n        prev = curr\n    return head"
     },
     {
       "type": "paragraph",
@@ -2549,23 +2539,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function flatten(head) {\n  let curr = head;\n  while (curr !== null) {\n    if (curr.child !== null) {\n      let tail = curr.child;\n      while (tail.next !== null) tail = tail.next;   // the end of the child level\n      tail.next = curr.next;                         // child level's tail -> curr's old next\n      if (curr.next !== null) curr.next.prev = tail;\n      curr.next = curr.child;                        // curr -> the child level\n      curr.child.prev = curr;\n      curr.child = null;\n    }\n    curr = curr.next;                                // the spliced level is walked next\n  }\n  return head;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def flatten(head):\n    curr = head\n    while curr is not None:\n        if curr.child is not None:\n            tail = curr.child\n            while tail.next is not None:  # the end of the child level\n                tail = tail.next\n            tail.next = curr.next         # child level's tail -> curr's old next\n            if curr.next is not None:\n                curr.next.prev = tail\n            curr.next = curr.child        # curr -> the child level\n            curr.child.prev = curr\n            curr.child = None\n        curr = curr.next                  # the spliced level is walked next\n    return head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Node flatten(Node head) {\n    Node curr = head;\n    while (curr != null) {\n        if (curr.child != null) {\n            Node tail = curr.child;\n            while (tail.next != null) tail = tail.next;   // the end of the child level\n            tail.next = curr.next;                        // child level's tail -> curr's old next\n            if (curr.next != null) curr.next.prev = tail;\n            curr.next = curr.child;                       // curr -> the child level\n            curr.child.prev = curr;\n            curr.child = null;\n        }\n        curr = curr.next;                                 // the spliced level is walked next\n    }\n    return head;\n}"
+      "code": "// Node has val, prev, next and child.\nclass Solution {\n    public Node flatten(Node head) {\n        Node curr = head;\n        while (curr != null) {\n            if (curr.child != null) {\n                // Find the end of the child level.\n                Node tail = curr.child;\n                while (tail.next != null) {\n                    tail = tail.next;\n                }\n\n                // The child level's tail -> curr's old next.\n                tail.next = curr.next;\n                if (curr.next != null) {\n                    curr.next.prev = tail;\n                }\n\n                // curr -> the child level.\n                curr.next = curr.child;\n                curr.child.prev = curr;\n                curr.child = null;\n            }\n\n            // The spliced-in level is walked next, so its own children get handled too.\n            curr = curr.next;\n        }\n        return head;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "Node* flatten(Node* head) {\n    Node* curr = head;\n    while (curr != nullptr) {\n        if (curr->child != nullptr) {\n            Node* tail = curr->child;\n            while (tail->next != nullptr) tail = tail->next;   // the end of the child level\n            tail->next = curr->next;                           // child level's tail -> curr's old next\n            if (curr->next != nullptr) curr->next->prev = tail;\n            curr->next = curr->child;                          // curr -> the child level\n            curr->child->prev = curr;\n            curr->child = nullptr;\n        }\n        curr = curr->next;                                     // the spliced level is walked next\n    }\n    return head;\n}"
+      "code": "// Node has val, prev, next and child.\nclass Solution {\npublic:\n    Node* flatten(Node* head) {\n        Node* curr = head;\n        while (curr != nullptr) {\n            if (curr->child != nullptr) {\n                // Find the end of the child level.\n                Node* tail = curr->child;\n                while (tail->next != nullptr) {\n                    tail = tail->next;\n                }\n\n                // The child level's tail -> curr's old next.\n                tail->next = curr->next;\n                if (curr->next != nullptr) {\n                    curr->next->prev = tail;\n                }\n\n                // curr -> the child level.\n                curr->next = curr->child;\n                curr->child->prev = curr;\n                curr->child = nullptr;\n            }\n\n            // The spliced-in level is walked next, so its own children get handled too.\n            curr = curr->next;\n        }\n        return head;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "# Node has val, prev, next and child.\ndef flatten(head):\n    curr = head\n    while curr is not None:\n        if curr.child is not None:\n            # Find the end of the child level.\n            tail = curr.child\n            while tail.next is not None:\n                tail = tail.next\n\n            # The child level's tail -> curr's old next.\n            tail.next = curr.next\n            if curr.next is not None:\n                curr.next.prev = tail\n\n            # curr -> the child level.\n            curr.next = curr.child\n            curr.child.prev = curr\n            curr.child = None\n\n        # The spliced-in level is walked next, so its own children get handled too.\n        curr = curr.next\n    return head"
     },
     {
       "type": "paragraph",
@@ -2634,5 +2619,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:36:04.411Z"
 }

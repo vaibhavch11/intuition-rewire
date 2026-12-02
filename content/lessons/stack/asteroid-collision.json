@@ -597,23 +597,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function asteroidCollision(asteroids) {\n  const a = [...asteroids];\n  let changed = true;\n  while (changed) {\n    changed = false;\n    for (let i = 0; i + 1 < a.length; i++) {\n      if (a[i] > 0 && a[i + 1] < 0) {       // these two are about to meet\n        const right = a[i], left = -a[i + 1];\n        if (right > left) a.splice(i + 1, 1);\n        else if (right < left) a.splice(i, 1);\n        else a.splice(i, 2);\n        changed = true;\n        break;                               // the array changed: rescan\n      }\n    }\n  }\n  return a;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def asteroid_collision(asteroids):\n    a = list(asteroids)\n    changed = True\n    while changed:\n        changed = False\n        for i in range(len(a) - 1):\n            if a[i] > 0 and a[i + 1] < 0:    # these two are about to meet\n                right, left = a[i], -a[i + 1]\n                if right > left:\n                    del a[i + 1]\n                elif right < left:\n                    del a[i]\n                else:\n                    del a[i:i + 2]\n                changed = True\n                break                        # the array changed: rescan\n    return a"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int[] asteroidCollision(int[] asteroids) {\n    List<Integer> a = new ArrayList<>();\n    for (int x : asteroids) a.add(x);\n    boolean changed = true;\n    while (changed) {\n        changed = false;\n        for (int i = 0; i + 1 < a.size(); i++) {\n            if (a.get(i) > 0 && a.get(i + 1) < 0) {   // these two are about to meet\n                int right = a.get(i), left = -a.get(i + 1);\n                if (right > left) a.remove(i + 1);\n                else if (right < left) a.remove(i);\n                else { a.remove(i + 1); a.remove(i); }\n                changed = true;\n                break;                                 // the list changed: rescan\n            }\n        }\n    }\n    return a.stream().mapToInt(Integer::intValue).toArray();\n}"
+      "code": "class Solution {\n    public int[] asteroidCollision(int[] asteroids) {\n        List<Integer> a = new ArrayList<>();\n        for (int x : asteroids) {\n            a.add(x);\n        }\n\n        // Find the first collision, resolve it, then scan again from the start.\n        boolean changed = true;\n        while (changed) {\n            changed = false;\n\n            for (int i = 0; i + 1 < a.size(); i++) {\n                // A right-mover followed by a left-mover: they're about to meet.\n                if (a.get(i) > 0 && a.get(i + 1) < 0) {\n                    int right = a.get(i);\n                    int left = -a.get(i + 1);\n\n                    if (right > left) {\n                        a.remove(i + 1);\n                    } else if (right < left) {\n                        a.remove(i);\n                    } else {\n                        // Same size: both explode.\n                        a.remove(i + 1);\n                        a.remove(i);\n                    }\n                    changed = true;\n                    break;\n                }\n            }\n        }\n\n        // Copy the survivors into an int array.\n        int[] out = new int[a.size()];\n        for (int i = 0; i < a.size(); i++) {\n            out[i] = a.get(i);\n        }\n        return out;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> asteroidCollision(vector<int>& asteroids) {\n    vector<int> a = asteroids;\n    bool changed = true;\n    while (changed) {\n        changed = false;\n        for (size_t i = 0; i + 1 < a.size(); i++) {\n            if (a[i] > 0 && a[i + 1] < 0) {          // these two are about to meet\n                int right = a[i], left = -a[i + 1];\n                if (right > left) a.erase(a.begin() + i + 1);\n                else if (right < left) a.erase(a.begin() + i);\n                else a.erase(a.begin() + i, a.begin() + i + 2);\n                changed = true;\n                break;                                // the array changed: rescan\n            }\n        }\n    }\n    return a;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> asteroidCollision(vector<int>& asteroids) {\n        vector<int> a = asteroids;\n\n        // Find the first collision, resolve it, then scan again from the start.\n        bool changed = true;\n        while (changed) {\n            changed = false;\n\n            for (int i = 0; i + 1 < a.size(); i++) {\n                // A right-mover followed by a left-mover: they're about to meet.\n                if (a[i] > 0 && a[i + 1] < 0) {\n                    int right = a[i];\n                    int left = -a[i + 1];\n\n                    if (right > left) {\n                        a.erase(a.begin() + i + 1);\n                    } else if (right < left) {\n                        a.erase(a.begin() + i);\n                    } else {\n                        // Same size: both explode.\n                        a.erase(a.begin() + i, a.begin() + i + 2);\n                    }\n                    changed = true;\n                    break;\n                }\n            }\n        }\n\n        return a;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def asteroid_collision(asteroids):\n    a = list(asteroids)\n\n    # Find the first collision, resolve it, then scan again from the start.\n    changed = True\n    while changed:\n        changed = False\n\n        for i in range(len(a) - 1):\n            # A right-mover followed by a left-mover: they're about to meet.\n            if a[i] > 0 and a[i + 1] < 0:\n                right = a[i]\n                left = -a[i + 1]\n\n                if right > left:\n                    del a[i + 1]\n                elif right < left:\n                    del a[i]\n                else:\n                    # Same size: both explode.\n                    del a[i:i + 2]\n                changed = True\n                break\n\n    return a"
     },
     {
       "type": "paragraph",
@@ -1225,23 +1220,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function asteroidCollision(asteroids) {\n  const stack = [];                          // survivors so far\n  for (const a of asteroids) {\n    let alive = true;\n    while (alive && a < 0 && stack.length > 0 && stack[stack.length - 1] > 0) {\n      const top = stack[stack.length - 1];\n      if (top < -a) stack.pop();               // the right-mover explodes\n      else {\n        if (top === -a) stack.pop();           // same size: both explode\n        alive = false;                         // a explodes\n      }\n    }\n    if (alive) stack.push(a);\n  }\n  return stack;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def asteroid_collision(asteroids):\n    stack = []                               # survivors so far\n    for a in asteroids:\n        alive = True\n        while alive and a < 0 and stack and stack[-1] > 0:\n            top = stack[-1]\n            if top < -a:\n                stack.pop()                  # the right-mover explodes\n            else:\n                if top == -a:\n                    stack.pop()              # same size: both explode\n                alive = False                # a explodes\n        if alive:\n            stack.append(a)\n    return stack"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int[] asteroidCollision(int[] asteroids) {\n    Deque<Integer> stack = new ArrayDeque<>();    // survivors so far\n    for (int a : asteroids) {\n        boolean alive = true;\n        while (alive && a < 0 && !stack.isEmpty() && stack.peek() > 0) {\n            int top = stack.peek();\n            if (top < -a) stack.pop();             // the right-mover explodes\n            else {\n                if (top == -a) stack.pop();        // same size: both explode\n                alive = false;                     // a explodes\n            }\n        }\n        if (alive) stack.push(a);\n    }\n    int[] out = new int[stack.size()];\n    for (int i = out.length - 1; i >= 0; i--) out[i] = stack.pop();   // bottom of the stack goes first\n    return out;\n}"
+      "code": "class Solution {\n    public int[] asteroidCollision(int[] asteroids) {\n        // The survivors so far, newest on top.\n        Deque<Integer> stack = new ArrayDeque<>();\n\n        for (int a : asteroids) {\n            boolean alive = true;\n\n            // A left-mover hits every right-mover on top of the stack.\n            while (alive && a < 0 && !stack.isEmpty() && stack.peek() > 0) {\n                int top = stack.peek();\n                if (top < -a) {\n                    // The right-mover is smaller: it explodes, keep going.\n                    stack.pop();\n                } else {\n                    // Same size: both explode.\n                    if (top == -a) {\n                        stack.pop();\n                    }\n                    // Either way, a explodes.\n                    alive = false;\n                }\n            }\n\n            if (alive) {\n                stack.push(a);\n            }\n        }\n\n        // The bottom of the stack comes first in the answer.\n        int[] out = new int[stack.size()];\n        for (int i = out.length - 1; i >= 0; i--) {\n            out[i] = stack.pop();\n        }\n        return out;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> asteroidCollision(vector<int>& asteroids) {\n    vector<int> st;                              // survivors so far (a vector works as a stack)\n    for (int a : asteroids) {\n        bool alive = true;\n        while (alive && a < 0 && !st.empty() && st.back() > 0) {\n            int top = st.back();\n            if (top < -a) st.pop_back();           // the right-mover explodes\n            else {\n                if (top == -a) st.pop_back();      // same size: both explode\n                alive = false;                     // a explodes\n            }\n        }\n        if (alive) st.push_back(a);\n    }\n    return st;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> asteroidCollision(vector<int>& asteroids) {\n        // The survivors so far; the back of the vector is the top of the stack.\n        vector<int> survivors;\n\n        for (int a : asteroids) {\n            bool alive = true;\n\n            // A left-mover hits every right-mover on top of the stack.\n            while (alive && a < 0 && !survivors.empty() && survivors.back() > 0) {\n                int top = survivors.back();\n                if (top < -a) {\n                    // The right-mover is smaller: it explodes, keep going.\n                    survivors.pop_back();\n                } else {\n                    // Same size: both explode.\n                    if (top == -a) {\n                        survivors.pop_back();\n                    }\n                    // Either way, a explodes.\n                    alive = false;\n                }\n            }\n\n            if (alive) {\n                survivors.push_back(a);\n            }\n        }\n\n        return survivors;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def asteroid_collision(asteroids):\n    # The survivors so far, newest on top.\n    stack = []\n\n    for a in asteroids:\n        alive = True\n\n        # A left-mover hits every right-mover on top of the stack.\n        while alive and a < 0 and stack and stack[-1] > 0:\n            top = stack[-1]\n            if top < -a:\n                # The right-mover is smaller: it explodes, keep going.\n                stack.pop()\n            else:\n                # Same size: both explode.\n                if top == -a:\n                    stack.pop()\n                # Either way, a explodes.\n                alive = False\n\n        if alive:\n            stack.append(a)\n\n    return stack"
     },
     {
       "type": "paragraph",
@@ -2147,23 +2137,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function asteroidCollision(asteroids) {\n  let top = -1;                      // asteroids[0..top] are the survivors (a stack)\n  for (const a of asteroids) {\n    let alive = true;\n    while (alive && a < 0 && top >= 0 && asteroids[top] > 0) {\n      if (asteroids[top] < -a) {\n        top--;                         // the right-mover explodes\n      } else {\n        if (asteroids[top] === -a) top--;   // same size: both explode\n        alive = false;                      // a explodes\n      }\n    }\n    if (alive) asteroids[++top] = a;\n  }\n  return asteroids.slice(0, top + 1);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def asteroid_collision(asteroids):\n    top = -1                         # asteroids[0..top] are the survivors (a stack)\n    for a in asteroids:\n        alive = True\n        while alive and a < 0 and top >= 0 and asteroids[top] > 0:\n            if asteroids[top] < -a:\n                top -= 1                 # the right-mover explodes\n            else:\n                if asteroids[top] == -a:\n                    top -= 1             # same size: both explode\n                alive = False            # a explodes\n        if alive:\n            top += 1\n            asteroids[top] = a           # this slot was already read\n    return asteroids[:top + 1]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int[] asteroidCollision(int[] asteroids) {\n    int top = -1;                    // asteroids[0..top] are the survivors (a stack)\n    for (int a : asteroids) {\n        boolean alive = true;\n        while (alive && a < 0 && top >= 0 && asteroids[top] > 0) {\n            if (asteroids[top] < -a) {\n                top--;                   // the right-mover explodes\n            } else {\n                if (asteroids[top] == -a) top--;   // same size: both explode\n                alive = false;                     // a explodes\n            }\n        }\n        if (alive) asteroids[++top] = a;           // this slot was already read\n    }\n    return Arrays.copyOf(asteroids, top + 1);\n}"
+      "code": "class Solution {\n    public int[] asteroidCollision(int[] asteroids) {\n        // Use the input array itself as the stack: asteroids[0..top] are the survivors.\n        int top = -1;\n\n        for (int a : asteroids) {\n            boolean alive = true;\n\n            while (alive && a < 0 && top >= 0 && asteroids[top] > 0) {\n                if (asteroids[top] < -a) {\n                    // The right-mover is smaller: it explodes, keep going.\n                    top--;\n                } else {\n                    // Same size: both explode.\n                    if (asteroids[top] == -a) {\n                        top--;\n                    }\n                    // Either way, a explodes.\n                    alive = false;\n                }\n            }\n\n            if (alive) {\n                // This slot has already been read, so it's safe to write.\n                top++;\n                asteroids[top] = a;\n            }\n        }\n\n        return Arrays.copyOf(asteroids, top + 1);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> asteroidCollision(vector<int>& asteroids) {\n    int top = -1;                    // asteroids[0..top] are the survivors (a stack)\n    for (int a : asteroids) {\n        bool alive = true;\n        while (alive && a < 0 && top >= 0 && asteroids[top] > 0) {\n            if (asteroids[top] < -a) {\n                top--;                   // the right-mover explodes\n            } else {\n                if (asteroids[top] == -a) top--;   // same size: both explode\n                alive = false;                     // a explodes\n            }\n        }\n        if (alive) asteroids[++top] = a;           // this slot was already read\n    }\n    asteroids.resize(top + 1);\n    return asteroids;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> asteroidCollision(vector<int>& asteroids) {\n        // Use the input vector itself as the stack: asteroids[0..top] are the survivors.\n        int top = -1;\n\n        for (int a : asteroids) {\n            bool alive = true;\n\n            while (alive && a < 0 && top >= 0 && asteroids[top] > 0) {\n                if (asteroids[top] < -a) {\n                    // The right-mover is smaller: it explodes, keep going.\n                    top--;\n                } else {\n                    // Same size: both explode.\n                    if (asteroids[top] == -a) {\n                        top--;\n                    }\n                    // Either way, a explodes.\n                    alive = false;\n                }\n            }\n\n            if (alive) {\n                // This slot has already been read, so it's safe to write.\n                top++;\n                asteroids[top] = a;\n            }\n        }\n\n        asteroids.resize(top + 1);\n        return asteroids;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def asteroid_collision(asteroids):\n    # Use the input list itself as the stack: asteroids[0..top] are the survivors.\n    top = -1\n\n    for a in asteroids:\n        alive = True\n\n        while alive and a < 0 and top >= 0 and asteroids[top] > 0:\n            if asteroids[top] < -a:\n                # The right-mover is smaller: it explodes, keep going.\n                top -= 1\n            else:\n                # Same size: both explode.\n                if asteroids[top] == -a:\n                    top -= 1\n                # Either way, a explodes.\n                alive = False\n\n        if alive:\n            # This slot has already been read, so it's safe to write.\n            top += 1\n            asteroids[top] = a\n\n    return asteroids[:top + 1]"
     },
     {
       "type": "paragraph",
@@ -2215,5 +2200,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:22:11.277Z"
 }

@@ -1122,23 +1122,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function characterReplacement(s, k) {\n  let best = 0;\n  for (let i = 0; i < s.length; i++) {\n    const count = new Array(26).fill(0);\n    let maxFreq = 0;\n    for (let j = i; j < s.length; j++) {\n      const c = s.charCodeAt(j) - 65;\n      maxFreq = Math.max(maxFreq, ++count[c]);\n      if (j - i + 1 - maxFreq <= k) best = Math.max(best, j - i + 1);   // s[i..j] works\n    }\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def character_replacement(s, k):\n    best = 0\n    for i in range(len(s)):\n        count = [0] * 26\n        max_freq = 0\n        for j in range(i, len(s)):\n            c = ord(s[j]) - ord(\"A\")\n            count[c] += 1\n            max_freq = max(max_freq, count[c])\n            if j - i + 1 - max_freq <= k:\n                best = max(best, j - i + 1)   # s[i..j] works\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int characterReplacement(String s, int k) {\n    int best = 0;\n    for (int i = 0; i < s.length(); i++) {\n        int[] count = new int[26];\n        int maxFreq = 0;\n        for (int j = i; j < s.length(); j++) {\n            maxFreq = Math.max(maxFreq, ++count[s.charAt(j) - 'A']);\n            if (j - i + 1 - maxFreq <= k) best = Math.max(best, j - i + 1);   // s[i..j] works\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int characterReplacement(String s, int k) {\n        int best = 0;\n\n        for (int i = 0; i < s.length(); i++) {\n            // Letter counts for s[i..j], and the most common letter's count.\n            int[] count = new int[26];\n            int maxFreq = 0;\n\n            for (int j = i; j < s.length(); j++) {\n                int c = s.charAt(j) - 'A';\n                count[c]++;\n                maxFreq = Math.max(maxFreq, count[c]);\n\n                // Replace everything except the most common letter.\n                if (j - i + 1 - maxFreq <= k) {\n                    best = Math.max(best, j - i + 1);\n                }\n            }\n        }\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int characterReplacement(string s, int k) {\n    int best = 0, n = s.size();\n    for (int i = 0; i < n; i++) {\n        int count[26] = {0};\n        int maxFreq = 0;\n        for (int j = i; j < n; j++) {\n            maxFreq = max(maxFreq, ++count[s[j] - 'A']);\n            if (j - i + 1 - maxFreq <= k) best = max(best, j - i + 1);   // s[i..j] works\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int characterReplacement(string s, int k) {\n        int n = s.size();\n        int best = 0;\n\n        for (int i = 0; i < n; i++) {\n            // Letter counts for s[i..j], and the most common letter's count.\n            int count[26] = {0};\n            int maxFreq = 0;\n\n            for (int j = i; j < n; j++) {\n                int c = s[j] - 'A';\n                count[c]++;\n                maxFreq = max(maxFreq, count[c]);\n\n                // Replace everything except the most common letter.\n                if (j - i + 1 - maxFreq <= k) {\n                    best = max(best, j - i + 1);\n                }\n            }\n        }\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def character_replacement(s, k):\n    best = 0\n\n    for i in range(len(s)):\n        # Letter counts for s[i..j], and the most common letter's count.\n        count = [0] * 26\n        max_freq = 0\n\n        for j in range(i, len(s)):\n            c = ord(s[j]) - ord(\"A\")\n            count[c] += 1\n            max_freq = max(max_freq, count[c])\n\n            # Replace everything except the most common letter.\n            if j - i + 1 - max_freq <= k:\n                best = max(best, j - i + 1)\n    return best"
     },
     {
       "type": "paragraph",
@@ -1155,23 +1150,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function characterReplacement(s, k) {\n  const count = new Array(26).fill(0);\n  let left = 0, best = 0;\n  for (let right = 0; right < s.length; right++) {\n    count[s.charCodeAt(right) - 65]++;               // 'A' is 65\n    // To make the window one letter, replace everything except its most common letter.\n    while (right - left + 1 - Math.max(...count) > k) {\n      count[s.charCodeAt(left) - 65]--;              // too many to replace: shrink from the left\n      left++;\n    }\n    best = Math.max(best, right - left + 1);\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def character_replacement(s, k):\n    count = [0] * 26\n    left = best = 0\n    for right in range(len(s)):\n        count[ord(s[right]) - ord(\"A\")] += 1\n        # To make the window one letter, replace everything except its most common letter.\n        while right - left + 1 - max(count) > k:\n            count[ord(s[left]) - ord(\"A\")] -= 1      # too many to replace: shrink from the left\n            left += 1\n        best = max(best, right - left + 1)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int characterReplacement(String s, int k) {\n    int[] count = new int[26];\n    int left = 0, best = 0;\n    for (int right = 0; right < s.length(); right++) {\n        count[s.charAt(right) - 'A']++;\n        // To make the window one letter, replace everything except its most common letter.\n        while (right - left + 1 - Arrays.stream(count).max().getAsInt() > k) {\n            count[s.charAt(left) - 'A']--;       // too many to replace: shrink from the left\n            left++;\n        }\n        best = Math.max(best, right - left + 1);\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int characterReplacement(String s, int k) {\n        // Letter counts inside the window s[left..right].\n        int[] count = new int[26];\n        int left = 0;\n        int best = 0;\n\n        for (int right = 0; right < s.length(); right++) {\n            count[s.charAt(right) - 'A']++;\n\n            // To make the window one letter, replace everything except its most common letter.\n            // Too many to replace: shrink from the left.\n            while (right - left + 1 - maxOf(count) > k) {\n                count[s.charAt(left) - 'A']--;\n                left++;\n            }\n\n            best = Math.max(best, right - left + 1);\n        }\n        return best;\n    }\n\n    // The largest of the 26 counts.\n    private int maxOf(int[] count) {\n        int most = 0;\n        for (int c : count) {\n            most = Math.max(most, c);\n        }\n        return most;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int characterReplacement(string s, int k) {\n    int count[26] = {0};\n    int left = 0, best = 0;\n    for (int right = 0; right < (int)s.size(); right++) {\n        count[s[right] - 'A']++;\n        // To make the window one letter, replace everything except its most common letter.\n        while (right - left + 1 - *max_element(count, count + 26) > k) {\n            count[s[left] - 'A']--;              // too many to replace: shrink from the left\n            left++;\n        }\n        best = max(best, right - left + 1);\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int characterReplacement(string s, int k) {\n        // Letter counts inside the window s[left..right].\n        int count[26] = {0};\n        int left = 0;\n        int best = 0;\n\n        for (int right = 0; right < s.size(); right++) {\n            count[s[right] - 'A']++;\n\n            // To make the window one letter, replace everything except its most common letter.\n            // Too many to replace: shrink from the left.\n            while (right - left + 1 - *max_element(count, count + 26) > k) {\n                count[s[left] - 'A']--;\n                left++;\n            }\n\n            best = max(best, right - left + 1);\n        }\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def character_replacement(s, k):\n    # Letter counts inside the window s[left..right].\n    count = [0] * 26\n    left = 0\n    best = 0\n\n    for right in range(len(s)):\n        count[ord(s[right]) - ord(\"A\")] += 1\n\n        # To make the window one letter, replace everything except its most common letter.\n        # Too many to replace: shrink from the left.\n        while right - left + 1 - max(count) > k:\n            count[ord(s[left]) - ord(\"A\")] -= 1\n            left += 1\n\n        best = max(best, right - left + 1)\n    return best"
     },
     {
       "type": "paragraph",
@@ -1232,5 +1222,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:11:58.393Z"
 }

@@ -1343,23 +1343,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function floorAndCeil(root, x) {\n  const values = [];\n  const walk = (node) => {\n    if (node === null) return;\n    walk(node.left);\n    values.push(node.val);                 // in-order: sorted\n    walk(node.right);\n  };\n  walk(root);\n  let floor = -1, ceil = -1;\n  for (const v of values) {\n    if (v <= x) floor = v;                 // the last one <= x\n    if (v >= x && ceil === -1) ceil = v;   // the first one >= x\n  }\n  return [floor, ceil];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def floor_and_ceil(root, x):\n    values = []\n\n    def walk(node):\n        if node is None:\n            return\n        walk(node.left)\n        values.append(node.val)           # in-order: sorted\n        walk(node.right)\n\n    walk(root)\n    floor, ceil = -1, -1\n    for v in values:\n        if v <= x:\n            floor = v                     # the last one <= x\n        if v >= x and ceil == -1:\n            ceil = v                      # the first one >= x\n    return [floor, ceil]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] floorAndCeil(TreeNode root, int x) {\n    List<Integer> values = new ArrayList<>();\n    walk(root, values);\n    int floor = -1, ceil = -1;\n    for (int v : values) {\n        if (v <= x) floor = v;                       // the last one <= x\n        if (v >= x && ceil == -1) ceil = v;          // the first one >= x\n    }\n    return new int[] {floor, ceil};\n}\n\nvoid walk(TreeNode node, List<Integer> values) {\n    if (node == null) return;\n    walk(node.left, values);\n    values.add(node.val);                            // in-order: sorted\n    walk(node.right, values);\n}"
+      "code": "class Solution {\n    public int[] floorAndCeil(TreeNode root, int x) {\n        // In-order gives the values sorted.\n        List<Integer> values = new ArrayList<>();\n        walk(root, values);\n\n        int floor = -1;\n        int ceil = -1;\n        for (int v : values) {\n            // The last value <= x.\n            if (v <= x) {\n                floor = v;\n            }\n            // The first value >= x.\n            if (v >= x && ceil == -1) {\n                ceil = v;\n            }\n        }\n        return new int[]{floor, ceil};\n    }\n\n    private void walk(TreeNode node, List<Integer> values) {\n        if (node == null) {\n            return;\n        }\n        walk(node.left, values);\n        values.add(node.val);\n        walk(node.right, values);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void walk(TreeNode* node, vector<int>& values) {\n    if (node == nullptr) return;\n    walk(node->left, values);\n    values.push_back(node->val);                     // in-order: sorted\n    walk(node->right, values);\n}\n\nvector<int> floorAndCeil(TreeNode* root, int x) {\n    vector<int> values;\n    walk(root, values);\n    int floor = -1, ceil = -1;\n    for (int v : values) {\n        if (v <= x) floor = v;                       // the last one <= x\n        if (v >= x && ceil == -1) ceil = v;          // the first one >= x\n    }\n    return {floor, ceil};\n}"
+      "code": "class Solution {\npublic:\n    vector<int> floorAndCeil(TreeNode* root, int x) {\n        // In-order gives the values sorted.\n        vector<int> values;\n        walk(root, values);\n\n        int floor = -1;\n        int ceil = -1;\n        for (int v : values) {\n            // The last value <= x.\n            if (v <= x) {\n                floor = v;\n            }\n            // The first value >= x.\n            if (v >= x && ceil == -1) {\n                ceil = v;\n            }\n        }\n        return {floor, ceil};\n    }\n\nprivate:\n    void walk(TreeNode* node, vector<int>& values) {\n        if (node == nullptr) {\n            return;\n        }\n        walk(node->left, values);\n        values.push_back(node->val);\n        walk(node->right, values);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def floor_and_ceil(root, x):\n    # In-order gives the values sorted.\n    values = []\n    walk(root, values)\n\n    floor = -1\n    ceil = -1\n    for v in values:\n        # The last value <= x.\n        if v <= x:\n            floor = v\n        # The first value >= x.\n        if v >= x and ceil == -1:\n            ceil = v\n    return [floor, ceil]\n\n\ndef walk(node, values):\n    if node is None:\n        return\n    walk(node.left, values)\n    values.append(node.val)\n    walk(node.right, values)"
     },
     {
       "type": "paragraph",
@@ -1376,23 +1371,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function floorAndCeil(root, x) {\n  let floor = -1, ceil = -1;\n  let node = root;\n  while (node !== null) {\n    if (node.val === x) return [x, x];     // x itself is both\n    if (node.val < x) {\n      floor = node.val;                    // a floor candidate; bigger ones are to the right\n      node = node.right;\n    } else {\n      ceil = node.val;                     // a ceil candidate; smaller ones are to the left\n      node = node.left;\n    }\n  }\n  return [floor, ceil];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def floor_and_ceil(root, x):\n    floor, ceil = -1, -1\n    node = root\n    while node is not None:\n        if node.val == x:\n            return [x, x]                 # x itself is both\n        if node.val < x:\n            floor = node.val              # a floor candidate; bigger ones are to the right\n            node = node.right\n        else:\n            ceil = node.val               # a ceil candidate; smaller ones are to the left\n            node = node.left\n    return [floor, ceil]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] floorAndCeil(TreeNode root, int x) {\n    int floor = -1, ceil = -1;\n    TreeNode node = root;\n    while (node != null) {\n        if (node.val == x) return new int[] {x, x};  // x itself is both\n        if (node.val < x) {\n            floor = node.val;                        // a floor candidate; bigger ones are to the right\n            node = node.right;\n        } else {\n            ceil = node.val;                         // a ceil candidate; smaller ones are to the left\n            node = node.left;\n        }\n    }\n    return new int[] {floor, ceil};\n}"
+      "code": "class Solution {\n    public int[] floorAndCeil(TreeNode root, int x) {\n        int floor = -1;\n        int ceil = -1;\n        TreeNode node = root;\n\n        while (node != null) {\n            // x itself is both.\n            if (node.val == x) {\n                return new int[]{x, x};\n            }\n\n            if (node.val < x) {\n                // A floor candidate; bigger ones are to the right.\n                floor = node.val;\n                node = node.right;\n            } else {\n                // A ceil candidate; smaller ones are to the left.\n                ceil = node.val;\n                node = node.left;\n            }\n        }\n        return new int[]{floor, ceil};\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> floorAndCeil(TreeNode* root, int x) {\n    int floor = -1, ceil = -1;\n    TreeNode* node = root;\n    while (node != nullptr) {\n        if (node->val == x) return {x, x};           // x itself is both\n        if (node->val < x) {\n            floor = node->val;                       // a floor candidate; bigger ones are to the right\n            node = node->right;\n        } else {\n            ceil = node->val;                        // a ceil candidate; smaller ones are to the left\n            node = node->left;\n        }\n    }\n    return {floor, ceil};\n}"
+      "code": "class Solution {\npublic:\n    vector<int> floorAndCeil(TreeNode* root, int x) {\n        int floor = -1;\n        int ceil = -1;\n        TreeNode* node = root;\n\n        while (node != nullptr) {\n            // x itself is both.\n            if (node->val == x) {\n                return {x, x};\n            }\n\n            if (node->val < x) {\n                // A floor candidate; bigger ones are to the right.\n                floor = node->val;\n                node = node->right;\n            } else {\n                // A ceil candidate; smaller ones are to the left.\n                ceil = node->val;\n                node = node->left;\n            }\n        }\n        return {floor, ceil};\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def floor_and_ceil(root, x):\n    floor = -1\n    ceil = -1\n    node = root\n\n    while node is not None:\n        # x itself is both.\n        if node.val == x:\n            return [x, x]\n\n        if node.val < x:\n            # A floor candidate; bigger ones are to the right.\n            floor = node.val\n            node = node.right\n        else:\n            # A ceil candidate; smaller ones are to the left.\n            ceil = node.val\n            node = node.left\n    return [floor, ceil]"
     },
     {
       "type": "paragraph",
@@ -1449,5 +1439,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:43:13.672Z"
 }

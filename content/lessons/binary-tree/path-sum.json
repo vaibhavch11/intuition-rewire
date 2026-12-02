@@ -1386,23 +1386,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function hasPathSum(root, targetSum) {\n  const sums = [];\n  function collect(node, sum) {\n    if (node === null) return;\n    sum += node.val;\n    if (node.left === null && node.right === null) sums.push(sum);   // every root-to-leaf sum\n    collect(node.left, sum);\n    collect(node.right, sum);\n  }\n  collect(root, 0);\n  return sums.includes(targetSum);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def has_path_sum(root, target_sum):\n    sums = []\n    def collect(node, total):\n        if node is None:\n            return\n        total += node.val\n        if node.left is None and node.right is None:\n            sums.append(total)              # every root-to-leaf sum\n        collect(node.left, total)\n        collect(node.right, total)\n    collect(root, 0)\n    return target_sum in sums"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public boolean hasPathSum(TreeNode root, int targetSum) {\n    List<Integer> sums = new ArrayList<>();\n    collect(root, 0, sums);\n    return sums.contains(targetSum);\n}\n\nvoid collect(TreeNode node, int sum, List<Integer> sums) {\n    if (node == null) return;\n    sum += node.val;\n    if (node.left == null && node.right == null) sums.add(sum);   // every root-to-leaf sum\n    collect(node.left, sum, sums);\n    collect(node.right, sum, sums);\n}"
+      "code": "class Solution {\n    public boolean hasPathSum(TreeNode root, int targetSum) {\n        // List every root-to-leaf sum, then look for the target.\n        List<Integer> sums = new ArrayList<>();\n        collect(root, 0, sums);\n        return sums.contains(targetSum);\n    }\n\n    private void collect(TreeNode node, int sum, List<Integer> sums) {\n        if (node == null) {\n            return;\n        }\n        sum += node.val;\n\n        // A leaf: one complete root-to-leaf sum.\n        if (node.left == null && node.right == null) {\n            sums.add(sum);\n        }\n        collect(node.left, sum, sums);\n        collect(node.right, sum, sums);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void collect(TreeNode* node, int sum, vector<int>& sums) {\n    if (node == nullptr) return;\n    sum += node->val;\n    if (!node->left && !node->right) sums.push_back(sum);   // every root-to-leaf sum\n    collect(node->left, sum, sums);\n    collect(node->right, sum, sums);\n}\n\nbool hasPathSum(TreeNode* root, int targetSum) {\n    vector<int> sums;\n    collect(root, 0, sums);\n    return find(sums.begin(), sums.end(), targetSum) != sums.end();\n}"
+      "code": "class Solution {\npublic:\n    bool hasPathSum(TreeNode* root, int targetSum) {\n        // List every root-to-leaf sum, then look for the target.\n        vector<int> sums;\n        collect(root, 0, sums);\n        return find(sums.begin(), sums.end(), targetSum) != sums.end();\n    }\n\nprivate:\n    void collect(TreeNode* node, int sum, vector<int>& sums) {\n        if (node == nullptr) {\n            return;\n        }\n        sum += node->val;\n\n        // A leaf: one complete root-to-leaf sum.\n        if (node->left == nullptr && node->right == nullptr) {\n            sums.push_back(sum);\n        }\n        collect(node->left, sum, sums);\n        collect(node->right, sum, sums);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def has_path_sum(root, target_sum):\n    # List every root-to-leaf sum, then look for the target.\n    sums = []\n    collect(root, 0, sums)\n    return target_sum in sums\n\n\ndef collect(node, total, sums):\n    if node is None:\n        return\n    total += node.val\n\n    # A leaf: one complete root-to-leaf sum.\n    if node.left is None and node.right is None:\n        sums.append(total)\n    collect(node.left, total, sums)\n    collect(node.right, total, sums)"
     },
     {
       "type": "paragraph",
@@ -1414,23 +1409,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function hasPathSum(node, targetSum) {\n  if (node === null) return false;\n  const remaining = targetSum - node.val;\n  if (node.left === null && node.right === null) return remaining === 0;\n  return hasPathSum(node.left, remaining) || hasPathSum(node.right, remaining);   // stops at the first hit\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def has_path_sum(node, target_sum):\n    if node is None:\n        return False\n    remaining = target_sum - node.val\n    if node.left is None and node.right is None:\n        return remaining == 0\n    return has_path_sum(node.left, remaining) or has_path_sum(node.right, remaining)   # stops at the first hit"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public boolean hasPathSum(TreeNode node, int targetSum) {\n    if (node == null) return false;\n    int remaining = targetSum - node.val;\n    if (node.left == null && node.right == null) return remaining == 0;\n    return hasPathSum(node.left, remaining) || hasPathSum(node.right, remaining);   // stops at the first hit\n}"
+      "code": "class Solution {\n    public boolean hasPathSum(TreeNode node, int targetSum) {\n        if (node == null) {\n            return false;\n        }\n\n        // What's still needed below this node.\n        int remaining = targetSum - node.val;\n\n        // A leaf: did we hit the target exactly?\n        if (node.left == null && node.right == null) {\n            return remaining == 0;\n        }\n\n        // || stops at the first hit.\n        return hasPathSum(node.left, remaining) || hasPathSum(node.right, remaining);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool hasPathSum(TreeNode* node, int targetSum) {\n    if (node == nullptr) return false;\n    int remaining = targetSum - node->val;\n    if (!node->left && !node->right) return remaining == 0;\n    return hasPathSum(node->left, remaining) || hasPathSum(node->right, remaining);   // stops at the first hit\n}"
+      "code": "class Solution {\npublic:\n    bool hasPathSum(TreeNode* node, int targetSum) {\n        if (node == nullptr) {\n            return false;\n        }\n\n        // What's still needed below this node.\n        int remaining = targetSum - node->val;\n\n        // A leaf: did we hit the target exactly?\n        if (node->left == nullptr && node->right == nullptr) {\n            return remaining == 0;\n        }\n\n        // || stops at the first hit.\n        return hasPathSum(node->left, remaining) || hasPathSum(node->right, remaining);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def has_path_sum(node, target_sum):\n    if node is None:\n        return False\n\n    # What's still needed below this node.\n    remaining = target_sum - node.val\n\n    # A leaf: did we hit the target exactly?\n    if node.left is None and node.right is None:\n        return remaining == 0\n\n    # \"or\" stops at the first hit.\n    return has_path_sum(node.left, remaining) or has_path_sum(node.right, remaining)"
     },
     {
       "type": "paragraph",
@@ -1451,23 +1441,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function pathSum(root, target) {\n  const result = [];\n  const path = [];\n  function dfs(node, remaining) {\n    if (node === null) return;\n    path.push(node.val);\n    remaining -= node.val;\n    if (node.left === null && node.right === null && remaining === 0) {\n      result.push([...path]);              // a leaf that uses up the target exactly\n    }\n    dfs(node.left, remaining);\n    dfs(node.right, remaining);\n    path.pop();                            // backtrack\n  }\n  dfs(root, target);\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def path_sum(root, target):\n    result = []\n    path = []\n    def dfs(node, remaining):\n        if node is None:\n            return\n        path.append(node.val)\n        remaining -= node.val\n        if node.left is None and node.right is None and remaining == 0:\n            result.append(path[:])          # a leaf that uses up the target exactly\n        dfs(node.left, remaining)\n        dfs(node.right, remaining)\n        path.pop()                          # backtrack\n    dfs(root, target)\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public List<List<Integer>> pathSum(TreeNode root, int target) {\n    List<List<Integer>> result = new ArrayList<>();\n    dfs(root, target, new ArrayList<>(), result);\n    return result;\n}\n\nvoid dfs(TreeNode node, int remaining, List<Integer> path, List<List<Integer>> result) {\n    if (node == null) return;\n    path.add(node.val);\n    remaining -= node.val;\n    if (node.left == null && node.right == null && remaining == 0) {\n        result.add(new ArrayList<>(path));  // a leaf that uses up the target exactly\n    }\n    dfs(node.left, remaining, path, result);\n    dfs(node.right, remaining, path, result);\n    path.remove(path.size() - 1);           // backtrack\n}"
+      "code": "class Solution {\n    public List<List<Integer>> pathSum(TreeNode root, int target) {\n        List<List<Integer>> result = new ArrayList<>();\n        dfs(root, target, new ArrayList<>(), result);\n        return result;\n    }\n\n    // path: the values from the root down to here.\n    private void dfs(TreeNode node, int remaining, List<Integer> path, List<List<Integer>> result) {\n        if (node == null) {\n            return;\n        }\n        path.add(node.val);\n        remaining -= node.val;\n\n        // A leaf that uses up the target exactly: save a copy of the path.\n        if (node.left == null && node.right == null && remaining == 0) {\n            result.add(new ArrayList<>(path));\n        }\n        dfs(node.left, remaining, path, result);\n        dfs(node.right, remaining, path, result);\n\n        // Backtrack.\n        path.remove(path.size() - 1);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void dfs(TreeNode* node, int remaining, vector<int>& path, vector<vector<int>>& result) {\n    if (node == nullptr) return;\n    path.push_back(node->val);\n    remaining -= node->val;\n    if (!node->left && !node->right && remaining == 0) {\n        result.push_back(path);             // a leaf that uses up the target exactly (a copy)\n    }\n    dfs(node->left, remaining, path, result);\n    dfs(node->right, remaining, path, result);\n    path.pop_back();                        // backtrack\n}\n\nvector<vector<int>> pathSum(TreeNode* root, int target) {\n    vector<vector<int>> result;\n    vector<int> path;\n    dfs(root, target, path, result);\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> pathSum(TreeNode* root, int target) {\n        vector<vector<int>> result;\n        vector<int> path;\n        dfs(root, target, path, result);\n        return result;\n    }\n\nprivate:\n    // path: the values from the root down to here.\n    void dfs(TreeNode* node, int remaining, vector<int>& path, vector<vector<int>>& result) {\n        if (node == nullptr) {\n            return;\n        }\n        path.push_back(node->val);\n        remaining -= node->val;\n\n        // A leaf that uses up the target exactly: save a copy of the path.\n        if (node->left == nullptr && node->right == nullptr && remaining == 0) {\n            result.push_back(path);\n        }\n        dfs(node->left, remaining, path, result);\n        dfs(node->right, remaining, path, result);\n\n        // Backtrack.\n        path.pop_back();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def path_sum(root, target):\n    result = []\n    dfs(root, target, [], result)\n    return result\n\n\ndef dfs(node, remaining, path, result):\n    # path: the values from the root down to here.\n    if node is None:\n        return\n    path.append(node.val)\n    remaining -= node.val\n\n    # A leaf that uses up the target exactly: save a copy of the path.\n    if node.left is None and node.right is None and remaining == 0:\n        result.append(path[:])\n    dfs(node.left, remaining, path, result)\n    dfs(node.right, remaining, path, result)\n\n    # Backtrack.\n    path.pop()"
     },
     {
       "type": "paragraph",
@@ -2608,23 +2593,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function countPathSums(root, targetSum) {\n  if (root === null) return 0;\n  return fromHere(root, targetSum)                 // paths that start at this node\n       + countPathSums(root.left, targetSum)       // paths that start lower down\n       + countPathSums(root.right, targetSum);\n}\n\nfunction fromHere(node, remaining) {\n  if (node === null) return 0;\n  remaining -= node.val;\n  return (remaining === 0 ? 1 : 0)                 // a path can end at any node\n       + fromHere(node.left, remaining) + fromHere(node.right, remaining);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def count_path_sums(root, target_sum):\n    if root is None:\n        return 0\n    return (from_here(root, target_sum)              # paths that start at this node\n            + count_path_sums(root.left, target_sum) # paths that start lower down\n            + count_path_sums(root.right, target_sum))\n\ndef from_here(node, remaining):\n    if node is None:\n        return 0\n    remaining -= node.val\n    return ((1 if remaining == 0 else 0)            # a path can end at any node\n            + from_here(node.left, remaining) + from_here(node.right, remaining))"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int countPathSums(TreeNode root, int targetSum) {\n    if (root == null) return 0;\n    return fromHere(root, targetSum)                 // paths that start at this node\n         + countPathSums(root.left, targetSum)       // paths that start lower down\n         + countPathSums(root.right, targetSum);\n}\n\nint fromHere(TreeNode node, long remaining) {\n    if (node == null) return 0;\n    remaining -= node.val;\n    return (remaining == 0 ? 1 : 0)                  // a path can end at any node\n         + fromHere(node.left, remaining) + fromHere(node.right, remaining);\n}"
+      "code": "class Solution {\n    public int countPathSums(TreeNode root, int targetSum) {\n        if (root == null) {\n            return 0;\n        }\n\n        // Paths that start at this node, plus paths that start lower down.\n        return fromHere(root, targetSum)\n                + countPathSums(root.left, targetSum)\n                + countPathSums(root.right, targetSum);\n    }\n\n    // Downward paths starting at node that add up to remaining.\n    private int fromHere(TreeNode node, long remaining) {\n        if (node == null) {\n            return 0;\n        }\n        remaining -= node.val;\n\n        // A path can end at any node, not just a leaf.\n        int count = 0;\n        if (remaining == 0) {\n            count = 1;\n        }\n        return count + fromHere(node.left, remaining) + fromHere(node.right, remaining);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int fromHere(TreeNode* node, long long remaining) {\n    if (node == nullptr) return 0;\n    remaining -= node->val;\n    return (remaining == 0 ? 1 : 0)                  // a path can end at any node\n         + fromHere(node->left, remaining) + fromHere(node->right, remaining);\n}\n\nint countPathSums(TreeNode* root, int targetSum) {\n    if (root == nullptr) return 0;\n    return fromHere(root, targetSum)                 // paths that start at this node\n         + countPathSums(root->left, targetSum)      // paths that start lower down\n         + countPathSums(root->right, targetSum);\n}"
+      "code": "class Solution {\npublic:\n    int countPathSums(TreeNode* root, int targetSum) {\n        if (root == nullptr) {\n            return 0;\n        }\n\n        // Paths that start at this node, plus paths that start lower down.\n        return fromHere(root, targetSum)\n                + countPathSums(root->left, targetSum)\n                + countPathSums(root->right, targetSum);\n    }\n\nprivate:\n    // Downward paths starting at node that add up to remaining.\n    int fromHere(TreeNode* node, long long remaining) {\n        if (node == nullptr) {\n            return 0;\n        }\n        remaining -= node->val;\n\n        // A path can end at any node, not just a leaf.\n        int count = 0;\n        if (remaining == 0) {\n            count = 1;\n        }\n        return count + fromHere(node->left, remaining) + fromHere(node->right, remaining);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def count_path_sums(root, target_sum):\n    if root is None:\n        return 0\n\n    # Paths that start at this node, plus paths that start lower down.\n    return (from_here(root, target_sum)\n            + count_path_sums(root.left, target_sum)\n            + count_path_sums(root.right, target_sum))\n\n\ndef from_here(node, remaining):\n    # Downward paths starting at node that add up to remaining.\n    if node is None:\n        return 0\n    remaining -= node.val\n\n    # A path can end at any node, not just a leaf.\n    count = 1 if remaining == 0 else 0\n    return count + from_here(node.left, remaining) + from_here(node.right, remaining)"
     },
     {
       "type": "paragraph",
@@ -2761,23 +2741,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function countPathSums(root, target) {\n  const seen = new Map([[0, 1]]);          // prefix sum -> times seen on the current path\n  let count = 0;\n  function dfs(node, sum) {\n    if (node === null) return;\n    sum += node.val;                        // root-to-here sum\n    count += seen.get(sum - target) ?? 0;   // paths ending here that add up to target\n    seen.set(sum, (seen.get(sum) ?? 0) + 1);\n    dfs(node.left, sum);\n    dfs(node.right, sum);\n    seen.set(sum, seen.get(sum) - 1);       // leaving: this prefix is off the path\n  }\n  dfs(root, 0);\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import defaultdict\n\ndef count_path_sums(root, target):\n    seen = defaultdict(int)                 # prefix sum -> times seen on the current path\n    seen[0] = 1\n    count = 0\n    def dfs(node, total):\n        nonlocal count\n        if node is None:\n            return\n        total += node.val                   # root-to-here sum\n        count += seen[total - target]       # paths ending here that add up to target\n        seen[total] += 1\n        dfs(node.left, total)\n        dfs(node.right, total)\n        seen[total] -= 1                    # leaving: this prefix is off the path\n    dfs(root, 0)\n    return count"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "private int count;\n\npublic int countPathSums(TreeNode root, int target) {\n    Map<Long, Integer> seen = new HashMap<>();    // prefix sum -> times seen on the current path\n    seen.put(0L, 1);\n    count = 0;\n    dfs(root, 0L, target, seen);\n    return count;\n}\n\nvoid dfs(TreeNode node, long sum, int target, Map<Long, Integer> seen) {\n    if (node == null) return;\n    sum += node.val;                              // root-to-here sum (long: sums can overflow int)\n    count += seen.getOrDefault(sum - target, 0);  // paths ending here that add up to target\n    seen.merge(sum, 1, Integer::sum);\n    dfs(node.left, sum, target, seen);\n    dfs(node.right, sum, target, seen);\n    seen.merge(sum, -1, Integer::sum);            // leaving: this prefix is off the path\n}"
+      "code": "class Solution {\n    private int count;\n\n    public int countPathSums(TreeNode root, int target) {\n        // Prefix sum -> how many times it appears on the current root-to-here path.\n        Map<Long, Integer> seen = new HashMap<>();\n        seen.put(0L, 1);\n        count = 0;\n        dfs(root, 0L, target, seen);\n        return count;\n    }\n\n    private void dfs(TreeNode node, long sum, int target, Map<Long, Integer> seen) {\n        if (node == null) {\n            return;\n        }\n\n        // The root-to-here sum. (long: sums can overflow an int.)\n        sum += node.val;\n\n        // Paths ending here that add up to target.\n        count += seen.getOrDefault(sum - target, 0);\n\n        seen.put(sum, seen.getOrDefault(sum, 0) + 1);\n        dfs(node.left, sum, target, seen);\n        dfs(node.right, sum, target, seen);\n\n        // Leaving this node: its prefix is no longer on the path.\n        seen.put(sum, seen.get(sum) - 1);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void dfs(TreeNode* node, long long sum, int target, unordered_map<long long, int>& seen, int& count) {\n    if (node == nullptr) return;\n    sum += node->val;                       // root-to-here sum (long long: sums can overflow int)\n    auto it = seen.find(sum - target);\n    if (it != seen.end()) count += it->second;   // paths ending here that add up to target\n    seen[sum]++;\n    dfs(node->left, sum, target, seen, count);\n    dfs(node->right, sum, target, seen, count);\n    seen[sum]--;                            // leaving: this prefix is off the path\n}\n\nint countPathSums(TreeNode* root, int target) {\n    unordered_map<long long, int> seen{{0, 1}};  // prefix sum -> times seen on the current path\n    int count = 0;\n    dfs(root, 0, target, seen, count);\n    return count;\n}"
+      "code": "class Solution {\npublic:\n    int countPathSums(TreeNode* root, int target) {\n        // Prefix sum -> how many times it appears on the current root-to-here path.\n        unordered_map<long long, int> seen;\n        seen[0] = 1;\n        int count = 0;\n        dfs(root, 0, target, seen, count);\n        return count;\n    }\n\nprivate:\n    void dfs(TreeNode* node, long long sum, int target, unordered_map<long long, int>& seen, int& count) {\n        if (node == nullptr) {\n            return;\n        }\n\n        // The root-to-here sum. (long long: sums can overflow an int.)\n        sum += node->val;\n\n        // Paths ending here that add up to target.\n        if (seen.count(sum - target)) {\n            count += seen[sum - target];\n        }\n\n        seen[sum]++;\n        dfs(node->left, sum, target, seen, count);\n        dfs(node->right, sum, target, seen, count);\n\n        // Leaving this node: its prefix is no longer on the path.\n        seen[sum]--;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def count_path_sums(root, target):\n    # Prefix sum -> how many times it appears on the current root-to-here path.\n    seen = {0: 1}\n    return dfs(root, 0, target, seen)\n\n\ndef dfs(node, total, target, seen):\n    # Returns how many paths end at node or below it.\n    if node is None:\n        return 0\n\n    # The root-to-here sum.\n    total += node.val\n\n    # Paths ending here that add up to target.\n    count = seen.get(total - target, 0)\n\n    seen[total] = seen.get(total, 0) + 1\n    count += dfs(node.left, total, target, seen)\n    count += dfs(node.right, total, target, seen)\n\n    # Leaving this node: its prefix is no longer on the path.\n    seen[total] -= 1\n    return count"
     },
     {
       "type": "paragraph",
@@ -2849,5 +2824,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:48:44.263Z"
 }

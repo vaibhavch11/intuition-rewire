@@ -2,7 +2,7 @@
   "blocks": [
     {
       "type": "paragraph",
-      "text": "Python, Java and C++ each ship a fast queue — you'll almost never write one from scratch in an interview. JavaScript is the exception. Here's what to use in each language, what the methods are called, and the traps that cost people marks."
+      "text": "Java, C++ and Python each ship a fast queue — you'll almost never write one from scratch in an interview. Here's what to use in each language, what the methods are called, and the traps that cost people marks."
     },
     {
       "type": "heading",
@@ -49,7 +49,7 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**JavaScript: `shift()` in a loop.** `shift()` moves every remaining item one place, so it's O(n) — and n dequeues cost O(n²). With 100,000 items that's about 5 billion moves. Keep a head index (above), or a linked list.",
+        "**Python: `list.pop(0)` in a loop.** `pop(0)` moves every remaining item one place, so it's O(n) — and n dequeues cost O(n²). With 100,000 items that's about 5 billion moves. Use `collections.deque` and `popleft()` instead.",
         "**Python: `list.pop(0)`.** Same problem: O(n) per call. Use `collections.deque` and `popleft()`. (`queue.Queue` exists too, but it's for passing work between threads — it adds locks and is slower.)",
         "**Java: mixing the two method families.** `offer / poll / peek` return `false` or `null` when they can't do their job; `add / remove / element` **throw an exception** instead. And `int x = q.poll();` on an empty queue crashes with a `NullPointerException`, because `null` can't become an `int`. Check `isEmpty()` first.",
         "**Java: `ArrayDeque` vs `LinkedList`.** Both implement `Queue`; `ArrayDeque` is faster and uses less memory. It doesn't allow `null` items, which is rarely a problem.",
@@ -2331,11 +2331,11 @@
       "ordered": false,
       "items": [
         "Python: `collections.deque` with `append` / `popleft`. Java: `Queue<Integer> q = new ArrayDeque<>()` with `offer` / `poll` / `peek`. C++: `std::queue` with `push` / `front` / `pop`.",
-        "JavaScript has no queue: use an array plus a head index, never `shift()` in a loop.",
+        "In Python, use `collections.deque`, never `list.pop(0)` in a loop.",
         "Check for empty **before** dequeueing — each language fails differently, some silently.",
         "Dequeue-then-enqueue **rotates** a queue: the trick behind round robin and hot potato."
       ]
     }
   ],
-  "updatedAt": "2026-10-07T17:35:20.858Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

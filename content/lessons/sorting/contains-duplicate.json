@@ -995,7 +995,7 @@
       "items": [
         "**Empty or one value** — false.",
         "**The duplicates far apart** — `[1, 2, 3, 1]`; sorting brings them together.",
-        "**Negative numbers** — fine for both, but in JavaScript remember the numeric comparator.",
+        "**Negative numbers** — fine for both approaches.",
         "**Sorting the caller's array** — `nums.sort()` changes their data; copy first if that matters."
       ]
     },
@@ -1013,5 +1013,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-02T08:40:03.533Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

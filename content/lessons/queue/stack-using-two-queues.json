@@ -863,7 +863,7 @@
     },
     {
       "type": "paragraph",
-      "text": "In JavaScript each queue below is a plain array used only with `push` (add at the back) and `shift` (remove from the front), so the queue operations are easy to see. `shift` is itself O(n) on large arrays; as the problem intends, we count **queue operations**."
+      "text": "Each queue below is used only through its queue operations: add at the back, and remove or look at the front. As the problem intends, we count **queue operations**."
     },
     {
       "type": "heading",
@@ -1689,23 +1689,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class MyStack {\n  constructor() {\n    this.q1 = [];            // the items, oldest at the front\n    this.q2 = [];            // helper\n  }\n  push(x) {\n    this.q1.push(x);         // O(1): the newest goes to the back\n  }\n  pop() {\n    while (this.q1.length > 1) this.q2.push(this.q1.shift());   // move all but the newest\n    const x = this.q1.shift();                                   // the newest is the top\n    [this.q1, this.q2] = [this.q2, this.q1];                     // the helper becomes the main queue\n    return x;\n  }\n  top() {\n    const x = this.pop();\n    this.q1.push(x);         // put it back where it was\n    return x;\n  }\n  empty() {\n    return this.q1.length === 0;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import deque\n\nclass MyStack:\n    def __init__(self):\n        self.q1 = deque()            # the items, oldest at the front\n        self.q2 = deque()            # helper\n\n    def push(self, x: int) -> None:\n        self.q1.append(x)            # O(1): the newest goes to the back\n\n    def pop(self) -> int:\n        while len(self.q1) > 1:\n            self.q2.append(self.q1.popleft())   # move all but the newest\n        x = self.q1.popleft()                   # the newest is the top\n        self.q1, self.q2 = self.q2, self.q1     # the helper becomes the main queue\n        return x\n\n    def top(self) -> int:\n        x = self.pop()\n        self.q1.append(x)            # put it back where it was\n        return x\n\n    def empty(self) -> bool:\n        return not self.q1"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class MyStack {\n    private Queue<Integer> q1 = new ArrayDeque<>();   // the items, oldest at the front\n    private Queue<Integer> q2 = new ArrayDeque<>();   // helper\n\n    public void push(int x) {\n        q1.offer(x);                                  // O(1): the newest goes to the back\n    }\n\n    public int pop() {\n        while (q1.size() > 1) q2.offer(q1.poll());   // move all but the newest\n        int x = q1.poll();                            // the newest is the top\n        Queue<Integer> t = q1; q1 = q2; q2 = t;       // the helper becomes the main queue\n        return x;\n    }\n\n    public int top() {\n        int x = pop();\n        q1.offer(x);                                  // put it back where it was\n        return x;\n    }\n\n    public boolean empty() {\n        return q1.isEmpty();\n    }\n}"
+      "code": "class MyStack {\n    // q1 holds the items, oldest at the front. q2 is a helper.\n    private Queue<Integer> q1 = new ArrayDeque<>();\n    private Queue<Integer> q2 = new ArrayDeque<>();\n\n    public void push(int x) {\n        // O(1): the newest item goes to the back.\n        q1.offer(x);\n    }\n\n    public int pop() {\n        // Move everything except the newest item into the helper ...\n        while (q1.size() > 1) {\n            q2.offer(q1.poll());\n        }\n        // ... and the newest one is the top of the stack.\n        int x = q1.poll();\n\n        // The helper now holds everything else: swap the two queues.\n        Queue<Integer> temp = q1;\n        q1 = q2;\n        q2 = temp;\n        return x;\n    }\n\n    public int top() {\n        // Take the top off, then put it back where it was.\n        int x = pop();\n        q1.offer(x);\n        return x;\n    }\n\n    public boolean empty() {\n        return q1.isEmpty();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class MyStack {\n    queue<int> q1, q2;           // q1 holds the items, oldest at the front; q2 helps\n\npublic:\n    void push(int x) {\n        q1.push(x);              // O(1): the newest goes to the back\n    }\n\n    int pop() {\n        while (q1.size() > 1) {  // move all but the newest\n            q2.push(q1.front());\n            q1.pop();\n        }\n        int x = q1.front();      // the newest is the top\n        q1.pop();\n        swap(q1, q2);            // the helper becomes the main queue\n        return x;\n    }\n\n    int top() {\n        int x = pop();\n        q1.push(x);              // put it back where it was\n        return x;\n    }\n\n    bool empty() {\n        return q1.empty();\n    }\n};"
+      "code": "class MyStack {\n    // q1 holds the items, oldest at the front. q2 is a helper.\n    queue<int> q1;\n    queue<int> q2;\n\npublic:\n    void push(int x) {\n        // O(1): the newest item goes to the back.\n        q1.push(x);\n    }\n\n    int pop() {\n        // Move everything except the newest item into the helper ...\n        while (q1.size() > 1) {\n            q2.push(q1.front());\n            q1.pop();\n        }\n        // ... and the newest one is the top of the stack.\n        int x = q1.front();\n        q1.pop();\n\n        // The helper now holds everything else: swap the two queues.\n        swap(q1, q2);\n        return x;\n    }\n\n    int top() {\n        // Take the top off, then put it back where it was.\n        int x = pop();\n        q1.push(x);\n        return x;\n    }\n\n    bool empty() {\n        return q1.empty();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from collections import deque\n\nclass MyStack:\n    def __init__(self):\n        # q1 holds the items, oldest at the front. q2 is a helper.\n        self.q1 = deque()\n        self.q2 = deque()\n\n    def push(self, x):\n        # O(1): the newest item goes to the back.\n        self.q1.append(x)\n\n    def pop(self):\n        # Move everything except the newest item into the helper ...\n        while len(self.q1) > 1:\n            self.q2.append(self.q1.popleft())\n        # ... and the newest one is the top of the stack.\n        x = self.q1.popleft()\n\n        # The helper now holds everything else: swap the two queues.\n        self.q1, self.q2 = self.q2, self.q1\n        return x\n\n    def top(self):\n        # Take the top off, then put it back where it was.\n        x = self.pop()\n        self.q1.append(x)\n        return x\n\n    def empty(self):\n        return len(self.q1) == 0"
     },
     {
       "type": "paragraph",
@@ -2528,23 +2523,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class MyStack {\n  constructor() {\n    this.q1 = [];            // the items, oldest at the front\n    this.q2 = [];            // helper\n    this.topVal = null;      // the newest item, remembered\n  }\n  push(x) {\n    this.q1.push(x);         // O(1)\n    this.topVal = x;         // the newest item is the top\n  }\n  pop() {\n    while (this.q1.length > 1) {\n      this.topVal = this.q1.shift();     // the last one moved will be the new top\n      this.q2.push(this.topVal);\n    }\n    const x = this.q1.shift();           // the newest item\n    [this.q1, this.q2] = [this.q2, this.q1];\n    return x;\n  }\n  top() {\n    return this.topVal;      // O(1): no digging\n  }\n  empty() {\n    return this.q1.length === 0;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import deque\n\nclass MyStack:\n    def __init__(self):\n        self.q1 = deque()            # the items, oldest at the front\n        self.q2 = deque()            # helper\n        self.top_val = None          # the newest item, remembered\n\n    def push(self, x: int) -> None:\n        self.q1.append(x)            # O(1)\n        self.top_val = x             # the newest item is the top\n\n    def pop(self) -> int:\n        while len(self.q1) > 1:\n            self.top_val = self.q1.popleft()   # the last one moved will be the new top\n            self.q2.append(self.top_val)\n        x = self.q1.popleft()                  # the newest item\n        self.q1, self.q2 = self.q2, self.q1\n        return x\n\n    def top(self) -> int:\n        return self.top_val          # O(1): no digging\n\n    def empty(self) -> bool:\n        return not self.q1"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class MyStack {\n    private Queue<Integer> q1 = new ArrayDeque<>();   // the items, oldest at the front\n    private Queue<Integer> q2 = new ArrayDeque<>();   // helper\n    private int topVal;                               // the newest item, remembered\n\n    public void push(int x) {\n        q1.offer(x);                                  // O(1)\n        topVal = x;                                   // the newest item is the top\n    }\n\n    public int pop() {\n        while (q1.size() > 1) {\n            topVal = q1.poll();                       // the last one moved will be the new top\n            q2.offer(topVal);\n        }\n        int x = q1.poll();                            // the newest item\n        Queue<Integer> t = q1; q1 = q2; q2 = t;\n        return x;\n    }\n\n    public int top() {\n        return topVal;                                // O(1): no digging\n    }\n\n    public boolean empty() {\n        return q1.isEmpty();\n    }\n}"
+      "code": "class MyStack {\n    // q1 holds the items, oldest at the front. q2 is a helper.\n    private Queue<Integer> q1 = new ArrayDeque<>();\n    private Queue<Integer> q2 = new ArrayDeque<>();\n    // The newest item, remembered so top() never has to dig.\n    private int topVal;\n\n    public void push(int x) {\n        // O(1): the newest item goes to the back, and it's the new top.\n        q1.offer(x);\n        topVal = x;\n    }\n\n    public int pop() {\n        // Move everything except the newest item into the helper.\n        // The last one moved is the next-newest: it becomes the new top.\n        while (q1.size() > 1) {\n            topVal = q1.poll();\n            q2.offer(topVal);\n        }\n        int x = q1.poll();\n\n        // Swap the two queues.\n        Queue<Integer> temp = q1;\n        q1 = q2;\n        q2 = temp;\n        return x;\n    }\n\n    public int top() {\n        // O(1): no digging.\n        return topVal;\n    }\n\n    public boolean empty() {\n        return q1.isEmpty();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class MyStack {\n    queue<int> q1, q2;           // q1 holds the items, oldest at the front; q2 helps\n    int topVal = 0;              // the newest item, remembered\n\npublic:\n    void push(int x) {\n        q1.push(x);              // O(1)\n        topVal = x;              // the newest item is the top\n    }\n\n    int pop() {\n        while (q1.size() > 1) {\n            topVal = q1.front(); // the last one moved will be the new top\n            q1.pop();\n            q2.push(topVal);\n        }\n        int x = q1.front();      // the newest item\n        q1.pop();\n        swap(q1, q2);\n        return x;\n    }\n\n    int top() {\n        return topVal;           // O(1): no digging\n    }\n\n    bool empty() {\n        return q1.empty();\n    }\n};"
+      "code": "class MyStack {\n    // q1 holds the items, oldest at the front. q2 is a helper.\n    queue<int> q1;\n    queue<int> q2;\n    // The newest item, remembered so top() never has to dig.\n    int topVal = 0;\n\npublic:\n    void push(int x) {\n        // O(1): the newest item goes to the back, and it's the new top.\n        q1.push(x);\n        topVal = x;\n    }\n\n    int pop() {\n        // Move everything except the newest item into the helper.\n        // The last one moved is the next-newest: it becomes the new top.\n        while (q1.size() > 1) {\n            topVal = q1.front();\n            q1.pop();\n            q2.push(topVal);\n        }\n        int x = q1.front();\n        q1.pop();\n\n        // Swap the two queues.\n        swap(q1, q2);\n        return x;\n    }\n\n    int top() {\n        // O(1): no digging.\n        return topVal;\n    }\n\n    bool empty() {\n        return q1.empty();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from collections import deque\n\nclass MyStack:\n    def __init__(self):\n        # q1 holds the items, oldest at the front. q2 is a helper.\n        self.q1 = deque()\n        self.q2 = deque()\n        # The newest item, remembered so top() never has to dig.\n        self.top_val = None\n\n    def push(self, x):\n        # O(1): the newest item goes to the back, and it's the new top.\n        self.q1.append(x)\n        self.top_val = x\n\n    def pop(self):\n        # Move everything except the newest item into the helper.\n        # The last one moved is the next-newest: it becomes the new top.\n        while len(self.q1) > 1:\n            self.top_val = self.q1.popleft()\n            self.q2.append(self.top_val)\n        x = self.q1.popleft()\n\n        # Swap the two queues.\n        self.q1, self.q2 = self.q2, self.q1\n        return x\n\n    def top(self):\n        # O(1): no digging.\n        return self.top_val\n\n    def empty(self):\n        return len(self.q1) == 0"
     },
     {
       "type": "paragraph",
@@ -3556,23 +3546,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class MyStack {\n  constructor() {\n    this.q1 = [];            // the items, newest first: q1's front is the top\n    this.q2 = [];            // an empty helper\n  }\n  push(x) {\n    this.q2.push(x);                                            // x goes in first...\n    while (this.q1.length > 0) this.q2.push(this.q1.shift());   // ...then every older item behind it\n    [this.q1, this.q2] = [this.q2, this.q1];                    // swap: q1 is newest-first again\n  }\n  pop() {\n    return this.q1.shift();  // the front is the newest item\n  }\n  top() {\n    return this.q1[0];\n  }\n  empty() {\n    return this.q1.length === 0;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import deque\n\nclass MyStack:\n    def __init__(self):\n        self.q1 = deque()            # the items, newest first: q1's front is the top\n        self.q2 = deque()            # an empty helper\n\n    def push(self, x: int) -> None:\n        self.q2.append(x)            # x goes in first...\n        while self.q1:\n            self.q2.append(self.q1.popleft())   # ...then every older item behind it\n        self.q1, self.q2 = self.q2, self.q1     # swap: q1 is newest-first again\n\n    def pop(self) -> int:\n        return self.q1.popleft()     # the front is the newest item\n\n    def top(self) -> int:\n        return self.q1[0]\n\n    def empty(self) -> bool:\n        return not self.q1"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class MyStack {\n    private Queue<Integer> q1 = new ArrayDeque<>();   // the items, newest first: q1's front is the top\n    private Queue<Integer> q2 = new ArrayDeque<>();   // an empty helper\n\n    public void push(int x) {\n        q2.offer(x);                                  // x goes in first...\n        while (!q1.isEmpty()) q2.offer(q1.poll());    // ...then every older item behind it\n        Queue<Integer> t = q1; q1 = q2; q2 = t;       // swap: q1 is newest-first again\n    }\n\n    public int pop() {\n        return q1.poll();                             // the front is the newest item\n    }\n\n    public int top() {\n        return q1.peek();\n    }\n\n    public boolean empty() {\n        return q1.isEmpty();\n    }\n}"
+      "code": "class MyStack {\n    // q1 holds the items newest first: its front is the top of the stack.\n    private Queue<Integer> q1 = new ArrayDeque<>();\n    private Queue<Integer> q2 = new ArrayDeque<>();\n\n    public void push(int x) {\n        // x goes into the empty helper first ...\n        q2.offer(x);\n        // ... then every older item lines up behind it.\n        while (!q1.isEmpty()) {\n            q2.offer(q1.poll());\n        }\n\n        // Swap, so q1 is the full queue again.\n        Queue<Integer> temp = q1;\n        q1 = q2;\n        q2 = temp;\n    }\n\n    public int pop() {\n        // O(1): the front is the newest item.\n        return q1.poll();\n    }\n\n    public int top() {\n        return q1.peek();\n    }\n\n    public boolean empty() {\n        return q1.isEmpty();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class MyStack {\n    queue<int> q1, q2;           // q1 holds the items newest first: its front is the top\n\npublic:\n    void push(int x) {\n        q2.push(x);              // x goes in first...\n        while (!q1.empty()) {    // ...then every older item behind it\n            q2.push(q1.front());\n            q1.pop();\n        }\n        swap(q1, q2);            // swap: q1 is newest-first again\n    }\n\n    int pop() {\n        int x = q1.front();      // the front is the newest item\n        q1.pop();\n        return x;\n    }\n\n    int top() {\n        return q1.front();\n    }\n\n    bool empty() {\n        return q1.empty();\n    }\n};"
+      "code": "class MyStack {\n    // q1 holds the items newest first: its front is the top of the stack.\n    queue<int> q1;\n    queue<int> q2;\n\npublic:\n    void push(int x) {\n        // x goes into the empty helper first ...\n        q2.push(x);\n        // ... then every older item lines up behind it.\n        while (!q1.empty()) {\n            q2.push(q1.front());\n            q1.pop();\n        }\n\n        // Swap, so q1 is the full queue again.\n        swap(q1, q2);\n    }\n\n    int pop() {\n        // O(1): the front is the newest item.\n        int x = q1.front();\n        q1.pop();\n        return x;\n    }\n\n    int top() {\n        return q1.front();\n    }\n\n    bool empty() {\n        return q1.empty();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from collections import deque\n\nclass MyStack:\n    def __init__(self):\n        # q1 holds the items newest first: its front is the top of the stack.\n        self.q1 = deque()\n        self.q2 = deque()\n\n    def push(self, x):\n        # x goes into the empty helper first ...\n        self.q2.append(x)\n        # ... then every older item lines up behind it.\n        while self.q1:\n            self.q2.append(self.q1.popleft())\n\n        # Swap, so q1 is the full queue again.\n        self.q1, self.q2 = self.q2, self.q1\n\n    def pop(self):\n        # O(1): the front is the newest item.\n        return self.q1.popleft()\n\n    def top(self):\n        return self.q1[0]\n\n    def empty(self):\n        return len(self.q1) == 0"
     },
     {
       "type": "paragraph",
@@ -3641,5 +3626,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:26:26.318Z"
 }

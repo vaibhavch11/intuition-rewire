@@ -2074,23 +2074,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function reorderList(head) {\n  let curr = head;\n  while (curr !== null && curr.next !== null && curr.next.next !== null) {\n    let prev = curr;\n    while (prev.next.next !== null) prev = prev.next;   // node before the last\n    const last = prev.next;\n    prev.next = null;          // detach the last node\n    last.next = curr.next;     // put it right after curr\n    curr.next = last;\n    curr = last.next;          // jump past it\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def reorder_list(head):\n    curr = head\n    while curr is not None and curr.next is not None and curr.next.next is not None:\n        prev = curr\n        while prev.next.next is not None:    # node before the last\n            prev = prev.next\n        last = prev.next\n        prev.next = None          # detach the last node\n        last.next = curr.next     # put it right after curr\n        curr.next = last\n        curr = last.next          # jump past it"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public void reorderList(ListNode head) {\n        ListNode curr = head;\n        while (curr != null && curr.next != null && curr.next.next != null) {\n            ListNode prev = curr;\n            while (prev.next.next != null) prev = prev.next;   // node before the last\n            ListNode last = prev.next;\n            prev.next = null;          // detach the last node\n            last.next = curr.next;     // put it right after curr\n            curr.next = last;\n            curr = last.next;          // jump past it\n        }\n    }\n}"
+      "code": "class Solution {\n    public void reorderList(ListNode head) {\n        ListNode curr = head;\n        while (curr != null && curr.next != null && curr.next.next != null) {\n            // Find the node before the last.\n            ListNode prev = curr;\n            while (prev.next.next != null) {\n                prev = prev.next;\n            }\n\n            // Detach the last node...\n            ListNode last = prev.next;\n            prev.next = null;\n\n            // ...put it right after curr...\n            last.next = curr.next;\n            curr.next = last;\n\n            // ...and jump past it.\n            curr = last.next;\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    void reorderList(ListNode* head) {\n        ListNode* curr = head;\n        while (curr != nullptr && curr->next != nullptr && curr->next->next != nullptr) {\n            ListNode* prev = curr;\n            while (prev->next->next != nullptr) prev = prev->next;   // node before the last\n            ListNode* last = prev->next;\n            prev->next = nullptr;      // detach the last node\n            last->next = curr->next;   // put it right after curr\n            curr->next = last;\n            curr = last->next;         // jump past it\n        }\n    }\n};"
+      "code": "class Solution {\npublic:\n    void reorderList(ListNode* head) {\n        ListNode* curr = head;\n        while (curr != nullptr && curr->next != nullptr && curr->next->next != nullptr) {\n            // Find the node before the last.\n            ListNode* prev = curr;\n            while (prev->next->next != nullptr) {\n                prev = prev->next;\n            }\n\n            // Detach the last node...\n            ListNode* last = prev->next;\n            prev->next = nullptr;\n\n            // ...put it right after curr...\n            last->next = curr->next;\n            curr->next = last;\n\n            // ...and jump past it.\n            curr = last->next;\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def reorder_list(head):\n    curr = head\n    while curr is not None and curr.next is not None and curr.next.next is not None:\n        # Find the node before the last.\n        prev = curr\n        while prev.next.next is not None:\n            prev = prev.next\n\n        # Detach the last node...\n        last = prev.next\n        prev.next = None\n\n        # ...put it right after curr...\n        last.next = curr.next\n        curr.next = last\n\n        # ...and jump past it.\n        curr = last.next"
     },
     {
       "type": "paragraph",
@@ -2106,23 +2101,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function reorderList(head) {\n  const nodes = [];\n  for (let c = head; c !== null; c = c.next) nodes.push(c);\n  let i = 0, j = nodes.length - 1;\n  while (i < j) {\n    nodes[i].next = nodes[j];   // front -> back\n    i++;\n    if (i === j) break;\n    nodes[j].next = nodes[i];   // back -> next front\n    j--;\n  }\n  nodes[i].next = null;         // the new last node\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def reorder_list(head):\n    nodes = []\n    c = head\n    while c is not None:\n        nodes.append(c)\n        c = c.next\n    i, j = 0, len(nodes) - 1\n    while i < j:\n        nodes[i].next = nodes[j]    # front -> back\n        i += 1\n        if i == j:\n            break\n        nodes[j].next = nodes[i]    # back -> next front\n        j -= 1\n    nodes[i].next = None            # the new last node"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public void reorderList(ListNode head) {\n        List<ListNode> nodes = new ArrayList<>();\n        for (ListNode c = head; c != null; c = c.next) nodes.add(c);\n        int i = 0, j = nodes.size() - 1;\n        while (i < j) {\n            nodes.get(i).next = nodes.get(j);   // front -> back\n            i++;\n            if (i == j) break;\n            nodes.get(j).next = nodes.get(i);   // back -> next front\n            j--;\n        }\n        nodes.get(i).next = null;               // the new last node\n    }\n}"
+      "code": "class Solution {\n    public void reorderList(ListNode head) {\n        // Put the nodes in an array, so both ends are easy to reach.\n        List<ListNode> nodes = new ArrayList<>();\n        for (ListNode c = head; c != null; c = c.next) {\n            nodes.add(c);\n        }\n\n        int i = 0;\n        int j = nodes.size() - 1;\n        while (i < j) {\n            // Front -> back.\n            nodes.get(i).next = nodes.get(j);\n            i++;\n            if (i == j) {\n                break;\n            }\n\n            // Back -> the next front.\n            nodes.get(j).next = nodes.get(i);\n            j--;\n        }\n\n        // The new last node.\n        nodes.get(i).next = null;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    void reorderList(ListNode* head) {\n        vector<ListNode*> nodes;\n        for (ListNode* c = head; c != nullptr; c = c->next) nodes.push_back(c);\n        int i = 0, j = nodes.size() - 1;\n        while (i < j) {\n            nodes[i]->next = nodes[j];   // front -> back\n            i++;\n            if (i == j) break;\n            nodes[j]->next = nodes[i];   // back -> next front\n            j--;\n        }\n        nodes[i]->next = nullptr;        // the new last node\n    }\n};"
+      "code": "class Solution {\npublic:\n    void reorderList(ListNode* head) {\n        // Put the nodes in an array, so both ends are easy to reach.\n        vector<ListNode*> nodes;\n        for (ListNode* c = head; c != nullptr; c = c->next) {\n            nodes.push_back(c);\n        }\n\n        int i = 0;\n        int j = nodes.size() - 1;\n        while (i < j) {\n            // Front -> back.\n            nodes[i]->next = nodes[j];\n            i++;\n            if (i == j) {\n                break;\n            }\n\n            // Back -> the next front.\n            nodes[j]->next = nodes[i];\n            j--;\n        }\n\n        // The new last node.\n        nodes[i]->next = nullptr;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def reorder_list(head):\n    # Put the nodes in a list, so both ends are easy to reach.\n    nodes = []\n    c = head\n    while c is not None:\n        nodes.append(c)\n        c = c.next\n\n    i = 0\n    j = len(nodes) - 1\n    while i < j:\n        # Front -> back.\n        nodes[i].next = nodes[j]\n        i += 1\n        if i == j:\n            break\n\n        # Back -> the next front.\n        nodes[j].next = nodes[i]\n        j -= 1\n\n    # The new last node.\n    nodes[i].next = None"
     },
     {
       "type": "paragraph",
@@ -5114,23 +5104,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function reorderList(head) {\n  // 1. find the middle\n  let slow = head, fast = head;\n  while (fast.next !== null && fast.next.next !== null) {\n    slow = slow.next;\n    fast = fast.next.next;\n  }\n  // 2. reverse the second half\n  let prev = null, curr = slow.next;\n  slow.next = null;              // cut the list in two\n  while (curr !== null) {\n    const next = curr.next;\n    curr.next = prev;\n    prev = curr;\n    curr = next;\n  }\n  // 3. weave the halves together\n  let first = head, second = prev;\n  while (second !== null) {\n    const next1 = first.next, next2 = second.next;\n    first.next = second;\n    second.next = next1;\n    first = next1;\n    second = next2;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def reorder_list(head):\n    # 1. find the middle\n    slow = fast = head\n    while fast.next is not None and fast.next.next is not None:\n        slow = slow.next\n        fast = fast.next.next\n    # 2. reverse the second half\n    prev, curr = None, slow.next\n    slow.next = None             # cut the list in two\n    while curr is not None:\n        nxt = curr.next\n        curr.next = prev\n        prev = curr\n        curr = nxt\n    # 3. weave the halves together\n    first, second = head, prev\n    while second is not None:\n        next1, next2 = first.next, second.next\n        first.next = second\n        second.next = next1\n        first, second = next1, next2"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public void reorderList(ListNode head) {\n        // 1. find the middle\n        ListNode slow = head, fast = head;\n        while (fast.next != null && fast.next.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n        }\n        // 2. reverse the second half\n        ListNode prev = null, curr = slow.next;\n        slow.next = null;              // cut the list in two\n        while (curr != null) {\n            ListNode next = curr.next;\n            curr.next = prev;\n            prev = curr;\n            curr = next;\n        }\n        // 3. weave the halves together\n        ListNode first = head, second = prev;\n        while (second != null) {\n            ListNode next1 = first.next, next2 = second.next;\n            first.next = second;\n            second.next = next1;\n            first = next1;\n            second = next2;\n        }\n    }\n}"
+      "code": "class Solution {\n    public void reorderList(ListNode head) {\n        // 1. Find the middle.\n        ListNode slow = head;\n        ListNode fast = head;\n        while (fast.next != null && fast.next.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n        }\n\n        // 2. Cut the list in two, and reverse the second half.\n        ListNode prev = null;\n        ListNode curr = slow.next;\n        slow.next = null;\n        while (curr != null) {\n            ListNode next = curr.next;\n            curr.next = prev;\n            prev = curr;\n            curr = next;\n        }\n\n        // 3. Weave the halves together: one from the front, one from the back.\n        ListNode first = head;\n        ListNode second = prev;\n        while (second != null) {\n            ListNode next1 = first.next;\n            ListNode next2 = second.next;\n            first.next = second;\n            second.next = next1;\n            first = next1;\n            second = next2;\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    void reorderList(ListNode* head) {\n        // 1. find the middle\n        ListNode* slow = head;\n        ListNode* fast = head;\n        while (fast->next != nullptr && fast->next->next != nullptr) {\n            slow = slow->next;\n            fast = fast->next->next;\n        }\n        // 2. reverse the second half\n        ListNode* prev = nullptr;\n        ListNode* curr = slow->next;\n        slow->next = nullptr;          // cut the list in two\n        while (curr != nullptr) {\n            ListNode* next = curr->next;\n            curr->next = prev;\n            prev = curr;\n            curr = next;\n        }\n        // 3. weave the halves together\n        ListNode* first = head;\n        ListNode* second = prev;\n        while (second != nullptr) {\n            ListNode* next1 = first->next;\n            ListNode* next2 = second->next;\n            first->next = second;\n            second->next = next1;\n            first = next1;\n            second = next2;\n        }\n    }\n};"
+      "code": "class Solution {\npublic:\n    void reorderList(ListNode* head) {\n        // 1. Find the middle.\n        ListNode* slow = head;\n        ListNode* fast = head;\n        while (fast->next != nullptr && fast->next->next != nullptr) {\n            slow = slow->next;\n            fast = fast->next->next;\n        }\n\n        // 2. Cut the list in two, and reverse the second half.\n        ListNode* prev = nullptr;\n        ListNode* curr = slow->next;\n        slow->next = nullptr;\n        while (curr != nullptr) {\n            ListNode* next = curr->next;\n            curr->next = prev;\n            prev = curr;\n            curr = next;\n        }\n\n        // 3. Weave the halves together: one from the front, one from the back.\n        ListNode* first = head;\n        ListNode* second = prev;\n        while (second != nullptr) {\n            ListNode* next1 = first->next;\n            ListNode* next2 = second->next;\n            first->next = second;\n            second->next = next1;\n            first = next1;\n            second = next2;\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def reorder_list(head):\n    # 1. Find the middle.\n    slow = head\n    fast = head\n    while fast.next is not None and fast.next.next is not None:\n        slow = slow.next\n        fast = fast.next.next\n\n    # 2. Cut the list in two, and reverse the second half.\n    prev = None\n    curr = slow.next\n    slow.next = None\n    while curr is not None:\n        nxt = curr.next\n        curr.next = prev\n        prev = curr\n        curr = nxt\n\n    # 3. Weave the halves together: one from the front, one from the back.\n    first = head\n    second = prev\n    while second is not None:\n        next1 = first.next\n        next2 = second.next\n        first.next = second\n        second.next = next1\n        first = next1\n        second = next2"
     },
     {
       "type": "paragraph",
@@ -5181,5 +5166,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:36:04.399Z"
 }

@@ -1123,23 +1123,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function firstBadVersion(n) {\n  for (let v = 1; v <= n; v++) {\n    if (isBadVersion(v)) return v;   // the first bad one we meet\n  }\n  return -1;                         // not reached: at least one version is bad\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def first_bad_version(n):\n    for v in range(1, n + 1):\n        if isBadVersion(v):\n            return v                      # the first bad one we meet\n    return -1                             # not reached: at least one version is bad"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int firstBadVersion(int n) {\n    for (int v = 1; v <= n; v++) {\n        if (isBadVersion(v)) return v;    // the first bad one we meet\n    }\n    return -1;                            // not reached: at least one version is bad\n}"
+      "code": "// isBadVersion(v) is provided by VersionControl.\npublic class Solution extends VersionControl {\n    public int firstBadVersion(int n) {\n        // The first bad one we meet.\n        for (int v = 1; v <= n; v++) {\n            if (isBadVersion(v)) {\n                return v;\n            }\n        }\n\n        // Not reached: at least one version is bad.\n        return -1;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int firstBadVersion(int n) {\n    for (int v = 1; v <= n; v++) {\n        if (isBadVersion(v)) return v;    // the first bad one we meet\n    }\n    return -1;                            // not reached: at least one version is bad\n}"
+      "code": "// isBadVersion(v) is provided for you.\nclass Solution {\npublic:\n    int firstBadVersion(int n) {\n        // The first bad one we meet.\n        for (int v = 1; v <= n; v++) {\n            if (isBadVersion(v)) {\n                return v;\n            }\n        }\n\n        // Not reached: at least one version is bad.\n        return -1;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "# isBadVersion(v) is provided for you.\ndef first_bad_version(n):\n    # The first bad one we meet.\n    for v in range(1, n + 1):\n        if isBadVersion(v):\n            return v\n\n    # Not reached: at least one version is bad.\n    return -1"
     },
     {
       "type": "paragraph",
@@ -1156,23 +1151,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function firstBadVersion(n) {\n  let low = 1;\n  let high = n;                              // version n is bad, so the answer is in 1..n\n  while (low < high) {\n    const mid = low + Math.floor((high - low) / 2);\n    if (isBadVersion(mid)) high = mid;       // mid is bad: the first bad is mid or earlier\n    else low = mid + 1;                      // mid is good: the first bad is later\n  }\n  return low;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def first_bad_version(n):\n    low, high = 1, n                      # version n is bad, so the answer is in 1..n\n    while low < high:\n        mid = (low + high) // 2\n        if isBadVersion(mid):\n            high = mid                    # mid is bad: the first bad is mid or earlier\n        else:\n            low = mid + 1                 # mid is good: the first bad is later\n    return low"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int firstBadVersion(int n) {\n    int low = 1, high = n;                // version n is bad, so the answer is in 1..n\n    while (low < high) {\n        int mid = low + (high - low) / 2; // (low + high) / 2 overflows for n near 2^31\n        if (isBadVersion(mid)) high = mid;   // mid is bad: the first bad is mid or earlier\n        else low = mid + 1;                  // mid is good: the first bad is later\n    }\n    return low;\n}"
+      "code": "// isBadVersion(v) is provided by VersionControl.\npublic class Solution extends VersionControl {\n    public int firstBadVersion(int n) {\n        // Version n is bad, so the answer is somewhere in 1..n.\n        int low = 1;\n        int high = n;\n\n        while (low < high) {\n            // (low + high) / 2 would overflow for n near 2^31.\n            int mid = low + (high - low) / 2;\n\n            if (isBadVersion(mid)) {\n                // mid is bad: the first bad is mid or earlier.\n                high = mid;\n            } else {\n                // mid is good: the first bad is later.\n                low = mid + 1;\n            }\n        }\n        return low;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int firstBadVersion(int n) {\n    int low = 1, high = n;                // version n is bad, so the answer is in 1..n\n    while (low < high) {\n        int mid = low + (high - low) / 2; // (low + high) / 2 overflows for n near 2^31\n        if (isBadVersion(mid)) high = mid;   // mid is bad: the first bad is mid or earlier\n        else low = mid + 1;                  // mid is good: the first bad is later\n    }\n    return low;\n}"
+      "code": "// isBadVersion(v) is provided for you.\nclass Solution {\npublic:\n    int firstBadVersion(int n) {\n        // Version n is bad, so the answer is somewhere in 1..n.\n        int low = 1;\n        int high = n;\n\n        while (low < high) {\n            // (low + high) / 2 would overflow for n near 2^31.\n            int mid = low + (high - low) / 2;\n\n            if (isBadVersion(mid)) {\n                // mid is bad: the first bad is mid or earlier.\n                high = mid;\n            } else {\n                // mid is good: the first bad is later.\n                low = mid + 1;\n            }\n        }\n        return low;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "# isBadVersion(v) is provided for you.\ndef first_bad_version(n):\n    # Version n is bad, so the answer is somewhere in 1..n.\n    low = 1\n    high = n\n\n    while low < high:\n        mid = (low + high) // 2\n\n        if isBadVersion(mid):\n            # mid is bad: the first bad is mid or earlier.\n            high = mid\n        else:\n            # mid is good: the first bad is later.\n            low = mid + 1\n    return low"
     },
     {
       "type": "paragraph",
@@ -1229,5 +1219,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:15:51.146Z"
 }

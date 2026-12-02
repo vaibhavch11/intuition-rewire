@@ -2252,23 +2252,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function strStr(haystack, needle) {\n  const n = haystack.length, m = needle.length;\n  for (let start = 0; start + m <= n; start++) {\n    let j = 0;\n    while (j < m && haystack[start + j] === needle[j]) j++;   // compare letter by letter\n    if (j === m) return start;\n  }\n  return -1;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def str_str(haystack, needle):\n    n, m = len(haystack), len(needle)\n    for start in range(n - m + 1):\n        j = 0\n        while j < m and haystack[start + j] == needle[j]:   # compare letter by letter\n            j += 1\n        if j == m:\n            return start\n    return -1"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int strStr(String haystack, String needle) {\n    int n = haystack.length(), m = needle.length();\n    for (int start = 0; start + m <= n; start++) {\n        int j = 0;\n        while (j < m && haystack.charAt(start + j) == needle.charAt(j)) j++;   // compare letter by letter\n        if (j == m) return start;\n    }\n    return -1;\n}"
+      "code": "class Solution {\n    public int strStr(String haystack, String needle) {\n        int n = haystack.length();\n        int m = needle.length();\n\n        // Try every start.\n        for (int start = 0; start + m <= n; start++) {\n            // Compare letter by letter.\n            int j = 0;\n            while (j < m && haystack.charAt(start + j) == needle.charAt(j)) {\n                j++;\n            }\n            if (j == m) {\n                return start;\n            }\n        }\n        return -1;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int strStr(string haystack, string needle) {\n    int n = haystack.size(), m = needle.size();\n    for (int start = 0; start + m <= n; start++) {\n        int j = 0;\n        while (j < m && haystack[start + j] == needle[j]) j++;   // compare letter by letter\n        if (j == m) return start;\n    }\n    return -1;\n}"
+      "code": "class Solution {\npublic:\n    int strStr(string haystack, string needle) {\n        int n = haystack.size();\n        int m = needle.size();\n\n        // Try every start.\n        for (int start = 0; start + m <= n; start++) {\n            // Compare letter by letter.\n            int j = 0;\n            while (j < m && haystack[start + j] == needle[j]) {\n                j++;\n            }\n            if (j == m) {\n                return start;\n            }\n        }\n        return -1;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def str_str(haystack, needle):\n    n = len(haystack)\n    m = len(needle)\n\n    # Try every start.\n    for start in range(n - m + 1):\n        # Compare letter by letter.\n        j = 0\n        while j < m and haystack[start + j] == needle[j]:\n            j += 1\n        if j == m:\n            return start\n    return -1"
     },
     {
       "type": "paragraph",
@@ -2285,23 +2280,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function strStr(haystack, needle) {\n  const m = needle.length;\n  if (m === 0) return 0;\n  // lps[i]: length of the longest proper prefix of needle[0..i] that is also a suffix of it.\n  const lps = new Array(m).fill(0);\n  for (let i = 1, len = 0; i < m; ) {\n    if (needle[i] === needle[len]) lps[i++] = ++len;   // the border grows by one\n    else if (len > 0) len = lps[len - 1];              // fall back to a shorter border\n    else lps[i++] = 0;\n  }\n  // Scan the haystack; after a mismatch, lps says how much of the needle still matches.\n  for (let i = 0, j = 0; i < haystack.length; ) {\n    if (haystack[i] === needle[j]) {\n      i++;\n      j++;\n      if (j === m) return i - m;                       // all of the needle matched\n    } else if (j > 0) j = lps[j - 1];                  // keep the border; i never moves back\n    else i++;\n  }\n  return -1;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def str_str(haystack, needle):\n    m = len(needle)\n    if m == 0:\n        return 0\n    # lps[i]: length of the longest proper prefix of needle[:i + 1] that is also a suffix of it.\n    lps = [0] * m\n    length, i = 0, 1\n    while i < m:\n        if needle[i] == needle[length]:\n            length += 1                   # the border grows by one\n            lps[i] = length\n            i += 1\n        elif length > 0:\n            length = lps[length - 1]      # fall back to a shorter border\n        else:\n            i += 1\n    # Scan the haystack; after a mismatch, lps says how much of the needle still matches.\n    i = j = 0\n    while i < len(haystack):\n        if haystack[i] == needle[j]:\n            i += 1\n            j += 1\n            if j == m:\n                return i - m              # all of the needle matched\n        elif j > 0:\n            j = lps[j - 1]                # keep the border; i never moves back\n        else:\n            i += 1\n    return -1"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int strStr(String haystack, String needle) {\n    int m = needle.length();\n    if (m == 0) return 0;\n    // lps[i]: length of the longest proper prefix of needle[0..i] that is also a suffix of it.\n    int[] lps = new int[m];\n    for (int i = 1, len = 0; i < m; ) {\n        if (needle.charAt(i) == needle.charAt(len)) lps[i++] = ++len;   // the border grows by one\n        else if (len > 0) len = lps[len - 1];                           // fall back to a shorter border\n        else lps[i++] = 0;\n    }\n    // Scan the haystack; after a mismatch, lps says how much of the needle still matches.\n    for (int i = 0, j = 0; i < haystack.length(); ) {\n        if (haystack.charAt(i) == needle.charAt(j)) {\n            i++;\n            j++;\n            if (j == m) return i - m;                                   // all of the needle matched\n        } else if (j > 0) j = lps[j - 1];                               // keep the border; i never moves back\n        else i++;\n    }\n    return -1;\n}"
+      "code": "class Solution {\n    public int strStr(String haystack, String needle) {\n        int m = needle.length();\n        if (m == 0) {\n            return 0;\n        }\n\n        // lps[i]: length of the longest proper prefix of needle[0..i]\n        // that is also a suffix of it (its \"border\").\n        int[] lps = new int[m];\n        int len = 0;\n        int i = 1;\n        while (i < m) {\n            if (needle.charAt(i) == needle.charAt(len)) {\n                // The border grows by one.\n                len++;\n                lps[i] = len;\n                i++;\n            } else if (len > 0) {\n                // Fall back to a shorter border.\n                len = lps[len - 1];\n            } else {\n                i++;\n            }\n        }\n\n        // Scan the haystack. After a mismatch, lps says how much of the needle still matches.\n        i = 0;\n        int j = 0;\n        while (i < haystack.length()) {\n            if (haystack.charAt(i) == needle.charAt(j)) {\n                i++;\n                j++;\n                // All of the needle matched.\n                if (j == m) {\n                    return i - m;\n                }\n            } else if (j > 0) {\n                // Keep the border; i never moves back.\n                j = lps[j - 1];\n            } else {\n                i++;\n            }\n        }\n        return -1;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int strStr(string haystack, string needle) {\n    int m = needle.size();\n    if (m == 0) return 0;\n    // lps[i]: length of the longest proper prefix of needle[0..i] that is also a suffix of it.\n    vector<int> lps(m, 0);\n    for (int i = 1, len = 0; i < m; ) {\n        if (needle[i] == needle[len]) lps[i++] = ++len;   // the border grows by one\n        else if (len > 0) len = lps[len - 1];             // fall back to a shorter border\n        else lps[i++] = 0;\n    }\n    // Scan the haystack; after a mismatch, lps says how much of the needle still matches.\n    for (int i = 0, j = 0; i < (int)haystack.size(); ) {\n        if (haystack[i] == needle[j]) {\n            i++;\n            j++;\n            if (j == m) return i - m;                     // all of the needle matched\n        } else if (j > 0) j = lps[j - 1];                 // keep the border; i never moves back\n        else i++;\n    }\n    return -1;\n}"
+      "code": "class Solution {\npublic:\n    int strStr(string haystack, string needle) {\n        int m = needle.size();\n        if (m == 0) {\n            return 0;\n        }\n\n        // lps[i]: length of the longest proper prefix of needle[0..i]\n        // that is also a suffix of it (its \"border\").\n        vector<int> lps(m, 0);\n        int len = 0;\n        int i = 1;\n        while (i < m) {\n            if (needle[i] == needle[len]) {\n                // The border grows by one.\n                len++;\n                lps[i] = len;\n                i++;\n            } else if (len > 0) {\n                // Fall back to a shorter border.\n                len = lps[len - 1];\n            } else {\n                i++;\n            }\n        }\n\n        // Scan the haystack. After a mismatch, lps says how much of the needle still matches.\n        i = 0;\n        int j = 0;\n        while (i < haystack.size()) {\n            if (haystack[i] == needle[j]) {\n                i++;\n                j++;\n                // All of the needle matched.\n                if (j == m) {\n                    return i - m;\n                }\n            } else if (j > 0) {\n                // Keep the border; i never moves back.\n                j = lps[j - 1];\n            } else {\n                i++;\n            }\n        }\n        return -1;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def str_str(haystack, needle):\n    m = len(needle)\n    if m == 0:\n        return 0\n\n    # lps[i]: length of the longest proper prefix of needle[:i + 1]\n    # that is also a suffix of it (its \"border\").\n    lps = [0] * m\n    length = 0\n    i = 1\n    while i < m:\n        if needle[i] == needle[length]:\n            # The border grows by one.\n            length += 1\n            lps[i] = length\n            i += 1\n        elif length > 0:\n            # Fall back to a shorter border.\n            length = lps[length - 1]\n        else:\n            i += 1\n\n    # Scan the haystack. After a mismatch, lps says how much of the needle still matches.\n    i = 0\n    j = 0\n    while i < len(haystack):\n        if haystack[i] == needle[j]:\n            i += 1\n            j += 1\n            # All of the needle matched.\n            if j == m:\n                return i - m\n        elif j > 0:\n            # Keep the border; i never moves back.\n            j = lps[j - 1]\n        else:\n            i += 1\n    return -1"
     },
     {
       "type": "paragraph",
@@ -2364,5 +2354,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:04:14.992Z"
 }

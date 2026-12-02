@@ -1206,7 +1206,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Two practical details. A node can be pushed more than once as its distance improves; when an **out-of-date** entry is popped later, just skip it. And Dijkstra needs weights that are **zero or more** — one negative edge can make a settled node's distance wrong. JavaScript has no built-in heap, so the code uses the small `Heap` class from the Heap course."
+      "text": "Two practical details. A node can be pushed more than once as its distance improves; when an **out-of-date** entry is popped later, just skip it. And Dijkstra needs weights that are **zero or more** — one negative edge can make a settled node's distance wrong."
     },
     {
       "type": "heading",
@@ -1218,23 +1218,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function networkDelayTime(times, n, k) {\n  const dist = new Array(n + 1).fill(Infinity);\n  dist[k] = 0;\n  for (let round = 1; round < n; round++) {   // a shortest path uses at most n - 1 edges\n    let changed = false;\n    for (const [u, v, w] of times) {\n      if (dist[u] + w < dist[v]) {        // relax: a cheaper way to reach v through u\n        dist[v] = dist[u] + w;\n        changed = true;\n      }\n    }\n    if (!changed) break;                  // nothing improved: every distance is final\n  }\n  const slowest = Math.max(...dist.slice(1));\n  return slowest === Infinity ? -1 : slowest;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def network_delay_time(times, n, k):\n    dist = [float(\"inf\")] * (n + 1)\n    dist[k] = 0\n    for _ in range(n - 1):                # a shortest path uses at most n - 1 edges\n        changed = False\n        for u, v, w in times:\n            if dist[u] + w < dist[v]:     # relax: a cheaper way to reach v through u\n                dist[v] = dist[u] + w\n                changed = True\n        if not changed:\n            break                         # nothing improved: every distance is final\n    slowest = max(dist[1:])\n    return -1 if slowest == float(\"inf\") else slowest"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int networkDelayTime(int[][] times, int n, int k) {\n    final int INF = Integer.MAX_VALUE;\n    int[] dist = new int[n + 1];\n    Arrays.fill(dist, INF);\n    dist[k] = 0;\n    for (int round = 1; round < n; round++) {        // a shortest path uses at most n - 1 edges\n        boolean changed = false;\n        for (int[] t : times) {\n            int u = t[0], v = t[1], w = t[2];\n            if (dist[u] != INF && dist[u] + w < dist[v]) {   // relax: a cheaper way to reach v through u\n                dist[v] = dist[u] + w;\n                changed = true;\n            }\n        }\n        if (!changed) break;                         // nothing improved: every distance is final\n    }\n    int slowest = 0;\n    for (int i = 1; i <= n; i++) slowest = Math.max(slowest, dist[i]);\n    return slowest == INF ? -1 : slowest;\n}"
+      "code": "class Solution {\n    public int networkDelayTime(int[][] times, int n, int k) {\n        final int INF = Integer.MAX_VALUE;\n\n        // dist[v]: the fastest known time from k to v.\n        int[] dist = new int[n + 1];\n        Arrays.fill(dist, INF);\n        dist[k] = 0;\n\n        // A shortest path uses at most n - 1 edges, so n - 1 rounds are enough.\n        for (int round = 1; round < n; round++) {\n            boolean changed = false;\n            for (int[] t : times) {\n                int u = t[0];\n                int v = t[1];\n                int w = t[2];\n\n                // Relax: a faster way to reach v, through u.\n                if (dist[u] != INF && dist[u] + w < dist[v]) {\n                    dist[v] = dist[u] + w;\n                    changed = true;\n                }\n            }\n\n            // Nothing improved: every distance is final.\n            if (!changed) {\n                break;\n            }\n        }\n\n        // Everyone hears the signal when the slowest node does.\n        int slowest = 0;\n        for (int i = 1; i <= n; i++) {\n            slowest = Math.max(slowest, dist[i]);\n        }\n        return slowest == INF ? -1 : slowest;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int networkDelayTime(vector<vector<int>>& times, int n, int k) {\n    const int INF = INT_MAX;\n    vector<int> dist(n + 1, INF);\n    dist[k] = 0;\n    for (int round = 1; round < n; round++) {        // a shortest path uses at most n - 1 edges\n        bool changed = false;\n        for (auto& t : times) {\n            int u = t[0], v = t[1], w = t[2];\n            if (dist[u] != INF && dist[u] + w < dist[v]) {   // relax: a cheaper way to reach v through u\n                dist[v] = dist[u] + w;\n                changed = true;\n            }\n        }\n        if (!changed) break;                         // nothing improved: every distance is final\n    }\n    int slowest = *max_element(dist.begin() + 1, dist.end());\n    return slowest == INF ? -1 : slowest;\n}"
+      "code": "class Solution {\npublic:\n    int networkDelayTime(vector<vector<int>>& times, int n, int k) {\n        const int INF = INT_MAX;\n\n        // dist[v]: the fastest known time from k to v.\n        vector<int> dist(n + 1, INF);\n        dist[k] = 0;\n\n        // A shortest path uses at most n - 1 edges, so n - 1 rounds are enough.\n        for (int round = 1; round < n; round++) {\n            bool changed = false;\n            for (auto& t : times) {\n                int u = t[0];\n                int v = t[1];\n                int w = t[2];\n\n                // Relax: a faster way to reach v, through u.\n                if (dist[u] != INF && dist[u] + w < dist[v]) {\n                    dist[v] = dist[u] + w;\n                    changed = true;\n                }\n            }\n\n            // Nothing improved: every distance is final.\n            if (!changed) {\n                break;\n            }\n        }\n\n        // Everyone hears the signal when the slowest node does.\n        int slowest = 0;\n        for (int i = 1; i <= n; i++) {\n            slowest = max(slowest, dist[i]);\n        }\n        return slowest == INF ? -1 : slowest;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def network_delay_time(times, n, k):\n    # dist[v]: the fastest known time from k to v.\n    dist = [float(\"inf\")] * (n + 1)\n    dist[k] = 0\n\n    # A shortest path uses at most n - 1 edges, so n - 1 rounds are enough.\n    for _ in range(n - 1):\n        changed = False\n        for u, v, w in times:\n            # Relax: a faster way to reach v, through u.\n            if dist[u] + w < dist[v]:\n                dist[v] = dist[u] + w\n                changed = True\n\n        # Nothing improved: every distance is final.\n        if not changed:\n            break\n\n    # Everyone hears the signal when the slowest node does.\n    slowest = max(dist[1:])\n    return -1 if slowest == float(\"inf\") else slowest"
     },
     {
       "type": "paragraph",
@@ -1255,23 +1250,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function networkDelayTime(times, n, k) {\n  const adj = Array.from({ length: n + 1 }, () => []);\n  for (const [u, v, w] of times) adj[u].push([v, w]);\n  const dist = new Array(n + 1).fill(Infinity);\n  dist[k] = 0;\n  const heap = new Heap((a, b) => a[0] - b[0]);   // [distance, node], closest first\n  heap.push([0, k]);\n  while (heap.size() > 0) {\n    const [d, u] = heap.pop();\n    if (d > dist[u]) continue;              // a stale entry: u was already reached cheaper\n    for (const [v, w] of adj[u]) {\n      if (d + w < dist[v]) {                // a cheaper way to reach v, through u\n        dist[v] = d + w;\n        heap.push([dist[v], v]);\n      }\n    }\n  }\n  const slowest = Math.max(...dist.slice(1));\n  return slowest === Infinity ? -1 : slowest;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\n\ndef network_delay_time(times, n, k):\n    adj = [[] for _ in range(n + 1)]\n    for u, v, w in times:\n        adj[u].append((v, w))\n    dist = [float(\"inf\")] * (n + 1)\n    dist[k] = 0\n    heap = [(0, k)]                       # (distance, node): heapq pops the smallest\n    while heap:\n        d, u = heapq.heappop(heap)\n        if d > dist[u]:\n            continue                      # a stale entry: u was already reached cheaper\n        for v, w in adj[u]:\n            if d + w < dist[v]:           # a cheaper way to reach v, through u\n                dist[v] = d + w\n                heapq.heappush(heap, (dist[v], v))\n    slowest = max(dist[1:])\n    return -1 if slowest == float(\"inf\") else slowest"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int networkDelayTime(int[][] times, int n, int k) {\n    List<List<int[]>> adj = new ArrayList<>();\n    for (int i = 0; i <= n; i++) adj.add(new ArrayList<>());\n    for (int[] t : times) adj.get(t[0]).add(new int[]{t[1], t[2]});\n    int[] dist = new int[n + 1];\n    Arrays.fill(dist, Integer.MAX_VALUE);\n    dist[k] = 0;\n    PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));   // [distance, node]\n    heap.add(new int[]{0, k});\n    while (!heap.isEmpty()) {\n        int[] top = heap.poll();\n        int d = top[0], u = top[1];\n        if (d > dist[u]) continue;                   // a stale entry: u was already reached cheaper\n        for (int[] e : adj.get(u)) {\n            int v = e[0], w = e[1];\n            if (d + w < dist[v]) {                   // a cheaper way to reach v, through u\n                dist[v] = d + w;\n                heap.add(new int[]{dist[v], v});\n            }\n        }\n    }\n    int slowest = 0;\n    for (int i = 1; i <= n; i++) slowest = Math.max(slowest, dist[i]);\n    return slowest == Integer.MAX_VALUE ? -1 : slowest;\n}"
+      "code": "class Solution {\n    public int networkDelayTime(int[][] times, int n, int k) {\n        // adj[u]: {v, w} for each signal u can send.\n        List<List<int[]>> adj = new ArrayList<>();\n        for (int i = 0; i <= n; i++) {\n            adj.add(new ArrayList<>());\n        }\n        for (int[] t : times) {\n            adj.get(t[0]).add(new int[]{t[1], t[2]});\n        }\n\n        int[] dist = new int[n + 1];\n        Arrays.fill(dist, Integer.MAX_VALUE);\n        dist[k] = 0;\n\n        // A min-heap of {distance, node}: the nearest node comes out first.\n        PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));\n        heap.add(new int[]{0, k});\n\n        while (!heap.isEmpty()) {\n            int[] top = heap.poll();\n            int d = top[0];\n            int u = top[1];\n\n            // A stale entry: u was already reached faster.\n            if (d > dist[u]) {\n                continue;\n            }\n\n            for (int[] e : adj.get(u)) {\n                int v = e[0];\n                int w = e[1];\n\n                // A faster way to reach v, through u.\n                if (d + w < dist[v]) {\n                    dist[v] = d + w;\n                    heap.add(new int[]{dist[v], v});\n                }\n            }\n        }\n\n        int slowest = 0;\n        for (int i = 1; i <= n; i++) {\n            slowest = Math.max(slowest, dist[i]);\n        }\n        return slowest == Integer.MAX_VALUE ? -1 : slowest;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int networkDelayTime(vector<vector<int>>& times, int n, int k) {\n    vector<vector<pair<int, int>>> adj(n + 1);\n    for (auto& t : times) adj[t[0]].push_back({t[1], t[2]});\n    vector<int> dist(n + 1, INT_MAX);\n    dist[k] = 0;\n    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<>> heap;   // (distance, node), smallest first\n    heap.push({0, k});\n    while (!heap.empty()) {\n        auto [d, u] = heap.top(); heap.pop();\n        if (d > dist[u]) continue;                   // a stale entry: u was already reached cheaper\n        for (auto [v, w] : adj[u]) {\n            if (d + w < dist[v]) {                   // a cheaper way to reach v, through u\n                dist[v] = d + w;\n                heap.push({dist[v], v});\n            }\n        }\n    }\n    int slowest = *max_element(dist.begin() + 1, dist.end());\n    return slowest == INT_MAX ? -1 : slowest;\n}"
+      "code": "class Solution {\npublic:\n    int networkDelayTime(vector<vector<int>>& times, int n, int k) {\n        // adj[u]: (v, w) for each signal u can send.\n        vector<vector<pair<int, int>>> adj(n + 1);\n        for (auto& t : times) {\n            adj[t[0]].push_back({t[1], t[2]});\n        }\n\n        vector<int> dist(n + 1, INT_MAX);\n        dist[k] = 0;\n\n        // A min-heap of (distance, node): the nearest node comes out first.\n        priority_queue<pair<int, int>, vector<pair<int, int>>, greater<>> heap;\n        heap.push({0, k});\n\n        while (!heap.empty()) {\n            auto [d, u] = heap.top();\n            heap.pop();\n\n            // A stale entry: u was already reached faster.\n            if (d > dist[u]) {\n                continue;\n            }\n\n            for (auto [v, w] : adj[u]) {\n                // A faster way to reach v, through u.\n                if (d + w < dist[v]) {\n                    dist[v] = d + w;\n                    heap.push({dist[v], v});\n                }\n            }\n        }\n\n        int slowest = 0;\n        for (int i = 1; i <= n; i++) {\n            slowest = max(slowest, dist[i]);\n        }\n        return slowest == INT_MAX ? -1 : slowest;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\ndef network_delay_time(times, n, k):\n    # adj[u]: (v, w) for each signal u can send.\n    adj = [[] for _ in range(n + 1)]\n    for u, v, w in times:\n        adj[u].append((v, w))\n\n    dist = [float(\"inf\")] * (n + 1)\n    dist[k] = 0\n\n    # A min-heap of (distance, node): the nearest node comes out first.\n    heap = [(0, k)]\n\n    while heap:\n        d, u = heapq.heappop(heap)\n\n        # A stale entry: u was already reached faster.\n        if d > dist[u]:\n            continue\n\n        for v, w in adj[u]:\n            # A faster way to reach v, through u.\n            if d + w < dist[v]:\n                dist[v] = d + w\n                heapq.heappush(heap, (dist[v], v))\n\n    slowest = max(dist[1:])\n    return -1 if slowest == float(\"inf\") else slowest"
     },
     {
       "type": "paragraph",
@@ -1332,5 +1322,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T19:03:24.313Z"
 }

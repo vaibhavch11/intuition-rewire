@@ -1221,23 +1221,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findKthPositive(arr, k) {\n  for (const value of arr) {\n    if (value <= k) k++;                // a value at or below the answer pushes it one further\n    else break;\n  }\n  return k;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_kth_positive(arr, k):\n    for value in arr:\n        if value <= k:\n            k += 1                        # a value at or below the answer pushes it one further\n        else:\n            break\n    return k"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findKthPositive(int[] arr, int k) {\n    for (int value : arr) {\n        if (value <= k) k++;              // a value at or below the answer pushes it one further\n        else break;\n    }\n    return k;\n}"
+      "code": "class Solution {\n    public int findKthPositive(int[] arr, int k) {\n        for (int value : arr) {\n            if (value <= k) {\n                // A value at or below the answer pushes it one further.\n                k++;\n            } else {\n                break;\n            }\n        }\n        return k;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int findKthPositive(vector<int>& arr, int k) {\n    for (int value : arr) {\n        if (value <= k) k++;              // a value at or below the answer pushes it one further\n        else break;\n    }\n    return k;\n}"
+      "code": "class Solution {\npublic:\n    int findKthPositive(vector<int>& arr, int k) {\n        for (int value : arr) {\n            if (value <= k) {\n                // A value at or below the answer pushes it one further.\n                k++;\n            } else {\n                break;\n            }\n        }\n        return k;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_kth_positive(arr, k):\n    for value in arr:\n        if value <= k:\n            # A value at or below the answer pushes it one further.\n            k += 1\n        else:\n            break\n    return k"
     },
     {
       "type": "paragraph",
@@ -1254,23 +1249,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findKthPositive(arr, k) {\n  let low = 0;\n  let high = arr.length;\n  while (low < high) {\n    const mid = low + Math.floor((high - low) / 2);\n    if (arr[mid] - (mid + 1) < k) low = mid + 1;   // fewer than k missing before arr[mid]\n    else high = mid;\n  }\n  return low + k;                         // low array values and k missing numbers come first\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_kth_positive(arr, k):\n    low, high = 0, len(arr)\n    while low < high:\n        mid = (low + high) // 2\n        if arr[mid] - (mid + 1) < k:\n            low = mid + 1                 # fewer than k missing before arr[mid]\n        else:\n            high = mid\n    return low + k                        # low array values and k missing numbers come first"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findKthPositive(int[] arr, int k) {\n    int low = 0, high = arr.length;\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (arr[mid] - (mid + 1) < k) low = mid + 1;   // fewer than k missing before arr[mid]\n        else high = mid;\n    }\n    return low + k;                       // low array values and k missing numbers come first\n}"
+      "code": "class Solution {\n    public int findKthPositive(int[] arr, int k) {\n        // arr[mid] - (mid + 1) numbers are missing before arr[mid].\n        int low = 0;\n        int high = arr.length;\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (arr[mid] - (mid + 1) < k) {\n                // Fewer than k missing before arr[mid]: look right.\n                low = mid + 1;\n            } else {\n                high = mid;\n            }\n        }\n\n        // low array values and k missing numbers come first.\n        return low + k;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int findKthPositive(vector<int>& arr, int k) {\n    int low = 0, high = arr.size();\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (arr[mid] - (mid + 1) < k) low = mid + 1;   // fewer than k missing before arr[mid]\n        else high = mid;\n    }\n    return low + k;                       // low array values and k missing numbers come first\n}"
+      "code": "class Solution {\npublic:\n    int findKthPositive(vector<int>& arr, int k) {\n        // arr[mid] - (mid + 1) numbers are missing before arr[mid].\n        int low = 0;\n        int high = arr.size();\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (arr[mid] - (mid + 1) < k) {\n                // Fewer than k missing before arr[mid]: look right.\n                low = mid + 1;\n            } else {\n                high = mid;\n            }\n        }\n\n        // low array values and k missing numbers come first.\n        return low + k;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_kth_positive(arr, k):\n    # arr[mid] - (mid + 1) numbers are missing before arr[mid].\n    low = 0\n    high = len(arr)\n\n    while low < high:\n        mid = (low + high) // 2\n        if arr[mid] - (mid + 1) < k:\n            # Fewer than k missing before arr[mid]: look right.\n            low = mid + 1\n        else:\n            high = mid\n\n    # low list values and k missing numbers come first.\n    return low + k"
     },
     {
       "type": "paragraph",
@@ -1327,5 +1317,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:15:51.168Z"
 }

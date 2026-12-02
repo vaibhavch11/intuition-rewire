@@ -3104,23 +3104,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function rotateRight(head, k) {\n  if (head === null || head.next === null) return head;\n  let n = 0;\n  for (let curr = head; curr !== null; curr = curr.next) n++;\n  for (let r = 0; r < k % n; r++) {          // rotate by one, k mod n times\n    let beforeTail = head;\n    while (beforeTail.next.next !== null) beforeTail = beforeTail.next;\n    const tail = beforeTail.next;\n    beforeTail.next = null;                  // detach the last node...\n    tail.next = head;                        // ...and put it in front\n    head = tail;\n  }\n  return head;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def rotate_right(head, k):\n    if head is None or head.next is None:\n        return head\n    n, curr = 0, head\n    while curr is not None:\n        n += 1\n        curr = curr.next\n    for _ in range(k % n):                   # rotate by one, k mod n times\n        before_tail = head\n        while before_tail.next.next is not None:\n            before_tail = before_tail.next\n        tail = before_tail.next\n        before_tail.next = None              # detach the last node...\n        tail.next = head                     # ...and put it in front\n        head = tail\n    return head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "ListNode rotateRight(ListNode head, int k) {\n    if (head == null || head.next == null) return head;\n    int n = 0;\n    for (ListNode curr = head; curr != null; curr = curr.next) n++;\n    for (int r = 0; r < k % n; r++) {            // rotate by one, k mod n times\n        ListNode beforeTail = head;\n        while (beforeTail.next.next != null) beforeTail = beforeTail.next;\n        ListNode tail = beforeTail.next;\n        beforeTail.next = null;                  // detach the last node...\n        tail.next = head;                        // ...and put it in front\n        head = tail;\n    }\n    return head;\n}"
+      "code": "class Solution {\n    public ListNode rotateRight(ListNode head, int k) {\n        if (head == null || head.next == null) {\n            return head;\n        }\n\n        // Count the nodes.\n        int n = 0;\n        for (ListNode curr = head; curr != null; curr = curr.next) {\n            n++;\n        }\n\n        // Rotate by one, k mod n times.\n        for (int r = 0; r < k % n; r++) {\n            // Find the node before the tail.\n            ListNode beforeTail = head;\n            while (beforeTail.next.next != null) {\n                beforeTail = beforeTail.next;\n            }\n\n            // Detach the last node, and put it in front.\n            ListNode tail = beforeTail.next;\n            beforeTail.next = null;\n            tail.next = head;\n            head = tail;\n        }\n        return head;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "ListNode* rotateRight(ListNode* head, int k) {\n    if (head == nullptr || head->next == nullptr) return head;\n    int n = 0;\n    for (ListNode* curr = head; curr != nullptr; curr = curr->next) n++;\n    for (int r = 0; r < k % n; r++) {            // rotate by one, k mod n times\n        ListNode* beforeTail = head;\n        while (beforeTail->next->next != nullptr) beforeTail = beforeTail->next;\n        ListNode* tail = beforeTail->next;\n        beforeTail->next = nullptr;              // detach the last node...\n        tail->next = head;                       // ...and put it in front\n        head = tail;\n    }\n    return head;\n}"
+      "code": "class Solution {\npublic:\n    ListNode* rotateRight(ListNode* head, int k) {\n        if (head == nullptr || head->next == nullptr) {\n            return head;\n        }\n\n        // Count the nodes.\n        int n = 0;\n        for (ListNode* curr = head; curr != nullptr; curr = curr->next) {\n            n++;\n        }\n\n        // Rotate by one, k mod n times.\n        for (int r = 0; r < k % n; r++) {\n            // Find the node before the tail.\n            ListNode* beforeTail = head;\n            while (beforeTail->next->next != nullptr) {\n                beforeTail = beforeTail->next;\n            }\n\n            // Detach the last node, and put it in front.\n            ListNode* tail = beforeTail->next;\n            beforeTail->next = nullptr;\n            tail->next = head;\n            head = tail;\n        }\n        return head;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def rotate_right(head, k):\n    if head is None or head.next is None:\n        return head\n\n    # Count the nodes.\n    n = 0\n    curr = head\n    while curr is not None:\n        n += 1\n        curr = curr.next\n\n    # Rotate by one, k mod n times.\n    for _ in range(k % n):\n        # Find the node before the tail.\n        before_tail = head\n        while before_tail.next.next is not None:\n            before_tail = before_tail.next\n\n        # Detach the last node, and put it in front.\n        tail = before_tail.next\n        before_tail.next = None\n        tail.next = head\n        head = tail\n    return head"
     },
     {
       "type": "paragraph",
@@ -3137,23 +3132,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function rotateRight(head, k) {\n  if (head === null || head.next === null) return head;\n  let n = 1, tail = head;\n  while (tail.next !== null) {         // count the nodes and find the tail\n    tail = tail.next;\n    n++;\n  }\n  k %= n;                              // rotating by n changes nothing\n  if (k === 0) return head;\n  tail.next = head;                    // close the list into a ring\n  let newTail = head;\n  for (let i = 0; i < n - k - 1; i++) newTail = newTail.next;   // n - k - 1 steps from the head\n  const newHead = newTail.next;\n  newTail.next = null;                 // cut the ring after the new tail\n  return newHead;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def rotate_right(head, k):\n    if head is None or head.next is None:\n        return head\n    n, tail = 1, head\n    while tail.next is not None:         # count the nodes and find the tail\n        tail = tail.next\n        n += 1\n    k %= n                               # rotating by n changes nothing\n    if k == 0:\n        return head\n    tail.next = head                     # close the list into a ring\n    new_tail = head\n    for _ in range(n - k - 1):           # n - k - 1 steps from the head\n        new_tail = new_tail.next\n    new_head = new_tail.next\n    new_tail.next = None                 # cut the ring after the new tail\n    return new_head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "ListNode rotateRight(ListNode head, int k) {\n    if (head == null || head.next == null) return head;\n    int n = 1;\n    ListNode tail = head;\n    while (tail.next != null) {          // count the nodes and find the tail\n        tail = tail.next;\n        n++;\n    }\n    k %= n;                              // rotating by n changes nothing\n    if (k == 0) return head;\n    tail.next = head;                    // close the list into a ring\n    ListNode newTail = head;\n    for (int i = 0; i < n - k - 1; i++) newTail = newTail.next;   // n - k - 1 steps from the head\n    ListNode newHead = newTail.next;\n    newTail.next = null;                 // cut the ring after the new tail\n    return newHead;\n}"
+      "code": "class Solution {\n    public ListNode rotateRight(ListNode head, int k) {\n        if (head == null || head.next == null) {\n            return head;\n        }\n\n        // Count the nodes and find the tail.\n        int n = 1;\n        ListNode tail = head;\n        while (tail.next != null) {\n            tail = tail.next;\n            n++;\n        }\n\n        // Rotating by n changes nothing.\n        k %= n;\n        if (k == 0) {\n            return head;\n        }\n\n        // Close the list into a ring.\n        tail.next = head;\n\n        // The new tail is n - k - 1 steps from the head.\n        ListNode newTail = head;\n        for (int i = 0; i < n - k - 1; i++) {\n            newTail = newTail.next;\n        }\n\n        // Cut the ring after the new tail.\n        ListNode newHead = newTail.next;\n        newTail.next = null;\n        return newHead;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "ListNode* rotateRight(ListNode* head, int k) {\n    if (head == nullptr || head->next == nullptr) return head;\n    int n = 1;\n    ListNode* tail = head;\n    while (tail->next != nullptr) {      // count the nodes and find the tail\n        tail = tail->next;\n        n++;\n    }\n    k %= n;                              // rotating by n changes nothing\n    if (k == 0) return head;\n    tail->next = head;                   // close the list into a ring\n    ListNode* newTail = head;\n    for (int i = 0; i < n - k - 1; i++) newTail = newTail->next;   // n - k - 1 steps from the head\n    ListNode* newHead = newTail->next;\n    newTail->next = nullptr;             // cut the ring after the new tail\n    return newHead;\n}"
+      "code": "class Solution {\npublic:\n    ListNode* rotateRight(ListNode* head, int k) {\n        if (head == nullptr || head->next == nullptr) {\n            return head;\n        }\n\n        // Count the nodes and find the tail.\n        int n = 1;\n        ListNode* tail = head;\n        while (tail->next != nullptr) {\n            tail = tail->next;\n            n++;\n        }\n\n        // Rotating by n changes nothing.\n        k %= n;\n        if (k == 0) {\n            return head;\n        }\n\n        // Close the list into a ring.\n        tail->next = head;\n\n        // The new tail is n - k - 1 steps from the head.\n        ListNode* newTail = head;\n        for (int i = 0; i < n - k - 1; i++) {\n            newTail = newTail->next;\n        }\n\n        // Cut the ring after the new tail.\n        ListNode* newHead = newTail->next;\n        newTail->next = nullptr;\n        return newHead;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def rotate_right(head, k):\n    if head is None or head.next is None:\n        return head\n\n    # Count the nodes and find the tail.\n    n = 1\n    tail = head\n    while tail.next is not None:\n        tail = tail.next\n        n += 1\n\n    # Rotating by n changes nothing.\n    k %= n\n    if k == 0:\n        return head\n\n    # Close the list into a ring.\n    tail.next = head\n\n    # The new tail is n - k - 1 steps from the head.\n    new_tail = head\n    for _ in range(n - k - 1):\n        new_tail = new_tail.next\n\n    # Cut the ring after the new tail.\n    new_head = new_tail.next\n    new_tail.next = None\n    return new_head"
     },
     {
       "type": "paragraph",
@@ -3210,5 +3200,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:36:04.613Z"
 }

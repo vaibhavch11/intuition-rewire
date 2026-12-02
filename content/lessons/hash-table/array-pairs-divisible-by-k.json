@@ -807,23 +807,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function canArrange(arr, k) {\n  const used = new Array(arr.length).fill(false);\n  for (let i = 0; i < arr.length; i++) {\n    if (used[i]) continue;\n    let partner = -1;\n    for (let j = i + 1; j < arr.length; j++) {\n      if (!used[j] && (arr[i] + arr[j]) % k === 0) { partner = j; break; }   // any fitting partner will do\n    }\n    if (partner === -1) return false;                // arr[i] can't be paired\n    used[i] = used[partner] = true;\n  }\n  return true;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def can_arrange(arr, k):\n    used = [False] * len(arr)\n    for i in range(len(arr)):\n        if used[i]:\n            continue\n        partner = next((j for j in range(i + 1, len(arr))\n                        if not used[j] and (arr[i] + arr[j]) % k == 0), -1)   # any fitting partner will do\n        if partner == -1:\n            return False                         # arr[i] can't be paired\n        used[i] = used[partner] = True\n    return True"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean canArrange(int[] arr, int k) {\n    boolean[] used = new boolean[arr.length];\n    for (int i = 0; i < arr.length; i++) {\n        if (used[i]) continue;\n        int partner = -1;\n        for (int j = i + 1; j < arr.length; j++) {\n            if (!used[j] && ((long) arr[i] + arr[j]) % k == 0) { partner = j; break; }   // long: the sum can overflow int\n        }\n        if (partner == -1) return false;             // arr[i] can't be paired\n        used[i] = used[partner] = true;\n    }\n    return true;\n}"
+      "code": "class Solution {\n    public boolean canArrange(int[] arr, int k) {\n        boolean[] used = new boolean[arr.length];\n\n        for (int i = 0; i < arr.length; i++) {\n            if (used[i]) {\n                continue;\n            }\n\n            // Look for any unused partner that makes a sum divisible by k.\n            // (long, because the sum of two ints can overflow.)\n            int partner = -1;\n            for (int j = i + 1; j < arr.length; j++) {\n                if (!used[j] && ((long) arr[i] + arr[j]) % k == 0) {\n                    partner = j;\n                    break;\n                }\n            }\n\n            // Nobody fits: arr[i] can't be paired.\n            if (partner == -1) {\n                return false;\n            }\n            used[i] = true;\n            used[partner] = true;\n        }\n\n        return true;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool canArrange(vector<int>& arr, int k) {\n    vector<bool> used(arr.size(), false);\n    for (int i = 0; i < (int)arr.size(); i++) {\n        if (used[i]) continue;\n        int partner = -1;\n        for (int j = i + 1; j < (int)arr.size(); j++) {\n            if (!used[j] && ((long long)arr[i] + arr[j]) % k == 0) { partner = j; break; }   // the sum can overflow int\n        }\n        if (partner == -1) return false;             // arr[i] can't be paired\n        used[i] = used[partner] = true;\n    }\n    return true;\n}"
+      "code": "class Solution {\npublic:\n    bool canArrange(vector<int>& arr, int k) {\n        int n = arr.size();\n        vector<bool> used(n, false);\n\n        for (int i = 0; i < n; i++) {\n            if (used[i]) {\n                continue;\n            }\n\n            // Look for any unused partner that makes a sum divisible by k.\n            // (long long, because the sum of two ints can overflow.)\n            int partner = -1;\n            for (int j = i + 1; j < n; j++) {\n                if (!used[j] && ((long long)arr[i] + arr[j]) % k == 0) {\n                    partner = j;\n                    break;\n                }\n            }\n\n            // Nobody fits: arr[i] can't be paired.\n            if (partner == -1) {\n                return false;\n            }\n            used[i] = true;\n            used[partner] = true;\n        }\n\n        return true;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def can_arrange(arr, k):\n    used = [False] * len(arr)\n\n    for i in range(len(arr)):\n        if used[i]:\n            continue\n\n        # Look for any unused partner that makes a sum divisible by k.\n        partner = -1\n        for j in range(i + 1, len(arr)):\n            if not used[j] and (arr[i] + arr[j]) % k == 0:\n                partner = j\n                break\n\n        # Nobody fits: arr[i] can't be paired.\n        if partner == -1:\n            return False\n        used[i] = True\n        used[partner] = True\n\n    return True"
     },
     {
       "type": "paragraph",
@@ -1565,7 +1560,7 @@
     },
     {
       "type": "paragraph",
-      "text": "One trap: in JavaScript, Java and C++, `-1 % 3` is **−1**, not 2. Normalise with `((x % k) + k) % k` so every remainder lands in 0..k − 1. (Python's `%` already does this.)"
+      "text": "One trap: in Java and C++, `-1 % 3` is **−1**, not 2. Normalise with `((x % k) + k) % k` so every remainder lands in 0..k − 1. (Python's `%` already does this.)"
     },
     {
       "type": "heading",
@@ -1577,23 +1572,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function canArrange(arr, k) {\n  const rem = arr.map((x) => ((x % k) + k) % k).sort((a, b) => a - b);\n  let i = 0;\n  while (i < rem.length && rem[i] === 0) i++;        // multiples of k pair with each other\n  if (i % 2 !== 0) return false;\n  for (let j = rem.length - 1; i < j; i++, j--) {\n    if (rem[i] + rem[j] !== k) return false;          // the smallest left must pair with the largest\n  }\n  return true;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def can_arrange(arr, k):\n    rem = sorted(x % k for x in arr)              # Python's % is already 0..k-1\n    i = 0\n    while i < len(rem) and rem[i] == 0:           # multiples of k pair with each other\n        i += 1\n    if i % 2:\n        return False\n    j = len(rem) - 1\n    while i < j:\n        if rem[i] + rem[j] != k:                  # the smallest left must pair with the largest\n            return False\n        i += 1\n        j -= 1\n    return True"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean canArrange(int[] arr, int k) {\n    int[] rem = new int[arr.length];\n    for (int t = 0; t < arr.length; t++) rem[t] = ((arr[t] % k) + k) % k;\n    Arrays.sort(rem);\n    int i = 0;\n    while (i < rem.length && rem[i] == 0) i++;         // multiples of k pair with each other\n    if (i % 2 != 0) return false;\n    for (int j = rem.length - 1; i < j; i++, j--) {\n        if (rem[i] + rem[j] != k) return false;        // the smallest left must pair with the largest\n    }\n    return true;\n}"
+      "code": "class Solution {\n    public boolean canArrange(int[] arr, int k) {\n        // Only each number's remainder matters.\n        // ((x % k) + k) % k keeps it in 0..k-1, even for negative numbers.\n        int[] rem = new int[arr.length];\n        for (int t = 0; t < arr.length; t++) {\n            rem[t] = ((arr[t] % k) + k) % k;\n        }\n        Arrays.sort(rem);\n\n        // Multiples of k (remainder 0) must pair with each other.\n        int i = 0;\n        while (i < rem.length && rem[i] == 0) {\n            i++;\n        }\n        if (i % 2 != 0) {\n            return false;\n        }\n\n        // The smallest remainder left must pair with the largest.\n        int j = rem.length - 1;\n        while (i < j) {\n            if (rem[i] + rem[j] != k) {\n                return false;\n            }\n            i++;\n            j--;\n        }\n        return true;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool canArrange(vector<int>& arr, int k) {\n    vector<int> rem;\n    for (int x : arr) rem.push_back(((x % k) + k) % k);\n    sort(rem.begin(), rem.end());\n    int i = 0;\n    while (i < (int)rem.size() && rem[i] == 0) i++;    // multiples of k pair with each other\n    if (i % 2 != 0) return false;\n    for (int j = (int)rem.size() - 1; i < j; i++, j--) {\n        if (rem[i] + rem[j] != k) return false;        // the smallest left must pair with the largest\n    }\n    return true;\n}"
+      "code": "class Solution {\npublic:\n    bool canArrange(vector<int>& arr, int k) {\n        // Only each number's remainder matters.\n        // ((x % k) + k) % k keeps it in 0..k-1, even for negative numbers.\n        vector<int> rem;\n        for (int x : arr) {\n            rem.push_back(((x % k) + k) % k);\n        }\n        sort(rem.begin(), rem.end());\n\n        // Multiples of k (remainder 0) must pair with each other.\n        int i = 0;\n        while (i < rem.size() && rem[i] == 0) {\n            i++;\n        }\n        if (i % 2 != 0) {\n            return false;\n        }\n\n        // The smallest remainder left must pair with the largest.\n        int j = rem.size() - 1;\n        while (i < j) {\n            if (rem[i] + rem[j] != k) {\n                return false;\n            }\n            i++;\n            j--;\n        }\n        return true;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def can_arrange(arr, k):\n    # Only each number's remainder matters.\n    # (Python's % already gives 0..k-1, even for negative numbers.)\n    rem = sorted(x % k for x in arr)\n\n    # Multiples of k (remainder 0) must pair with each other.\n    i = 0\n    while i < len(rem) and rem[i] == 0:\n        i += 1\n    if i % 2 != 0:\n        return False\n\n    # The smallest remainder left must pair with the largest.\n    j = len(rem) - 1\n    while i < j:\n        if rem[i] + rem[j] != k:\n            return False\n        i += 1\n        j -= 1\n    return True"
     },
     {
       "type": "paragraph",
@@ -2622,23 +2612,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function canArrange(arr, k) {\n  const count = new Map();                            // remainder -> how many\n  for (const x of arr) {\n    const r = ((x % k) + k) % k;                      // 0..k-1, even for negatives\n    count.set(r, (count.get(r) ?? 0) + 1);\n  }\n  for (const [r, c] of count) {\n    if (r === 0 || 2 * r === k) {\n      if (c % 2 !== 0) return false;                  // these pair among themselves\n    } else if (c !== (count.get(k - r) ?? 0)) {\n      return false;                                   // every r needs its own k - r\n    }\n  }\n  return true;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import Counter\n\ndef can_arrange(arr, k):\n    count = Counter(x % k for x in arr)           # remainder -> how many\n    for r, c in count.items():\n        if r == 0 or 2 * r == k:\n            if c % 2:\n                return False                      # these pair among themselves\n        elif c != count[k - r]:\n            return False                          # every r needs its own k - r\n    return True"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean canArrange(int[] arr, int k) {\n    Map<Integer, Integer> count = new HashMap<>();        // remainder -> how many\n    for (int x : arr) count.merge(((x % k) + k) % k, 1, Integer::sum);   // 0..k-1, even for negatives\n    for (Map.Entry<Integer, Integer> e : count.entrySet()) {\n        int r = e.getKey(), c = e.getValue();\n        if (r == 0 || 2 * r == k) {\n            if (c % 2 != 0) return false;                 // these pair among themselves\n        } else if (c != count.getOrDefault(k - r, 0)) {\n            return false;                                 // every r needs its own k - r\n        }\n    }\n    return true;\n}"
+      "code": "class Solution {\n    public boolean canArrange(int[] arr, int k) {\n        // Each remainder -> how many numbers have it (0..k-1, even for negatives).\n        Map<Integer, Integer> count = new HashMap<>();\n        for (int x : arr) {\n            int r = ((x % k) + k) % k;\n            count.put(r, count.getOrDefault(r, 0) + 1);\n        }\n\n        for (int r : count.keySet()) {\n            int c = count.get(r);\n\n            if (r == 0 || 2 * r == k) {\n                // These pair among themselves, so there must be an even number.\n                if (c % 2 != 0) {\n                    return false;\n                }\n            } else if (c != count.getOrDefault(k - r, 0)) {\n                // Every number with remainder r needs one with remainder k - r.\n                return false;\n            }\n        }\n        return true;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool canArrange(vector<int>& arr, int k) {\n    unordered_map<int, int> count;                    // remainder -> how many\n    for (int x : arr) count[((x % k) + k) % k]++;     // 0..k-1, even for negatives\n    for (auto& [r, c] : count) {\n        if (r == 0 || 2 * r == k) {\n            if (c % 2 != 0) return false;             // these pair among themselves\n        } else {\n            auto it = count.find(k - r);              // find, not [], so nothing is inserted mid-loop\n            if (it == count.end() || it->second != c) return false;   // every r needs its own k - r\n        }\n    }\n    return true;\n}"
+      "code": "class Solution {\npublic:\n    bool canArrange(vector<int>& arr, int k) {\n        // Each remainder -> how many numbers have it (0..k-1, even for negatives).\n        unordered_map<int, int> count;\n        for (int x : arr) {\n            count[((x % k) + k) % k]++;\n        }\n\n        for (auto& entry : count) {\n            int r = entry.first;\n            int c = entry.second;\n\n            if (r == 0 || 2 * r == k) {\n                // These pair among themselves, so there must be an even number.\n                if (c % 2 != 0) {\n                    return false;\n                }\n            } else {\n                // Every number with remainder r needs one with remainder k - r.\n                // (find, not [], so nothing new is added while we loop.)\n                auto partner = count.find(k - r);\n                if (partner == count.end() || partner->second != c) {\n                    return false;\n                }\n            }\n        }\n        return true;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def can_arrange(arr, k):\n    # Each remainder -> how many numbers have it.\n    count = {}\n    for x in arr:\n        r = x % k\n        count[r] = count.get(r, 0) + 1\n\n    for r in count:\n        c = count[r]\n\n        if r == 0 or 2 * r == k:\n            # These pair among themselves, so there must be an even number.\n            if c % 2 != 0:\n                return False\n        elif c != count.get(k - r, 0):\n            # Every number with remainder r needs one with remainder k - r.\n            return False\n    return True"
     },
     {
       "type": "paragraph",
@@ -2704,5 +2689,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

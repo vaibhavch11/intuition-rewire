@@ -1026,23 +1026,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minMeetingRooms(intervals) {\n  let best = 0;\n  for (const [t] of intervals) {                     // the busiest moment starts at some meeting's start\n    let running = 0;\n    for (const [s, e] of intervals) if (s <= t && t < e) running++;\n    best = Math.max(best, running);\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def min_meeting_rooms(intervals):\n    best = 0\n    for t, _ in intervals:                # the busiest moment starts at some meeting's start\n        running = sum(1 for s, e in intervals if s <= t < e)\n        best = max(best, running)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int minMeetingRooms(int[][] intervals) {\n    int best = 0;\n    for (int[] m : intervals) {                       // the busiest moment starts at some meeting's start\n        int t = m[0], running = 0;\n        for (int[] o : intervals) if (o[0] <= t && t < o[1]) running++;\n        best = Math.max(best, running);\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int minMeetingRooms(int[][] intervals) {\n        int best = 0;\n\n        // The busiest moment is always some meeting's start time.\n        for (int[] m : intervals) {\n            int t = m[0];\n\n            // How many meetings are running at time t?\n            int running = 0;\n            for (int[] o : intervals) {\n                if (o[0] <= t && t < o[1]) {\n                    running++;\n                }\n            }\n\n            best = Math.max(best, running);\n        }\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int minMeetingRooms(vector<vector<int>>& intervals) {\n    int best = 0;\n    for (auto& m : intervals) {                       // the busiest moment starts at some meeting's start\n        int t = m[0], running = 0;\n        for (auto& o : intervals) if (o[0] <= t && t < o[1]) running++;\n        best = max(best, running);\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int minMeetingRooms(vector<vector<int>>& intervals) {\n        int best = 0;\n\n        // The busiest moment is always some meeting's start time.\n        for (vector<int>& m : intervals) {\n            int t = m[0];\n\n            // How many meetings are running at time t?\n            int running = 0;\n            for (vector<int>& o : intervals) {\n                if (o[0] <= t && t < o[1]) {\n                    running++;\n                }\n            }\n\n            best = max(best, running);\n        }\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def min_meeting_rooms(intervals):\n    best = 0\n\n    # The busiest moment is always some meeting's start time.\n    for m in intervals:\n        t = m[0]\n\n        # How many meetings are running at time t?\n        running = 0\n        for s, e in intervals:\n            if s <= t < e:\n                running += 1\n\n        best = max(best, running)\n    return best"
     },
     {
       "type": "paragraph",
@@ -1058,23 +1053,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minMeetingRooms(intervals) {\n  const events = [];\n  for (const [s, e] of intervals) events.push([s, 1], [e, -1]);   // a start needs a room, an end frees one\n  events.sort((a, b) => a[0] - b[0] || a[1] - b[1]);              // at the same time, ends come first\n  let rooms = 0, best = 0;\n  for (const [, change] of events) {\n    rooms += change;\n    best = Math.max(best, rooms);\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def min_meeting_rooms(intervals):\n    events = sorted([(s, 1) for s, _ in intervals] + [(e, -1) for _, e in intervals])   # ends sort first at a tie\n    rooms = best = 0\n    for _, change in events:\n        rooms += change\n        best = max(best, rooms)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int minMeetingRooms(int[][] intervals) {\n    int[][] events = new int[intervals.length * 2][];\n    int k = 0;\n    for (int[] m : intervals) {\n        events[k++] = new int[]{m[0], 1};            // a start needs a room\n        events[k++] = new int[]{m[1], -1};           // an end frees one\n    }\n    Arrays.sort(events, (a, b) -> a[0] != b[0] ? Integer.compare(a[0], b[0]) : Integer.compare(a[1], b[1]));   // ends first at a tie\n    int rooms = 0, best = 0;\n    for (int[] ev : events) {\n        rooms += ev[1];\n        best = Math.max(best, rooms);\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int minMeetingRooms(int[][] intervals) {\n        // Two events per meeting: {time, +1} at its start, {time, -1} at its end.\n        int[][] events = new int[intervals.length * 2][];\n        int k = 0;\n        for (int[] m : intervals) {\n            events[k] = new int[]{m[0], 1};\n            events[k + 1] = new int[]{m[1], -1};\n            k += 2;\n        }\n\n        // By time; at a tie, ends (-1) come first so a room is freed before it's reused.\n        Arrays.sort(events, (a, b) -> {\n            if (a[0] != b[0]) {\n                return Integer.compare(a[0], b[0]);\n            }\n            return Integer.compare(a[1], b[1]);\n        });\n\n        // Walk through time, tracking the rooms in use.\n        int rooms = 0;\n        int best = 0;\n        for (int[] ev : events) {\n            rooms += ev[1];\n            best = Math.max(best, rooms);\n        }\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int minMeetingRooms(vector<vector<int>>& intervals) {\n    vector<pair<int, int>> events;\n    for (auto& m : intervals) {\n        events.push_back({m[0], 1});                 // a start needs a room\n        events.push_back({m[1], -1});                // an end frees one\n    }\n    sort(events.begin(), events.end());              // pairs sort by time, then -1 before +1\n    int rooms = 0, best = 0;\n    for (auto& [time, change] : events) {\n        rooms += change;\n        best = max(best, rooms);\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int minMeetingRooms(vector<vector<int>>& intervals) {\n        // Two events per meeting: (time, +1) at its start, (time, -1) at its end.\n        vector<pair<int, int>> events;\n        for (vector<int>& m : intervals) {\n            events.push_back({m[0], 1});\n            events.push_back({m[1], -1});\n        }\n\n        // Pairs sort by time, then -1 before +1: a room is freed before it's reused.\n        sort(events.begin(), events.end());\n\n        // Walk through time, tracking the rooms in use.\n        int rooms = 0;\n        int best = 0;\n        for (auto& [time, change] : events) {\n            rooms += change;\n            best = max(best, rooms);\n        }\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def min_meeting_rooms(intervals):\n    # Two events per meeting: (time, +1) at its start, (time, -1) at its end.\n    events = []\n    for s, e in intervals:\n        events.append((s, 1))\n        events.append((e, -1))\n\n    # Tuples sort by time, then -1 before +1: a room is freed before it's reused.\n    events.sort()\n\n    # Walk through time, tracking the rooms in use.\n    rooms = 0\n    best = 0\n    for time, change in events:\n        rooms += change\n        best = max(best, rooms)\n    return best"
     },
     {
       "type": "paragraph",
@@ -1091,23 +1081,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minMeetingRooms(intervals) {\n  const starts = intervals.map((m) => m[0]).sort((a, b) => a - b);\n  const ends = intervals.map((m) => m[1]).sort((a, b) => a - b);\n  let rooms = 0, best = 0, j = 0;\n  for (let i = 0; i < starts.length; i++) {\n    while (ends[j] <= starts[i]) {   // a meeting ended before this one starts: its room is free\n      rooms--;\n      j++;\n    }\n    rooms++;                         // this meeting takes a room\n    best = Math.max(best, rooms);\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def min_meeting_rooms(intervals):\n    starts = sorted(s for s, _ in intervals)\n    ends = sorted(e for _, e in intervals)\n    rooms = best = j = 0\n    for start in starts:\n        while ends[j] <= start:           # a meeting ended before this one starts: its room is free\n            rooms -= 1\n            j += 1\n        rooms += 1                        # this meeting takes a room\n        best = max(best, rooms)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int minMeetingRooms(int[][] intervals) {\n    int n = intervals.length;\n    int[] starts = new int[n], ends = new int[n];\n    for (int i = 0; i < n; i++) {\n        starts[i] = intervals[i][0];\n        ends[i] = intervals[i][1];\n    }\n    Arrays.sort(starts);\n    Arrays.sort(ends);\n    int rooms = 0, best = 0, j = 0;\n    for (int i = 0; i < n; i++) {\n        while (ends[j] <= starts[i]) {   // a meeting ended before this one starts: its room is free\n            rooms--;\n            j++;\n        }\n        rooms++;                         // this meeting takes a room\n        best = Math.max(best, rooms);\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int minMeetingRooms(int[][] intervals) {\n        int n = intervals.length;\n\n        // All the start times, and all the end times, each sorted.\n        int[] starts = new int[n];\n        int[] ends = new int[n];\n        for (int i = 0; i < n; i++) {\n            starts[i] = intervals[i][0];\n            ends[i] = intervals[i][1];\n        }\n        Arrays.sort(starts);\n        Arrays.sort(ends);\n\n        int rooms = 0;\n        int best = 0;\n        int j = 0;\n        for (int i = 0; i < n; i++) {\n            // A meeting ended before this one starts: its room is free.\n            while (ends[j] <= starts[i]) {\n                rooms--;\n                j++;\n            }\n\n            // This meeting takes a room.\n            rooms++;\n            best = Math.max(best, rooms);\n        }\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int minMeetingRooms(vector<vector<int>>& intervals) {\n    vector<int> starts, ends;\n    for (auto& m : intervals) {\n        starts.push_back(m[0]);\n        ends.push_back(m[1]);\n    }\n    sort(starts.begin(), starts.end());\n    sort(ends.begin(), ends.end());\n    int rooms = 0, best = 0;\n    size_t j = 0;\n    for (int start : starts) {\n        while (ends[j] <= start) {       // a meeting ended before this one starts: its room is free\n            rooms--;\n            j++;\n        }\n        rooms++;                         // this meeting takes a room\n        best = max(best, rooms);\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int minMeetingRooms(vector<vector<int>>& intervals) {\n        // All the start times, and all the end times, each sorted.\n        vector<int> starts;\n        vector<int> ends;\n        for (vector<int>& m : intervals) {\n            starts.push_back(m[0]);\n            ends.push_back(m[1]);\n        }\n        sort(starts.begin(), starts.end());\n        sort(ends.begin(), ends.end());\n\n        int rooms = 0;\n        int best = 0;\n        int j = 0;\n        for (int start : starts) {\n            // A meeting ended before this one starts: its room is free.\n            while (ends[j] <= start) {\n                rooms--;\n                j++;\n            }\n\n            // This meeting takes a room.\n            rooms++;\n            best = max(best, rooms);\n        }\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def min_meeting_rooms(intervals):\n    # All the start times, and all the end times, each sorted.\n    starts = sorted(s for s, e in intervals)\n    ends = sorted(e for s, e in intervals)\n\n    rooms = 0\n    best = 0\n    j = 0\n    for start in starts:\n        # A meeting ended before this one starts: its room is free.\n        while ends[j] <= start:\n            rooms -= 1\n            j += 1\n\n        # This meeting takes a room.\n        rooms += 1\n        best = max(best, rooms)\n    return best"
     },
     {
       "type": "paragraph",
@@ -1171,5 +1156,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:51:39.927Z"
 }

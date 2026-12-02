@@ -1350,23 +1350,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function peakIndexInMountainArray(arr) {\n  let i = 0;\n  while (arr[i] < arr[i + 1]) i++;   // keep climbing while the next value is higher\n  return i;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def peak_index_in_mountain_array(arr):\n    i = 0\n    while arr[i] < arr[i + 1]:            # keep climbing while the next value is higher\n        i += 1\n    return i"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int peakIndexInMountainArray(int[] arr) {\n    int i = 0;\n    while (arr[i] < arr[i + 1]) i++;      // keep climbing while the next value is higher\n    return i;\n}"
+      "code": "class Solution {\n    public int peakIndexInMountainArray(int[] arr) {\n        // Keep climbing while the next value is higher.\n        int i = 0;\n        while (arr[i] < arr[i + 1]) {\n            i++;\n        }\n        return i;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int peakIndexInMountainArray(vector<int>& arr) {\n    int i = 0;\n    while (arr[i] < arr[i + 1]) i++;      // keep climbing while the next value is higher\n    return i;\n}"
+      "code": "class Solution {\npublic:\n    int peakIndexInMountainArray(vector<int>& arr) {\n        // Keep climbing while the next value is higher.\n        int i = 0;\n        while (arr[i] < arr[i + 1]) {\n            i++;\n        }\n        return i;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def peak_index_in_mountain_array(arr):\n    # Keep climbing while the next value is higher.\n    i = 0\n    while arr[i] < arr[i + 1]:\n        i += 1\n    return i"
     },
     {
       "type": "paragraph",
@@ -1383,23 +1378,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function peakIndexInMountainArray(arr) {\n  let low = 0;\n  let high = arr.length - 1;\n  while (low < high) {\n    const mid = low + Math.floor((high - low) / 2);\n    if (arr[mid] < arr[mid + 1]) low = mid + 1;   // still climbing: the peak is to the right\n    else high = mid;                              // going down: the peak is mid or to its left\n  }\n  return low;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def peak_index_in_mountain_array(arr):\n    low, high = 0, len(arr) - 1\n    while low < high:\n        mid = (low + high) // 2\n        if arr[mid] < arr[mid + 1]:\n            low = mid + 1                 # still climbing: the peak is to the right\n        else:\n            high = mid                    # going down: the peak is mid or to its left\n    return low"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int peakIndexInMountainArray(int[] arr) {\n    int low = 0, high = arr.length - 1;\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (arr[mid] < arr[mid + 1]) low = mid + 1;   // still climbing: the peak is to the right\n        else high = mid;                              // going down: the peak is mid or to its left\n    }\n    return low;\n}"
+      "code": "class Solution {\n    public int peakIndexInMountainArray(int[] arr) {\n        int low = 0;\n        int high = arr.length - 1;\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (arr[mid] < arr[mid + 1]) {\n                // Still climbing: the peak is to the right.\n                low = mid + 1;\n            } else {\n                // Going down: the peak is mid or to its left.\n                high = mid;\n            }\n        }\n        return low;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int peakIndexInMountainArray(vector<int>& arr) {\n    int low = 0, high = arr.size() - 1;\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (arr[mid] < arr[mid + 1]) low = mid + 1;   // still climbing: the peak is to the right\n        else high = mid;                              // going down: the peak is mid or to its left\n    }\n    return low;\n}"
+      "code": "class Solution {\npublic:\n    int peakIndexInMountainArray(vector<int>& arr) {\n        int low = 0;\n        int high = arr.size() - 1;\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (arr[mid] < arr[mid + 1]) {\n                // Still climbing: the peak is to the right.\n                low = mid + 1;\n            } else {\n                // Going down: the peak is mid or to its left.\n                high = mid;\n            }\n        }\n        return low;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def peak_index_in_mountain_array(arr):\n    low = 0\n    high = len(arr) - 1\n\n    while low < high:\n        mid = (low + high) // 2\n        if arr[mid] < arr[mid + 1]:\n            # Still climbing: the peak is to the right.\n            low = mid + 1\n        else:\n            # Going down: the peak is mid or to its left.\n            high = mid\n    return low"
     },
     {
       "type": "paragraph",
@@ -1455,5 +1445,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:15:51.183Z"
 }

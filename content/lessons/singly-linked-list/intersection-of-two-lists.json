@@ -1662,23 +1662,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function getIntersectionNode(headA, headB) {\n  for (let a = headA; a !== null; a = a.next) {\n    for (let b = headB; b !== null; b = b.next) {\n      if (a === b) return a;   // the same node object\n    }\n  }\n  return null;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def get_intersection_node(headA, headB):\n    a = headA\n    while a is not None:\n        b = headB\n        while b is not None:\n            if a is b:           # the same node object\n                return a\n            b = b.next\n        a = a.next\n    return None"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {\n        for (ListNode a = headA; a != null; a = a.next) {\n            for (ListNode b = headB; b != null; b = b.next) {\n                if (a == b) return a;   // the same node object\n            }\n        }\n        return null;\n    }\n}"
+      "code": "class Solution {\n    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {\n        // Check every pair of nodes.\n        for (ListNode a = headA; a != null; a = a.next) {\n            for (ListNode b = headB; b != null; b = b.next) {\n                // The same node object (not just the same value).\n                if (a == b) {\n                    return a;\n                }\n            }\n        }\n        return null;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* getIntersectionNode(ListNode* headA, ListNode* headB) {\n        for (ListNode* a = headA; a != nullptr; a = a->next) {\n            for (ListNode* b = headB; b != nullptr; b = b->next) {\n                if (a == b) return a;   // the same node object\n            }\n        }\n        return nullptr;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* getIntersectionNode(ListNode* headA, ListNode* headB) {\n        // Check every pair of nodes.\n        for (ListNode* a = headA; a != nullptr; a = a->next) {\n            for (ListNode* b = headB; b != nullptr; b = b->next) {\n                // The same node object (not just the same value).\n                if (a == b) {\n                    return a;\n                }\n            }\n        }\n        return nullptr;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def get_intersection_node(headA, headB):\n    # Check every pair of nodes.\n    a = headA\n    while a is not None:\n        b = headB\n        while b is not None:\n            # The same node object (not just the same value).\n            if a is b:\n                return a\n            b = b.next\n        a = a.next\n    return None"
     },
     {
       "type": "paragraph",
@@ -1694,23 +1689,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function getIntersectionNode(headA, headB) {\n  const inA = new Set();\n  for (let a = headA; a !== null; a = a.next) inA.add(a);\n  for (let b = headB; b !== null; b = b.next) {\n    if (inA.has(b)) return b;   // first shared node\n  }\n  return null;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def get_intersection_node(headA, headB):\n    in_a = set()\n    while headA is not None:\n        in_a.add(headA)\n        headA = headA.next\n    while headB is not None:\n        if headB in in_a:        # first shared node\n            return headB\n        headB = headB.next\n    return None"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {\n        Set<ListNode> inA = new HashSet<>();\n        for (ListNode a = headA; a != null; a = a.next) inA.add(a);\n        for (ListNode b = headB; b != null; b = b.next) {\n            if (inA.contains(b)) return b;   // first shared node\n        }\n        return null;\n    }\n}"
+      "code": "class Solution {\n    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {\n        // Remember every node of A.\n        Set<ListNode> inA = new HashSet<>();\n        for (ListNode a = headA; a != null; a = a.next) {\n            inA.add(a);\n        }\n\n        // The first node of B that is also in A.\n        for (ListNode b = headB; b != null; b = b.next) {\n            if (inA.contains(b)) {\n                return b;\n            }\n        }\n        return null;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* getIntersectionNode(ListNode* headA, ListNode* headB) {\n        unordered_set<ListNode*> inA;\n        for (ListNode* a = headA; a != nullptr; a = a->next) inA.insert(a);\n        for (ListNode* b = headB; b != nullptr; b = b->next) {\n            if (inA.count(b)) return b;   // first shared node\n        }\n        return nullptr;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* getIntersectionNode(ListNode* headA, ListNode* headB) {\n        // Remember every node of A.\n        unordered_set<ListNode*> inA;\n        for (ListNode* a = headA; a != nullptr; a = a->next) {\n            inA.insert(a);\n        }\n\n        // The first node of B that is also in A.\n        for (ListNode* b = headB; b != nullptr; b = b->next) {\n            if (inA.count(b)) {\n                return b;\n            }\n        }\n        return nullptr;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def get_intersection_node(headA, headB):\n    # Remember every node of A.\n    in_a = set()\n    while headA is not None:\n        in_a.add(headA)\n        headA = headA.next\n\n    # The first node of B that is also in A.\n    while headB is not None:\n        if headB in in_a:\n            return headB\n        headB = headB.next\n    return None"
     },
     {
       "type": "paragraph",
@@ -3363,23 +3353,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function getIntersectionNode(headA, headB) {\n  let a = headA;\n  let b = headB;\n  while (a !== b) {\n    a = a === null ? headB : a.next;   // off the end: switch to B\n    b = b === null ? headA : b.next;   // off the end: switch to A\n  }\n  return a;   // the join, or null if there isn't one\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def get_intersection_node(headA, headB):\n    a, b = headA, headB\n    while a is not b:\n        a = headB if a is None else a.next   # off the end: switch to B\n        b = headA if b is None else b.next   # off the end: switch to A\n    return a   # the join, or None if there isn't one"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {\n        ListNode a = headA, b = headB;\n        while (a != b) {\n            a = (a == null) ? headB : a.next;   // off the end: switch to B\n            b = (b == null) ? headA : b.next;   // off the end: switch to A\n        }\n        return a;   // the join, or null if there isn't one\n    }\n}"
+      "code": "class Solution {\n    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {\n        ListNode a = headA;\n        ListNode b = headB;\n\n        // Each pointer walks its own list, then the other one.\n        // Both travel the same distance, so they meet at the join (or both reach null).\n        while (a != b) {\n            if (a == null) {\n                a = headB;\n            } else {\n                a = a.next;\n            }\n\n            if (b == null) {\n                b = headA;\n            } else {\n                b = b.next;\n            }\n        }\n        return a;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* getIntersectionNode(ListNode* headA, ListNode* headB) {\n        ListNode* a = headA;\n        ListNode* b = headB;\n        while (a != b) {\n            a = (a == nullptr) ? headB : a->next;   // off the end: switch to B\n            b = (b == nullptr) ? headA : b->next;   // off the end: switch to A\n        }\n        return a;   // the join, or nullptr if there isn't one\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* getIntersectionNode(ListNode* headA, ListNode* headB) {\n        ListNode* a = headA;\n        ListNode* b = headB;\n\n        // Each pointer walks its own list, then the other one.\n        // Both travel the same distance, so they meet at the join (or both reach nullptr).\n        while (a != b) {\n            if (a == nullptr) {\n                a = headB;\n            } else {\n                a = a->next;\n            }\n\n            if (b == nullptr) {\n                b = headA;\n            } else {\n                b = b->next;\n            }\n        }\n        return a;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def get_intersection_node(headA, headB):\n    a = headA\n    b = headB\n\n    # Each pointer walks its own list, then the other one.\n    # Both travel the same distance, so they meet at the join (or both reach None).\n    while a is not b:\n        if a is None:\n            a = headB\n        else:\n            a = a.next\n\n        if b is None:\n            b = headA\n        else:\n            b = b.next\n    return a"
     },
     {
       "type": "paragraph",
@@ -3430,5 +3415,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:36:04.186Z"
 }

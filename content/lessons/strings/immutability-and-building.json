@@ -2,7 +2,7 @@
   "blocks": [
     {
       "type": "paragraph",
-      "text": "In JavaScript, Python and Java, a string is **immutable**: once it exists, its characters can never change. Every operation that seems to change a string — upper-casing, replacing, appending — actually builds a **new** string and leaves the old one untouched. C++ is the exception: a `std::string` can be edited in place."
+      "text": "In Java and Python, a string is **immutable**: once it exists, its characters can never change. Every operation that seems to change a string — upper-casing, replacing, appending — actually builds a **new** string and leaves the old one untouched. C++ is the exception: a `std::string` can be edited in place."
     },
     {
       "type": "code",
@@ -1306,7 +1306,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Some runtimes soften this — modern JavaScript engines and CPython can sometimes extend a string in place — but neither guarantees it, and Java's `+=` in a loop really does copy each time. In an interview, assume `+=` on a string in a loop is O(n²)."
+      "text": "Some runtimes soften this — CPython can sometimes extend a string in place — but it isn't guaranteed, and Java's `+=` in a loop really does copy each time. In an interview, assume `+=` on a string in a loop is O(n²)."
     },
     {
       "type": "heading",
@@ -1320,7 +1320,6 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**JavaScript** — push pieces into an array, then `parts.join(\"\")`.",
         "**Python** — append pieces to a list, then `\"\".join(parts)`.",
         "**Java** — `StringBuilder`: `append(...)` is amortized O(1), like `ArrayList.add`, and `toString()` copies once at the end.",
         "**C++** — `std::string` itself is the builder: `s += piece` and `s.push_back(c)` append in place, amortized O(1). (But `s = s + piece` still builds a full temporary copy.)"
@@ -2093,5 +2092,5 @@
       "text": "Converting costs O(n) once, and every change after that is O(1). Many interview questions skip this step by handing you the characters as an array already — Reverse String in the next chapter is one."
     }
   ],
-  "updatedAt": "2026-10-15T10:10:26.322Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

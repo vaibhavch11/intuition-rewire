@@ -2659,7 +2659,7 @@
     },
     {
       "type": "paragraph",
-      "text": "An array is created with a fixed amount of room. When it fills up, a growable array (JavaScript arrays, Python lists, Java's `ArrayList`, C++'s `vector`) has to grab a **bigger block** and **copy every element** into it. A linked list never runs out of room in that way: each new node is just one more small allocation."
+      "text": "An array is created with a fixed amount of room. When it fills up, a growable array (Java's `ArrayList`, C++'s `vector`, Python lists) has to grab a **bigger block** and **copy every element** into it. A linked list never runs out of room in that way: each new node is just one more small allocation."
     },
     {
       "type": "drawing",
@@ -4885,5 +4885,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-10-03T07:44:14.012Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

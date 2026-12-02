@@ -2728,23 +2728,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function sortList(head) {\n  const values = [];\n  for (let node = head; node !== null; node = node.next) values.push(node.val);\n  values.sort((a, b) => a - b);\n  let i = 0;\n  for (let node = head; node !== null; node = node.next) node.val = values[i++];   // write them back in order\n  return head;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def sort_list(head):\n    values = []\n    node = head\n    while node:\n        values.append(node.val)\n        node = node.next\n    values.sort()\n    node = head\n    for v in values:                      # write them back in order\n        node.val = v\n        node = node.next\n    return head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "ListNode sortList(ListNode head) {\n    List<Integer> values = new ArrayList<>();\n    for (ListNode node = head; node != null; node = node.next) values.add(node.val);\n    Collections.sort(values);\n    int i = 0;\n    for (ListNode node = head; node != null; node = node.next) node.val = values.get(i++);   // write them back\n    return head;\n}"
+      "code": "class Solution {\n    public ListNode sortList(ListNode head) {\n        // Copy the values out...\n        List<Integer> values = new ArrayList<>();\n        for (ListNode node = head; node != null; node = node.next) {\n            values.add(node.val);\n        }\n\n        // ...sort them...\n        Collections.sort(values);\n\n        // ...and write them back in order.\n        int i = 0;\n        for (ListNode node = head; node != null; node = node.next) {\n            node.val = values.get(i);\n            i++;\n        }\n        return head;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "ListNode* sortList(ListNode* head) {\n    vector<int> values;\n    for (ListNode* node = head; node; node = node->next) values.push_back(node->val);\n    sort(values.begin(), values.end());\n    int i = 0;\n    for (ListNode* node = head; node; node = node->next) node->val = values[i++];   // write them back in order\n    return head;\n}"
+      "code": "class Solution {\npublic:\n    ListNode* sortList(ListNode* head) {\n        // Copy the values out...\n        vector<int> values;\n        for (ListNode* node = head; node != nullptr; node = node->next) {\n            values.push_back(node->val);\n        }\n\n        // ...sort them...\n        sort(values.begin(), values.end());\n\n        // ...and write them back in order.\n        int i = 0;\n        for (ListNode* node = head; node != nullptr; node = node->next) {\n            node->val = values[i];\n            i++;\n        }\n        return head;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def sort_list(head):\n    # Copy the values out...\n    values = []\n    node = head\n    while node:\n        values.append(node.val)\n        node = node.next\n\n    # ...sort them...\n    values.sort()\n\n    # ...and write them back in order.\n    node = head\n    for v in values:\n        node.val = v\n        node = node.next\n    return head"
     },
     {
       "type": "paragraph",
@@ -2761,23 +2756,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function sortList(head) {\n  if (head === null || head.next === null) return head;   // 0 or 1 nodes: sorted\n  let slow = head, fast = head.next;                      // find the middle\n  while (fast !== null && fast.next !== null) {\n    slow = slow.next;\n    fast = fast.next.next;\n  }\n  const right = slow.next;\n  slow.next = null;                                       // cut the list in two\n  return mergeLists(sortList(head), sortList(right));\n}\n\nfunction mergeLists(a, b) {\n  const dummy = new ListNode(0);\n  let tail = dummy;\n  while (a !== null && b !== null) {\n    if (a.val <= b.val) { tail.next = a; a = a.next; }\n    else { tail.next = b; b = b.next; }\n    tail = tail.next;\n  }\n  tail.next = a !== null ? a : b;                         // attach whatever is left\n  return dummy.next;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def sort_list(head):\n    if head is None or head.next is None:\n        return head                       # 0 or 1 nodes: sorted\n    slow, fast = head, head.next          # find the middle\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n    right = slow.next\n    slow.next = None                      # cut the list in two\n    return merge_lists(sort_list(head), sort_list(right))\n\n\ndef merge_lists(a, b):\n    dummy = tail = ListNode(0)\n    while a and b:\n        if a.val <= b.val:\n            tail.next, a = a, a.next\n        else:\n            tail.next, b = b, b.next\n        tail = tail.next\n    tail.next = a if a else b             # attach whatever is left\n    return dummy.next"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "ListNode sortList(ListNode head) {\n    if (head == null || head.next == null) return head;   // 0 or 1 nodes: sorted\n    ListNode slow = head, fast = head.next;               // find the middle\n    while (fast != null && fast.next != null) {\n        slow = slow.next;\n        fast = fast.next.next;\n    }\n    ListNode right = slow.next;\n    slow.next = null;                                     // cut the list in two\n    return mergeLists(sortList(head), sortList(right));\n}\n\nListNode mergeLists(ListNode a, ListNode b) {\n    ListNode dummy = new ListNode(0), tail = dummy;\n    while (a != null && b != null) {\n        if (a.val <= b.val) { tail.next = a; a = a.next; }\n        else { tail.next = b; b = b.next; }\n        tail = tail.next;\n    }\n    tail.next = a != null ? a : b;                        // attach whatever is left\n    return dummy.next;\n}"
+      "code": "class Solution {\n    public ListNode sortList(ListNode head) {\n        // 0 or 1 nodes: already sorted.\n        if (head == null || head.next == null) {\n            return head;\n        }\n\n        // Find the middle: fast moves two steps for each step of slow.\n        ListNode slow = head;\n        ListNode fast = head.next;\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n        }\n\n        // Cut the list in two.\n        ListNode right = slow.next;\n        slow.next = null;\n\n        // Sort each half, then merge them.\n        return mergeLists(sortList(head), sortList(right));\n    }\n\n    // Merge two sorted lists into one.\n    private ListNode mergeLists(ListNode a, ListNode b) {\n        ListNode dummy = new ListNode(0);\n        ListNode tail = dummy;\n\n        while (a != null && b != null) {\n            if (a.val <= b.val) {\n                tail.next = a;\n                a = a.next;\n            } else {\n                tail.next = b;\n                b = b.next;\n            }\n            tail = tail.next;\n        }\n\n        // Attach whatever is left.\n        if (a != null) {\n            tail.next = a;\n        } else {\n            tail.next = b;\n        }\n        return dummy.next;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "ListNode* mergeLists(ListNode* a, ListNode* b) {\n    ListNode dummy(0);\n    ListNode* tail = &dummy;\n    while (a && b) {\n        if (a->val <= b->val) { tail->next = a; a = a->next; }\n        else { tail->next = b; b = b->next; }\n        tail = tail->next;\n    }\n    tail->next = a ? a : b;                               // attach whatever is left\n    return dummy.next;\n}\n\nListNode* sortList(ListNode* head) {\n    if (!head || !head->next) return head;                // 0 or 1 nodes: sorted\n    ListNode* slow = head;\n    ListNode* fast = head->next;                          // find the middle\n    while (fast && fast->next) {\n        slow = slow->next;\n        fast = fast->next->next;\n    }\n    ListNode* right = slow->next;\n    slow->next = nullptr;                                 // cut the list in two\n    return mergeLists(sortList(head), sortList(right));\n}"
+      "code": "class Solution {\npublic:\n    ListNode* sortList(ListNode* head) {\n        // 0 or 1 nodes: already sorted.\n        if (head == nullptr || head->next == nullptr) {\n            return head;\n        }\n\n        // Find the middle: fast moves two steps for each step of slow.\n        ListNode* slow = head;\n        ListNode* fast = head->next;\n        while (fast != nullptr && fast->next != nullptr) {\n            slow = slow->next;\n            fast = fast->next->next;\n        }\n\n        // Cut the list in two.\n        ListNode* right = slow->next;\n        slow->next = nullptr;\n\n        // Sort each half, then merge them.\n        return mergeLists(sortList(head), sortList(right));\n    }\n\nprivate:\n    // Merge two sorted lists into one.\n    ListNode* mergeLists(ListNode* a, ListNode* b) {\n        ListNode dummy(0);\n        ListNode* tail = &dummy;\n\n        while (a != nullptr && b != nullptr) {\n            if (a->val <= b->val) {\n                tail->next = a;\n                a = a->next;\n            } else {\n                tail->next = b;\n                b = b->next;\n            }\n            tail = tail->next;\n        }\n\n        // Attach whatever is left.\n        if (a != nullptr) {\n            tail->next = a;\n        } else {\n            tail->next = b;\n        }\n        return dummy.next;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def sort_list(head):\n    # 0 or 1 nodes: already sorted.\n    if head is None or head.next is None:\n        return head\n\n    # Find the middle: fast moves two steps for each step of slow.\n    slow = head\n    fast = head.next\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n\n    # Cut the list in two.\n    right = slow.next\n    slow.next = None\n\n    # Sort each half, then merge them.\n    return merge_lists(sort_list(head), sort_list(right))\n\n\ndef merge_lists(a, b):\n    # Merge two sorted lists into one.\n    dummy = ListNode(0)\n    tail = dummy\n\n    while a and b:\n        if a.val <= b.val:\n            tail.next = a\n            a = a.next\n        else:\n            tail.next = b\n            b = b.next\n        tail = tail.next\n\n    # Attach whatever is left.\n    if a:\n        tail.next = a\n    else:\n        tail.next = b\n    return dummy.next"
     },
     {
       "type": "paragraph",
@@ -2834,5 +2824,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:57:15.607Z"
 }

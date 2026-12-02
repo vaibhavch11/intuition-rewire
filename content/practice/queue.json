@@ -3,42 +3,53 @@
     "describe": "A first-in, first-out queue stored in an array. dequeue and front return -1 when it's empty.",
     "design": "ArrayQueue",
     "ctor": [],
-    "methods": {
-      "enqueue": [[["x", "int"]], "void"],
-      "dequeue": [[], "int"],
-      "front": [[], "int"],
-      "isEmpty": [[], "bool"],
-      "size": [[], "int"]
-    },
-    "pyMethods": { "isEmpty": "is_empty" },
+    "methods": {"enqueue": [[["x", "int"]], "void"], "dequeue": [[], "int"], "front": [[], "int"], "isEmpty": [[], "bool"], "size": [[], "int"]},
+    "pyMethods": {"isEmpty": "is_empty"},
     "examples": [
-      {
-        "calls": [
-          ["enqueue", [10]], ["enqueue", [20]], ["front", [], 10], ["dequeue", [], 10], ["size", [], 1],
-          ["dequeue", [], 20], ["dequeue", [], -1], ["isEmpty", [], true]
-        ]
-      },
-      {
-        "calls": [
-          ["enqueue", [1]], ["enqueue", [2]], ["enqueue", [3]], ["enqueue", [4]], ["dequeue", [], 1],
-          ["enqueue", [5]], ["enqueue", [6]], ["size", [], 5], ["dequeue", [], 2], ["front", [], 3]
-        ]
-      }
+      {"calls": [["enqueue", [10]], ["enqueue", [20]], ["front", [], 10], ["dequeue", [], 10], ["size", [], 1], ["dequeue", [], 20], ["dequeue", [], -1], ["isEmpty", [], true]]},
+      {"calls": [["enqueue", [1]], ["enqueue", [2]], ["enqueue", [3]], ["enqueue", [4]], ["dequeue", [], 1], ["enqueue", [5]], ["enqueue", [6]], ["size", [], 5], ["dequeue", [], 2], ["front", [], 3]]}
     ]
   },
   "queue-using-two-stacks": {
     "describe": "A first-in, first-out queue built from two stacks.",
     "design": "MyQueue",
     "ctor": [],
-    "methods": {
-      "push": [[["x", "int"]], "void"],
-      "pop": [[], "int"],
-      "peek": [[], "int"],
-      "empty": [[], "bool"]
-    },
+    "methods": {"push": [[["x", "int"]], "void"], "pop": [[], "int"], "peek": [[], "int"], "empty": [[], "bool"]},
     "examples": [
-      { "calls": [["push", [1]], ["push", [2]], ["peek", [], 1], ["pop", [], 1], ["empty", [], false]] },
-      { "calls": [["push", [5]], ["pop", [], 5], ["push", [6]], ["push", [7]], ["peek", [], 6], ["pop", [], 6], ["pop", [], 7], ["empty", [], true]] }
+      {"calls": [["push", [1]], ["push", [2]], ["peek", [], 1], ["pop", [], 1], ["empty", [], false]]},
+      {"calls": [["push", [5]], ["pop", [], 5], ["push", [6]], ["push", [7]], ["peek", [], 6], ["pop", [], 6], ["pop", [], 7], ["empty", [], true]]}
+    ]
+  },
+  "queue-using-linked-list": {
+    "describe": "A first-in, first-out queue built from linked-list nodes. dequeue and front return -1 when it's empty.",
+    "design": "LinkedQueue",
+    "ctor": [],
+    "needs": ["ListNode"],
+    "methods": {"enqueue": [[["x", "int"]], "void"], "dequeue": [[], "int"], "front": [[], "int"], "isEmpty": [[], "bool"], "size": [[], "int"]},
+    "pyMethods": {"isEmpty": "is_empty"},
+    "examples": [
+      {"calls": [["enqueue", [10]], ["enqueue", [20]], ["front", [], 10], ["dequeue", [], 10], ["size", [], 1], ["dequeue", [], 20], ["dequeue", [], -1], ["isEmpty", [], true]]},
+      {"calls": [["enqueue", [1]], ["dequeue", [], 1], ["enqueue", [2]], ["enqueue", [3]], ["front", [], 2], ["size", [], 2]]}
+    ]
+  },
+  "stack-using-two-queues": {
+    "describe": "A last-in, first-out stack built from two queues.",
+    "design": "MyStack",
+    "ctor": [],
+    "methods": {"push": [[["x", "int"]], "void"], "pop": [[], "int"], "top": [[], "int"], "empty": [[], "bool"]},
+    "examples": [
+      {"calls": [["push", [1]], ["push", [2]], ["top", [], 2], ["pop", [], 2], ["empty", [], false]]},
+      {"calls": [["push", [4]], ["push", [5]], ["push", [6]], ["pop", [], 6], ["top", [], 5], ["pop", [], 5], ["pop", [], 4], ["empty", [], true]]}
+    ]
+  },
+  "stack-using-one-queue": {
+    "describe": "A last-in, first-out stack built from a single queue.",
+    "design": "MyStack",
+    "ctor": [],
+    "methods": {"push": [[["x", "int"]], "void"], "pop": [[], "int"], "top": [[], "int"], "empty": [[], "bool"]},
+    "examples": [
+      {"calls": [["push", [1]], ["push", [2]], ["push", [3]], ["pop", [], 3], ["top", [], 2], ["empty", [], false]]},
+      {"calls": [["push", [7]], ["top", [], 7], ["pop", [], 7], ["empty", [], true]]}
     ]
   }
 }

@@ -45,5 +45,139 @@
       ["abbccc", "cccbba"],
       ["x", "x"]
     ]
+  },
+  "minimum-absolute-difference": {
+    "describe": "Return every pair [a, b] (a < b) with the smallest difference, in ascending order.",
+    "fn": "minimumAbsDifference",
+    "params": [["arr", "int[]"]],
+    "returns": "List<List<int>>",
+    "examples": [
+      [[4, 2, 1, 3], [[1, 2], [2, 3], [3, 4]]],
+      [[1, 3, 6, 10, 15], [[1, 3]]],
+      [[3, 8, -10, 23, 19, -4, -14, 27], [[-14, -10], [19, 23], [23, 27]]]
+    ]
+  },
+  "meeting-rooms": {
+    "describe": "Each interval is [start, end]. Can one person attend every meeting?",
+    "fn": "canAttendMeetings",
+    "params": [["intervals", "int[][]"]],
+    "returns": "bool",
+    "examples": [
+      [[[0, 30], [5, 10], [15, 20]], false],
+      [[[7, 10], [2, 4]], true],
+      [[[1, 5], [5, 8]], true]
+    ]
+  },
+  "h-index": {
+    "describe": "Return the largest h such that h papers each have at least h citations.",
+    "fn": "hIndex",
+    "params": [["citations", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[3, 0, 6, 1, 5], 3],
+      [[1, 3, 1], 1],
+      [[10, 8, 9], 3],
+      [[0, 0], 0]
+    ]
+  },
+  "meeting-rooms-ii": {
+    "describe": "Each interval is [start, end]. Return the fewest rooms needed to hold every meeting.",
+    "fn": "minMeetingRooms",
+    "params": [["intervals", "int[][]"]],
+    "returns": "int",
+    "examples": [
+      [[[0, 30], [5, 10], [15, 20]], 2],
+      [[[7, 10], [2, 4]], 1],
+      [[[1, 10], [2, 9], [3, 8], [4, 7]], 4],
+      [[[1, 5], [5, 8]], 1]
+    ]
+  },
+  "relative-sort-array": {
+    "describe": "Order arr1 like arr2; values not in arr2 go at the end, ascending. Values are 0..1000.",
+    "fn": "relativeSortArray",
+    "params": [["arr1", "int[]"], ["arr2", "int[]"]],
+    "returns": "int[]",
+    "examples": [
+      [[2, 3, 1, 3, 2, 4, 6, 7, 9, 2], [2, 1, 4, 3, 9], [2, 2, 2, 1, 4, 3, 3, 9, 6, 7]],
+      [[28, 6, 22, 8, 44, 17], [22, 28, 8, 6], [22, 28, 8, 6, 17, 44]]
+    ]
+  },
+  "largest-number": {
+    "describe": "Arrange the numbers to form the largest number, returned as a string.",
+    "fn": "largestNumber",
+    "params": [["nums", "int[]"]],
+    "returns": "string",
+    "examples": [
+      [[10, 2], "210"],
+      [[3, 30, 34, 5, 9], "9534330"],
+      [[0, 0], "0"]
+    ]
+  },
+  "height-checker": {
+    "describe": "Heights are 1..100. Count the places where heights differs from its sorted order.",
+    "fn": "heightChecker",
+    "params": [["heights", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[1, 1, 4, 2, 1, 3], 3],
+      [[5, 1, 2, 3, 4], 5],
+      [[1, 2, 3, 4, 5], 0]
+    ]
+  },
+  "sort-array-by-parity": {
+    "describe": "Move every even number before every odd number and return the array.",
+    "fn": "sortArrayByParity",
+    "params": [["nums", "int[]"]],
+    "returns": "int[]",
+    "examples": [
+      [[1, 2], [2, 1]],
+      [[3, 3, 4], [4, 3, 3]],
+      [[1, 1, 2, 2], [2, 2, 1, 1]],
+      [[0], [0]]
+    ]
+  },
+  "maximum-gap": {
+    "describe": "Return the biggest difference between neighbours once nums is sorted (0 if fewer than 2 numbers).",
+    "fn": "maximumGap",
+    "params": [["nums", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[3, 6, 9, 1], 3],
+      [[1, 10, 5, 50, 52, 25], 25],
+      [[10], 0]
+    ]
+  },
+  "sort-list": {
+    "describe": "Sort the linked list in ascending order and return its head.",
+    "fn": "sortList",
+    "params": [["head", "ListNode"]],
+    "returns": "ListNode",
+    "examples": [
+      [[4, 2, 1, 3], [1, 2, 3, 4]],
+      [[-1, 5, 3, 4, 0], [-1, 0, 3, 4, 5]],
+      [[], []]
+    ]
+  },
+  "count-inversions": {
+    "describe": "Count the pairs i < j with nums[i] > nums[j].",
+    "fn": "countInversions",
+    "params": [["nums", "int[]"]],
+    "returns": "long",
+    "examples": [
+      [[2, 4, 1, 3, 5], 3],
+      [[5, 4, 3, 2, 1], 10],
+      [[1, 2, 3, 4], 0]
+    ]
+  },
+  "reverse-pairs": {
+    "describe": "Count the pairs i < j with nums[i] > 2 * nums[j].",
+    "fn": "reversePairs",
+    "params": [["nums", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[1, 3, 2, 3, 1], 2],
+      [[2, 4, 3, 5, 1], 3],
+      [[2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647], 0]
+    ]
   }
 }

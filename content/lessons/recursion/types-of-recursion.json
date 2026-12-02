@@ -1956,7 +1956,7 @@
       "ordered": false,
       "items": [
         "**Linear recursion** — each call makes **one** recursive call: factorial, sum of a list, reversing a string. The call tree is a single path: **n calls, depth n**.",
-        "**Tail recursion** — linear recursion where the call is the **last** thing the function does, carrying the answer in a parameter. Could run in O(1) space, but JavaScript, Python and Java don't optimise it.",
+        "**Tail recursion** — linear recursion where the call is the **last** thing the function does, carrying the answer in a parameter. Could run in O(1) space, but Java and Python don't optimise it.",
         "**Tree (multiple) recursion** — each call makes **two or more** calls: Fibonacci, generating subsets, most backtracking. The tree **branches**, so calls grow exponentially — **b^depth** for b branches — while memory is still just the depth.",
         "**Divide and conquer** — split the input into parts, solve each part recursively, combine: merge sort, quick sort, binary search, fast power. Halving each time keeps the depth to **log n**.",
         "**Mutual recursion** — two functions that call each other, like `isEven(n)` calling `isOdd(n − 1)`. Parsers for nested expressions work this way."
@@ -2079,5 +2079,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-10-26T20:31:27.451Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

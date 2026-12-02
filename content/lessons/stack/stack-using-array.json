@@ -1992,23 +1992,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class ArrayStack {\n  constructor() {\n    this.data = [];\n  }\n  push(x) {\n    for (let i = this.data.length; i > 0; i--) {\n      this.data[i] = this.data[i - 1];   // shift everything one place right\n    }\n    this.data[0] = x;                    // the top lives at index 0\n  }\n  pop() {\n    if (this.data.length === 0) return -1;\n    const x = this.data[0];\n    for (let i = 0; i + 1 < this.data.length; i++) {\n      this.data[i] = this.data[i + 1];   // shift everything back left\n    }\n    this.data.length--;\n    return x;\n  }\n  top() {\n    return this.data.length === 0 ? -1 : this.data[0];\n  }\n  isEmpty() {\n    return this.data.length === 0;\n  }\n  size() {\n    return this.data.length;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "class ArrayStack:\n    def __init__(self):\n        self.data = []\n\n    def push(self, x):\n        self.data.insert(0, x)       # shifts every item right: O(n)\n\n    def pop(self):\n        if not self.data:\n            return -1\n        return self.data.pop(0)      # shifts every item left: O(n)\n\n    def top(self):\n        return self.data[0] if self.data else -1\n\n    def isEmpty(self):\n        return len(self.data) == 0\n\n    def size(self):\n        return len(self.data)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class ArrayStack {\n    private int[] data = new int[1000];\n    private int n = 0;\n\n    void push(int x) {\n        for (int i = n; i > 0; i--) data[i] = data[i - 1];   // shift right\n        data[0] = x;                                          // top at index 0\n        n++;\n    }\n\n    int pop() {\n        if (n == 0) return -1;\n        int x = data[0];\n        for (int i = 0; i + 1 < n; i++) data[i] = data[i + 1];   // shift left\n        n--;\n        return x;\n    }\n\n    int top() {\n        return n == 0 ? -1 : data[0];\n    }\n\n    boolean isEmpty() {\n        return n == 0;\n    }\n\n    int size() {\n        return n;\n    }\n}"
+      "code": "class ArrayStack {\n    private int[] data = new int[1000];\n    // How many items the stack holds. The top is at index 0.\n    private int n = 0;\n\n    public void push(int x) {\n        // Shift every item one place right to make room at the front: O(n).\n        for (int i = n; i > 0; i--) {\n            data[i] = data[i - 1];\n        }\n        data[0] = x;\n        n++;\n    }\n\n    public int pop() {\n        if (n == 0) {\n            return -1;\n        }\n        int x = data[0];\n\n        // Shift every item one place left to close the gap: O(n).\n        for (int i = 0; i + 1 < n; i++) {\n            data[i] = data[i + 1];\n        }\n        n--;\n        return x;\n    }\n\n    public int top() {\n        return n == 0 ? -1 : data[0];\n    }\n\n    public boolean isEmpty() {\n        return n == 0;\n    }\n\n    public int size() {\n        return n;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class ArrayStack {\n    vector<int> data;\n\npublic:\n    void push(int x) {\n        data.insert(data.begin(), x);    // shifts every item right: O(n)\n    }\n\n    int pop() {\n        if (data.empty()) return -1;\n        int x = data.front();\n        data.erase(data.begin());        // shifts every item left: O(n)\n        return x;\n    }\n\n    int top() {\n        return data.empty() ? -1 : data.front();\n    }\n\n    bool isEmpty() {\n        return data.empty();\n    }\n\n    int size() {\n        return data.size();\n    }\n};"
+      "code": "class ArrayStack {\n    // The items. The top is at index 0.\n    vector<int> data;\n\npublic:\n    void push(int x) {\n        // Inserting at the front shifts every item right: O(n).\n        data.insert(data.begin(), x);\n    }\n\n    int pop() {\n        if (data.empty()) {\n            return -1;\n        }\n        int x = data[0];\n        // Erasing the front shifts every item left: O(n).\n        data.erase(data.begin());\n        return x;\n    }\n\n    int top() {\n        return data.empty() ? -1 : data[0];\n    }\n\n    bool isEmpty() {\n        return data.empty();\n    }\n\n    int size() {\n        return data.size();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "class ArrayStack:\n    def __init__(self):\n        # The items. The top is at index 0.\n        self.data = []\n\n    def push(self, x):\n        # Inserting at the front shifts every item right: O(n).\n        self.data.insert(0, x)\n\n    def pop(self):\n        if not self.data:\n            return -1\n        # Removing the front shifts every item left: O(n).\n        return self.data.pop(0)\n\n    def top(self):\n        return self.data[0] if self.data else -1\n\n    def isEmpty(self):\n        return len(self.data) == 0\n\n    def size(self):\n        return len(self.data)"
     },
     {
       "type": "paragraph",
@@ -2024,23 +2019,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class ArrayStack {\n  constructor(capacity = 1000) {\n    this.data = new Array(capacity);\n    this.n = 0;                          // items in the stack; top is data[n - 1]\n  }\n  push(x) {\n    if (this.n === this.data.length) throw new Error(\"stack overflow\");\n    this.data[this.n] = x;\n    this.n++;\n  }\n  pop() {\n    if (this.n === 0) return -1;         // underflow\n    this.n--;\n    return this.data[this.n];\n  }\n  top() {\n    return this.n === 0 ? -1 : this.data[this.n - 1];\n  }\n  isEmpty() {\n    return this.n === 0;\n  }\n  size() {\n    return this.n;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "class ArrayStack:\n    def __init__(self, capacity=1000):\n        self.data = [0] * capacity\n        self.n = 0                       # items in the stack; top is data[n - 1]\n\n    def push(self, x):\n        if self.n == len(self.data):\n            raise OverflowError(\"stack overflow\")\n        self.data[self.n] = x\n        self.n += 1\n\n    def pop(self):\n        if self.n == 0:\n            return -1                    # underflow\n        self.n -= 1\n        return self.data[self.n]\n\n    def top(self):\n        return -1 if self.n == 0 else self.data[self.n - 1]\n\n    def isEmpty(self):\n        return self.n == 0\n\n    def size(self):\n        return self.n"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class ArrayStack {\n    private final int[] data;\n    private int n = 0;                   // items in the stack; top is data[n - 1]\n\n    ArrayStack() {\n        this(1000);\n    }\n\n    ArrayStack(int capacity) {\n        data = new int[capacity];\n    }\n\n    void push(int x) {\n        if (n == data.length) throw new IllegalStateException(\"stack overflow\");\n        data[n++] = x;\n    }\n\n    int pop() {\n        if (n == 0) return -1;           // underflow\n        return data[--n];\n    }\n\n    int top() {\n        return n == 0 ? -1 : data[n - 1];\n    }\n\n    boolean isEmpty() {\n        return n == 0;\n    }\n\n    int size() {\n        return n;\n    }\n}"
+      "code": "class ArrayStack {\n    private int[] data;\n    // How many items the stack holds. The top is data[n - 1].\n    private int n = 0;\n\n    public ArrayStack() {\n        data = new int[1000];\n    }\n\n    public void push(int x) {\n        // A fixed size: there's no room for more.\n        if (n == data.length) {\n            throw new IllegalStateException(\"stack overflow\");\n        }\n        // The top is at the end: no shifting, O(1).\n        data[n] = x;\n        n++;\n    }\n\n    public int pop() {\n        // Nothing to take.\n        if (n == 0) {\n            return -1;\n        }\n        n--;\n        return data[n];\n    }\n\n    public int top() {\n        return n == 0 ? -1 : data[n - 1];\n    }\n\n    public boolean isEmpty() {\n        return n == 0;\n    }\n\n    public int size() {\n        return n;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class ArrayStack {\n    vector<int> data;\n    int n = 0;                           // items in the stack; top is data[n - 1]\n\npublic:\n    ArrayStack(int capacity = 1000) : data(capacity) {}\n\n    void push(int x) {\n        if (n == (int)data.size()) throw overflow_error(\"stack overflow\");\n        data[n++] = x;\n    }\n\n    int pop() {\n        if (n == 0) return -1;           // underflow\n        return data[--n];\n    }\n\n    int top() {\n        return n == 0 ? -1 : data[n - 1];\n    }\n\n    bool isEmpty() {\n        return n == 0;\n    }\n\n    int size() {\n        return n;\n    }\n};"
+      "code": "class ArrayStack {\n    vector<int> data = vector<int>(1000);\n    // How many items the stack holds. The top is data[n - 1].\n    int n = 0;\n\npublic:\n    void push(int x) {\n        // A fixed size: there's no room for more.\n        if (n == data.size()) {\n            throw overflow_error(\"stack overflow\");\n        }\n        // The top is at the end: no shifting, O(1).\n        data[n] = x;\n        n++;\n    }\n\n    int pop() {\n        // Nothing to take.\n        if (n == 0) {\n            return -1;\n        }\n        n--;\n        return data[n];\n    }\n\n    int top() {\n        return n == 0 ? -1 : data[n - 1];\n    }\n\n    bool isEmpty() {\n        return n == 0;\n    }\n\n    int size() {\n        return n;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "class ArrayStack:\n    def __init__(self):\n        self.data = [0] * 1000\n        # How many items the stack holds. The top is data[n - 1].\n        self.n = 0\n\n    def push(self, x):\n        # A fixed size: there's no room for more.\n        if self.n == len(self.data):\n            raise OverflowError(\"stack overflow\")\n        # The top is at the end: no shifting, O(1).\n        self.data[self.n] = x\n        self.n += 1\n\n    def pop(self):\n        # Nothing to take.\n        if self.n == 0:\n            return -1\n        self.n -= 1\n        return self.data[self.n]\n\n    def top(self):\n        return -1 if self.n == 0 else self.data[self.n - 1]\n\n    def isEmpty(self):\n        return self.n == 0\n\n    def size(self):\n        return self.n"
     },
     {
       "type": "paragraph",
@@ -2052,7 +2042,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Keep the top at the end, but when the array is full, **grow** it: allocate an array **twice as big**, copy the items over, and carry on. That copy costs O(n) — but it happens so rarely that, averaged over all pushes, push is still **O(1)**. This is exactly how JavaScript arrays, Python lists, Java's `ArrayList` and C++'s `vector` grow."
+      "text": "Keep the top at the end, but when the array is full, **grow** it: allocate an array **twice as big**, copy the items over, and carry on. That copy costs O(n) — but it happens so rarely that, averaged over all pushes, push is still **O(1)**. This is exactly how Java's `ArrayList`, C++'s `vector` and Python lists grow."
     },
     {
       "type": "drawing",
@@ -3727,23 +3717,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class ArrayStack {\n  constructor() {\n    this.data = new Array(2);   // room for 2 items to start\n    this.n = 0;                 // how many items; the top is data[n - 1]\n  }\n  push(x) {\n    if (this.n === this.data.length) this.grow();\n    this.data[this.n] = x;\n    this.n++;\n  }\n  pop() {\n    if (this.n === 0) return -1;   // underflow\n    this.n--;\n    return this.data[this.n];      // the slot keeps its old value; n just forgets it\n  }\n  top() {\n    return this.n === 0 ? -1 : this.data[this.n - 1];\n  }\n  isEmpty() {\n    return this.n === 0;\n  }\n  size() {\n    return this.n;\n  }\n  grow() {\n    const bigger = new Array(this.data.length * 2);\n    for (let i = 0; i < this.n; i++) bigger[i] = this.data[i];\n    this.data = bigger;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "class ArrayStack:\n    def __init__(self):\n        self.data = [0] * 2          # room for 2 items to start\n        self.n = 0                   # how many items; the top is data[n - 1]\n\n    def push(self, x):\n        if self.n == len(self.data):\n            self._grow()\n        self.data[self.n] = x\n        self.n += 1\n\n    def pop(self):\n        if self.n == 0:\n            return -1                # underflow\n        self.n -= 1\n        return self.data[self.n]\n\n    def top(self):\n        return -1 if self.n == 0 else self.data[self.n - 1]\n\n    def isEmpty(self):\n        return self.n == 0\n\n    def size(self):\n        return self.n\n\n    def _grow(self):\n        bigger = [0] * (len(self.data) * 2)\n        for i in range(self.n):\n            bigger[i] = self.data[i]\n        self.data = bigger"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class ArrayStack {\n    private int[] data = new int[2];     // room for 2 items to start\n    private int n = 0;                   // how many items; the top is data[n - 1]\n\n    void push(int x) {\n        if (n == data.length) grow();\n        data[n++] = x;\n    }\n\n    int pop() {\n        if (n == 0) return -1;           // underflow\n        return data[--n];\n    }\n\n    int top() {\n        return n == 0 ? -1 : data[n - 1];\n    }\n\n    boolean isEmpty() {\n        return n == 0;\n    }\n\n    int size() {\n        return n;\n    }\n\n    private void grow() {\n        int[] bigger = new int[data.length * 2];\n        for (int i = 0; i < n; i++) bigger[i] = data[i];\n        data = bigger;\n    }\n}"
+      "code": "class ArrayStack {\n    // Room for 2 items to start; it doubles whenever it fills up.\n    private int[] data = new int[2];\n    // How many items the stack holds. The top is data[n - 1].\n    private int n = 0;\n\n    public void push(int x) {\n        if (n == data.length) {\n            grow();\n        }\n        data[n] = x;\n        n++;\n    }\n\n    public int pop() {\n        if (n == 0) {\n            return -1;\n        }\n        n--;\n        return data[n];\n    }\n\n    public int top() {\n        return n == 0 ? -1 : data[n - 1];\n    }\n\n    public boolean isEmpty() {\n        return n == 0;\n    }\n\n    public int size() {\n        return n;\n    }\n\n    // Copy everything into an array twice as big.\n    private void grow() {\n        int[] bigger = new int[data.length * 2];\n        for (int i = 0; i < n; i++) {\n            bigger[i] = data[i];\n        }\n        data = bigger;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class ArrayStack {\n    vector<int> data = vector<int>(2);   // room for 2 items to start\n    int n = 0;                           // how many items; the top is data[n - 1]\n\n    void grow() {\n        vector<int> bigger(data.size() * 2);\n        for (int i = 0; i < n; i++) bigger[i] = data[i];\n        data = move(bigger);\n    }\n\npublic:\n    void push(int x) {\n        if (n == (int)data.size()) grow();\n        data[n++] = x;\n    }\n\n    int pop() {\n        if (n == 0) return -1;           // underflow\n        return data[--n];\n    }\n\n    int top() {\n        return n == 0 ? -1 : data[n - 1];\n    }\n\n    bool isEmpty() {\n        return n == 0;\n    }\n\n    int size() {\n        return n;\n    }\n};"
+      "code": "class ArrayStack {\n    // Room for 2 items to start; it doubles whenever it fills up.\n    vector<int> data = vector<int>(2);\n    // How many items the stack holds. The top is data[n - 1].\n    int n = 0;\n\n    // Copy everything into a vector twice as big.\n    void grow() {\n        vector<int> bigger(data.size() * 2);\n        for (int i = 0; i < n; i++) {\n            bigger[i] = data[i];\n        }\n        data = bigger;\n    }\n\npublic:\n    void push(int x) {\n        if (n == data.size()) {\n            grow();\n        }\n        data[n] = x;\n        n++;\n    }\n\n    int pop() {\n        if (n == 0) {\n            return -1;\n        }\n        n--;\n        return data[n];\n    }\n\n    int top() {\n        return n == 0 ? -1 : data[n - 1];\n    }\n\n    bool isEmpty() {\n        return n == 0;\n    }\n\n    int size() {\n        return n;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "class ArrayStack:\n    def __init__(self):\n        # Room for 2 items to start; it doubles whenever it fills up.\n        self.data = [0] * 2\n        # How many items the stack holds. The top is data[n - 1].\n        self.n = 0\n\n    def push(self, x):\n        if self.n == len(self.data):\n            self.grow()\n        self.data[self.n] = x\n        self.n += 1\n\n    def pop(self):\n        if self.n == 0:\n            return -1\n        self.n -= 1\n        return self.data[self.n]\n\n    def top(self):\n        return -1 if self.n == 0 else self.data[self.n - 1]\n\n    def isEmpty(self):\n        return self.n == 0\n\n    def size(self):\n        return self.n\n\n    # Copy everything into a list twice as big.\n    def grow(self):\n        bigger = [0] * (len(self.data) * 2)\n        for i in range(self.n):\n            bigger[i] = self.data[i]\n        self.data = bigger"
     },
     {
       "type": "paragraph",
@@ -3798,5 +3783,5 @@
       "text": "**Follow-up:** some implementations also **shrink** the array (halve it when it's only a quarter full) so memory follows the stack back down. Shrinking at **half** full instead would cause thrashing — alternating push/pop at the boundary would copy every time."
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

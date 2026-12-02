@@ -1375,23 +1375,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function topView(root) {\n  const all = [];                            // [column, depth, visit order, value] for every node\n  let order = 0;\n  function dfs(node, col, depth) {\n    if (node === null) return;\n    all.push([col, depth, order++, node.val]);\n    dfs(node.left, col - 1, depth + 1);\n    dfs(node.right, col + 1, depth + 1);\n  }\n  dfs(root, 0, 0);\n  all.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);   // by column, then height\n  const view = [];\n  for (let i = 0; i < all.length; i++) {\n    if (i === 0 || all[i][0] !== all[i - 1][0]) view.push(all[i][3]);   // first of each column\n  }\n  return view;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def top_view(root):\n    nodes = []                               # (column, depth, visit order, value) for every node\n    def dfs(node, col, depth):\n        if node is None:\n            return\n        nodes.append((col, depth, len(nodes), node.val))\n        dfs(node.left, col - 1, depth + 1)\n        dfs(node.right, col + 1, depth + 1)\n    dfs(root, 0, 0)\n    nodes.sort()                             # by column, then depth, then visit order\n    view = []\n    for i, (col, _, _, val) in enumerate(nodes):\n        if i == 0 or col != nodes[i - 1][0]:\n            view.append(val)                 # first of each column\n    return view"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public List<Integer> topView(TreeNode root) {\n    List<int[]> all = new ArrayList<>();     // {column, depth, visit order, value} for every node\n    dfs(root, 0, 0, all);\n    all.sort((a, b) -> a[0] != b[0] ? a[0] - b[0] : a[1] != b[1] ? a[1] - b[1] : a[2] - b[2]);\n    List<Integer> view = new ArrayList<>();\n    for (int i = 0; i < all.size(); i++) {\n        if (i == 0 || all.get(i)[0] != all.get(i - 1)[0]) view.add(all.get(i)[3]);   // first of each column\n    }\n    return view;\n}\n\nvoid dfs(TreeNode node, int col, int depth, List<int[]> all) {\n    if (node == null) return;\n    all.add(new int[]{col, depth, all.size(), node.val});\n    dfs(node.left, col - 1, depth + 1, all);\n    dfs(node.right, col + 1, depth + 1, all);\n}"
+      "code": "class Solution {\n    public List<Integer> topView(TreeNode root) {\n        // {column, depth, visit order, value} for every node.\n        List<int[]> all = new ArrayList<>();\n        dfs(root, 0, 0, all);\n\n        // Sort by column, then depth, then visit order.\n        all.sort((a, b) -> {\n            if (a[0] != b[0]) {\n                return a[0] - b[0];\n            }\n            if (a[1] != b[1]) {\n                return a[1] - b[1];\n            }\n            return a[2] - b[2];\n        });\n\n        // The first entry of each column is the one seen from above.\n        List<Integer> view = new ArrayList<>();\n        for (int i = 0; i < all.size(); i++) {\n            if (i == 0 || all.get(i)[0] != all.get(i - 1)[0]) {\n                view.add(all.get(i)[3]);\n            }\n        }\n        return view;\n    }\n\n    private void dfs(TreeNode node, int col, int depth, List<int[]> all) {\n        if (node == null) {\n            return;\n        }\n        all.add(new int[]{col, depth, all.size(), node.val});\n        dfs(node.left, col - 1, depth + 1, all);\n        dfs(node.right, col + 1, depth + 1, all);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void dfs(TreeNode* node, int col, int depth, vector<array<int, 4>>& all) {\n    if (node == nullptr) return;\n    all.push_back({col, depth, (int)all.size(), node->val});   // column, depth, visit order, value\n    dfs(node->left, col - 1, depth + 1, all);\n    dfs(node->right, col + 1, depth + 1, all);\n}\n\nvector<int> topView(TreeNode* root) {\n    vector<array<int, 4>> all;\n    dfs(root, 0, 0, all);\n    sort(all.begin(), all.end());            // by column, then depth, then visit order\n    vector<int> view;\n    for (size_t i = 0; i < all.size(); i++) {\n        if (i == 0 || all[i][0] != all[i - 1][0]) view.push_back(all[i][3]);   // first of each column\n    }\n    return view;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> topView(TreeNode* root) {\n        // {column, depth, visit order, value} for every node.\n        vector<array<int, 4>> all;\n        dfs(root, 0, 0, all);\n\n        // Arrays sort by column, then depth, then visit order.\n        sort(all.begin(), all.end());\n\n        // The first entry of each column is the one seen from above.\n        vector<int> view;\n        for (int i = 0; i < all.size(); i++) {\n            if (i == 0 || all[i][0] != all[i - 1][0]) {\n                view.push_back(all[i][3]);\n            }\n        }\n        return view;\n    }\n\nprivate:\n    void dfs(TreeNode* node, int col, int depth, vector<array<int, 4>>& all) {\n        if (node == nullptr) {\n            return;\n        }\n        all.push_back({col, depth, (int)all.size(), node->val});\n        dfs(node->left, col - 1, depth + 1, all);\n        dfs(node->right, col + 1, depth + 1, all);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def top_view(root):\n    # (column, depth, visit order, value) for every node.\n    nodes = []\n    dfs(root, 0, 0, nodes)\n\n    # Tuples sort by column, then depth, then visit order.\n    nodes.sort()\n\n    # The first entry of each column is the one seen from above.\n    view = []\n    for i in range(len(nodes)):\n        if i == 0 or nodes[i][0] != nodes[i - 1][0]:\n            view.append(nodes[i][3])\n    return view\n\n\ndef dfs(node, col, depth, nodes):\n    if node is None:\n        return\n    nodes.append((col, depth, len(nodes), node.val))\n    dfs(node.left, col - 1, depth + 1, nodes)\n    dfs(node.right, col + 1, depth + 1, nodes)"
     },
     {
       "type": "paragraph",
@@ -1407,23 +1402,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function topView(root) {\n  const top = new Map();                     // column -> [depth, value] of the highest node so far\n  function dfs(node, col, depth) {\n    if (node === null) return;\n    if (!top.has(col) || depth < top.get(col)[0]) top.set(col, [depth, node.val]);   // higher than before?\n    dfs(node.left, col - 1, depth + 1);\n    dfs(node.right, col + 1, depth + 1);\n  }\n  dfs(root, 0, 0);\n  return [...top.keys()].sort((a, b) => a - b).map((col) => top.get(col)[1]);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def top_view(root):\n    top = {}                                 # column -> (depth, value) of the highest node so far\n    def dfs(node, col, depth):\n        if node is None:\n            return\n        if col not in top or depth < top[col][0]:\n            top[col] = (depth, node.val)     # higher than before?\n        dfs(node.left, col - 1, depth + 1)\n        dfs(node.right, col + 1, depth + 1)\n    dfs(root, 0, 0)\n    return [top[col][1] for col in sorted(top)]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public List<Integer> topView(TreeNode root) {\n    TreeMap<Integer, int[]> top = new TreeMap<>();   // column -> {depth, value}, kept sorted by column\n    dfs(root, 0, 0, top);\n    List<Integer> view = new ArrayList<>();\n    for (int[] entry : top.values()) view.add(entry[1]);\n    return view;\n}\n\nvoid dfs(TreeNode node, int col, int depth, TreeMap<Integer, int[]> top) {\n    if (node == null) return;\n    if (!top.containsKey(col) || depth < top.get(col)[0]) top.put(col, new int[]{depth, node.val});   // higher than before?\n    dfs(node.left, col - 1, depth + 1, top);\n    dfs(node.right, col + 1, depth + 1, top);\n}"
+      "code": "class Solution {\n    public List<Integer> topView(TreeNode root) {\n        // column -> {depth, value} of the highest node so far, kept sorted by column.\n        TreeMap<Integer, int[]> top = new TreeMap<>();\n        dfs(root, 0, 0, top);\n\n        List<Integer> view = new ArrayList<>();\n        for (int[] entry : top.values()) {\n            view.add(entry[1]);\n        }\n        return view;\n    }\n\n    private void dfs(TreeNode node, int col, int depth, TreeMap<Integer, int[]> top) {\n        if (node == null) {\n            return;\n        }\n\n        // Higher than anything seen in this column before?\n        if (!top.containsKey(col) || depth < top.get(col)[0]) {\n            top.put(col, new int[]{depth, node.val});\n        }\n        dfs(node.left, col - 1, depth + 1, top);\n        dfs(node.right, col + 1, depth + 1, top);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void dfs(TreeNode* node, int col, int depth, map<int, pair<int, int>>& top) {\n    if (node == nullptr) return;\n    auto it = top.find(col);\n    if (it == top.end() || depth < it->second.first) top[col] = {depth, node->val};   // higher than before?\n    dfs(node->left, col - 1, depth + 1, top);\n    dfs(node->right, col + 1, depth + 1, top);\n}\n\nvector<int> topView(TreeNode* root) {\n    map<int, pair<int, int>> top;            // column -> (depth, value), kept sorted by column\n    dfs(root, 0, 0, top);\n    vector<int> view;\n    for (const auto& [col, entry] : top) view.push_back(entry.second);\n    return view;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> topView(TreeNode* root) {\n        // column -> (depth, value) of the highest node so far, kept sorted by column.\n        map<int, pair<int, int>> top;\n        dfs(root, 0, 0, top);\n\n        vector<int> view;\n        for (auto& [col, entry] : top) {\n            view.push_back(entry.second);\n        }\n        return view;\n    }\n\nprivate:\n    void dfs(TreeNode* node, int col, int depth, map<int, pair<int, int>>& top) {\n        if (node == nullptr) {\n            return;\n        }\n\n        // Higher than anything seen in this column before?\n        if (!top.count(col) || depth < top[col].first) {\n            top[col] = {depth, node->val};\n        }\n        dfs(node->left, col - 1, depth + 1, top);\n        dfs(node->right, col + 1, depth + 1, top);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def top_view(root):\n    # column -> (depth, value) of the highest node so far.\n    top = {}\n    dfs(root, 0, 0, top)\n\n    view = []\n    for col in sorted(top):\n        view.append(top[col][1])\n    return view\n\n\ndef dfs(node, col, depth, top):\n    if node is None:\n        return\n\n    # Higher than anything seen in this column before?\n    if col not in top or depth < top[col][0]:\n        top[col] = (depth, node.val)\n    dfs(node.left, col - 1, depth + 1, top)\n    dfs(node.right, col + 1, depth + 1, top)"
     },
     {
       "type": "paragraph",
@@ -1604,23 +1594,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function topView(root) {\n  if (root === null) return [];\n  const first = new Map();                   // column -> first value seen there\n  let minCol = 0, maxCol = 0;\n  const queue = [[root, 0]];\n  while (queue.length > 0) {\n    const [node, col] = queue.shift();\n    if (!first.has(col)) first.set(col, node.val);   // BFS meets the highest node first\n    minCol = Math.min(minCol, col);\n    maxCol = Math.max(maxCol, col);\n    if (node.left) queue.push([node.left, col - 1]);\n    if (node.right) queue.push([node.right, col + 1]);\n  }\n  const view = [];\n  for (let c = minCol; c <= maxCol; c++) view.push(first.get(c));\n  return view;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import deque\n\ndef top_view(root):\n    if root is None:\n        return []\n    first = {}                               # column -> first value seen there\n    min_col = max_col = 0\n    queue = deque([(root, 0)])\n    while queue:\n        node, col = queue.popleft()\n        if col not in first:\n            first[col] = node.val            # BFS meets the highest node first\n        min_col = min(min_col, col)\n        max_col = max(max_col, col)\n        if node.left:\n            queue.append((node.left, col - 1))\n        if node.right:\n            queue.append((node.right, col + 1))\n    return [first[c] for c in range(min_col, max_col + 1)]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public List<Integer> topView(TreeNode root) {\n    List<Integer> view = new ArrayList<>();\n    if (root == null) return view;\n    Map<Integer, Integer> first = new HashMap<>();   // column -> first value seen there\n    int minCol = 0, maxCol = 0;\n    Queue<TreeNode> nodes = new ArrayDeque<>();\n    Queue<Integer> cols = new ArrayDeque<>();\n    nodes.offer(root);\n    cols.offer(0);\n    while (!nodes.isEmpty()) {\n        TreeNode node = nodes.poll();\n        int col = cols.poll();\n        first.putIfAbsent(col, node.val);            // BFS meets the highest node first\n        minCol = Math.min(minCol, col);\n        maxCol = Math.max(maxCol, col);\n        if (node.left != null) { nodes.offer(node.left); cols.offer(col - 1); }\n        if (node.right != null) { nodes.offer(node.right); cols.offer(col + 1); }\n    }\n    for (int c = minCol; c <= maxCol; c++) view.add(first.get(c));\n    return view;\n}"
+      "code": "class Solution {\n    public List<Integer> topView(TreeNode root) {\n        List<Integer> view = new ArrayList<>();\n        if (root == null) {\n            return view;\n        }\n\n        // column -> the first value seen there.\n        Map<Integer, Integer> first = new HashMap<>();\n        int minCol = 0;\n        int maxCol = 0;\n\n        // Two queues moving together: a node, and its column.\n        Queue<TreeNode> nodes = new ArrayDeque<>();\n        Queue<Integer> cols = new ArrayDeque<>();\n        nodes.offer(root);\n        cols.offer(0);\n\n        while (!nodes.isEmpty()) {\n            TreeNode node = nodes.poll();\n            int col = cols.poll();\n\n            // Breadth-first meets the highest node of each column first.\n            if (!first.containsKey(col)) {\n                first.put(col, node.val);\n            }\n            minCol = Math.min(minCol, col);\n            maxCol = Math.max(maxCol, col);\n\n            if (node.left != null) {\n                nodes.offer(node.left);\n                cols.offer(col - 1);\n            }\n            if (node.right != null) {\n                nodes.offer(node.right);\n                cols.offer(col + 1);\n            }\n        }\n\n        // Columns from left to right.\n        for (int c = minCol; c <= maxCol; c++) {\n            view.add(first.get(c));\n        }\n        return view;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> topView(TreeNode* root) {\n    vector<int> view;\n    if (root == nullptr) return view;\n    unordered_map<int, int> first;           // column -> first value seen there\n    int minCol = 0, maxCol = 0;\n    queue<pair<TreeNode*, int>> q;\n    q.push({root, 0});\n    while (!q.empty()) {\n        auto [node, col] = q.front();\n        q.pop();\n        first.emplace(col, node->val);       // only inserts if the column is new: BFS meets the highest first\n        minCol = min(minCol, col);\n        maxCol = max(maxCol, col);\n        if (node->left) q.push({node->left, col - 1});\n        if (node->right) q.push({node->right, col + 1});\n    }\n    for (int c = minCol; c <= maxCol; c++) view.push_back(first[c]);\n    return view;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> topView(TreeNode* root) {\n        vector<int> view;\n        if (root == nullptr) {\n            return view;\n        }\n\n        // column -> the first value seen there.\n        unordered_map<int, int> first;\n        int minCol = 0;\n        int maxCol = 0;\n\n        // Each entry: a node, and its column.\n        queue<pair<TreeNode*, int>> q;\n        q.push({root, 0});\n\n        while (!q.empty()) {\n            auto [node, col] = q.front();\n            q.pop();\n\n            // Breadth-first meets the highest node of each column first.\n            if (!first.count(col)) {\n                first[col] = node->val;\n            }\n            minCol = min(minCol, col);\n            maxCol = max(maxCol, col);\n\n            if (node->left != nullptr) {\n                q.push({node->left, col - 1});\n            }\n            if (node->right != nullptr) {\n                q.push({node->right, col + 1});\n            }\n        }\n\n        // Columns from left to right.\n        for (int c = minCol; c <= maxCol; c++) {\n            view.push_back(first[c]);\n        }\n        return view;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from collections import deque\n\ndef top_view(root):\n    if root is None:\n        return []\n\n    # column -> the first value seen there.\n    first = {}\n    min_col = 0\n    max_col = 0\n\n    # Each entry: a node, and its column.\n    queue = deque([(root, 0)])\n\n    while queue:\n        node, col = queue.popleft()\n\n        # Breadth-first meets the highest node of each column first.\n        if col not in first:\n            first[col] = node.val\n        min_col = min(min_col, col)\n        max_col = max(max_col, col)\n\n        if node.left:\n            queue.append((node.left, col - 1))\n        if node.right:\n            queue.append((node.right, col + 1))\n\n    # Columns from left to right.\n    view = []\n    for c in range(min_col, max_col + 1):\n        view.append(first[c])\n    return view"
     },
     {
       "type": "paragraph",
@@ -1685,5 +1670,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:48:44.279Z"
 }

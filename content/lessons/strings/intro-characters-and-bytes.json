@@ -1136,7 +1136,7 @@
     },
     {
       "type": "paragraph",
-      "text": "**Time O(n), space O(1).** The array always has 26 slots, however long the string is. In JavaScript and Python a character is a one-letter string, so you ask for its code (`charCodeAt`, `ord`); in Java and C++ a `char` already *is* a number."
+      "text": "**Time O(n), space O(1).** The array always has 26 slots, however long the string is. In Java and C++ a `char` already *is* a number; in Python a character is a one-letter string, so you ask for its code with `ord`."
     },
     {
       "type": "heading",
@@ -2401,7 +2401,7 @@
     },
     {
       "type": "paragraph",
-      "text": "JavaScript and Java store text as **UTF-16**, where most characters take one 16-bit unit but emoji take two — so `\"😀\".length` is 2. Python counts **code points**. A C++ `std::string` is just bytes. For interview questions limited to English letters all four agree; when emoji or accents are involved, loop by code point (`for...of` in JavaScript, `codePoints()` in Java)."
+      "text": "Java stores text as **UTF-16**, where most characters take one 16-bit unit but emoji take two — so `\"😀\".length()` is 2. Python counts **code points**. A C++ `std::string` is just bytes. For interview questions limited to English letters all three agree; when emoji or accents are involved, loop by code point (`codePoints()` in Java)."
     },
     {
       "type": "heading",
@@ -3831,5 +3831,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-10-15T10:10:26.970Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

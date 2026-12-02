@@ -34,5 +34,98 @@
       [[4, 1, 1], 2, [2, 1]],
       [[5, 5, 5, 5], 3, [1, 1]]
     ]
+  },
+  "array-pairs-divisible-by-k": {
+    "describe": "Can arr be split into pairs so that every pair's sum is divisible by k?",
+    "fn": "canArrange",
+    "params": [["arr", "int[]"], ["k", "int"]],
+    "returns": "bool",
+    "examples": [
+      [[9, 7, 5, 3], 6, true],
+      [[1, 2, 3, 4, 5, 10, 6, 7, 8, 9], 5, true],
+      [[1, 2, 3, 4, 5, 6], 10, false],
+      [[-1, 1, -2, 2, -3, 3, -4, 4], 3, true]
+    ]
+  },
+  "largest-subarray-with-zero-sum": {
+    "describe": "Return the length of the longest subarray whose sum is 0.",
+    "fn": "maxLen",
+    "params": [["arr", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[15, -2, 2, -8, 1, 7, 10, 23], 5],
+      [[2, 10, 4], 0],
+      [[1, 0, -5], 1],
+      [[1, -1, 3, 2, -2, -3, 3], 6]
+    ]
+  },
+  "largest-subarray-of-0s-and-1s": {
+    "describe": "nums holds only 0s and 1s. Return the length of the longest subarray with equal 0s and 1s.",
+    "fn": "findMaxLength",
+    "params": [["nums", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[0, 1], 2],
+      [[0, 1, 0], 2],
+      [[1, 0, 1, 1, 1, 0, 0], 6],
+      [[1, 1, 1], 0]
+    ]
+  },
+  "count-subarrays-with-zero-sum": {
+    "describe": "Count the subarrays whose sum is 0.",
+    "fn": "countZeroSum",
+    "params": [["arr", "int[]"]],
+    "returns": "long",
+    "examples": [
+      [[0, 0, 5, 5, 0, 0], 6],
+      [[6, -1, -3, 4, -2, 2, 4, 6, -12, -7], 4],
+      [[1, 2, 3], 0]
+    ]
+  },
+  "subarray-sums-divisible-by-k": {
+    "describe": "Count the subarrays whose sum is divisible by k.",
+    "fn": "subarraysDivByK",
+    "params": [["nums", "int[]"], ["k", "int"]],
+    "returns": "int",
+    "examples": [
+      [[4, 5, 0, -2, -3, 1], 5, 7],
+      [[5], 9, 0],
+      [[-1, 2, 9], 2, 2]
+    ]
+  },
+  "equal-0s-1s-and-2s": {
+    "describe": "s holds only '0', '1' and '2'. Count the substrings with equal numbers of each.",
+    "fn": "countEqual012",
+    "py": "count_equal_012",
+    "params": [["s", "string"]],
+    "returns": "long",
+    "examples": [
+      ["0102010", 2],
+      ["102100211", 5],
+      ["0011", 0]
+    ]
+  },
+  "longest-k-unique-characters-substring": {
+    "describe": "Return the length of the longest substring with exactly k different characters, or -1 if there is none.",
+    "fn": "longestKSubstr",
+    "params": [["s", "string"], ["k", "int"]],
+    "returns": "int",
+    "examples": [
+      ["aabacbebebe", 3, 7],
+      ["aaaa", 2, -1],
+      ["aabbcc", 2, 4]
+    ]
+  },
+  "count-substrings-with-at-most-k-unique": {
+    "describe": "Count the substrings with at most k different characters.",
+    "fn": "countAtMostK",
+    "params": [["s", "string"], ["k", "int"]],
+    "returns": "long",
+    "skipGroups": [3, 4],
+    "examples": [
+      ["aabcb", 2, 11],
+      ["aabcd", 2, 10],
+      ["abc", 1, 3]
+    ]
   }
 }

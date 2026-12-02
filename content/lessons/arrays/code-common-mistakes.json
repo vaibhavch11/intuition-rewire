@@ -844,7 +844,6 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**JavaScript** quietly returns `undefined`, and the bug surfaces later as `NaN` or a strange comparison.",
         "**Python** and **Java** crash with an `IndexError` / `ArrayIndexOutOfBoundsException` — loud, but at least honest.",
         "**C++** reads whatever memory happens to be next. The program may seem to work, then fail somewhere else entirely."
       ]
@@ -1373,7 +1372,7 @@
     },
     {
       "type": "paragraph",
-      "text": "In JavaScript, Python and Java, an array variable holds a **reference** to the array, not a copy of it. So `b = a` gives you a second name for the **same** array:"
+      "text": "In Python and Java, an array variable holds a **reference** to the array, not a copy of it. So `b = a` gives you a second name for the **same** array (in C++, `b = a` on a `vector` copies it):"
     },
     {
       "type": "code",
@@ -1447,9 +1446,8 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**JavaScript's default sort compares text:** `[10, 9, 1].sort()` gives `[1, 10, 9]`. Always pass a comparator for numbers: `sort((a, b) => a - b)`.",
         "**Python's `[[0] * cols] * rows`** creates `rows` references to the **same** row — changing one cell changes a whole column. Use `[[0] * cols for _ in range(rows)]`.",
-        "**Comparing arrays with `==`** compares references in JavaScript and Java, not contents. Use a loop, `Arrays.equals` in Java, or `==` on lists in Python (which does compare contents).",
+        "**Comparing arrays with `==`** compares references in Java, not contents. Use a loop or `Arrays.equals` in Java; `==` on a C++ `vector` or a Python list does compare contents.",
         "**C++ `size()` is unsigned:** `for (int i = 0; i < v.size() - 1; i++)` misbehaves when `v` is empty, because `0 - 1` wraps to a huge number."
       ]
     },
@@ -1473,5 +1471,5 @@
       "text": "You'll find these checks repeated as **Edge cases to test** at the end of every problem in this course."
     }
   ],
-  "updatedAt": "2026-12-02T08:19:49.241Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

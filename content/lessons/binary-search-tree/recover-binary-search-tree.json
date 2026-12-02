@@ -1030,23 +1030,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function recoverTree(root) {\n  const nodes = [];\n  const inorder = (node) => {\n    if (node === null) return;\n    inorder(node.left);\n    nodes.push(node);\n    inorder(node.right);\n  };\n  inorder(root);\n  const sorted = nodes.map((n) => n.val).sort((a, b) => a - b);\n  nodes.forEach((n, i) => { n.val = sorted[i]; });     // in-order position i gets the i-th smallest\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def recover_tree(root):\n    nodes = []\n\n    def inorder(node):\n        if node is None:\n            return\n        inorder(node.left)\n        nodes.append(node)\n        inorder(node.right)\n\n    inorder(root)\n    values = sorted(n.val for n in nodes)\n    for n, v in zip(nodes, values):\n        n.val = v                         # in-order position i gets the i-th smallest"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "void recoverTree(TreeNode root) {\n    List<TreeNode> nodes = new ArrayList<>();\n    inorder(root, nodes);\n    int[] values = new int[nodes.size()];\n    for (int i = 0; i < values.length; i++) values[i] = nodes.get(i).val;\n    Arrays.sort(values);\n    for (int i = 0; i < values.length; i++) nodes.get(i).val = values[i];   // the i-th smallest\n}\n\nvoid inorder(TreeNode node, List<TreeNode> nodes) {\n    if (node == null) return;\n    inorder(node.left, nodes);\n    nodes.add(node);\n    inorder(node.right, nodes);\n}"
+      "code": "class Solution {\n    public void recoverTree(TreeNode root) {\n        // The nodes in in-order position.\n        List<TreeNode> nodes = new ArrayList<>();\n        inorder(root, nodes);\n\n        // Their values, sorted.\n        int[] values = new int[nodes.size()];\n        for (int i = 0; i < values.length; i++) {\n            values[i] = nodes.get(i).val;\n        }\n        Arrays.sort(values);\n\n        // In-order position i gets the i-th smallest value.\n        for (int i = 0; i < values.length; i++) {\n            nodes.get(i).val = values[i];\n        }\n    }\n\n    private void inorder(TreeNode node, List<TreeNode> nodes) {\n        if (node == null) {\n            return;\n        }\n        inorder(node.left, nodes);\n        nodes.add(node);\n        inorder(node.right, nodes);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void inorder(TreeNode* node, vector<TreeNode*>& nodes) {\n    if (node == nullptr) return;\n    inorder(node->left, nodes);\n    nodes.push_back(node);\n    inorder(node->right, nodes);\n}\n\nvoid recoverTree(TreeNode* root) {\n    vector<TreeNode*> nodes;\n    inorder(root, nodes);\n    vector<int> values;\n    for (TreeNode* n : nodes) values.push_back(n->val);\n    sort(values.begin(), values.end());\n    for (size_t i = 0; i < nodes.size(); i++) nodes[i]->val = values[i];   // the i-th smallest\n}"
+      "code": "class Solution {\npublic:\n    void recoverTree(TreeNode* root) {\n        // The nodes in in-order position.\n        vector<TreeNode*> nodes;\n        inorder(root, nodes);\n\n        // Their values, sorted.\n        vector<int> values;\n        for (TreeNode* n : nodes) {\n            values.push_back(n->val);\n        }\n        sort(values.begin(), values.end());\n\n        // In-order position i gets the i-th smallest value.\n        for (int i = 0; i < nodes.size(); i++) {\n            nodes[i]->val = values[i];\n        }\n    }\n\nprivate:\n    void inorder(TreeNode* node, vector<TreeNode*>& nodes) {\n        if (node == nullptr) {\n            return;\n        }\n        inorder(node->left, nodes);\n        nodes.push_back(node);\n        inorder(node->right, nodes);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def recover_tree(root):\n    # The nodes in in-order position.\n    nodes = []\n    collect(root, nodes)\n\n    # Their values, sorted.\n    values = sorted(n.val for n in nodes)\n\n    # In-order position i gets the i-th smallest value.\n    for i in range(len(nodes)):\n        nodes[i].val = values[i]\n\n\ndef collect(node, nodes):\n    if node is None:\n        return\n    collect(node.left, nodes)\n    nodes.append(node)\n    collect(node.right, nodes)"
     },
     {
       "type": "paragraph",
@@ -1063,23 +1058,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function recoverTree(root) {\n  let prev = null, first = null, second = null;\n  const inorder = (node) => {\n    if (node === null) return;\n    inorder(node.left);\n    if (prev !== null && prev.val > node.val) {   // a drop\n      if (first === null) first = prev;           // bigger side of the first drop\n      second = node;                              // smaller side of the latest drop\n    }\n    prev = node;\n    inorder(node.right);\n  };\n  inorder(root);\n  [first.val, second.val] = [second.val, first.val];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def recover_tree(root):\n    prev = first = second = None\n\n    def inorder(node):\n        nonlocal prev, first, second\n        if node is None:\n            return\n        inorder(node.left)\n        if prev is not None and prev.val > node.val:   # a drop\n            if first is None:\n                first = prev                      # bigger side of the first drop\n            second = node                         # smaller side of the latest drop\n        prev = node\n        inorder(node.right)\n\n    inorder(root)\n    first.val, second.val = second.val, first.val"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "TreeNode prev, first, second;\n\nvoid recoverTree(TreeNode root) {\n    prev = first = second = null;\n    inorder(root);\n    int t = first.val;\n    first.val = second.val;\n    second.val = t;\n}\n\nvoid inorder(TreeNode node) {\n    if (node == null) return;\n    inorder(node.left);\n    if (prev != null && prev.val > node.val) {       // a drop\n        if (first == null) first = prev;             // bigger side of the first drop\n        second = node;                               // smaller side of the latest drop\n    }\n    prev = node;\n    inorder(node.right);\n}"
+      "code": "class Solution {\n    // The previous node in in-order, and the two swapped nodes.\n    private TreeNode prev;\n    private TreeNode first;\n    private TreeNode second;\n\n    public void recoverTree(TreeNode root) {\n        prev = null;\n        first = null;\n        second = null;\n        inorder(root);\n\n        // Swap them back.\n        int t = first.val;\n        first.val = second.val;\n        second.val = t;\n    }\n\n    private void inorder(TreeNode node) {\n        if (node == null) {\n            return;\n        }\n        inorder(node.left);\n\n        // A drop: in-order values should only go up.\n        if (prev != null && prev.val > node.val) {\n            // The bigger side of the first drop...\n            if (first == null) {\n                first = prev;\n            }\n            // ...and the smaller side of the latest drop.\n            second = node;\n        }\n        prev = node;\n        inorder(node.right);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void inorder(TreeNode* node, TreeNode*& prev, TreeNode*& first, TreeNode*& second) {\n    if (node == nullptr) return;\n    inorder(node->left, prev, first, second);\n    if (prev != nullptr && prev->val > node->val) {  // a drop\n        if (first == nullptr) first = prev;          // bigger side of the first drop\n        second = node;                               // smaller side of the latest drop\n    }\n    prev = node;\n    inorder(node->right, prev, first, second);\n}\n\nvoid recoverTree(TreeNode* root) {\n    TreeNode *prev = nullptr, *first = nullptr, *second = nullptr;\n    inorder(root, prev, first, second);\n    swap(first->val, second->val);\n}"
+      "code": "class Solution {\npublic:\n    void recoverTree(TreeNode* root) {\n        prev = nullptr;\n        first = nullptr;\n        second = nullptr;\n        inorder(root);\n\n        // Swap them back.\n        swap(first->val, second->val);\n    }\n\nprivate:\n    // The previous node in in-order, and the two swapped nodes.\n    TreeNode* prev;\n    TreeNode* first;\n    TreeNode* second;\n\n    void inorder(TreeNode* node) {\n        if (node == nullptr) {\n            return;\n        }\n        inorder(node->left);\n\n        // A drop: in-order values should only go up.\n        if (prev != nullptr && prev->val > node->val) {\n            // The bigger side of the first drop...\n            if (first == nullptr) {\n                first = prev;\n            }\n            // ...and the smaller side of the latest drop.\n            second = node;\n        }\n        prev = node;\n        inorder(node->right);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def recover_tree(root):\n    # The previous node in in-order, and the two swapped nodes.\n    prev = None\n    first = None\n    second = None\n\n    def inorder(node):\n        nonlocal prev, first, second\n        if node is None:\n            return\n        inorder(node.left)\n\n        # A drop: in-order values should only go up.\n        if prev is not None and prev.val > node.val:\n            # The bigger side of the first drop...\n            if first is None:\n                first = prev\n            # ...and the smaller side of the latest drop.\n            second = node\n        prev = node\n        inorder(node.right)\n\n    inorder(root)\n\n    # Swap them back.\n    first.val, second.val = second.val, first.val"
     },
     {
       "type": "paragraph",
@@ -1095,23 +1085,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function recoverTree(root) {\n  let prev = null, first = null, second = null;\n  const visit = (node) => {\n    if (prev !== null && prev.val > node.val) {\n      if (first === null) first = prev;\n      second = node;\n    }\n    prev = node;\n  };\n  let node = root;\n  while (node !== null) {\n    if (node.left === null) {\n      visit(node);\n      node = node.right;\n      continue;\n    }\n    let pred = node.left;                  // rightmost node of the left subtree\n    while (pred.right !== null && pred.right !== node) pred = pred.right;\n    if (pred.right === null) {\n      pred.right = node;                   // thread back, then go left\n      node = node.left;\n    } else {\n      pred.right = null;                   // second arrival: remove the thread\n      visit(node);\n      node = node.right;\n    }\n  }\n  [first.val, second.val] = [second.val, first.val];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def recover_tree(root):\n    prev = first = second = None\n    node = root\n    while node is not None:\n        if node.left is not None:\n            pred = node.left              # rightmost node of the left subtree\n            while pred.right is not None and pred.right is not node:\n                pred = pred.right\n            if pred.right is None:\n                pred.right = node         # thread back, then go left\n                node = node.left\n                continue\n            pred.right = None             # second arrival: remove the thread\n        if prev is not None and prev.val > node.val:\n            if first is None:\n                first = prev\n            second = node\n        prev = node\n        node = node.right\n    first.val, second.val = second.val, first.val"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "void recoverTree(TreeNode root) {\n    TreeNode prev = null, first = null, second = null, node = root;\n    while (node != null) {\n        if (node.left != null) {\n            TreeNode pred = node.left;                   // rightmost node of the left subtree\n            while (pred.right != null && pred.right != node) pred = pred.right;\n            if (pred.right == null) {\n                pred.right = node;                       // thread back, then go left\n                node = node.left;\n                continue;\n            }\n            pred.right = null;                           // second arrival: remove the thread\n        }\n        if (prev != null && prev.val > node.val) {\n            if (first == null) first = prev;\n            second = node;\n        }\n        prev = node;\n        node = node.right;\n    }\n    int t = first.val;\n    first.val = second.val;\n    second.val = t;\n}"
+      "code": "class Solution {\n    public void recoverTree(TreeNode root) {\n        TreeNode prev = null;\n        TreeNode first = null;\n        TreeNode second = null;\n        TreeNode node = root;\n\n        // Morris in-order traversal: no stack, no recursion.\n        while (node != null) {\n            if (node.left != null) {\n                // The rightmost node of the left subtree.\n                TreeNode pred = node.left;\n                while (pred.right != null && pred.right != node) {\n                    pred = pred.right;\n                }\n\n                // First arrival: thread back to node, then go left.\n                if (pred.right == null) {\n                    pred.right = node;\n                    node = node.left;\n                    continue;\n                }\n\n                // Second arrival: remove the thread.\n                pred.right = null;\n            }\n\n            // Visit node: look for drops, as in approach 2.\n            if (prev != null && prev.val > node.val) {\n                if (first == null) {\n                    first = prev;\n                }\n                second = node;\n            }\n            prev = node;\n            node = node.right;\n        }\n\n        int t = first.val;\n        first.val = second.val;\n        second.val = t;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void recoverTree(TreeNode* root) {\n    TreeNode *prev = nullptr, *first = nullptr, *second = nullptr, *node = root;\n    while (node != nullptr) {\n        if (node->left != nullptr) {\n            TreeNode* pred = node->left;                 // rightmost node of the left subtree\n            while (pred->right != nullptr && pred->right != node) pred = pred->right;\n            if (pred->right == nullptr) {\n                pred->right = node;                      // thread back, then go left\n                node = node->left;\n                continue;\n            }\n            pred->right = nullptr;                       // second arrival: remove the thread\n        }\n        if (prev != nullptr && prev->val > node->val) {\n            if (first == nullptr) first = prev;\n            second = node;\n        }\n        prev = node;\n        node = node->right;\n    }\n    swap(first->val, second->val);\n}"
+      "code": "class Solution {\npublic:\n    void recoverTree(TreeNode* root) {\n        TreeNode* prev = nullptr;\n        TreeNode* first = nullptr;\n        TreeNode* second = nullptr;\n        TreeNode* node = root;\n\n        // Morris in-order traversal: no stack, no recursion.\n        while (node != nullptr) {\n            if (node->left != nullptr) {\n                // The rightmost node of the left subtree.\n                TreeNode* pred = node->left;\n                while (pred->right != nullptr && pred->right != node) {\n                    pred = pred->right;\n                }\n\n                // First arrival: thread back to node, then go left.\n                if (pred->right == nullptr) {\n                    pred->right = node;\n                    node = node->left;\n                    continue;\n                }\n\n                // Second arrival: remove the thread.\n                pred->right = nullptr;\n            }\n\n            // Visit node: look for drops, as in approach 2.\n            if (prev != nullptr && prev->val > node->val) {\n                if (first == nullptr) {\n                    first = prev;\n                }\n                second = node;\n            }\n            prev = node;\n            node = node->right;\n        }\n\n        swap(first->val, second->val);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def recover_tree(root):\n    prev = None\n    first = None\n    second = None\n    node = root\n\n    # Morris in-order traversal: no stack, no recursion.\n    while node is not None:\n        if node.left is not None:\n            # The rightmost node of the left subtree.\n            pred = node.left\n            while pred.right is not None and pred.right is not node:\n                pred = pred.right\n\n            # First arrival: thread back to node, then go left.\n            if pred.right is None:\n                pred.right = node\n                node = node.left\n                continue\n\n            # Second arrival: remove the thread.\n            pred.right = None\n\n        # Visit node: look for drops, as in approach 2.\n        if prev is not None and prev.val > node.val:\n            if first is None:\n                first = prev\n            second = node\n        prev = node\n        node = node.right\n\n    first.val, second.val = second.val, first.val"
     },
     {
       "type": "paragraph",
@@ -1175,5 +1160,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:43:13.983Z"
 }

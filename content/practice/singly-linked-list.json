@@ -39,10 +39,10 @@
     "params": [["head", "ListNode"]],
     "returns": "bool",
     "examples": [
-      [{ "values": [3, 2, 0, -4], "pos": 1 }, true],
-      [{ "values": [1, 2], "pos": 0 }, true],
-      [{ "values": [1], "pos": -1 }, false],
-      [{ "values": [], "pos": -1 }, false]
+      [{"values": [3, 2, 0, -4], "pos": 1}, true],
+      [{"values": [1, 2], "pos": 0}, true],
+      [{"values": [1], "pos": -1}, false],
+      [{"values": [], "pos": -1}, false]
     ]
   },
   "remove-nth-from-end": {
@@ -61,22 +61,122 @@
     "describe": "A cache of fixed size that evicts the least recently used key when full.",
     "design": "LRUCache",
     "ctor": [["capacity", "int"]],
-    "methods": {
-      "get": [[["key", "int"]], "int"],
-      "put": [[["key", "int"], ["value", "int"]], "void"]
-    },
+    "methods": {"get": [[["key", "int"]], "int"], "put": [[["key", "int"], ["value", "int"]], "void"]},
     "examples": [
-      {
-        "ctor": [2],
-        "calls": [
-          ["put", [1, 1]], ["put", [2, 2]], ["get", [1], 1], ["put", [3, 3]], ["get", [2], -1],
-          ["put", [4, 4]], ["get", [1], -1], ["get", [3], 3], ["get", [4], 4]
-        ]
-      },
-      {
-        "ctor": [1],
-        "calls": [["put", [5, 50]], ["put", [5, 55]], ["get", [5], 55], ["put", [6, 60]], ["get", [5], -1]]
-      }
+      {"ctor": [2], "calls": [["put", [1, 1]], ["put", [2, 2]], ["get", [1], 1], ["put", [3, 3]], ["get", [2], -1], ["put", [4, 4]], ["get", [1], -1], ["get", [3], 3], ["get", [4], 4]]},
+      {"ctor": [1], "calls": [["put", [5, 50]], ["put", [5, 55]], ["get", [5], 55], ["put", [6, 60]], ["get", [5], -1]]}
+    ]
+  },
+  "remove-duplicates-sorted-list": {
+    "describe": "The list is sorted. Remove repeated values so each appears once, and return the head.",
+    "fn": "deleteDuplicates",
+    "params": [["head", "ListNode"]],
+    "returns": "ListNode",
+    "examples": [
+      [[1, 1, 2], [1, 2]],
+      [[1, 1, 2, 3, 3], [1, 2, 3]],
+      [[], []]
+    ]
+  },
+  "palindrome-linked-list": {
+    "describe": "Does the list read the same forwards and backwards?",
+    "fn": "isPalindrome",
+    "params": [["head", "ListNode"]],
+    "returns": "bool",
+    "examples": [
+      [[1, 2, 2, 1], true],
+      [[1, 2], false],
+      [[1, 2, 3, 2, 1], true]
+    ]
+  },
+  "swapping-nodes": {
+    "describe": "Swap the values of the kth node from the start and the kth node from the end.",
+    "fn": "swapNodes",
+    "params": [["head", "ListNode"], ["k", "int"]],
+    "returns": "ListNode",
+    "examples": [
+      [[1, 2, 3, 4, 5], 2, [1, 4, 3, 2, 5]],
+      [[7, 9, 6, 6, 7, 8, 3, 0, 9, 5], 5, [7, 9, 6, 6, 8, 7, 3, 0, 9, 5]],
+      [[1], 1, [1]]
+    ]
+  },
+  "linked-list-cycle-ii": {
+    "describe": "Return the node where the cycle begins, or null if there is no cycle.",
+    "fn": "detectCycle",
+    "params": [["head", "ListNode"]],
+    "returns": "ListRef",
+    "cycle": true,
+    "examples": [
+      [{"values": [3, 2, 0, -4], "pos": 1}, 2],
+      [{"values": [1, 2], "pos": 0}, 1],
+      [{"values": [1], "pos": -1}, null]
+    ]
+  },
+  "add-two-numbers": {
+    "describe": "Each list holds a number's digits, ones digit first. Return their sum the same way.",
+    "fn": "addTwoNumbers",
+    "params": [["l1", "ListNode"], ["l2", "ListNode"]],
+    "returns": "ListNode",
+    "examples": [
+      [[2, 4, 3], [5, 6, 4], [7, 0, 8]],
+      [[0], [0], [0]],
+      [[9, 9, 9, 9, 9, 9, 9], [9, 9, 9, 9], [8, 9, 9, 9, 0, 0, 0, 1]]
+    ]
+  },
+  "reorder-list": {
+    "describe": "Reorder the list in place to first, last, second, second-last, ...",
+    "fn": "reorderList",
+    "params": [["head", "ListNode"]],
+    "returns": "void",
+    "show": "head",
+    "examples": [
+      [[1, 2, 3, 4], [1, 4, 2, 3]],
+      [[1, 2, 3, 4, 5], [1, 5, 2, 4, 3]],
+      [[1], [1]]
+    ]
+  },
+  "design-browser-history": {
+    "describe": "A browser history: visit a page, or go back / forward up to steps pages.",
+    "design": "BrowserHistory",
+    "ctor": [["homepage", "string"]],
+    "methods": {"visit": [[["url", "string"]], "void"], "back": [[["steps", "int"]], "string"], "forward": [[["steps", "int"]], "string"]},
+    "examples": [
+      {"ctor": ["leetcode.com"], "calls": [["visit", ["google.com"]], ["visit", ["facebook.com"]], ["visit", ["youtube.com"]], ["back", [1], "facebook.com"], ["back", [1], "google.com"], ["forward", [1], "facebook.com"], ["visit", ["linkedin.com"]], ["forward", [2], "linkedin.com"], ["back", [2], "google.com"], ["back", [7], "leetcode.com"]]}
+    ]
+  },
+  "check-circular-linked-list": {
+    "describe": "Is the list circular, with the last node pointing back to the head?",
+    "fn": "isCircular",
+    "params": [["head", "ListNode"]],
+    "returns": "bool",
+    "cycle": true,
+    "examples": [
+      [{"values": [1, 2, 3, 4], "pos": 0}, true],
+      [{"values": [1, 2, 3, 4], "pos": -1}, false],
+      [{"values": [5], "pos": 0}, true]
+    ]
+  },
+  "rotate-list": {
+    "describe": "Rotate the list to the right by k places and return the new head.",
+    "fn": "rotateRight",
+    "params": [["head", "ListNode"], ["k", "int"]],
+    "returns": "ListNode",
+    "examples": [
+      [[1, 2, 3, 4, 5], 2, [4, 5, 1, 2, 3]],
+      [[0, 1, 2], 4, [2, 0, 1]],
+      [[1, 2, 3], 3, [1, 2, 3]]
+    ]
+  },
+  "find-the-winner-of-the-circular-game": {
+    "describe": "n friends sit in a circle; every kth one leaves. Return the last friend left.",
+    "fn": "findTheWinner",
+    "needs": ["ListNode"],
+    "params": [["n", "int"], ["k", "int"]],
+    "returns": "int",
+    "examples": [
+      [5, 2, 3],
+      [6, 5, 1],
+      [4, 1, 4]
     ]
   }
 }

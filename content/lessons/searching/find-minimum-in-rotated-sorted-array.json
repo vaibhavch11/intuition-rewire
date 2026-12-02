@@ -1587,23 +1587,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findMin(nums) {\n  let min = nums[0];\n  for (const v of nums) min = Math.min(min, v);\n  return min;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_min(nums):\n    return min(nums)                      # a linear scan"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findMin(int[] nums) {\n    int min = nums[0];\n    for (int v : nums) min = Math.min(min, v);\n    return min;\n}"
+      "code": "class Solution {\n    public int findMin(int[] nums) {\n        // A linear scan.\n        int min = nums[0];\n        for (int v : nums) {\n            min = Math.min(min, v);\n        }\n        return min;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int findMin(vector<int>& nums) {\n    return *min_element(nums.begin(), nums.end());   // a linear scan\n}"
+      "code": "class Solution {\npublic:\n    int findMin(vector<int>& nums) {\n        // A linear scan.\n        int smallest = nums[0];\n        for (int v : nums) {\n            smallest = min(smallest, v);\n        }\n        return smallest;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_min(nums):\n    # A linear scan.\n    smallest = nums[0]\n    for v in nums:\n        smallest = min(smallest, v)\n    return smallest"
     },
     {
       "type": "paragraph",
@@ -1620,23 +1615,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findMin(nums) {\n  let low = 0;\n  let high = nums.length - 1;\n  while (low < high) {\n    const mid = low + Math.floor((high - low) / 2);\n    if (nums[mid] > nums[high]) low = mid + 1;   // mid is in the first, higher run: the minimum is to the right\n    else high = mid;                             // mid is in the second run: the minimum is mid or to its left\n  }\n  return nums[low];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_min(nums):\n    low, high = 0, len(nums) - 1\n    while low < high:\n        mid = (low + high) // 2\n        if nums[mid] > nums[high]:\n            low = mid + 1                 # mid is in the first, higher run: the minimum is to the right\n        else:\n            high = mid                    # mid is in the second run: the minimum is mid or to its left\n    return nums[low]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findMin(int[] nums) {\n    int low = 0, high = nums.length - 1;\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (nums[mid] > nums[high]) low = mid + 1;   // mid is in the first, higher run\n        else high = mid;                             // mid is in the second run\n    }\n    return nums[low];\n}"
+      "code": "class Solution {\n    public int findMin(int[] nums) {\n        int low = 0;\n        int high = nums.length - 1;\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (nums[mid] > nums[high]) {\n                // mid is in the first, higher run: the minimum is to the right.\n                low = mid + 1;\n            } else {\n                // mid is in the second run: the minimum is mid or to its left.\n                high = mid;\n            }\n        }\n        return nums[low];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int findMin(vector<int>& nums) {\n    int low = 0, high = nums.size() - 1;\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (nums[mid] > nums[high]) low = mid + 1;   // mid is in the first, higher run\n        else high = mid;                             // mid is in the second run\n    }\n    return nums[low];\n}"
+      "code": "class Solution {\npublic:\n    int findMin(vector<int>& nums) {\n        int low = 0;\n        int high = nums.size() - 1;\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (nums[mid] > nums[high]) {\n                // mid is in the first, higher run: the minimum is to the right.\n                low = mid + 1;\n            } else {\n                // mid is in the second run: the minimum is mid or to its left.\n                high = mid;\n            }\n        }\n        return nums[low];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_min(nums):\n    low = 0\n    high = len(nums) - 1\n\n    while low < high:\n        mid = (low + high) // 2\n        if nums[mid] > nums[high]:\n            # mid is in the first, higher run: the minimum is to the right.\n            low = mid + 1\n        else:\n            # mid is in the second run: the minimum is mid or to its left.\n            high = mid\n    return nums[low]"
     },
     {
       "type": "paragraph",
@@ -1693,5 +1683,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:15:51.666Z"
 }

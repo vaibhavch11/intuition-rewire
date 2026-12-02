@@ -1109,23 +1109,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function countEqual012(s) {\n  let count = 0;\n  for (let i = 0; i < s.length; i++) {\n    for (let j = i; j < s.length; j++) {\n      const c = [0, 0, 0];\n      for (let t = i; t <= j; t++) c[Number(s[t])]++;    // recount s[i..j]\n      if (c[0] === c[1] && c[1] === c[2]) count++;\n    }\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def count_equal_012(s):\n    count = 0\n    for i in range(len(s)):\n        for j in range(i, len(s)):\n            part = s[i:j + 1]                    # recount s[i..j]\n            if part.count(\"0\") == part.count(\"1\") == part.count(\"2\"):\n                count += 1\n    return count"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "long countEqual012(String s) {\n    long count = 0;\n    for (int i = 0; i < s.length(); i++) {\n        for (int j = i; j < s.length(); j++) {\n            int[] c = new int[3];\n            for (int t = i; t <= j; t++) c[s.charAt(t) - '0']++;   // recount s[i..j]\n            if (c[0] == c[1] && c[1] == c[2]) count++;\n        }\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public long countEqual012(String s) {\n        long count = 0;\n\n        // Every substring s[i..j].\n        for (int i = 0; i < s.length(); i++) {\n            for (int j = i; j < s.length(); j++) {\n\n                // Recount its 0s, 1s and 2s from scratch.\n                int[] c = new int[3];\n                for (int t = i; t <= j; t++) {\n                    c[s.charAt(t) - '0']++;\n                }\n\n                if (c[0] == c[1] && c[1] == c[2]) {\n                    count++;\n                }\n            }\n        }\n\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long countEqual012(string s) {\n    long long count = 0;\n    for (int i = 0; i < (int)s.size(); i++) {\n        for (int j = i; j < (int)s.size(); j++) {\n            int c[3] = {0, 0, 0};\n            for (int t = i; t <= j; t++) c[s[t] - '0']++;          // recount s[i..j]\n            if (c[0] == c[1] && c[1] == c[2]) count++;\n        }\n    }\n    return count;\n}"
+      "code": "class Solution {\npublic:\n    long long countEqual012(string s) {\n        int n = s.size();\n        long long count = 0;\n\n        // Every substring s[i..j].\n        for (int i = 0; i < n; i++) {\n            for (int j = i; j < n; j++) {\n\n                // Recount its 0s, 1s and 2s from scratch.\n                int c[3] = {0, 0, 0};\n                for (int t = i; t <= j; t++) {\n                    c[s[t] - '0']++;\n                }\n\n                if (c[0] == c[1] && c[1] == c[2]) {\n                    count++;\n                }\n            }\n        }\n\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def count_equal_012(s):\n    count = 0\n\n    # Every substring s[i..j].\n    for i in range(len(s)):\n        for j in range(i, len(s)):\n\n            # Recount its 0s, 1s and 2s from scratch.\n            part = s[i:j + 1]\n            zeros = part.count(\"0\")\n            ones = part.count(\"1\")\n            twos = part.count(\"2\")\n\n            if zeros == ones and ones == twos:\n                count += 1\n\n    return count"
     },
     {
       "type": "paragraph",
@@ -1137,23 +1132,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function countEqual012(s) {\n  let count = 0;\n  for (let i = 0; i < s.length; i++) {\n    const c = [0, 0, 0];\n    for (let j = i; j < s.length; j++) {\n      c[Number(s[j])]++;                                 // extend s[i..j-1] by one character\n      if (c[0] === c[1] && c[1] === c[2]) count++;\n    }\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def count_equal_012(s):\n    count = 0\n    for i in range(len(s)):\n        c = [0, 0, 0]\n        for j in range(i, len(s)):\n            c[int(s[j])] += 1                    # extend s[i..j-1] by one character\n            if c[0] == c[1] == c[2]:\n                count += 1\n    return count"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "long countEqual012(String s) {\n    long count = 0;\n    for (int i = 0; i < s.length(); i++) {\n        int[] c = new int[3];\n        for (int j = i; j < s.length(); j++) {\n            c[s.charAt(j) - '0']++;                            // extend s[i..j-1] by one character\n            if (c[0] == c[1] && c[1] == c[2]) count++;\n        }\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public long countEqual012(String s) {\n        long count = 0;\n\n        for (int i = 0; i < s.length(); i++) {\n            // The counts for s[i..j], grown one character at a time.\n            int[] c = new int[3];\n\n            for (int j = i; j < s.length(); j++) {\n                c[s.charAt(j) - '0']++;\n\n                if (c[0] == c[1] && c[1] == c[2]) {\n                    count++;\n                }\n            }\n        }\n\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long countEqual012(string s) {\n    long long count = 0;\n    for (int i = 0; i < (int)s.size(); i++) {\n        int c[3] = {0, 0, 0};\n        for (int j = i; j < (int)s.size(); j++) {\n            c[s[j] - '0']++;                                   // extend s[i..j-1] by one character\n            if (c[0] == c[1] && c[1] == c[2]) count++;\n        }\n    }\n    return count;\n}"
+      "code": "class Solution {\npublic:\n    long long countEqual012(string s) {\n        int n = s.size();\n        long long count = 0;\n\n        for (int i = 0; i < n; i++) {\n            // The counts for s[i..j], grown one character at a time.\n            int c[3] = {0, 0, 0};\n\n            for (int j = i; j < n; j++) {\n                c[s[j] - '0']++;\n\n                if (c[0] == c[1] && c[1] == c[2]) {\n                    count++;\n                }\n            }\n        }\n\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def count_equal_012(s):\n    count = 0\n\n    for i in range(len(s)):\n        # The counts for s[i..j], grown one character at a time.\n        c = [0, 0, 0]\n\n        for j in range(i, len(s)):\n            c[int(s[j])] += 1\n\n            if c[0] == c[1] and c[1] == c[2]:\n                count += 1\n\n    return count"
     },
     {
       "type": "paragraph",
@@ -2395,7 +2385,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Exactly like *Count All Subarrays with Zero Sum*: store **key → how many times it appeared**, starting with **(0, 0) → 1** for the empty start, and add the count of the current key before recording it. The only new part is building one key out of two numbers: a string `\"-1,0\"` in JavaScript and Java, a tuple in Python, and two numbers packed into one 64-bit integer in C++ (whose `unordered_map` has no built-in hash for pairs)."
+      "text": "Exactly like *Count All Subarrays with Zero Sum*: store **key → how many times it appeared**, starting with **(0, 0) → 1** for the empty start, and add the count of the current key before recording it. The only new part is building one key out of two numbers: a string `\"-1,0\"` in Java, a tuple in Python, and two numbers packed into one 64-bit integer in C++ (whose `unordered_map` has no built-in hash for pairs)."
     },
     {
       "type": "simulator",
@@ -2404,23 +2394,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function countEqual012(s) {\n  const seen = new Map([[\"0,0\", 1]]);                // (c1 - c0, c2 - c1) -> times seen\n  let c0 = 0, c1 = 0, c2 = 0, count = 0;\n  for (const ch of s) {\n    if (ch === \"0\") c0++; else if (ch === \"1\") c1++; else c2++;\n    const key = (c1 - c0) + \",\" + (c2 - c1);          // both differences, as one key\n    count += seen.get(key) ?? 0;                      // same key: equal counts in between\n    seen.set(key, (seen.get(key) ?? 0) + 1);\n  }\n  return count;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import defaultdict\n\ndef count_equal_012(s):\n    seen = defaultdict(int)                      # (c1 - c0, c2 - c1) -> times seen\n    seen[(0, 0)] = 1\n    c = [0, 0, 0]\n    count = 0\n    for ch in s:\n        c[int(ch)] += 1\n        key = (c[1] - c[0], c[2] - c[1])         # a tuple works as a dict key\n        count += seen[key]                       # same key: equal counts in between\n        seen[key] += 1\n    return count"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "long countEqual012(String s) {\n    Map<String, Integer> seen = new HashMap<>();        // \"c1 - c0,c2 - c1\" -> times seen\n    seen.put(\"0,0\", 1);\n    int c0 = 0, c1 = 0, c2 = 0;\n    long count = 0;\n    for (char ch : s.toCharArray()) {\n        if (ch == '0') c0++; else if (ch == '1') c1++; else c2++;\n        String key = (c1 - c0) + \",\" + (c2 - c1);        // both differences, as one key\n        count += seen.getOrDefault(key, 0);              // same key: equal counts in between\n        seen.merge(key, 1, Integer::sum);\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public long countEqual012(String s) {\n        // The pair (c1 - c0, c2 - c1), written as one text key -> times seen.\n        // Before any character, both differences are 0.\n        Map<String, Integer> seen = new HashMap<>();\n        seen.put(\"0,0\", 1);\n\n        int c0 = 0;\n        int c1 = 0;\n        int c2 = 0;\n        long count = 0;\n\n        for (char ch : s.toCharArray()) {\n            if (ch == '0') {\n                c0++;\n            } else if (ch == '1') {\n                c1++;\n            } else {\n                c2++;\n            }\n\n            // Both differences, as one key.\n            String key = (c1 - c0) + \",\" + (c2 - c1);\n\n            // Same key as an earlier prefix: equal 0s, 1s and 2s in between.\n            count += seen.getOrDefault(key, 0);\n\n            seen.put(key, seen.getOrDefault(key, 0) + 1);\n        }\n\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long countEqual012(string s) {\n    unordered_map<long long, int> seen;                // packed (c1 - c0, c2 - c1) -> times seen\n    seen[0] = 1;                                       // (0, 0) packs to 0\n    long long c0 = 0, c1 = 0, c2 = 0, count = 0;\n    for (char ch : s) {\n        if (ch == '0') c0++; else if (ch == '1') c1++; else c2++;\n        long long key = (c1 - c0) * 2000001 + (c2 - c1);   // each difference lies in -n..n (n <= 10^6)\n        count += seen[key];                            // same key: equal counts in between\n        seen[key]++;\n    }\n    return count;\n}"
+      "code": "class Solution {\npublic:\n    long long countEqual012(string s) {\n        // The pair (c1 - c0, c2 - c1), packed into one number -> times seen.\n        // Before any character, both differences are 0, which packs to 0.\n        unordered_map<long long, int> seen;\n        seen[0] = 1;\n\n        long long c0 = 0;\n        long long c1 = 0;\n        long long c2 = 0;\n        long long count = 0;\n\n        for (char ch : s) {\n            if (ch == '0') {\n                c0++;\n            } else if (ch == '1') {\n                c1++;\n            } else {\n                c2++;\n            }\n\n            // Each difference lies in -n..n (n <= 10^6), so this packing never collides.\n            long long key = (c1 - c0) * 2000001 + (c2 - c1);\n\n            // Same key as an earlier prefix: equal 0s, 1s and 2s in between.\n            count += seen[key];\n\n            seen[key]++;\n        }\n\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def count_equal_012(s):\n    # The pair (c1 - c0, c2 - c1) -> times seen.\n    # A tuple works as a dict key. Before any character, both differences are 0.\n    seen = {(0, 0): 1}\n\n    c0 = 0\n    c1 = 0\n    c2 = 0\n    count = 0\n\n    for ch in s:\n        if ch == \"0\":\n            c0 += 1\n        elif ch == \"1\":\n            c1 += 1\n        else:\n            c2 += 1\n\n        # Both differences, as one key.\n        key = (c1 - c0, c2 - c1)\n\n        # Same key as an earlier prefix: equal 0s, 1s and 2s in between.\n        count += seen.get(key, 0)\n\n        seen[key] = seen.get(key, 0) + 1\n\n    return count"
     },
     {
       "type": "paragraph",
@@ -2485,5 +2470,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

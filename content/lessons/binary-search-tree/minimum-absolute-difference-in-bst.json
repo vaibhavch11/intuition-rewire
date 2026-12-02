@@ -1302,23 +1302,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function getMinimumDifference(root) {\n  const values = [];\n  const walk = (node) => {\n    if (node === null) return;\n    values.push(node.val);\n    walk(node.left);\n    walk(node.right);\n  };\n  walk(root);\n  let best = Infinity;\n  for (let i = 0; i < values.length; i++)\n    for (let j = i + 1; j < values.length; j++) best = Math.min(best, Math.abs(values[i] - values[j]));\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def get_minimum_difference(root):\n    values = []\n\n    def walk(node):\n        if node is None:\n            return\n        values.append(node.val)\n        walk(node.left)\n        walk(node.right)\n\n    walk(root)\n    best = float(\"inf\")\n    for i in range(len(values)):\n        for j in range(i + 1, len(values)):\n            best = min(best, abs(values[i] - values[j]))\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int getMinimumDifference(TreeNode root) {\n    List<Integer> values = new ArrayList<>();\n    walk(root, values);\n    int best = Integer.MAX_VALUE;\n    for (int i = 0; i < values.size(); i++)\n        for (int j = i + 1; j < values.size(); j++)\n            best = Math.min(best, Math.abs(values.get(i) - values.get(j)));\n    return best;\n}\n\nvoid walk(TreeNode node, List<Integer> values) {\n    if (node == null) return;\n    values.add(node.val);\n    walk(node.left, values);\n    walk(node.right, values);\n}"
+      "code": "class Solution {\n    public int getMinimumDifference(TreeNode root) {\n        List<Integer> values = new ArrayList<>();\n        walk(root, values);\n\n        // Compare every pair.\n        int best = Integer.MAX_VALUE;\n        for (int i = 0; i < values.size(); i++) {\n            for (int j = i + 1; j < values.size(); j++) {\n                best = Math.min(best, Math.abs(values.get(i) - values.get(j)));\n            }\n        }\n        return best;\n    }\n\n    private void walk(TreeNode node, List<Integer> values) {\n        if (node == null) {\n            return;\n        }\n        values.add(node.val);\n        walk(node.left, values);\n        walk(node.right, values);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void walk(TreeNode* node, vector<int>& values) {\n    if (node == nullptr) return;\n    values.push_back(node->val);\n    walk(node->left, values);\n    walk(node->right, values);\n}\n\nint getMinimumDifference(TreeNode* root) {\n    vector<int> values;\n    walk(root, values);\n    int best = INT_MAX;\n    for (size_t i = 0; i < values.size(); i++)\n        for (size_t j = i + 1; j < values.size(); j++)\n            best = min(best, abs(values[i] - values[j]));\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int getMinimumDifference(TreeNode* root) {\n        vector<int> values;\n        walk(root, values);\n\n        // Compare every pair.\n        int best = INT_MAX;\n        for (int i = 0; i < values.size(); i++) {\n            for (int j = i + 1; j < values.size(); j++) {\n                best = min(best, abs(values[i] - values[j]));\n            }\n        }\n        return best;\n    }\n\nprivate:\n    void walk(TreeNode* node, vector<int>& values) {\n        if (node == nullptr) {\n            return;\n        }\n        values.push_back(node->val);\n        walk(node->left, values);\n        walk(node->right, values);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def get_minimum_difference(root):\n    values = []\n    walk(root, values)\n\n    # Compare every pair.\n    best = float(\"inf\")\n    for i in range(len(values)):\n        for j in range(i + 1, len(values)):\n            best = min(best, abs(values[i] - values[j]))\n    return best\n\n\ndef walk(node, values):\n    if node is None:\n        return\n    values.append(node.val)\n    walk(node.left, values)\n    walk(node.right, values)"
     },
     {
       "type": "paragraph",
@@ -1335,23 +1330,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function getMinimumDifference(root) {\n  let prev = null;\n  let best = Infinity;\n  const inorder = (node) => {\n    if (node === null) return;\n    inorder(node.left);\n    if (prev !== null) best = Math.min(best, node.val - prev);   // sorted, so the gap is never negative\n    prev = node.val;\n    inorder(node.right);\n  };\n  inorder(root);\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def get_minimum_difference(root):\n    prev = None\n    best = float(\"inf\")\n\n    def inorder(node):\n        nonlocal prev, best\n        if node is None:\n            return\n        inorder(node.left)\n        if prev is not None:\n            best = min(best, node.val - prev)   # sorted, so the gap is never negative\n        prev = node.val\n        inorder(node.right)\n\n    inorder(root)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Integer prev;\nint best;\n\nint getMinimumDifference(TreeNode root) {\n    prev = null;\n    best = Integer.MAX_VALUE;\n    inorder(root);\n    return best;\n}\n\nvoid inorder(TreeNode node) {\n    if (node == null) return;\n    inorder(node.left);\n    if (prev != null) best = Math.min(best, node.val - prev);   // sorted, so the gap is never negative\n    prev = node.val;\n    inorder(node.right);\n}"
+      "code": "class Solution {\n    // The previous value in sorted order (null before the first), and the best gap.\n    private Integer prev;\n    private int best;\n\n    public int getMinimumDifference(TreeNode root) {\n        prev = null;\n        best = Integer.MAX_VALUE;\n        inorder(root);\n        return best;\n    }\n\n    // In-order visits the values sorted, so only neighbours need comparing.\n    private void inorder(TreeNode node) {\n        if (node == null) {\n            return;\n        }\n        inorder(node.left);\n        if (prev != null) {\n            best = Math.min(best, node.val - prev);\n        }\n        prev = node.val;\n        inorder(node.right);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void inorder(TreeNode* node, int& prev, bool& seen, int& best) {\n    if (node == nullptr) return;\n    inorder(node->left, prev, seen, best);\n    if (seen) best = min(best, node->val - prev);   // sorted, so the gap is never negative\n    prev = node->val;\n    seen = true;\n    inorder(node->right, prev, seen, best);\n}\n\nint getMinimumDifference(TreeNode* root) {\n    int prev = 0, best = INT_MAX;\n    bool seen = false;\n    inorder(root, prev, seen, best);\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int getMinimumDifference(TreeNode* root) {\n        prev = 0;\n        seen = false;\n        best = INT_MAX;\n        inorder(root);\n        return best;\n    }\n\nprivate:\n    // The previous value in sorted order (once seen is true), and the best gap.\n    int prev;\n    bool seen;\n    int best;\n\n    // In-order visits the values sorted, so only neighbours need comparing.\n    void inorder(TreeNode* node) {\n        if (node == nullptr) {\n            return;\n        }\n        inorder(node->left);\n        if (seen) {\n            best = min(best, node->val - prev);\n        }\n        prev = node->val;\n        seen = true;\n        inorder(node->right);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def get_minimum_difference(root):\n    # The previous value in sorted order (None before the first), and the best gap.\n    prev = None\n    best = float(\"inf\")\n\n    # In-order visits the values sorted, so only neighbours need comparing.\n    def inorder(node):\n        nonlocal prev, best\n        if node is None:\n            return\n        inorder(node.left)\n        if prev is not None:\n            best = min(best, node.val - prev)\n        prev = node.val\n        inorder(node.right)\n\n    inorder(root)\n    return best"
     },
     {
       "type": "paragraph",
@@ -1407,5 +1397,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:43:13.686Z"
 }

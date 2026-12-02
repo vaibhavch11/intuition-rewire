@@ -1095,23 +1095,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function sortKSorted(nums, k) {\n  return [...nums].sort((a, b) => a - b);    // ignores k entirely\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def sort_k_sorted(nums, k):\n    return sorted(nums)                       # ignores k entirely"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] sortKSorted(int[] nums, int k) {\n    int[] out = nums.clone();\n    Arrays.sort(out);                         // ignores k entirely\n    return out;\n}"
+      "code": "class Solution {\n    public int[] sortKSorted(int[] nums, int k) {\n        // Just sort a copy. This ignores k entirely.\n        int[] out = nums.clone();\n        Arrays.sort(out);\n        return out;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> sortKSorted(vector<int>& nums, int k) {\n    vector<int> out = nums;\n    sort(out.begin(), out.end());             // ignores k entirely\n    return out;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> sortKSorted(vector<int>& nums, int k) {\n        // Just sort a copy. This ignores k entirely.\n        vector<int> out = nums;\n        sort(out.begin(), out.end());\n        return out;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def sort_k_sorted(nums, k):\n    # Just sort a copy. This ignores k entirely.\n    return sorted(nums)"
     },
     {
       "type": "paragraph",
@@ -1127,23 +1122,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function sortKSorted(nums, k) {\n  const a = [...nums];\n  for (let i = 1; i < a.length; i++) {\n    const x = a[i];\n    let j = i - 1;\n    while (j >= 0 && a[j] > x) {             // slide x left: only a few places in a k-sorted array\n      a[j + 1] = a[j];\n      j--;\n    }\n    a[j + 1] = x;\n  }\n  return a;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def sort_k_sorted(nums, k):\n    a = list(nums)\n    for i in range(1, len(a)):\n        x = a[i]\n        j = i - 1\n        while j >= 0 and a[j] > x:           # slide x left: only a few places in a k-sorted array\n            a[j + 1] = a[j]\n            j -= 1\n        a[j + 1] = x\n    return a"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] sortKSorted(int[] nums, int k) {\n    int[] a = nums.clone();\n    for (int i = 1; i < a.length; i++) {\n        int x = a[i];\n        int j = i - 1;\n        while (j >= 0 && a[j] > x) {          // slide x left: only a few places in a k-sorted array\n            a[j + 1] = a[j];\n            j--;\n        }\n        a[j + 1] = x;\n    }\n    return a;\n}"
+      "code": "class Solution {\n    public int[] sortKSorted(int[] nums, int k) {\n        int[] a = nums.clone();\n\n        for (int i = 1; i < a.length; i++) {\n            int x = a[i];\n\n            // Slide x left past bigger values.\n            // In a k-sorted array it only moves a few places.\n            int j = i - 1;\n            while (j >= 0 && a[j] > x) {\n                a[j + 1] = a[j];\n                j--;\n            }\n            a[j + 1] = x;\n        }\n\n        return a;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> sortKSorted(vector<int>& nums, int k) {\n    vector<int> a = nums;\n    for (int i = 1; i < (int)a.size(); i++) {\n        int x = a[i];\n        int j = i - 1;\n        while (j >= 0 && a[j] > x) {          // slide x left: only a few places in a k-sorted array\n            a[j + 1] = a[j];\n            j--;\n        }\n        a[j + 1] = x;\n    }\n    return a;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> sortKSorted(vector<int>& nums, int k) {\n        vector<int> a = nums;\n\n        for (int i = 1; i < a.size(); i++) {\n            int x = a[i];\n\n            // Slide x left past bigger values.\n            // In a k-sorted array it only moves a few places.\n            int j = i - 1;\n            while (j >= 0 && a[j] > x) {\n                a[j + 1] = a[j];\n                j--;\n            }\n            a[j + 1] = x;\n        }\n\n        return a;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def sort_k_sorted(nums, k):\n    a = list(nums)\n\n    for i in range(1, len(a)):\n        x = a[i]\n\n        # Slide x left past bigger values.\n        # In a k-sorted list it only moves a few places.\n        j = i - 1\n        while j >= 0 and a[j] > x:\n            a[j + 1] = a[j]\n            j -= 1\n        a[j + 1] = x\n\n    return a"
     },
     {
       "type": "paragraph",
@@ -3511,23 +3501,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function sortKSorted(nums, k) {\n  const heap = new Heap();                    // a min-heap of the next k + 1 candidates\n  const out = [];\n  for (const x of nums) {\n    heap.push(x);\n    if (heap.size() > k) out.push(heap.pop()); // the smallest of k + 1 neighbours is next in order\n  }\n  while (heap.size() > 0) out.push(heap.pop());\n  return out;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\n\ndef sort_k_sorted(nums, k):\n    heap = []                                 # a min-heap of the next k + 1 candidates\n    out = []\n    for x in nums:\n        heapq.heappush(heap, x)\n        if len(heap) > k:\n            out.append(heapq.heappop(heap))   # the smallest of k + 1 neighbours is next in order\n    while heap:\n        out.append(heapq.heappop(heap))\n    return out"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] sortKSorted(int[] nums, int k) {\n    PriorityQueue<Integer> heap = new PriorityQueue<>();   // the next k + 1 candidates\n    int[] out = new int[nums.length];\n    int filled = 0;\n    for (int x : nums) {\n        heap.offer(x);\n        if (heap.size() > k) out[filled++] = heap.poll();  // the smallest of k + 1 neighbours is next\n    }\n    while (!heap.isEmpty()) out[filled++] = heap.poll();\n    return out;\n}"
+      "code": "class Solution {\n    public int[] sortKSorted(int[] nums, int k) {\n        // A min-heap of the next k + 1 candidates.\n        PriorityQueue<Integer> heap = new PriorityQueue<>();\n        int[] out = new int[nums.length];\n        int filled = 0;\n\n        for (int x : nums) {\n            heap.offer(x);\n\n            // The smallest of k + 1 neighbours is the next value in order.\n            if (heap.size() > k) {\n                out[filled] = heap.poll();\n                filled++;\n            }\n        }\n\n        // Empty what's left, smallest first.\n        while (!heap.isEmpty()) {\n            out[filled] = heap.poll();\n            filled++;\n        }\n\n        return out;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> sortKSorted(vector<int>& nums, int k) {\n    priority_queue<int, vector<int>, greater<int>> heap;   // the next k + 1 candidates\n    vector<int> out;\n    for (int x : nums) {\n        heap.push(x);\n        if ((int)heap.size() > k) {                        // the smallest of k + 1 neighbours is next\n            out.push_back(heap.top());\n            heap.pop();\n        }\n    }\n    while (!heap.empty()) {\n        out.push_back(heap.top());\n        heap.pop();\n    }\n    return out;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> sortKSorted(vector<int>& nums, int k) {\n        // A min-heap of the next k + 1 candidates.\n        priority_queue<int, vector<int>, greater<int>> heap;\n        vector<int> out;\n\n        for (int x : nums) {\n            heap.push(x);\n\n            // The smallest of k + 1 neighbours is the next value in order.\n            if (heap.size() > k) {\n                out.push_back(heap.top());\n                heap.pop();\n            }\n        }\n\n        // Empty what's left, smallest first.\n        while (!heap.empty()) {\n            out.push_back(heap.top());\n            heap.pop();\n        }\n\n        return out;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\ndef sort_k_sorted(nums, k):\n    # A min-heap of the next k + 1 candidates.\n    heap = []\n    out = []\n\n    for x in nums:\n        heapq.heappush(heap, x)\n\n        # The smallest of k + 1 neighbours is the next value in order.\n        if len(heap) > k:\n            out.append(heapq.heappop(heap))\n\n    # Empty what's left, smallest first.\n    while heap:\n        out.append(heapq.heappop(heap))\n\n    return out"
     },
     {
       "type": "paragraph",
@@ -3591,5 +3576,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:48:18.615Z"
 }

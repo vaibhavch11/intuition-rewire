@@ -2954,7 +2954,7 @@
     },
     {
       "type": "paragraph",
-      "text": "For **sorted** data, most languages also ship a binary search — though JavaScript doesn't, and interviews usually ask you to write one anyway:"
+      "text": "For **sorted** data, most languages also ship a binary search — though interviews usually ask you to write one anyway:"
     },
     {
       "type": "code",
@@ -2980,5 +2980,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-10-25T13:59:28.290Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

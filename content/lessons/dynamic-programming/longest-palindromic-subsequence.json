@@ -2536,23 +2536,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function longestPalindromeSubseq(s) {\n  const memo = new Map();                        // \"i,j\" -> answer for s[i..j]\n  const lps = (i, j) => {                        // longest palindromic subsequence inside s[i..j]\n    if (i > j) return 0;                         // empty range\n    if (i === j) return 1;                       // one letter\n    const key = i + \",\" + j;\n    if (memo.has(key)) return memo.get(key);\n    const best = s[i] === s[j] ? 2 + lps(i + 1, j - 1) : Math.max(lps(i + 1, j), lps(i, j - 1));\n    memo.set(key, best);\n    return best;\n  };\n  return lps(0, s.length - 1);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from functools import cache\n\ndef longest_palindrome_subseq(s):\n    @cache\n    def lps(i, j):                        # longest palindromic subsequence inside s[i..j]\n        if i > j:\n            return 0                      # empty range\n        if i == j:\n            return 1                      # one letter\n        if s[i] == s[j]:\n            return 2 + lps(i + 1, j - 1)  # both ends wrap the inside\n        return max(lps(i + 1, j), lps(i, j - 1))   # drop one end\n\n    return lps(0, len(s) - 1)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Integer[][] memo;\n\nint longestPalindromeSubseq(String s) {\n    memo = new Integer[s.length()][s.length()];\n    return lps(s, 0, s.length() - 1);\n}\n\nint lps(String s, int i, int j) {                // longest palindromic subsequence inside s[i..j]\n    if (i > j) return 0;                         // empty range\n    if (i == j) return 1;                        // one letter\n    if (memo[i][j] != null) return memo[i][j];\n    int best = s.charAt(i) == s.charAt(j) ? 2 + lps(s, i + 1, j - 1) : Math.max(lps(s, i + 1, j), lps(s, i, j - 1));\n    memo[i][j] = best;\n    return best;\n}"
+      "code": "class Solution {\n    // memo[i][j]: the answer for s[i..j] (null = not worked out yet).\n    private Integer[][] memo;\n\n    public int longestPalindromeSubseq(String s) {\n        memo = new Integer[s.length()][s.length()];\n        return lps(s, 0, s.length() - 1);\n    }\n\n    // The longest palindromic subsequence inside s[i..j].\n    private int lps(String s, int i, int j) {\n        // An empty range, or one letter.\n        if (i > j) {\n            return 0;\n        }\n        if (i == j) {\n            return 1;\n        }\n        if (memo[i][j] != null) {\n            return memo[i][j];\n        }\n\n        int best;\n        if (s.charAt(i) == s.charAt(j)) {\n            // Both ends wrap the inside.\n            best = 2 + lps(s, i + 1, j - 1);\n        } else {\n            // Drop one end or the other.\n            best = Math.max(lps(s, i + 1, j), lps(s, i, j - 1));\n        }\n        memo[i][j] = best;\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<vector<int>> memo;                        // -1 = not solved yet\n\nint lps(const string& s, int i, int j) {         // longest palindromic subsequence inside s[i..j]\n    if (i > j) return 0;                         // empty range\n    if (i == j) return 1;                        // one letter\n    int& m = memo[i][j];\n    if (m == -1) m = s[i] == s[j] ? 2 + lps(s, i + 1, j - 1) : max(lps(s, i + 1, j), lps(s, i, j - 1));\n    return m;\n}\n\nint longestPalindromeSubseq(string s) {\n    memo.assign(s.size(), vector<int>(s.size(), -1));\n    return lps(s, 0, s.size() - 1);\n}"
+      "code": "class Solution {\npublic:\n    int longestPalindromeSubseq(string s) {\n        memo.assign(s.size(), vector<int>(s.size(), -1));\n        return lps(s, 0, s.size() - 1);\n    }\n\nprivate:\n    // memo[i][j]: the answer for s[i..j] (-1 = not worked out yet).\n    vector<vector<int>> memo;\n\n    // The longest palindromic subsequence inside s[i..j].\n    int lps(const string& s, int i, int j) {\n        // An empty range, or one letter.\n        if (i > j) {\n            return 0;\n        }\n        if (i == j) {\n            return 1;\n        }\n        if (memo[i][j] != -1) {\n            return memo[i][j];\n        }\n\n        int best;\n        if (s[i] == s[j]) {\n            // Both ends wrap the inside.\n            best = 2 + lps(s, i + 1, j - 1);\n        } else {\n            // Drop one end or the other.\n            best = max(lps(s, i + 1, j), lps(s, i, j - 1));\n        }\n        memo[i][j] = best;\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from functools import cache\n\ndef longest_palindrome_subseq(s):\n    # The longest palindromic subsequence inside s[i..j]. @cache remembers each answer.\n    @cache\n    def lps(i, j):\n        # An empty range, or one letter.\n        if i > j:\n            return 0\n        if i == j:\n            return 1\n\n        if s[i] == s[j]:\n            # Both ends wrap the inside.\n            return 2 + lps(i + 1, j - 1)\n\n        # Drop one end or the other.\n        return max(lps(i + 1, j), lps(i, j - 1))\n\n    return lps(0, len(s) - 1)"
     },
     {
       "type": "paragraph",
@@ -2569,23 +2564,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function longestPalindromeSubseq(s) {\n  const n = s.length;\n  // dp[i][j]: the longest palindromic subsequence inside s[i..j]\n  const dp = Array.from({ length: n }, () => new Array(n).fill(0));\n  for (let i = n - 1; i >= 0; i--) {             // i goes down, so the row below is ready\n    dp[i][i] = 1;                                // one letter is a palindrome\n    for (let j = i + 1; j < n; j++) {\n      if (s[i] === s[j]) dp[i][j] = dp[i + 1][j - 1] + 2;     // both ends wrap the inside\n      else dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);   // drop one end or the other\n    }\n  }\n  return dp[0][n - 1];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def longest_palindrome_subseq(s):\n    n = len(s)\n    # dp[i][j]: the longest palindromic subsequence inside s[i..j]\n    dp = [[0] * n for _ in range(n)]\n    for i in range(n - 1, -1, -1):        # i goes down, so the row below is ready\n        dp[i][i] = 1                      # one letter is a palindrome\n        for j in range(i + 1, n):\n            if s[i] == s[j]:\n                dp[i][j] = dp[i + 1][j - 1] + 2              # both ends wrap the inside\n            else:\n                dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])   # drop one end or the other\n    return dp[0][n - 1]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int longestPalindromeSubseq(String s) {\n    int n = s.length();\n    int[][] dp = new int[n][n];                  // dp[i][j]: the longest palindromic subsequence inside s[i..j]\n    for (int i = n - 1; i >= 0; i--) {           // i goes down, so the row below is ready\n        dp[i][i] = 1;                            // one letter is a palindrome\n        for (int j = i + 1; j < n; j++) {\n            if (s.charAt(i) == s.charAt(j)) dp[i][j] = dp[i + 1][j - 1] + 2;   // both ends wrap the inside\n            else dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);              // drop one end or the other\n        }\n    }\n    return dp[0][n - 1];\n}"
+      "code": "class Solution {\n    public int longestPalindromeSubseq(String s) {\n        int n = s.length();\n\n        // dp[i][j]: the longest palindromic subsequence inside s[i..j].\n        int[][] dp = new int[n][n];\n\n        // i goes down, so the row below (i + 1) is always ready.\n        for (int i = n - 1; i >= 0; i--) {\n            // One letter is a palindrome.\n            dp[i][i] = 1;\n\n            for (int j = i + 1; j < n; j++) {\n                if (s.charAt(i) == s.charAt(j)) {\n                    // Both ends wrap the inside.\n                    dp[i][j] = dp[i + 1][j - 1] + 2;\n                } else {\n                    // Drop one end or the other.\n                    dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n                }\n            }\n        }\n        return dp[0][n - 1];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int longestPalindromeSubseq(string s) {\n    int n = s.size();\n    vector<vector<int>> dp(n, vector<int>(n, 0));   // dp[i][j]: the longest palindromic subsequence inside s[i..j]\n    for (int i = n - 1; i >= 0; i--) {           // i goes down, so the row below is ready\n        dp[i][i] = 1;                            // one letter is a palindrome\n        for (int j = i + 1; j < n; j++) {\n            if (s[i] == s[j]) dp[i][j] = dp[i + 1][j - 1] + 2;     // both ends wrap the inside\n            else dp[i][j] = max(dp[i + 1][j], dp[i][j - 1]);       // drop one end or the other\n        }\n    }\n    return dp[0][n - 1];\n}"
+      "code": "class Solution {\npublic:\n    int longestPalindromeSubseq(string s) {\n        int n = s.size();\n\n        // dp[i][j]: the longest palindromic subsequence inside s[i..j].\n        vector<vector<int>> dp(n, vector<int>(n, 0));\n\n        // i goes down, so the row below (i + 1) is always ready.\n        for (int i = n - 1; i >= 0; i--) {\n            // One letter is a palindrome.\n            dp[i][i] = 1;\n\n            for (int j = i + 1; j < n; j++) {\n                if (s[i] == s[j]) {\n                    // Both ends wrap the inside.\n                    dp[i][j] = dp[i + 1][j - 1] + 2;\n                } else {\n                    // Drop one end or the other.\n                    dp[i][j] = max(dp[i + 1][j], dp[i][j - 1]);\n                }\n            }\n        }\n        return dp[0][n - 1];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def longest_palindrome_subseq(s):\n    n = len(s)\n\n    # dp[i][j]: the longest palindromic subsequence inside s[i..j].\n    dp = [[0] * n for _ in range(n)]\n\n    # i goes down, so the row below (i + 1) is always ready.\n    for i in range(n - 1, -1, -1):\n        # One letter is a palindrome.\n        dp[i][i] = 1\n\n        for j in range(i + 1, n):\n            if s[i] == s[j]:\n                # Both ends wrap the inside.\n                dp[i][j] = dp[i + 1][j - 1] + 2\n            else:\n                # Drop one end or the other.\n                dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])\n    return dp[0][n - 1]"
     },
     {
       "type": "paragraph",
@@ -2601,23 +2591,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function longestPalindromeSubseq(s) {\n  const t = [...s].reverse().join(\"\");           // a palindrome is in both s and its reverse\n  const n = s.length;\n  let prev = new Array(n + 1).fill(0);\n  for (let i = 1; i <= n; i++) {\n    const cur = new Array(n + 1).fill(0);\n    for (let j = 1; j <= n; j++) {\n      cur[j] = s[i - 1] === t[j - 1] ? prev[j - 1] + 1 : Math.max(prev[j], cur[j - 1]);\n    }\n    prev = cur;                                  // only the row above is needed\n  }\n  return prev[n];                                // the LCS of s and its reverse\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def longest_palindrome_subseq(s):\n    t = s[::-1]                           # a palindrome is in both s and its reverse\n    n = len(s)\n    prev = [0] * (n + 1)\n    for i in range(1, n + 1):\n        cur = [0] * (n + 1)\n        for j in range(1, n + 1):\n            if s[i - 1] == t[j - 1]:\n                cur[j] = prev[j - 1] + 1\n            else:\n                cur[j] = max(prev[j], cur[j - 1])\n        prev = cur                        # only the row above is needed\n    return prev[n]                        # the LCS of s and its reverse"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int longestPalindromeSubseq(String s) {\n    String t = new StringBuilder(s).reverse().toString();   // a palindrome is in both s and its reverse\n    int n = s.length();\n    int[] prev = new int[n + 1];\n    for (int i = 1; i <= n; i++) {\n        int[] cur = new int[n + 1];\n        for (int j = 1; j <= n; j++) {\n            cur[j] = s.charAt(i - 1) == t.charAt(j - 1) ? prev[j - 1] + 1 : Math.max(prev[j], cur[j - 1]);\n        }\n        prev = cur;                              // only the row above is needed\n    }\n    return prev[n];                              // the LCS of s and its reverse\n}"
+      "code": "class Solution {\n    public int longestPalindromeSubseq(String s) {\n        // A palindrome reads the same in s and in its reverse:\n        // the answer is the LCS of the two.\n        String t = new StringBuilder(s).reverse().toString();\n        int n = s.length();\n\n        // Only the row above is ever needed.\n        int[] prev = new int[n + 1];\n        for (int i = 1; i <= n; i++) {\n            int[] cur = new int[n + 1];\n            for (int j = 1; j <= n; j++) {\n                if (s.charAt(i - 1) == t.charAt(j - 1)) {\n                    cur[j] = prev[j - 1] + 1;\n                } else {\n                    cur[j] = Math.max(prev[j], cur[j - 1]);\n                }\n            }\n            prev = cur;\n        }\n        return prev[n];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int longestPalindromeSubseq(string s) {\n    string t(s.rbegin(), s.rend());              // a palindrome is in both s and its reverse\n    int n = s.size();\n    vector<int> prev(n + 1, 0);\n    for (int i = 1; i <= n; i++) {\n        vector<int> cur(n + 1, 0);\n        for (int j = 1; j <= n; j++) {\n            cur[j] = s[i - 1] == t[j - 1] ? prev[j - 1] + 1 : max(prev[j], cur[j - 1]);\n        }\n        prev = cur;                              // only the row above is needed\n    }\n    return prev[n];                              // the LCS of s and its reverse\n}"
+      "code": "class Solution {\npublic:\n    int longestPalindromeSubseq(string s) {\n        // A palindrome reads the same in s and in its reverse:\n        // the answer is the LCS of the two.\n        string t(s.rbegin(), s.rend());\n        int n = s.size();\n\n        // Only the row above is ever needed.\n        vector<int> prev(n + 1, 0);\n        for (int i = 1; i <= n; i++) {\n            vector<int> cur(n + 1, 0);\n            for (int j = 1; j <= n; j++) {\n                if (s[i - 1] == t[j - 1]) {\n                    cur[j] = prev[j - 1] + 1;\n                } else {\n                    cur[j] = max(prev[j], cur[j - 1]);\n                }\n            }\n            prev = cur;\n        }\n        return prev[n];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def longest_palindrome_subseq(s):\n    # A palindrome reads the same in s and in its reverse:\n    # the answer is the LCS of the two.\n    t = s[::-1]\n    n = len(s)\n\n    # Only the row above is ever needed.\n    prev = [0] * (n + 1)\n    for i in range(1, n + 1):\n        cur = [0] * (n + 1)\n        for j in range(1, n + 1):\n            if s[i - 1] == t[j - 1]:\n                cur[j] = prev[j - 1] + 1\n            else:\n                cur[j] = max(prev[j], cur[j - 1])\n        prev = cur\n    return prev[n]"
     },
     {
       "type": "paragraph",
@@ -2682,5 +2667,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:52:00.737Z"
 }

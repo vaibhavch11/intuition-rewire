@@ -2033,23 +2033,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function smallestDistancePair(nums, k) {\n  const distances = [];\n  for (let i = 0; i < nums.length; i++) {\n    for (let j = i + 1; j < nums.length; j++) distances.push(Math.abs(nums[i] - nums[j]));\n  }\n  distances.sort((a, b) => a - b);\n  return distances[k - 1];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def smallest_distance_pair(nums, k):\n    n = len(nums)\n    distances = sorted(abs(nums[i] - nums[j]) for i in range(n) for j in range(i + 1, n))\n    return distances[k - 1]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int smallestDistancePair(int[] nums, int k) {\n    int n = nums.length;\n    int[] distances = new int[n * (n - 1) / 2];\n    int t = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = i + 1; j < n; j++) distances[t++] = Math.abs(nums[i] - nums[j]);\n    }\n    Arrays.sort(distances);\n    return distances[k - 1];\n}"
+      "code": "class Solution {\n    public int smallestDistancePair(int[] nums, int k) {\n        int n = nums.length;\n\n        // List every pair's distance...\n        int[] distances = new int[n * (n - 1) / 2];\n        int t = 0;\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                distances[t] = Math.abs(nums[i] - nums[j]);\n                t++;\n            }\n        }\n\n        // ...sort them, and take the kth.\n        Arrays.sort(distances);\n        return distances[k - 1];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int smallestDistancePair(vector<int>& nums, int k) {\n    vector<int> distances;\n    for (size_t i = 0; i < nums.size(); i++) {\n        for (size_t j = i + 1; j < nums.size(); j++) distances.push_back(abs(nums[i] - nums[j]));\n    }\n    nth_element(distances.begin(), distances.begin() + k - 1, distances.end());   // no full sort needed\n    return distances[k - 1];\n}"
+      "code": "class Solution {\npublic:\n    int smallestDistancePair(vector<int>& nums, int k) {\n        int n = nums.size();\n\n        // List every pair's distance...\n        vector<int> distances;\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                distances.push_back(abs(nums[i] - nums[j]));\n            }\n        }\n\n        // ...sort them, and take the kth.\n        sort(distances.begin(), distances.end());\n        return distances[k - 1];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def smallest_distance_pair(nums, k):\n    n = len(nums)\n\n    # List every pair's distance...\n    distances = []\n    for i in range(n):\n        for j in range(i + 1, n):\n            distances.append(abs(nums[i] - nums[j]))\n\n    # ...sort them, and take the kth.\n    distances.sort()\n    return distances[k - 1]"
     },
     {
       "type": "paragraph",
@@ -2066,23 +2061,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function smallestDistancePair(nums, k) {\n  const a = [...nums].sort((x, y) => x - y);\n  const countWithin = (d) => {                   // how many pairs are at most d apart?\n    let count = 0, left = 0;\n    for (let right = 0; right < a.length; right++) {\n      while (a[right] - a[left] > d) left++;     // shrink until the window spans at most d\n      count += right - left;                     // a[right] pairs with every value in the window\n    }\n    return count;\n  };\n  let low = 0;\n  let high = a[a.length - 1] - a[0];\n  while (low < high) {\n    const mid = low + Math.floor((high - low) / 2);\n    if (countWithin(mid) >= k) high = mid;       // at least k pairs within mid: the answer is mid or less\n    else low = mid + 1;                          // fewer than k: the answer is bigger\n  }\n  return low;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def smallest_distance_pair(nums, k):\n    a = sorted(nums)\n    def count_within(d):                  # how many pairs are at most d apart?\n        count = left = 0\n        for right in range(len(a)):\n            while a[right] - a[left] > d:\n                left += 1                 # shrink until the window spans at most d\n            count += right - left         # a[right] pairs with every value in the window\n        return count\n    low, high = 0, a[-1] - a[0]\n    while low < high:\n        mid = (low + high) // 2\n        if count_within(mid) >= k:\n            high = mid                    # at least k pairs within mid: the answer is mid or less\n        else:\n            low = mid + 1                 # fewer than k: the answer is bigger\n    return low"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int smallestDistancePair(int[] nums, int k) {\n    int[] a = nums.clone();\n    Arrays.sort(a);\n    int low = 0, high = a[a.length - 1] - a[0];\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (countWithin(a, mid) >= k) high = mid;   // at least k pairs within mid: mid or less\n        else low = mid + 1;                         // fewer than k: the answer is bigger\n    }\n    return low;\n}\n\nlong countWithin(int[] a, int d) {               // how many pairs are at most d apart?\n    long count = 0;\n    int left = 0;\n    for (int right = 0; right < a.length; right++) {\n        while (a[right] - a[left] > d) left++;   // shrink until the window spans at most d\n        count += right - left;                   // a[right] pairs with every value in the window\n    }\n    return count;\n}"
+      "code": "class Solution {\n    public int smallestDistancePair(int[] nums, int k) {\n        int[] a = nums.clone();\n        Arrays.sort(a);\n\n        int low = 0;\n        int high = a[a.length - 1] - a[0];\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (countWithin(a, mid) >= k) {\n                // At least k pairs within mid: the answer is mid or less.\n                high = mid;\n            } else {\n                // Fewer than k: the answer is bigger.\n                low = mid + 1;\n            }\n        }\n        return low;\n    }\n\n    // How many pairs are at most d apart? (a is sorted.)\n    private long countWithin(int[] a, int d) {\n        long count = 0;\n        int left = 0;\n        for (int right = 0; right < a.length; right++) {\n            // Shrink until the window spans at most d.\n            while (a[right] - a[left] > d) {\n                left++;\n            }\n\n            // a[right] pairs with every value in the window before it.\n            count += right - left;\n        }\n        return count;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long countWithin(vector<int>& a, int d) {   // how many pairs are at most d apart?\n    long long count = 0;\n    int left = 0;\n    for (int right = 0; right < (int)a.size(); right++) {\n        while (a[right] - a[left] > d) left++;   // shrink until the window spans at most d\n        count += right - left;                   // a[right] pairs with every value in the window\n    }\n    return count;\n}\n\nint smallestDistancePair(vector<int>& nums, int k) {\n    vector<int> a = nums;\n    sort(a.begin(), a.end());\n    int low = 0, high = a.back() - a[0];\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (countWithin(a, mid) >= k) high = mid;   // at least k pairs within mid: mid or less\n        else low = mid + 1;                         // fewer than k: the answer is bigger\n    }\n    return low;\n}"
+      "code": "class Solution {\npublic:\n    int smallestDistancePair(vector<int>& nums, int k) {\n        vector<int> a = nums;\n        sort(a.begin(), a.end());\n\n        int low = 0;\n        int high = a.back() - a[0];\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (countWithin(a, mid) >= k) {\n                // At least k pairs within mid: the answer is mid or less.\n                high = mid;\n            } else {\n                // Fewer than k: the answer is bigger.\n                low = mid + 1;\n            }\n        }\n        return low;\n    }\n\nprivate:\n    // How many pairs are at most d apart? (a is sorted.)\n    long long countWithin(vector<int>& a, int d) {\n        long long count = 0;\n        int left = 0;\n        for (int right = 0; right < a.size(); right++) {\n            // Shrink until the window spans at most d.\n            while (a[right] - a[left] > d) {\n                left++;\n            }\n\n            // a[right] pairs with every value in the window before it.\n            count += right - left;\n        }\n        return count;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def smallest_distance_pair(nums, k):\n    a = sorted(nums)\n\n    low = 0\n    high = a[-1] - a[0]\n    while low < high:\n        mid = (low + high) // 2\n        if count_within(a, mid) >= k:\n            # At least k pairs within mid: the answer is mid or less.\n            high = mid\n        else:\n            # Fewer than k: the answer is bigger.\n            low = mid + 1\n    return low\n\n\ndef count_within(a, d):\n    # How many pairs are at most d apart? (a is sorted.)\n    count = 0\n    left = 0\n    for right in range(len(a)):\n        # Shrink until the window spans at most d.\n        while a[right] - a[left] > d:\n            left += 1\n\n        # a[right] pairs with every value in the window before it.\n        count += right - left\n    return count"
     },
     {
       "type": "paragraph",
@@ -2139,5 +2129,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:15:52.217Z"
 }

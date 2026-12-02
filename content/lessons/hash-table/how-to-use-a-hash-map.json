@@ -290,7 +290,7 @@
     },
     {
       "type": "paragraph",
-      "text": "All of these are O(1) on average, except looping, which visits every entry. For a **set**, use `Set` (JavaScript), `set()` (Python), `HashSet` (Java) or `unordered_set` (C++) — the same operations without values."
+      "text": "All of these are O(1) on average, except looping, which visits every entry. For a **set**, use `HashSet` (Java), `unordered_set` (C++) or `set()` (Python) — the same operations without values."
     },
     {
       "type": "heading",
@@ -304,7 +304,6 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**JavaScript:** `count.set(x, (count.get(x) ?? 0) + 1)`",
         "**Python:** `count[x] = count.get(x, 0) + 1` — or a `defaultdict(int)` and `count[x] += 1`, or `Counter(items)` to count a whole list at once",
         "**Java:** `count.merge(x, 1, Integer::sum)` — or `count.put(x, count.getOrDefault(x, 0) + 1)`",
         "**C++:** `count[x]++` — a missing key is created with the value 0 first"
@@ -351,12 +350,11 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**JavaScript: use `Map`, not a plain object, for counting.** Object keys are converted to strings, so `1` and `\"1\"` collide, and inherited names like `\"constructor\"` already exist. And `m[k]` doesn't work on a `Map` — use `get` and `set`.",
         "**Python: a missing key raises `KeyError`.** Use `m.get(k, 0)`, `defaultdict` or `Counter`. Use tuples, not lists, as keys.",
         "**Java: `get` returns `null` for a missing key,** and unboxing that `null` into an `int` throws a NullPointerException — use `getOrDefault`. Compare two `Integer` values with `.equals`, not `==`: `==` only happens to work for small numbers (−128 to 127), because Java caches those.",
         "**C++: `m[k]` inserts a key if it's missing.** Just *checking* with `m[k]` quietly adds entries (and can break a loop over the map). Use `m.count(k)` or `m.find(k)` to check.",
         "**Don't change a map while looping over it.** Java throws `ConcurrentModificationException`, Python raises `RuntimeError`. Collect the changes first, apply them after.",
-        "**Don't rely on order** in Java's `HashMap` or C++'s `unordered_map`. JavaScript's `Map` and Python's `dict` keep insertion order."
+        "**Don't rely on order** in Java's `HashMap` or C++'s `unordered_map`. Python's `dict` keeps insertion order."
       ]
     },
     {
@@ -365,7 +363,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Java's `TreeMap` and C++'s `std::map` keep their keys **sorted**, so you can ask for the smallest key, the next key after x, or every key in a range — at **O(log n)** per operation instead of O(1). Python and JavaScript have no built-in sorted map; sort the keys when you need them in order."
+      "text": "Java's `TreeMap` and C++'s `std::map` keep their keys **sorted**, so you can ask for the smallest key, the next key after x, or every key in a range — at **O(log n)** per operation instead of O(1). Python has no built-in sorted map; sort the keys when you need them in order."
     },
     {
       "type": "heading",
@@ -375,12 +373,12 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Built-ins: JavaScript `Map`, Python `dict`, Java `HashMap`, C++ `unordered_map` — plus a set version of each.",
+        "Built-ins: Java `HashMap`, C++ `unordered_map`, Python `dict` — plus a set version of each.",
         "Counting: treat a missing key as **0**, add one, store it back.",
-        "Know your language's trap: object keys in JavaScript, `KeyError` in Python, `null` and `Integer ==` in Java, `m[k]` inserting in C++.",
+        "Know your language's trap: `null` and `Integer ==` in Java, `m[k]` inserting in C++, `KeyError` in Python.",
         "Need sorted keys? Use `TreeMap` or `std::map`, at O(log n)."
       ]
     }
   ],
-  "updatedAt": "2026-10-05T08:57:29.687Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

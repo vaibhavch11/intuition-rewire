@@ -1118,23 +1118,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function search(nums, target) {\n  return nums.includes(target);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def search(nums, target):\n    return target in nums"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean search(int[] nums, int target) {\n    for (int v : nums) if (v == target) return true;\n    return false;\n}"
+      "code": "class Solution {\n    public boolean search(int[] nums, int target) {\n        // A linear scan.\n        for (int v : nums) {\n            if (v == target) {\n                return true;\n            }\n        }\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool search(vector<int>& nums, int target) {\n    return find(nums.begin(), nums.end(), target) != nums.end();\n}"
+      "code": "class Solution {\npublic:\n    bool search(vector<int>& nums, int target) {\n        // A linear scan.\n        for (int v : nums) {\n            if (v == target) {\n                return true;\n            }\n        }\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def search(nums, target):\n    # A linear scan.\n    for v in nums:\n        if v == target:\n            return True\n    return False"
     },
     {
       "type": "paragraph",
@@ -1151,23 +1146,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function search(nums, target) {\n  let low = 0;\n  let high = nums.length - 1;\n  while (low <= high) {\n    const mid = low + Math.floor((high - low) / 2);\n    if (nums[mid] === target) return true;\n    if (nums[low] === nums[mid] && nums[mid] === nums[high]) {        // can't tell which half is sorted\n      low++;\n      high--;\n    } else if (nums[low] <= nums[mid]) {                               // the left half is sorted\n      if (nums[low] <= target && target < nums[mid]) high = mid - 1;\n      else low = mid + 1;\n    } else {                                                           // the right half is sorted\n      if (nums[mid] < target && target <= nums[high]) low = mid + 1;\n      else high = mid - 1;\n    }\n  }\n  return false;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def search(nums, target):\n    low, high = 0, len(nums) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if nums[mid] == target:\n            return True\n        if nums[low] == nums[mid] == nums[high]:      # can't tell which half is sorted\n            low += 1\n            high -= 1\n        elif nums[low] <= nums[mid]:                  # the left half is sorted\n            if nums[low] <= target < nums[mid]:\n                high = mid - 1\n            else:\n                low = mid + 1\n        else:                                         # the right half is sorted\n            if nums[mid] < target <= nums[high]:\n                low = mid + 1\n            else:\n                high = mid - 1\n    return False"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean search(int[] nums, int target) {\n    int low = 0, high = nums.length - 1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if (nums[mid] == target) return true;\n        if (nums[low] == nums[mid] && nums[mid] == nums[high]) {   // can't tell which half is sorted\n            low++;\n            high--;\n        } else if (nums[low] <= nums[mid]) {                       // the left half is sorted\n            if (nums[low] <= target && target < nums[mid]) high = mid - 1;\n            else low = mid + 1;\n        } else {                                                   // the right half is sorted\n            if (nums[mid] < target && target <= nums[high]) low = mid + 1;\n            else high = mid - 1;\n        }\n    }\n    return false;\n}"
+      "code": "class Solution {\n    public boolean search(int[] nums, int target) {\n        int low = 0;\n        int high = nums.length - 1;\n\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n            if (nums[mid] == target) {\n                return true;\n            }\n\n            if (nums[low] == nums[mid] && nums[mid] == nums[high]) {\n                // Can't tell which half is sorted: shrink both ends.\n                low++;\n                high--;\n            } else if (nums[low] <= nums[mid]) {\n                // The left half is sorted. Is the target inside it?\n                if (nums[low] <= target && target < nums[mid]) {\n                    high = mid - 1;\n                } else {\n                    low = mid + 1;\n                }\n            } else {\n                // The right half is sorted. Is the target inside it?\n                if (nums[mid] < target && target <= nums[high]) {\n                    low = mid + 1;\n                } else {\n                    high = mid - 1;\n                }\n            }\n        }\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool search(vector<int>& nums, int target) {\n    int low = 0, high = nums.size() - 1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if (nums[mid] == target) return true;\n        if (nums[low] == nums[mid] && nums[mid] == nums[high]) {   // can't tell which half is sorted\n            low++;\n            high--;\n        } else if (nums[low] <= nums[mid]) {                       // the left half is sorted\n            if (nums[low] <= target && target < nums[mid]) high = mid - 1;\n            else low = mid + 1;\n        } else {                                                   // the right half is sorted\n            if (nums[mid] < target && target <= nums[high]) low = mid + 1;\n            else high = mid - 1;\n        }\n    }\n    return false;\n}"
+      "code": "class Solution {\npublic:\n    bool search(vector<int>& nums, int target) {\n        int low = 0;\n        int high = nums.size() - 1;\n\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n            if (nums[mid] == target) {\n                return true;\n            }\n\n            if (nums[low] == nums[mid] && nums[mid] == nums[high]) {\n                // Can't tell which half is sorted: shrink both ends.\n                low++;\n                high--;\n            } else if (nums[low] <= nums[mid]) {\n                // The left half is sorted. Is the target inside it?\n                if (nums[low] <= target && target < nums[mid]) {\n                    high = mid - 1;\n                } else {\n                    low = mid + 1;\n                }\n            } else {\n                // The right half is sorted. Is the target inside it?\n                if (nums[mid] < target && target <= nums[high]) {\n                    low = mid + 1;\n                } else {\n                    high = mid - 1;\n                }\n            }\n        }\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def search(nums, target):\n    low = 0\n    high = len(nums) - 1\n\n    while low <= high:\n        mid = (low + high) // 2\n        if nums[mid] == target:\n            return True\n\n        if nums[low] == nums[mid] and nums[mid] == nums[high]:\n            # Can't tell which half is sorted: shrink both ends.\n            low += 1\n            high -= 1\n        elif nums[low] <= nums[mid]:\n            # The left half is sorted. Is the target inside it?\n            if nums[low] <= target < nums[mid]:\n                high = mid - 1\n            else:\n                low = mid + 1\n        else:\n            # The right half is sorted. Is the target inside it?\n            if nums[mid] < target <= nums[high]:\n                low = mid + 1\n            else:\n                high = mid - 1\n    return False"
     },
     {
       "type": "paragraph",
@@ -1224,5 +1214,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:15:51.674Z"
 }

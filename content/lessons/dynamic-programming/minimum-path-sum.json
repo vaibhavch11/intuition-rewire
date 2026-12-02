@@ -2056,23 +2056,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minPathSum(grid) {\n  const memo = new Map();\n  const best = (r, c) => {                       // the cheapest path sum to (r, c)\n    if (r < 0 || c < 0) return Infinity;         // off the grid: never chosen\n    if (r === 0 && c === 0) return grid[0][0];\n    const key = r * grid[0].length + c;\n    if (!memo.has(key)) memo.set(key, grid[r][c] + Math.min(best(r - 1, c), best(r, c - 1)));\n    return memo.get(key);\n  };\n  return best(grid.length - 1, grid[0].length - 1);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from functools import cache\n\ndef min_path_sum(grid):\n    @cache\n    def best(r, c):                       # the cheapest path sum to (r, c)\n        if r < 0 or c < 0:\n            return float(\"inf\")           # off the grid: never chosen\n        if r == 0 and c == 0:\n            return grid[0][0]\n        return grid[r][c] + min(best(r - 1, c), best(r, c - 1))\n    return best(len(grid) - 1, len(grid[0]) - 1)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Integer[][] memo;\n\nint minPathSum(int[][] grid) {\n    memo = new Integer[grid.length][grid[0].length];\n    return best(grid, grid.length - 1, grid[0].length - 1);\n}\n\nint best(int[][] grid, int r, int c) {           // the cheapest path sum to (r, c)\n    if (r < 0 || c < 0) return Integer.MAX_VALUE;   // off the grid: never chosen\n    if (r == 0 && c == 0) return grid[0][0];\n    if (memo[r][c] != null) return memo[r][c];\n    return memo[r][c] = grid[r][c] + Math.min(best(grid, r - 1, c), best(grid, r, c - 1));\n}"
+      "code": "class Solution {\n    // memo[r][c]: the cheapest path sum to (r, c) (null = not worked out yet).\n    private Integer[][] memo;\n\n    public int minPathSum(int[][] grid) {\n        memo = new Integer[grid.length][grid[0].length];\n        return best(grid, grid.length - 1, grid[0].length - 1);\n    }\n\n    private int best(int[][] grid, int r, int c) {\n        // Off the grid: never the cheaper choice.\n        if (r < 0 || c < 0) {\n            return Integer.MAX_VALUE;\n        }\n        if (r == 0 && c == 0) {\n            return grid[0][0];\n        }\n        if (memo[r][c] != null) {\n            return memo[r][c];\n        }\n\n        // This cell, plus the cheaper way in: from above or from the left.\n        memo[r][c] = grid[r][c] + Math.min(best(grid, r - 1, c), best(grid, r, c - 1));\n        return memo[r][c];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int best(vector<vector<int>>& grid, vector<vector<int>>& memo, int r, int c) {   // cheapest sum to (r, c)\n    if (r < 0 || c < 0) return INT_MAX;          // off the grid: never chosen\n    if (r == 0 && c == 0) return grid[0][0];\n    if (memo[r][c] != -1) return memo[r][c];\n    return memo[r][c] = grid[r][c] + min(best(grid, memo, r - 1, c), best(grid, memo, r, c - 1));\n}\n\nint minPathSum(vector<vector<int>>& grid) {\n    vector<vector<int>> memo(grid.size(), vector<int>(grid[0].size(), -1));\n    return best(grid, memo, grid.size() - 1, grid[0].size() - 1);\n}"
+      "code": "class Solution {\npublic:\n    int minPathSum(vector<vector<int>>& grid) {\n        memo.assign(grid.size(), vector<int>(grid[0].size(), -1));\n        return best(grid, grid.size() - 1, grid[0].size() - 1);\n    }\n\nprivate:\n    // memo[r][c]: the cheapest path sum to (r, c) (-1 = not worked out yet).\n    vector<vector<int>> memo;\n\n    int best(vector<vector<int>>& grid, int r, int c) {\n        // Off the grid: never the cheaper choice.\n        if (r < 0 || c < 0) {\n            return INT_MAX;\n        }\n        if (r == 0 && c == 0) {\n            return grid[0][0];\n        }\n        if (memo[r][c] != -1) {\n            return memo[r][c];\n        }\n\n        // This cell, plus the cheaper way in: from above or from the left.\n        memo[r][c] = grid[r][c] + min(best(grid, r - 1, c), best(grid, r, c - 1));\n        return memo[r][c];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from functools import cache\n\ndef min_path_sum(grid):\n    # The cheapest path sum to (r, c). @cache remembers each answer.\n    @cache\n    def best(r, c):\n        # Off the grid: never the cheaper choice.\n        if r < 0 or c < 0:\n            return float(\"inf\")\n        if r == 0 and c == 0:\n            return grid[0][0]\n\n        # This cell, plus the cheaper way in: from above or from the left.\n        return grid[r][c] + min(best(r - 1, c), best(r, c - 1))\n\n    return best(len(grid) - 1, len(grid[0]) - 1)"
     },
     {
       "type": "paragraph",
@@ -2089,23 +2084,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minPathSum(grid) {\n  const m = grid.length, n = grid[0].length;\n  const best = Array.from({ length: m }, () => new Array(n).fill(0));\n  for (let r = 0; r < m; r++) {\n    for (let c = 0; c < n; c++) {\n      if (r === 0 && c === 0) best[r][c] = grid[r][c];\n      else if (r === 0) best[r][c] = grid[r][c] + best[r][c - 1];       // top row: only from the left\n      else if (c === 0) best[r][c] = grid[r][c] + best[r - 1][c];       // left column: only from above\n      else best[r][c] = grid[r][c] + Math.min(best[r - 1][c], best[r][c - 1]);\n    }\n  }\n  return best[m - 1][n - 1];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def min_path_sum(grid):\n    m, n = len(grid), len(grid[0])\n    best = [[0] * n for _ in range(m)]\n    for r in range(m):\n        for c in range(n):\n            if r == 0 and c == 0:\n                best[r][c] = grid[r][c]\n            elif r == 0:\n                best[r][c] = grid[r][c] + best[r][c - 1]   # top row: only from the left\n            elif c == 0:\n                best[r][c] = grid[r][c] + best[r - 1][c]   # left column: only from above\n            else:\n                best[r][c] = grid[r][c] + min(best[r - 1][c], best[r][c - 1])\n    return best[m - 1][n - 1]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int minPathSum(int[][] grid) {\n    int m = grid.length, n = grid[0].length;\n    int[][] best = new int[m][n];\n    for (int r = 0; r < m; r++) {\n        for (int c = 0; c < n; c++) {\n            if (r == 0 && c == 0) best[r][c] = grid[r][c];\n            else if (r == 0) best[r][c] = grid[r][c] + best[r][c - 1];    // top row: only from the left\n            else if (c == 0) best[r][c] = grid[r][c] + best[r - 1][c];    // left column: only from above\n            else best[r][c] = grid[r][c] + Math.min(best[r - 1][c], best[r][c - 1]);\n        }\n    }\n    return best[m - 1][n - 1];\n}"
+      "code": "class Solution {\n    public int minPathSum(int[][] grid) {\n        int m = grid.length;\n        int n = grid[0].length;\n\n        // best[r][c]: the cheapest path sum to (r, c).\n        int[][] best = new int[m][n];\n\n        for (int r = 0; r < m; r++) {\n            for (int c = 0; c < n; c++) {\n                if (r == 0 && c == 0) {\n                    best[r][c] = grid[r][c];\n                } else if (r == 0) {\n                    // Top row: only from the left.\n                    best[r][c] = grid[r][c] + best[r][c - 1];\n                } else if (c == 0) {\n                    // Left column: only from above.\n                    best[r][c] = grid[r][c] + best[r - 1][c];\n                } else {\n                    best[r][c] = grid[r][c] + Math.min(best[r - 1][c], best[r][c - 1]);\n                }\n            }\n        }\n        return best[m - 1][n - 1];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int minPathSum(vector<vector<int>>& grid) {\n    int m = grid.size(), n = grid[0].size();\n    vector<vector<int>> best(m, vector<int>(n, 0));\n    for (int r = 0; r < m; r++) {\n        for (int c = 0; c < n; c++) {\n            if (r == 0 && c == 0) best[r][c] = grid[r][c];\n            else if (r == 0) best[r][c] = grid[r][c] + best[r][c - 1];    // top row: only from the left\n            else if (c == 0) best[r][c] = grid[r][c] + best[r - 1][c];    // left column: only from above\n            else best[r][c] = grid[r][c] + min(best[r - 1][c], best[r][c - 1]);\n        }\n    }\n    return best[m - 1][n - 1];\n}"
+      "code": "class Solution {\npublic:\n    int minPathSum(vector<vector<int>>& grid) {\n        int m = grid.size();\n        int n = grid[0].size();\n\n        // best[r][c]: the cheapest path sum to (r, c).\n        vector<vector<int>> best(m, vector<int>(n, 0));\n\n        for (int r = 0; r < m; r++) {\n            for (int c = 0; c < n; c++) {\n                if (r == 0 && c == 0) {\n                    best[r][c] = grid[r][c];\n                } else if (r == 0) {\n                    // Top row: only from the left.\n                    best[r][c] = grid[r][c] + best[r][c - 1];\n                } else if (c == 0) {\n                    // Left column: only from above.\n                    best[r][c] = grid[r][c] + best[r - 1][c];\n                } else {\n                    best[r][c] = grid[r][c] + min(best[r - 1][c], best[r][c - 1]);\n                }\n            }\n        }\n        return best[m - 1][n - 1];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def min_path_sum(grid):\n    m = len(grid)\n    n = len(grid[0])\n\n    # best[r][c]: the cheapest path sum to (r, c).\n    best = [[0] * n for _ in range(m)]\n\n    for r in range(m):\n        for c in range(n):\n            if r == 0 and c == 0:\n                best[r][c] = grid[r][c]\n            elif r == 0:\n                # Top row: only from the left.\n                best[r][c] = grid[r][c] + best[r][c - 1]\n            elif c == 0:\n                # Left column: only from above.\n                best[r][c] = grid[r][c] + best[r - 1][c]\n            else:\n                best[r][c] = grid[r][c] + min(best[r - 1][c], best[r][c - 1])\n    return best[m - 1][n - 1]"
     },
     {
       "type": "paragraph",
@@ -2117,23 +2107,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minPathSum(grid) {\n  const n = grid[0].length;\n  const row = new Array(n).fill(Infinity);\n  row[0] = 0;\n  for (const cells of grid) {\n    row[0] += cells[0];                                     // left column: only from above\n    for (let c = 1; c < n; c++) row[c] = cells[c] + Math.min(row[c], row[c - 1]);   // above or left\n  }\n  return row[n - 1];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def min_path_sum(grid):\n    n = len(grid[0])\n    row = [float(\"inf\")] * n\n    row[0] = 0\n    for cells in grid:\n        row[0] += cells[0]                # left column: only from above\n        for c in range(1, n):\n            row[c] = cells[c] + min(row[c], row[c - 1])   # above or left\n    return row[n - 1]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int minPathSum(int[][] grid) {\n    int n = grid[0].length;\n    long[] row = new long[n];\n    Arrays.fill(row, Long.MAX_VALUE / 2);\n    row[0] = 0;\n    for (int[] cells : grid) {\n        row[0] += cells[0];                                   // left column: only from above\n        for (int c = 1; c < n; c++) row[c] = cells[c] + Math.min(row[c], row[c - 1]);   // above or left\n    }\n    return (int) row[n - 1];\n}"
+      "code": "class Solution {\n    public int minPathSum(int[][] grid) {\n        int n = grid[0].length;\n\n        // One row, updated in place. \"Infinity\" (halved so adding can't overflow) before row 0.\n        long[] row = new long[n];\n        Arrays.fill(row, Long.MAX_VALUE / 2);\n        row[0] = 0;\n\n        for (int[] cells : grid) {\n            // Left column: only from above.\n            row[0] += cells[0];\n\n            // Every other cell: above (the old row[c]) or left.\n            for (int c = 1; c < n; c++) {\n                row[c] = cells[c] + Math.min(row[c], row[c - 1]);\n            }\n        }\n        return (int) row[n - 1];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int minPathSum(vector<vector<int>>& grid) {\n    int n = grid[0].size();\n    vector<long long> row(n, LLONG_MAX / 2);\n    row[0] = 0;\n    for (auto& cells : grid) {\n        row[0] += cells[0];                                   // left column: only from above\n        for (int c = 1; c < n; c++) row[c] = cells[c] + min(row[c], row[c - 1]);   // above or left\n    }\n    return (int)row[n - 1];\n}"
+      "code": "class Solution {\npublic:\n    int minPathSum(vector<vector<int>>& grid) {\n        int n = grid[0].size();\n\n        // One row, updated in place. \"Infinity\" (halved so adding can't overflow) before row 0.\n        vector<long long> row(n, LLONG_MAX / 2);\n        row[0] = 0;\n\n        for (vector<int>& cells : grid) {\n            // Left column: only from above.\n            row[0] += cells[0];\n\n            // Every other cell: above (the old row[c]) or left.\n            for (int c = 1; c < n; c++) {\n                row[c] = cells[c] + min(row[c], row[c - 1]);\n            }\n        }\n        return (int)row[n - 1];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def min_path_sum(grid):\n    n = len(grid[0])\n\n    # One row, updated in place. Infinity before row 0.\n    row = [float(\"inf\")] * n\n    row[0] = 0\n\n    for cells in grid:\n        # Left column: only from above.\n        row[0] += cells[0]\n\n        # Every other cell: above (the old row[c]) or left.\n        for c in range(1, n):\n            row[c] = cells[c] + min(row[c], row[c - 1])\n    return row[n - 1]"
     },
     {
       "type": "paragraph",
@@ -2197,5 +2182,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:52:00.475Z"
 }

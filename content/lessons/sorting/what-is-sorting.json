@@ -1775,10 +1775,9 @@
       "items": [
         "Sorting arranges items by a **key**; once sorted, duplicates sit together and binary search and two pointers work.",
         "Comparison sorts can't beat **O(n log n)**; counting and radix sort can, by using the values themselves.",
-        "**Stable** keeps equal keys in their original order; **in-place** uses O(1) extra memory.",
-        "In JavaScript, always give `sort` a comparator for numbers — the default compares them as text."
+        "**Stable** keeps equal keys in their original order; **in-place** uses O(1) extra memory."
       ]
     }
   ],
-  "updatedAt": "2026-10-25T13:06:57.385Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

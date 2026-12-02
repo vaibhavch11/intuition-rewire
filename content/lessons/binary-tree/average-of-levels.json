@@ -833,23 +833,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function averageOfLevels(root) {\n  const averages = [];\n  const h = height(root);\n  for (let d = 0; d < h; d++) {\n    const [sum, count] = sumAtDepth(root, d);   // a fresh walk for every level\n    averages.push(sum / count);\n  }\n  return averages;\n}\n\nfunction height(node) {\n  return node === null ? 0 : 1 + Math.max(height(node.left), height(node.right));\n}\n\nfunction sumAtDepth(node, d) {\n  if (node === null) return [0, 0];\n  if (d === 0) return [node.val, 1];\n  const [ls, lc] = sumAtDepth(node.left, d - 1);\n  const [rs, rc] = sumAtDepth(node.right, d - 1);\n  return [ls + rs, lc + rc];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def average_of_levels(root):\n    def height(node):\n        return 0 if node is None else 1 + max(height(node.left), height(node.right))\n\n    def sum_at_depth(node, d):\n        if node is None:\n            return 0, 0\n        if d == 0:\n            return node.val, 1\n        ls, lc = sum_at_depth(node.left, d - 1)\n        rs, rc = sum_at_depth(node.right, d - 1)\n        return ls + rs, lc + rc\n\n    averages = []\n    for d in range(height(root)):\n        total, count = sum_at_depth(root, d)   # a fresh walk for every level\n        averages.append(total / count)\n    return averages"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public List<Double> averageOfLevels(TreeNode root) {\n    List<Double> averages = new ArrayList<>();\n    int h = height(root);\n    for (int d = 0; d < h; d++) {\n        long[] sc = sumAtDepth(root, d);    // a fresh walk for every level\n        averages.add((double) sc[0] / sc[1]);\n    }\n    return averages;\n}\n\nint height(TreeNode node) {\n    return node == null ? 0 : 1 + Math.max(height(node.left), height(node.right));\n}\n\nlong[] sumAtDepth(TreeNode node, int d) {\n    if (node == null) return new long[]{0, 0};\n    if (d == 0) return new long[]{node.val, 1};\n    long[] l = sumAtDepth(node.left, d - 1);\n    long[] r = sumAtDepth(node.right, d - 1);\n    return new long[]{l[0] + r[0], l[1] + r[1]};\n}"
+      "code": "class Solution {\n    public List<Double> averageOfLevels(TreeNode root) {\n        List<Double> averages = new ArrayList<>();\n\n        // A fresh walk of the tree for every level.\n        int h = height(root);\n        for (int d = 0; d < h; d++) {\n            long[] sc = sumAtDepth(root, d);\n            averages.add((double) sc[0] / sc[1]);\n        }\n        return averages;\n    }\n\n    private int height(TreeNode node) {\n        if (node == null) {\n            return 0;\n        }\n        return 1 + Math.max(height(node.left), height(node.right));\n    }\n\n    // {sum, count} of the nodes d levels below node.\n    private long[] sumAtDepth(TreeNode node, int d) {\n        if (node == null) {\n            return new long[]{0, 0};\n        }\n        if (d == 0) {\n            return new long[]{node.val, 1};\n        }\n        long[] l = sumAtDepth(node.left, d - 1);\n        long[] r = sumAtDepth(node.right, d - 1);\n        return new long[]{l[0] + r[0], l[1] + r[1]};\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int height(TreeNode* node) {\n    return node == nullptr ? 0 : 1 + max(height(node->left), height(node->right));\n}\n\npair<long long, int> sumAtDepth(TreeNode* node, int d) {\n    if (node == nullptr) return {0, 0};\n    if (d == 0) return {node->val, 1};\n    auto [ls, lc] = sumAtDepth(node->left, d - 1);\n    auto [rs, rc] = sumAtDepth(node->right, d - 1);\n    return {ls + rs, lc + rc};\n}\n\nvector<double> averageOfLevels(TreeNode* root) {\n    vector<double> averages;\n    int h = height(root);\n    for (int d = 0; d < h; d++) {\n        auto [sum, count] = sumAtDepth(root, d);   // a fresh walk for every level\n        averages.push_back((double) sum / count);\n    }\n    return averages;\n}"
+      "code": "class Solution {\npublic:\n    vector<double> averageOfLevels(TreeNode* root) {\n        vector<double> averages;\n\n        // A fresh walk of the tree for every level.\n        int h = height(root);\n        for (int d = 0; d < h; d++) {\n            auto [sum, count] = sumAtDepth(root, d);\n            averages.push_back((double)sum / count);\n        }\n        return averages;\n    }\n\nprivate:\n    int height(TreeNode* node) {\n        if (node == nullptr) {\n            return 0;\n        }\n        return 1 + max(height(node->left), height(node->right));\n    }\n\n    // (sum, count) of the nodes d levels below node.\n    pair<long long, int> sumAtDepth(TreeNode* node, int d) {\n        if (node == nullptr) {\n            return {0, 0};\n        }\n        if (d == 0) {\n            return {node->val, 1};\n        }\n        auto [ls, lc] = sumAtDepth(node->left, d - 1);\n        auto [rs, rc] = sumAtDepth(node->right, d - 1);\n        return {ls + rs, lc + rc};\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def average_of_levels(root):\n    averages = []\n\n    # A fresh walk of the tree for every level.\n    for d in range(height(root)):\n        total, count = sum_at_depth(root, d)\n        averages.append(total / count)\n    return averages\n\n\ndef height(node):\n    if node is None:\n        return 0\n    return 1 + max(height(node.left), height(node.right))\n\n\ndef sum_at_depth(node, d):\n    # (sum, count) of the nodes d levels below node.\n    if node is None:\n        return 0, 0\n    if d == 0:\n        return node.val, 1\n    ls, lc = sum_at_depth(node.left, d - 1)\n    rs, rc = sum_at_depth(node.right, d - 1)\n    return ls + rs, lc + rc"
     },
     {
       "type": "paragraph",
@@ -865,23 +860,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function averageOfLevels(root) {\n  const sums = [], counts = [];\n  function dfs(node, depth) {\n    if (node === null) return;\n    if (depth === sums.length) {           // first node at this depth\n      sums.push(0);\n      counts.push(0);\n    }\n    sums[depth] += node.val;\n    counts[depth]++;\n    dfs(node.left, depth + 1);\n    dfs(node.right, depth + 1);\n  }\n  dfs(root, 0);\n  return sums.map((s, d) => s / counts[d]);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def average_of_levels(root):\n    sums, counts = [], []\n    def dfs(node, depth):\n        if node is None:\n            return\n        if depth == len(sums):              # first node at this depth\n            sums.append(0)\n            counts.append(0)\n        sums[depth] += node.val\n        counts[depth] += 1\n        dfs(node.left, depth + 1)\n        dfs(node.right, depth + 1)\n    dfs(root, 0)\n    return [s / c for s, c in zip(sums, counts)]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public List<Double> averageOfLevels(TreeNode root) {\n    List<Long> sums = new ArrayList<>();\n    List<Integer> counts = new ArrayList<>();\n    dfs(root, 0, sums, counts);\n    List<Double> averages = new ArrayList<>();\n    for (int d = 0; d < sums.size(); d++) averages.add((double) sums.get(d) / counts.get(d));\n    return averages;\n}\n\nvoid dfs(TreeNode node, int depth, List<Long> sums, List<Integer> counts) {\n    if (node == null) return;\n    if (depth == sums.size()) {             // first node at this depth\n        sums.add(0L);\n        counts.add(0);\n    }\n    sums.set(depth, sums.get(depth) + node.val);\n    counts.set(depth, counts.get(depth) + 1);\n    dfs(node.left, depth + 1, sums, counts);\n    dfs(node.right, depth + 1, sums, counts);\n}"
+      "code": "class Solution {\n    public List<Double> averageOfLevels(TreeNode root) {\n        // One walk: a running sum and count for each depth.\n        List<Long> sums = new ArrayList<>();\n        List<Integer> counts = new ArrayList<>();\n        dfs(root, 0, sums, counts);\n\n        List<Double> averages = new ArrayList<>();\n        for (int d = 0; d < sums.size(); d++) {\n            averages.add((double) sums.get(d) / counts.get(d));\n        }\n        return averages;\n    }\n\n    private void dfs(TreeNode node, int depth, List<Long> sums, List<Integer> counts) {\n        if (node == null) {\n            return;\n        }\n\n        // The first node at this depth.\n        if (depth == sums.size()) {\n            sums.add(0L);\n            counts.add(0);\n        }\n\n        sums.set(depth, sums.get(depth) + node.val);\n        counts.set(depth, counts.get(depth) + 1);\n\n        dfs(node.left, depth + 1, sums, counts);\n        dfs(node.right, depth + 1, sums, counts);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void dfs(TreeNode* node, int depth, vector<long long>& sums, vector<int>& counts) {\n    if (node == nullptr) return;\n    if (depth == (int)sums.size()) {        // first node at this depth\n        sums.push_back(0);\n        counts.push_back(0);\n    }\n    sums[depth] += node->val;\n    counts[depth]++;\n    dfs(node->left, depth + 1, sums, counts);\n    dfs(node->right, depth + 1, sums, counts);\n}\n\nvector<double> averageOfLevels(TreeNode* root) {\n    vector<long long> sums;\n    vector<int> counts;\n    dfs(root, 0, sums, counts);\n    vector<double> averages;\n    for (size_t d = 0; d < sums.size(); d++) averages.push_back((double) sums[d] / counts[d]);\n    return averages;\n}"
+      "code": "class Solution {\npublic:\n    vector<double> averageOfLevels(TreeNode* root) {\n        // One walk: a running sum and count for each depth.\n        vector<long long> sums;\n        vector<int> counts;\n        dfs(root, 0, sums, counts);\n\n        vector<double> averages;\n        for (int d = 0; d < sums.size(); d++) {\n            averages.push_back((double)sums[d] / counts[d]);\n        }\n        return averages;\n    }\n\nprivate:\n    void dfs(TreeNode* node, int depth, vector<long long>& sums, vector<int>& counts) {\n        if (node == nullptr) {\n            return;\n        }\n\n        // The first node at this depth.\n        if (depth == sums.size()) {\n            sums.push_back(0);\n            counts.push_back(0);\n        }\n\n        sums[depth] += node->val;\n        counts[depth]++;\n\n        dfs(node->left, depth + 1, sums, counts);\n        dfs(node->right, depth + 1, sums, counts);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def average_of_levels(root):\n    # One walk: a running sum and count for each depth.\n    sums = []\n    counts = []\n    dfs(root, 0, sums, counts)\n\n    averages = []\n    for d in range(len(sums)):\n        averages.append(sums[d] / counts[d])\n    return averages\n\n\ndef dfs(node, depth, sums, counts):\n    if node is None:\n        return\n\n    # The first node at this depth.\n    if depth == len(sums):\n        sums.append(0)\n        counts.append(0)\n\n    sums[depth] += node.val\n    counts[depth] += 1\n\n    dfs(node.left, depth + 1, sums, counts)\n    dfs(node.right, depth + 1, sums, counts)"
     },
     {
       "type": "paragraph",
@@ -1588,23 +1578,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function averageOfLevels(root) {\n  const averages = [];\n  const queue = [root];\n  while (queue.length > 0) {\n    const size = queue.length;             // one whole level is in the queue\n    let sum = 0;\n    for (let i = 0; i < size; i++) {\n      const node = queue.shift();\n      sum += node.val;\n      if (node.left) queue.push(node.left);\n      if (node.right) queue.push(node.right);\n    }\n    averages.push(sum / size);\n  }\n  return averages;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import deque\n\ndef average_of_levels(root):\n    averages = []\n    queue = deque([root])\n    while queue:\n        size = len(queue)                   # one whole level is in the queue\n        total = 0\n        for _ in range(size):\n            node = queue.popleft()\n            total += node.val\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n        averages.append(total / size)\n    return averages"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public List<Double> averageOfLevels(TreeNode root) {\n    List<Double> averages = new ArrayList<>();\n    Queue<TreeNode> queue = new ArrayDeque<>();\n    queue.offer(root);\n    while (!queue.isEmpty()) {\n        int size = queue.size();            // one whole level is in the queue\n        long sum = 0;                       // long: a level of big values can overflow int\n        for (int i = 0; i < size; i++) {\n            TreeNode node = queue.poll();\n            sum += node.val;\n            if (node.left != null) queue.offer(node.left);\n            if (node.right != null) queue.offer(node.right);\n        }\n        averages.add((double) sum / size);\n    }\n    return averages;\n}"
+      "code": "class Solution {\n    public List<Double> averageOfLevels(TreeNode root) {\n        List<Double> averages = new ArrayList<>();\n        Queue<TreeNode> queue = new ArrayDeque<>();\n        queue.offer(root);\n\n        while (!queue.isEmpty()) {\n            // One whole level is in the queue.\n            int size = queue.size();\n\n            // long: a level of big values can overflow an int.\n            long sum = 0;\n            for (int i = 0; i < size; i++) {\n                TreeNode node = queue.poll();\n                sum += node.val;\n\n                // Queue up the next level.\n                if (node.left != null) {\n                    queue.offer(node.left);\n                }\n                if (node.right != null) {\n                    queue.offer(node.right);\n                }\n            }\n            averages.add((double) sum / size);\n        }\n        return averages;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<double> averageOfLevels(TreeNode* root) {\n    vector<double> averages;\n    queue<TreeNode*> q;\n    q.push(root);\n    while (!q.empty()) {\n        int size = q.size();                // one whole level is in the queue\n        long long sum = 0;                  // a level of big values can overflow int\n        for (int i = 0; i < size; i++) {\n            TreeNode* node = q.front();\n            q.pop();\n            sum += node->val;\n            if (node->left) q.push(node->left);\n            if (node->right) q.push(node->right);\n        }\n        averages.push_back((double) sum / size);\n    }\n    return averages;\n}"
+      "code": "class Solution {\npublic:\n    vector<double> averageOfLevels(TreeNode* root) {\n        vector<double> averages;\n        queue<TreeNode*> q;\n        q.push(root);\n\n        while (!q.empty()) {\n            // One whole level is in the queue.\n            int size = q.size();\n\n            // long long: a level of big values can overflow an int.\n            long long sum = 0;\n            for (int i = 0; i < size; i++) {\n                TreeNode* node = q.front();\n                q.pop();\n                sum += node->val;\n\n                // Queue up the next level.\n                if (node->left != nullptr) {\n                    q.push(node->left);\n                }\n                if (node->right != nullptr) {\n                    q.push(node->right);\n                }\n            }\n            averages.push_back((double)sum / size);\n        }\n        return averages;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from collections import deque\n\ndef average_of_levels(root):\n    averages = []\n    queue = deque([root])\n\n    while queue:\n        # One whole level is in the queue.\n        size = len(queue)\n\n        total = 0\n        for _ in range(size):\n            node = queue.popleft()\n            total += node.val\n\n            # Queue up the next level.\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n        averages.append(total / size)\n    return averages"
     },
     {
       "type": "paragraph",
@@ -1669,5 +1654,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:48:43.794Z"
 }

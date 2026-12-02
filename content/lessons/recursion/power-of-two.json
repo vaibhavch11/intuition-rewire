@@ -1033,23 +1033,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isPowerOfTwo(n) {\n  if (n === 1) return true;                    // 2^0\n  if (n < 1 || n % 2 !== 0) return false;      // zero, negative, or odd: no\n  return isPowerOfTwo(n / 2);                  // n is a power of two iff its half is\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_power_of_two(n):\n    if n == 1:\n        return True                       # 2^0\n    if n < 1 or n % 2 != 0:\n        return False                      # zero, negative, or odd: no\n    return is_power_of_two(n // 2)        # n is a power of two iff its half is"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean isPowerOfTwo(int n) {\n    if (n == 1) return true;                    // 2^0\n    if (n < 1 || n % 2 != 0) return false;      // zero, negative, or odd: no\n    return isPowerOfTwo(n / 2);                 // n is a power of two iff its half is\n}"
+      "code": "class Solution {\n    public boolean isPowerOfTwo(int n) {\n        // 2^0.\n        if (n == 1) {\n            return true;\n        }\n\n        // Zero, negative, or odd: no.\n        if (n < 1 || n % 2 != 0) {\n            return false;\n        }\n\n        // n is a power of two exactly when its half is.\n        return isPowerOfTwo(n / 2);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool isPowerOfTwo(int n) {\n    if (n == 1) return true;                    // 2^0\n    if (n < 1 || n % 2 != 0) return false;      // zero, negative, or odd: no\n    return isPowerOfTwo(n / 2);                 // n is a power of two iff its half is\n}"
+      "code": "class Solution {\npublic:\n    bool isPowerOfTwo(int n) {\n        // 2^0.\n        if (n == 1) {\n            return true;\n        }\n\n        // Zero, negative, or odd: no.\n        if (n < 1 || n % 2 != 0) {\n            return false;\n        }\n\n        // n is a power of two exactly when its half is.\n        return isPowerOfTwo(n / 2);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_power_of_two(n):\n    # 2^0.\n    if n == 1:\n        return True\n\n    # Zero, negative, or odd: no.\n    if n < 1 or n % 2 != 0:\n        return False\n\n    # n is a power of two exactly when its half is.\n    return is_power_of_two(n // 2)"
     },
     {
       "type": "paragraph",
@@ -1061,23 +1056,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isPowerOfTwo(n) {\n  if (n < 1) return false;\n  while (n % 2 === 0) n /= 2;   // strip factors of two\n  return n === 1;               // nothing else may be left\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_power_of_two(n):\n    if n < 1:\n        return False\n    while n % 2 == 0:\n        n //= 2                   # strip factors of two\n    return n == 1                 # nothing else may be left"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean isPowerOfTwo(int n) {\n    if (n < 1) return false;\n    while (n % 2 == 0) n /= 2;    // strip factors of two\n    return n == 1;                // nothing else may be left\n}"
+      "code": "class Solution {\n    public boolean isPowerOfTwo(int n) {\n        if (n < 1) {\n            return false;\n        }\n\n        // Strip factors of two...\n        while (n % 2 == 0) {\n            n /= 2;\n        }\n\n        // ...nothing else may be left.\n        return n == 1;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool isPowerOfTwo(int n) {\n    if (n < 1) return false;\n    while (n % 2 == 0) n /= 2;    // strip factors of two\n    return n == 1;                // nothing else may be left\n}"
+      "code": "class Solution {\npublic:\n    bool isPowerOfTwo(int n) {\n        if (n < 1) {\n            return false;\n        }\n\n        // Strip factors of two...\n        while (n % 2 == 0) {\n            n /= 2;\n        }\n\n        // ...nothing else may be left.\n        return n == 1;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_power_of_two(n):\n    if n < 1:\n        return False\n\n    # Strip factors of two...\n    while n % 2 == 0:\n        n //= 2\n\n    # ...nothing else may be left.\n    return n == 1"
     },
     {
       "type": "paragraph",
@@ -1093,23 +1083,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isPowerOfTwo(n) {\n  return n > 0 && (n & (n - 1)) === 0;   // exactly one 1-bit\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_power_of_two(n):\n    return n > 0 and (n & (n - 1)) == 0  # exactly one 1-bit"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean isPowerOfTwo(int n) {\n    return n > 0 && (n & (n - 1)) == 0;   // exactly one 1-bit\n}"
+      "code": "class Solution {\n    public boolean isPowerOfTwo(int n) {\n        // A power of two has exactly one 1-bit, and n & (n - 1) clears it.\n        return n > 0 && (n & (n - 1)) == 0;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool isPowerOfTwo(int n) {\n    return n > 0 && (n & (n - 1)) == 0;   // exactly one 1-bit\n}"
+      "code": "class Solution {\npublic:\n    bool isPowerOfTwo(int n) {\n        // A power of two has exactly one 1-bit, and n & (n - 1) clears it.\n        return n > 0 && (n & (n - 1)) == 0;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_power_of_two(n):\n    # A power of two has exactly one 1-bit, and n & (n - 1) clears it.\n    return n > 0 and (n & (n - 1)) == 0"
     },
     {
       "type": "paragraph",
@@ -1173,5 +1158,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:25:31.297Z"
 }

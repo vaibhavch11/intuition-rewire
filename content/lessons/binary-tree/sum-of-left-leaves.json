@@ -833,23 +833,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function sumOfLeftLeaves(root) {\n  const parent = new Map();\n  const nodes = [];\n  const stack = [root];\n  while (stack.length > 0) {                 // record every node's parent\n    const node = stack.pop();\n    nodes.push(node);\n    for (const child of [node.left, node.right]) {\n      if (child) {\n        parent.set(child, node);\n        stack.push(child);\n      }\n    }\n  }\n  let sum = 0;\n  for (const node of nodes) {\n    const isLeaf = node.left === null && node.right === null;\n    if (isLeaf && parent.has(node) && parent.get(node).left === node) sum += node.val;\n  }\n  return sum;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def sum_of_left_leaves(root):\n    parent = {}\n    nodes = []\n    stack = [root]\n    while stack:                            # record every node's parent\n        node = stack.pop()\n        nodes.append(node)\n        for child in (node.left, node.right):\n            if child:\n                parent[child] = node\n                stack.append(child)\n    total = 0\n    for node in nodes:\n        is_leaf = node.left is None and node.right is None\n        if is_leaf and node in parent and parent[node].left is node:\n            total += node.val\n    return total"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int sumOfLeftLeaves(TreeNode root) {\n    Map<TreeNode, TreeNode> parent = new HashMap<>();\n    List<TreeNode> nodes = new ArrayList<>();\n    Deque<TreeNode> stack = new ArrayDeque<>();\n    stack.push(root);\n    while (!stack.isEmpty()) {              // record every node's parent\n        TreeNode node = stack.pop();\n        nodes.add(node);\n        for (TreeNode child : new TreeNode[]{node.left, node.right}) {\n            if (child != null) {\n                parent.put(child, node);\n                stack.push(child);\n            }\n        }\n    }\n    int sum = 0;\n    for (TreeNode node : nodes) {\n        boolean isLeaf = node.left == null && node.right == null;\n        if (isLeaf && parent.containsKey(node) && parent.get(node).left == node) sum += node.val;\n    }\n    return sum;\n}"
+      "code": "class Solution {\n    public int sumOfLeftLeaves(TreeNode root) {\n        // Record every node's parent.\n        Map<TreeNode, TreeNode> parent = new HashMap<>();\n        List<TreeNode> nodes = new ArrayList<>();\n        Deque<TreeNode> stack = new ArrayDeque<>();\n        stack.push(root);\n        while (!stack.isEmpty()) {\n            TreeNode node = stack.pop();\n            nodes.add(node);\n            if (node.left != null) {\n                parent.put(node.left, node);\n                stack.push(node.left);\n            }\n            if (node.right != null) {\n                parent.put(node.right, node);\n                stack.push(node.right);\n            }\n        }\n\n        // Add up the leaves that are their parent's left child.\n        int sum = 0;\n        for (TreeNode node : nodes) {\n            boolean isLeaf = node.left == null && node.right == null;\n            if (isLeaf && parent.containsKey(node) && parent.get(node).left == node) {\n                sum += node.val;\n            }\n        }\n        return sum;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int sumOfLeftLeaves(TreeNode* root) {\n    unordered_map<TreeNode*, TreeNode*> parent;\n    vector<TreeNode*> nodes;\n    stack<TreeNode*> st;\n    st.push(root);\n    while (!st.empty()) {                   // record every node's parent\n        TreeNode* node = st.top();\n        st.pop();\n        nodes.push_back(node);\n        for (TreeNode* child : {node->left, node->right}) {\n            if (child) {\n                parent[child] = node;\n                st.push(child);\n            }\n        }\n    }\n    int sum = 0;\n    for (TreeNode* node : nodes) {\n        bool isLeaf = !node->left && !node->right;\n        if (isLeaf && parent.count(node) && parent[node]->left == node) sum += node->val;\n    }\n    return sum;\n}"
+      "code": "class Solution {\npublic:\n    int sumOfLeftLeaves(TreeNode* root) {\n        // Record every node's parent.\n        unordered_map<TreeNode*, TreeNode*> parent;\n        vector<TreeNode*> nodes;\n        stack<TreeNode*> st;\n        st.push(root);\n        while (!st.empty()) {\n            TreeNode* node = st.top();\n            st.pop();\n            nodes.push_back(node);\n            if (node->left != nullptr) {\n                parent[node->left] = node;\n                st.push(node->left);\n            }\n            if (node->right != nullptr) {\n                parent[node->right] = node;\n                st.push(node->right);\n            }\n        }\n\n        // Add up the leaves that are their parent's left child.\n        int sum = 0;\n        for (TreeNode* node : nodes) {\n            bool isLeaf = node->left == nullptr && node->right == nullptr;\n            if (isLeaf && parent.count(node) && parent[node]->left == node) {\n                sum += node->val;\n            }\n        }\n        return sum;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def sum_of_left_leaves(root):\n    # Record every node's parent.\n    parent = {}\n    nodes = []\n    stack = [root]\n    while stack:\n        node = stack.pop()\n        nodes.append(node)\n        if node.left:\n            parent[node.left] = node\n            stack.append(node.left)\n        if node.right:\n            parent[node.right] = node\n            stack.append(node.right)\n\n    # Add up the leaves that are their parent's left child.\n    total = 0\n    for node in nodes:\n        is_leaf = node.left is None and node.right is None\n        if is_leaf and node in parent and parent[node].left is node:\n            total += node.val\n    return total"
     },
     {
       "type": "paragraph",
@@ -865,23 +860,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function sumOfLeftLeaves(root) {\n  let sum = 0;\n  const stack = [root];\n  while (stack.length > 0) {\n    const node = stack.pop();\n    const l = node.left;\n    if (l && l.left === null && l.right === null) sum += l.val;   // a leaf hanging on the left\n    else if (l) stack.push(l);\n    if (node.right) stack.push(node.right);\n  }\n  return sum;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def sum_of_left_leaves(root):\n    total = 0\n    stack = [root]\n    while stack:\n        node = stack.pop()\n        left = node.left\n        if left and left.left is None and left.right is None:\n            total += left.val               # a leaf hanging on the left\n        elif left:\n            stack.append(left)\n        if node.right:\n            stack.append(node.right)\n    return total"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int sumOfLeftLeaves(TreeNode root) {\n    int sum = 0;\n    Deque<TreeNode> stack = new ArrayDeque<>();\n    stack.push(root);\n    while (!stack.isEmpty()) {\n        TreeNode node = stack.pop();\n        TreeNode l = node.left;\n        if (l != null && l.left == null && l.right == null) sum += l.val;   // a leaf hanging on the left\n        else if (l != null) stack.push(l);\n        if (node.right != null) stack.push(node.right);\n    }\n    return sum;\n}"
+      "code": "class Solution {\n    public int sumOfLeftLeaves(TreeNode root) {\n        int sum = 0;\n        Deque<TreeNode> stack = new ArrayDeque<>();\n        stack.push(root);\n\n        while (!stack.isEmpty()) {\n            TreeNode node = stack.pop();\n\n            // Each parent checks its own left child.\n            TreeNode l = node.left;\n            if (l != null && l.left == null && l.right == null) {\n                // A leaf hanging on the left.\n                sum += l.val;\n            } else if (l != null) {\n                stack.push(l);\n            }\n\n            if (node.right != null) {\n                stack.push(node.right);\n            }\n        }\n        return sum;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int sumOfLeftLeaves(TreeNode* root) {\n    int sum = 0;\n    stack<TreeNode*> st;\n    st.push(root);\n    while (!st.empty()) {\n        TreeNode* node = st.top();\n        st.pop();\n        TreeNode* l = node->left;\n        if (l && !l->left && !l->right) sum += l->val;   // a leaf hanging on the left\n        else if (l) st.push(l);\n        if (node->right) st.push(node->right);\n    }\n    return sum;\n}"
+      "code": "class Solution {\npublic:\n    int sumOfLeftLeaves(TreeNode* root) {\n        int sum = 0;\n        stack<TreeNode*> st;\n        st.push(root);\n\n        while (!st.empty()) {\n            TreeNode* node = st.top();\n            st.pop();\n\n            // Each parent checks its own left child.\n            TreeNode* l = node->left;\n            if (l != nullptr && l->left == nullptr && l->right == nullptr) {\n                // A leaf hanging on the left.\n                sum += l->val;\n            } else if (l != nullptr) {\n                st.push(l);\n            }\n\n            if (node->right != nullptr) {\n                st.push(node->right);\n            }\n        }\n        return sum;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def sum_of_left_leaves(root):\n    total = 0\n    stack = [root]\n\n    while stack:\n        node = stack.pop()\n\n        # Each parent checks its own left child.\n        left = node.left\n        if left and left.left is None and left.right is None:\n            # A leaf hanging on the left.\n            total += left.val\n        elif left:\n            stack.append(left)\n\n        if node.right:\n            stack.append(node.right)\n    return total"
     },
     {
       "type": "paragraph",
@@ -1706,23 +1696,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function sumOfLeftLeaves(root) {\n  function dfs(node, isLeft) {\n    if (node === null) return 0;\n    if (node.left === null && node.right === null) {\n      return isLeft ? node.val : 0;        // only LEFT leaves count\n    }\n    return dfs(node.left, true) + dfs(node.right, false);\n  }\n  return dfs(root, false);                 // the root is nobody's left child\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def sum_of_left_leaves(root):\n    def dfs(node, is_left):\n        if node is None:\n            return 0\n        if node.left is None and node.right is None:\n            return node.val if is_left else 0     # only LEFT leaves count\n        return dfs(node.left, True) + dfs(node.right, False)\n    return dfs(root, False)                 # the root is nobody's left child"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int sumOfLeftLeaves(TreeNode root) {\n    return dfs(root, false);                // the root is nobody's left child\n}\n\nint dfs(TreeNode node, boolean isLeft) {\n    if (node == null) return 0;\n    if (node.left == null && node.right == null) {\n        return isLeft ? node.val : 0;       // only LEFT leaves count\n    }\n    return dfs(node.left, true) + dfs(node.right, false);\n}"
+      "code": "class Solution {\n    public int sumOfLeftLeaves(TreeNode root) {\n        // The root is nobody's left child.\n        return dfs(root, false);\n    }\n\n    // isLeft: is node its parent's left child?\n    private int dfs(TreeNode node, boolean isLeft) {\n        if (node == null) {\n            return 0;\n        }\n\n        // A leaf counts only if it's on the left.\n        if (node.left == null && node.right == null) {\n            if (isLeft) {\n                return node.val;\n            }\n            return 0;\n        }\n\n        return dfs(node.left, true) + dfs(node.right, false);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int dfs(TreeNode* node, bool isLeft) {\n    if (node == nullptr) return 0;\n    if (!node->left && !node->right) {\n        return isLeft ? node->val : 0;      // only LEFT leaves count\n    }\n    return dfs(node->left, true) + dfs(node->right, false);\n}\n\nint sumOfLeftLeaves(TreeNode* root) {\n    return dfs(root, false);                // the root is nobody's left child\n}"
+      "code": "class Solution {\npublic:\n    int sumOfLeftLeaves(TreeNode* root) {\n        // The root is nobody's left child.\n        return dfs(root, false);\n    }\n\nprivate:\n    // isLeft: is node its parent's left child?\n    int dfs(TreeNode* node, bool isLeft) {\n        if (node == nullptr) {\n            return 0;\n        }\n\n        // A leaf counts only if it's on the left.\n        if (node->left == nullptr && node->right == nullptr) {\n            if (isLeft) {\n                return node->val;\n            }\n            return 0;\n        }\n\n        return dfs(node->left, true) + dfs(node->right, false);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def sum_of_left_leaves(root):\n    # The root is nobody's left child.\n    return dfs(root, False)\n\n\ndef dfs(node, is_left):\n    # is_left: is node its parent's left child?\n    if node is None:\n        return 0\n\n    # A leaf counts only if it's on the left.\n    if node.left is None and node.right is None:\n        if is_left:\n            return node.val\n        return 0\n\n    return dfs(node.left, True) + dfs(node.right, False)"
     },
     {
       "type": "paragraph",
@@ -1787,5 +1772,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:48:43.811Z"
 }

@@ -1254,23 +1254,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxArea(height) {\n  let best = 0;\n  for (let i = 0; i < height.length; i++) {\n    for (let j = i + 1; j < height.length; j++) {\n      best = Math.max(best, Math.min(height[i], height[j]) * (j - i));\n    }\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_area(height):\n    best = 0\n    for i in range(len(height)):\n        for j in range(i + 1, len(height)):\n            best = max(best, min(height[i], height[j]) * (j - i))\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int maxArea(int[] height) {\n        int best = 0;\n        for (int i = 0; i < height.length; i++) {\n            for (int j = i + 1; j < height.length; j++) {\n                best = Math.max(best, Math.min(height[i], height[j]) * (j - i));\n            }\n        }\n        return best;\n    }\n}"
+      "code": "class Solution {\n    public int maxArea(int[] height) {\n        int best = 0;\n\n        // Try every pair of walls (i, j).\n        for (int i = 0; i < height.length; i++) {\n            for (int j = i + 1; j < height.length; j++) {\n                // The water level is the shorter wall; the width is the gap between them.\n                int area = Math.min(height[i], height[j]) * (j - i);\n                best = Math.max(best, area);\n            }\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    int maxArea(vector<int>& height) {\n        int n = height.size(), best = 0;\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                best = max(best, min(height[i], height[j]) * (j - i));\n            }\n        }\n        return best;\n    }\n};"
+      "code": "class Solution {\npublic:\n    int maxArea(vector<int>& height) {\n        int n = height.size();\n        int best = 0;\n\n        // Try every pair of walls (i, j).\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                // The water level is the shorter wall; the width is the gap between them.\n                int area = min(height[i], height[j]) * (j - i);\n                best = max(best, area);\n            }\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_area(height):\n    best = 0\n\n    # Try every pair of walls (i, j).\n    for i in range(len(height)):\n        for j in range(i + 1, len(height)):\n            # The water level is the shorter wall; the width is the gap between them.\n            area = min(height[i], height[j]) * (j - i)\n            best = max(best, area)\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -2635,23 +2630,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxArea(height) {\n  // Walls from tallest to shortest.\n  const order = height.map((_, i) => i).sort((a, b) => height[b] - height[a]);\n  let lo = order[0], hi = order[0];   // leftmost / rightmost of the taller walls\n  let best = 0;\n  for (let k = 1; k < order.length; k++) {\n    const i = order[k];\n    // Every wall seen so far is at least as tall, so the level is height[i].\n    best = Math.max(best, height[i] * Math.max(i - lo, hi - i));\n    lo = Math.min(lo, i);\n    hi = Math.max(hi, i);\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_area(height):\n    # Walls from tallest to shortest.\n    order = sorted(range(len(height)), key=lambda i: -height[i])\n    lo = hi = order[0]   # leftmost / rightmost of the taller walls\n    best = 0\n    for i in order[1:]:\n        # Every wall seen so far is at least as tall, so the level is height[i].\n        best = max(best, height[i] * max(i - lo, hi - i))\n        lo, hi = min(lo, i), max(hi, i)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int maxArea(int[] height) {\n        int n = height.length;\n        Integer[] order = new Integer[n];   // walls from tallest to shortest\n        for (int i = 0; i < n; i++) order[i] = i;\n        Arrays.sort(order, (a, b) -> Integer.compare(height[b], height[a]));\n        int lo = order[0], hi = order[0];   // leftmost / rightmost of the taller walls\n        int best = 0;\n        for (int k = 1; k < n; k++) {\n            int i = order[k];\n            // Every wall seen so far is at least as tall, so the level is height[i].\n            best = Math.max(best, height[i] * Math.max(i - lo, hi - i));\n            lo = Math.min(lo, i);\n            hi = Math.max(hi, i);\n        }\n        return best;\n    }\n}"
+      "code": "class Solution {\n    public int maxArea(int[] height) {\n        int n = height.length;\n\n        // The wall indexes, tallest wall first.\n        Integer[] order = new Integer[n];\n        for (int i = 0; i < n; i++) {\n            order[i] = i;\n        }\n        Arrays.sort(order, (a, b) -> Integer.compare(height[b], height[a]));\n\n        // The leftmost and rightmost of the walls taller than the current one.\n        int lo = order[0];\n        int hi = order[0];\n        int best = 0;\n\n        for (int k = 1; k < n; k++) {\n            int i = order[k];\n\n            // Every wall seen so far is at least as tall as wall i,\n            // so with i as the shorter wall, pair it with the farthest one.\n            int width = Math.max(i - lo, hi - i);\n            best = Math.max(best, height[i] * width);\n\n            lo = Math.min(lo, i);\n            hi = Math.max(hi, i);\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    int maxArea(vector<int>& height) {\n        int n = height.size();\n        vector<int> order(n);   // walls from tallest to shortest\n        iota(order.begin(), order.end(), 0);\n        sort(order.begin(), order.end(), [&](int a, int b) { return height[a] > height[b]; });\n        int lo = order[0], hi = order[0];   // leftmost / rightmost of the taller walls\n        int best = 0;\n        for (int k = 1; k < n; k++) {\n            int i = order[k];\n            // Every wall seen so far is at least as tall, so the level is height[i].\n            best = max(best, height[i] * max(i - lo, hi - i));\n            lo = min(lo, i);\n            hi = max(hi, i);\n        }\n        return best;\n    }\n};"
+      "code": "class Solution {\npublic:\n    int maxArea(vector<int>& height) {\n        int n = height.size();\n\n        // The wall indexes, tallest wall first.\n        vector<int> order(n);\n        for (int i = 0; i < n; i++) {\n            order[i] = i;\n        }\n        sort(order.begin(), order.end(), [&](int a, int b) {\n            return height[a] > height[b];\n        });\n\n        // The leftmost and rightmost of the walls taller than the current one.\n        int lo = order[0];\n        int hi = order[0];\n        int best = 0;\n\n        for (int k = 1; k < n; k++) {\n            int i = order[k];\n\n            // Every wall seen so far is at least as tall as wall i,\n            // so with i as the shorter wall, pair it with the farthest one.\n            int width = max(i - lo, hi - i);\n            best = max(best, height[i] * width);\n\n            lo = min(lo, i);\n            hi = max(hi, i);\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_area(height):\n    n = len(height)\n\n    # The wall indexes, tallest wall first.\n    order = list(range(n))\n    order.sort(key=lambda i: height[i], reverse=True)\n\n    # The leftmost and rightmost of the walls taller than the current one.\n    lo = order[0]\n    hi = order[0]\n    best = 0\n\n    for k in range(1, n):\n        i = order[k]\n\n        # Every wall seen so far is at least as tall as wall i,\n        # so with i as the shorter wall, pair it with the farthest one.\n        width = max(i - lo, hi - i)\n        best = max(best, height[i] * width)\n\n        lo = min(lo, i)\n        hi = max(hi, i)\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -4066,23 +4056,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxArea(height) {\n  let left = 0, right = height.length - 1;\n  let best = 0;\n  while (left < right) {\n    const h = Math.min(height[left], height[right]);\n    best = Math.max(best, h * (right - left));\n    if (height[left] < height[right]) {\n      left++;    // the shorter wall can't do better with anyone narrower\n    } else {\n      right--;\n    }\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_area(height):\n    left, right = 0, len(height) - 1\n    best = 0\n    while left < right:\n        h = min(height[left], height[right])\n        best = max(best, h * (right - left))\n        if height[left] < height[right]:\n            left += 1    # the shorter wall can't do better with anyone narrower\n        else:\n            right -= 1\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int maxArea(int[] height) {\n        int left = 0, right = height.length - 1;\n        int best = 0;\n        while (left < right) {\n            int h = Math.min(height[left], height[right]);\n            best = Math.max(best, h * (right - left));\n            if (height[left] < height[right]) {\n                left++;    // the shorter wall can't do better with anyone narrower\n            } else {\n                right--;\n            }\n        }\n        return best;\n    }\n}"
+      "code": "class Solution {\n    public int maxArea(int[] height) {\n        // Start with the widest container: the two outermost walls.\n        int left = 0;\n        int right = height.length - 1;\n        int best = 0;\n\n        while (left < right) {\n            int h = Math.min(height[left], height[right]);\n            best = Math.max(best, h * (right - left));\n\n            // The shorter wall can't do better with any narrower partner,\n            // so move it inwards and hope for a taller one.\n            if (height[left] < height[right]) {\n                left++;\n            } else {\n                right--;\n            }\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    int maxArea(vector<int>& height) {\n        int left = 0, right = height.size() - 1;\n        int best = 0;\n        while (left < right) {\n            int h = min(height[left], height[right]);\n            best = max(best, h * (right - left));\n            if (height[left] < height[right]) {\n                left++;    // the shorter wall can't do better with anyone narrower\n            } else {\n                right--;\n            }\n        }\n        return best;\n    }\n};"
+      "code": "class Solution {\npublic:\n    int maxArea(vector<int>& height) {\n        // Start with the widest container: the two outermost walls.\n        int left = 0;\n        int right = height.size() - 1;\n        int best = 0;\n\n        while (left < right) {\n            int h = min(height[left], height[right]);\n            best = max(best, h * (right - left));\n\n            // The shorter wall can't do better with any narrower partner,\n            // so move it inwards and hope for a taller one.\n            if (height[left] < height[right]) {\n                left++;\n            } else {\n                right--;\n            }\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_area(height):\n    # Start with the widest container: the two outermost walls.\n    left = 0\n    right = len(height) - 1\n    best = 0\n\n    while left < right:\n        h = min(height[left], height[right])\n        best = max(best, h * (right - left))\n\n        # The shorter wall can't do better with any narrower partner,\n        # so move it inwards and hope for a taller one.\n        if height[left] < height[right]:\n            left += 1\n        else:\n            right -= 1\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -4137,5 +4122,5 @@
       "text": "Two pointers that start at the ends and squeeze inward, each step proving one side can be discarded, also solve **3Sum** (next in this chapter) and Trapping Rain Water."
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:14:57.579Z"
 }

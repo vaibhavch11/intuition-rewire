@@ -1120,23 +1120,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function generateParenthesis(n) {\n  const result = [];\n  const valid = (s) => {\n    let balance = 0;\n    for (const ch of s) {\n      balance += ch === \"(\" ? 1 : -1;\n      if (balance < 0) return false;          // a ')' with nothing to close\n    }\n    return balance === 0;\n  };\n  const all = (s) => {                        // every string of '(' and ')' of length 2n\n    if (s.length === 2 * n) {\n      if (valid(s)) result.push(s);\n      return;\n    }\n    all(s + \"(\");\n    all(s + \")\");\n  };\n  all(\"\");\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def generate_parenthesis(n):\n    result = []\n\n    def valid(s):\n        balance = 0\n        for ch in s:\n            balance += 1 if ch == \"(\" else -1\n            if balance < 0:\n                return False              # a ')' with nothing to close\n        return balance == 0\n\n    def every(s):                         # every string of '(' and ')' of length 2n\n        if len(s) == 2 * n:\n            if valid(s):\n                result.append(s)\n            return\n        every(s + \"(\")\n        every(s + \")\")\n\n    every(\"\")\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<String> generateParenthesis(int n) {\n    List<String> result = new ArrayList<>();\n    every(\"\", n, result);\n    return result;\n}\n\nvoid every(String s, int n, List<String> result) {   // every string of '(' and ')' of length 2n\n    if (s.length() == 2 * n) {\n        if (valid(s)) result.add(s);\n        return;\n    }\n    every(s + \"(\", n, result);\n    every(s + \")\", n, result);\n}\n\nboolean valid(String s) {\n    int balance = 0;\n    for (char ch : s.toCharArray()) {\n        balance += ch == '(' ? 1 : -1;\n        if (balance < 0) return false;           // a ')' with nothing to close\n    }\n    return balance == 0;\n}"
+      "code": "class Solution {\n    public List<String> generateParenthesis(int n) {\n        List<String> result = new ArrayList<>();\n        every(\"\", n, result);\n        return result;\n    }\n\n    // Build every string of '(' and ')' of length 2n, keeping the valid ones.\n    private void every(String s, int n, List<String> result) {\n        if (s.length() == 2 * n) {\n            if (valid(s)) {\n                result.add(s);\n            }\n            return;\n        }\n        every(s + \"(\", n, result);\n        every(s + \")\", n, result);\n    }\n\n    private boolean valid(String s) {\n        int balance = 0;\n        for (char ch : s.toCharArray()) {\n            if (ch == '(') {\n                balance++;\n            } else {\n                balance--;\n            }\n\n            // A ')' with nothing to close.\n            if (balance < 0) {\n                return false;\n            }\n        }\n        return balance == 0;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool valid(const string& s) {\n    int balance = 0;\n    for (char ch : s) {\n        balance += ch == '(' ? 1 : -1;\n        if (balance < 0) return false;           // a ')' with nothing to close\n    }\n    return balance == 0;\n}\n\nvoid every(const string& s, int n, vector<string>& result) {   // every string of length 2n\n    if ((int)s.size() == 2 * n) {\n        if (valid(s)) result.push_back(s);\n        return;\n    }\n    every(s + \"(\", n, result);\n    every(s + \")\", n, result);\n}\n\nvector<string> generateParenthesis(int n) {\n    vector<string> result;\n    every(\"\", n, result);\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<string> generateParenthesis(int n) {\n        vector<string> result;\n        every(\"\", n, result);\n        return result;\n    }\n\nprivate:\n    // Build every string of '(' and ')' of length 2n, keeping the valid ones.\n    void every(const string& s, int n, vector<string>& result) {\n        if (s.size() == 2 * n) {\n            if (valid(s)) {\n                result.push_back(s);\n            }\n            return;\n        }\n        every(s + \"(\", n, result);\n        every(s + \")\", n, result);\n    }\n\n    bool valid(const string& s) {\n        int balance = 0;\n        for (char ch : s) {\n            if (ch == '(') {\n                balance++;\n            } else {\n                balance--;\n            }\n\n            // A ')' with nothing to close.\n            if (balance < 0) {\n                return false;\n            }\n        }\n        return balance == 0;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def generate_parenthesis(n):\n    result = []\n    every(\"\", n, result)\n    return result\n\n\ndef every(s, n, result):\n    # Build every string of '(' and ')' of length 2n, keeping the valid ones.\n    if len(s) == 2 * n:\n        if valid(s):\n            result.append(s)\n        return\n    every(s + \"(\", n, result)\n    every(s + \")\", n, result)\n\n\ndef valid(s):\n    balance = 0\n    for ch in s:\n        if ch == \"(\":\n            balance += 1\n        else:\n            balance -= 1\n\n        # A ')' with nothing to close.\n        if balance < 0:\n            return False\n    return balance == 0"
     },
     {
       "type": "paragraph",
@@ -1153,23 +1148,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function generateParenthesis(n) {\n  const result = [];\n  const path = [];\n  const build = (open, close) => {            // how many '(' and ')' are used so far\n    if (path.length === 2 * n) {\n      result.push(path.join(\"\"));\n      return;\n    }\n    if (open < n) {                           // a '(' is allowed while some are left\n      path.push(\"(\");\n      build(open + 1, close);\n      path.pop();\n    }\n    if (close < open) {                       // a ')' only if it closes something\n      path.push(\")\");\n      build(open, close + 1);\n      path.pop();\n    }\n  };\n  build(0, 0);\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def generate_parenthesis(n):\n    result = []\n    path = []\n\n    def build(open_, close):              # how many '(' and ')' are used so far\n        if len(path) == 2 * n:\n            result.append(\"\".join(path))\n            return\n        if open_ < n:                     # a '(' is allowed while some are left\n            path.append(\"(\")\n            build(open_ + 1, close)\n            path.pop()\n        if close < open_:                 # a ')' only if it closes something\n            path.append(\")\")\n            build(open_, close + 1)\n            path.pop()\n\n    build(0, 0)\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<String> generateParenthesis(int n) {\n    List<String> result = new ArrayList<>();\n    build(new StringBuilder(), 0, 0, n, result);\n    return result;\n}\n\nvoid build(StringBuilder path, int open, int close, int n, List<String> result) {\n    if (path.length() == 2 * n) {\n        result.add(path.toString());\n        return;\n    }\n    if (open < n) {                              // a '(' is allowed while some are left\n        path.append('(');\n        build(path, open + 1, close, n, result);\n        path.deleteCharAt(path.length() - 1);\n    }\n    if (close < open) {                          // a ')' only if it closes something\n        path.append(')');\n        build(path, open, close + 1, n, result);\n        path.deleteCharAt(path.length() - 1);\n    }\n}"
+      "code": "class Solution {\n    public List<String> generateParenthesis(int n) {\n        List<String> result = new ArrayList<>();\n        build(new StringBuilder(), 0, 0, n, result);\n        return result;\n    }\n\n    // open and close: how many '(' and ')' are used so far.\n    private void build(StringBuilder path, int open, int close, int n, List<String> result) {\n        if (path.length() == 2 * n) {\n            result.add(path.toString());\n            return;\n        }\n\n        // A '(' is allowed while some are left.\n        if (open < n) {\n            path.append('(');\n            build(path, open + 1, close, n, result);\n            path.deleteCharAt(path.length() - 1);\n        }\n\n        // A ')' is allowed only if it closes something.\n        if (close < open) {\n            path.append(')');\n            build(path, open, close + 1, n, result);\n            path.deleteCharAt(path.length() - 1);\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void build(string& path, int open, int close, int n, vector<string>& result) {\n    if ((int)path.size() == 2 * n) {\n        result.push_back(path);\n        return;\n    }\n    if (open < n) {                              // a '(' is allowed while some are left\n        path.push_back('(');\n        build(path, open + 1, close, n, result);\n        path.pop_back();\n    }\n    if (close < open) {                          // a ')' only if it closes something\n        path.push_back(')');\n        build(path, open, close + 1, n, result);\n        path.pop_back();\n    }\n}\n\nvector<string> generateParenthesis(int n) {\n    vector<string> result;\n    string path;\n    build(path, 0, 0, n, result);\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<string> generateParenthesis(int n) {\n        vector<string> result;\n        string path;\n        build(path, 0, 0, n, result);\n        return result;\n    }\n\nprivate:\n    // open and close: how many '(' and ')' are used so far.\n    void build(string& path, int open, int close, int n, vector<string>& result) {\n        if (path.size() == 2 * n) {\n            result.push_back(path);\n            return;\n        }\n\n        // A '(' is allowed while some are left.\n        if (open < n) {\n            path.push_back('(');\n            build(path, open + 1, close, n, result);\n            path.pop_back();\n        }\n\n        // A ')' is allowed only if it closes something.\n        if (close < open) {\n            path.push_back(')');\n            build(path, open, close + 1, n, result);\n            path.pop_back();\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def generate_parenthesis(n):\n    result = []\n    build([], 0, 0, n, result)\n    return result\n\n\ndef build(path, open_count, close, n, result):\n    # open_count and close: how many '(' and ')' are used so far.\n    if len(path) == 2 * n:\n        result.append(\"\".join(path))\n        return\n\n    # A '(' is allowed while some are left.\n    if open_count < n:\n        path.append(\"(\")\n        build(path, open_count + 1, close, n, result)\n        path.pop()\n\n    # A ')' is allowed only if it closes something.\n    if close < open_count:\n        path.append(\")\")\n        build(path, open_count, close + 1, n, result)\n        path.pop()"
     },
     {
       "type": "paragraph",
@@ -1230,5 +1220,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:04:14.986Z"
 }

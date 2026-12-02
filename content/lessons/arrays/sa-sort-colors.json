@@ -1525,23 +1525,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function sortColors(nums) {\n  nums.sort((a, b) => a - b);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def sort_colors(nums):\n    nums.sort()"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public void sortColors(int[] nums) {\n        Arrays.sort(nums);\n    }\n}"
+      "code": "class Solution {\n    public void sortColors(int[] nums) {\n        // The library sort works, but it's O(n log n) and ignores that there are only 3 values.\n        Arrays.sort(nums);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    void sortColors(vector<int>& nums) {\n        sort(nums.begin(), nums.end());\n    }\n};"
+      "code": "class Solution {\npublic:\n    void sortColors(vector<int>& nums) {\n        // The library sort works, but it's O(n log n) and ignores that there are only 3 values.\n        sort(nums.begin(), nums.end());\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def sort_colors(nums):\n    # The library sort works, but it's O(n log n) and ignores that there are only 3 values.\n    nums.sort()"
     },
     {
       "type": "paragraph",
@@ -1557,23 +1552,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function sortColors(nums) {\n  const count = [0, 0, 0];\n  for (const x of nums) count[x]++;\n  let i = 0;\n  for (let value = 0; value <= 2; value++) {\n    for (let c = 0; c < count[value]; c++) nums[i++] = value;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def sort_colors(nums):\n    count = [0, 0, 0]\n    for x in nums:\n        count[x] += 1\n    i = 0\n    for value in range(3):\n        for _ in range(count[value]):\n            nums[i] = value\n            i += 1"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public void sortColors(int[] nums) {\n        int[] count = new int[3];\n        for (int x : nums) count[x]++;\n        int i = 0;\n        for (int value = 0; value <= 2; value++) {\n            for (int c = 0; c < count[value]; c++) nums[i++] = value;\n        }\n    }\n}"
+      "code": "class Solution {\n    public void sortColors(int[] nums) {\n        // Count the 0s, 1s and 2s.\n        int[] count = new int[3];\n        for (int x : nums) {\n            count[x]++;\n        }\n\n        // Write them back: all the 0s, then the 1s, then the 2s.\n        int i = 0;\n        for (int value = 0; value <= 2; value++) {\n            for (int c = 0; c < count[value]; c++) {\n                nums[i] = value;\n                i++;\n            }\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    void sortColors(vector<int>& nums) {\n        int count[3] = {0, 0, 0};\n        for (int x : nums) count[x]++;\n        int i = 0;\n        for (int value = 0; value <= 2; value++) {\n            for (int c = 0; c < count[value]; c++) nums[i++] = value;\n        }\n    }\n};"
+      "code": "class Solution {\npublic:\n    void sortColors(vector<int>& nums) {\n        // Count the 0s, 1s and 2s.\n        vector<int> count(3, 0);\n        for (int x : nums) {\n            count[x]++;\n        }\n\n        // Write them back: all the 0s, then the 1s, then the 2s.\n        int i = 0;\n        for (int value = 0; value <= 2; value++) {\n            for (int c = 0; c < count[value]; c++) {\n                nums[i] = value;\n                i++;\n            }\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def sort_colors(nums):\n    # Count the 0s, 1s and 2s.\n    count = [0, 0, 0]\n    for x in nums:\n        count[x] += 1\n\n    # Write them back: all the 0s, then the 1s, then the 2s.\n    i = 0\n    for value in range(3):\n        for c in range(count[value]):\n            nums[i] = value\n            i += 1"
     },
     {
       "type": "paragraph",
@@ -2817,23 +2807,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function sortColors(nums) {\n  let low = 0, mid = 0, high = nums.length - 1;\n  while (mid <= high) {\n    if (nums[mid] === 0) {\n      [nums[low], nums[mid]] = [nums[mid], nums[low]];\n      low++;\n      mid++;\n    } else if (nums[mid] === 1) {\n      mid++;\n    } else {\n      [nums[mid], nums[high]] = [nums[high], nums[mid]];\n      high--;                          // mid stays: check the new value\n    }\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def sort_colors(nums):\n    low, mid, high = 0, 0, len(nums) - 1\n    while mid <= high:\n        if nums[mid] == 0:\n            nums[low], nums[mid] = nums[mid], nums[low]\n            low += 1\n            mid += 1\n        elif nums[mid] == 1:\n            mid += 1\n        else:\n            nums[mid], nums[high] = nums[high], nums[mid]\n            high -= 1                  # mid stays: check the new value"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public void sortColors(int[] nums) {\n        int low = 0, mid = 0, high = nums.length - 1;\n        while (mid <= high) {\n            if (nums[mid] == 0) {\n                swap(nums, low++, mid++);\n            } else if (nums[mid] == 1) {\n                mid++;\n            } else {\n                swap(nums, mid, high--);   // mid stays: check the new value\n            }\n        }\n    }\n\n    private void swap(int[] nums, int i, int j) {\n        int temp = nums[i];\n        nums[i] = nums[j];\n        nums[j] = temp;\n    }\n}"
+      "code": "class Solution {\n    public void sortColors(int[] nums) {\n        // Everything before low is 0, everything after high is 2,\n        // and mid walks through the unsorted part in between.\n        int low = 0;\n        int mid = 0;\n        int high = nums.length - 1;\n\n        while (mid <= high) {\n            if (nums[mid] == 0) {\n                // A 0: swap it down to the 0s.\n                swap(nums, low, mid);\n                low++;\n                mid++;\n            } else if (nums[mid] == 1) {\n                // A 1 is already in the middle.\n                mid++;\n            } else {\n                // A 2: swap it up to the 2s. mid stays, to check the value that came back.\n                swap(nums, mid, high);\n                high--;\n            }\n        }\n    }\n\n    void swap(int[] nums, int i, int j) {\n        int temp = nums[i];\n        nums[i] = nums[j];\n        nums[j] = temp;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    void sortColors(vector<int>& nums) {\n        int low = 0, mid = 0, high = (int)nums.size() - 1;\n        while (mid <= high) {\n            if (nums[mid] == 0) {\n                swap(nums[low++], nums[mid++]);\n            } else if (nums[mid] == 1) {\n                mid++;\n            } else {\n                swap(nums[mid], nums[high--]);   // mid stays: check the new value\n            }\n        }\n    }\n};"
+      "code": "class Solution {\npublic:\n    void sortColors(vector<int>& nums) {\n        // Everything before low is 0, everything after high is 2,\n        // and mid walks through the unsorted part in between.\n        int low = 0;\n        int mid = 0;\n        int high = nums.size() - 1;\n\n        while (mid <= high) {\n            if (nums[mid] == 0) {\n                // A 0: swap it down to the 0s.\n                swap(nums[low], nums[mid]);\n                low++;\n                mid++;\n            } else if (nums[mid] == 1) {\n                // A 1 is already in the middle.\n                mid++;\n            } else {\n                // A 2: swap it up to the 2s. mid stays, to check the value that came back.\n                swap(nums[mid], nums[high]);\n                high--;\n            }\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def sort_colors(nums):\n    # Everything before low is 0, everything after high is 2,\n    # and mid walks through the unsorted part in between.\n    low = 0\n    mid = 0\n    high = len(nums) - 1\n\n    while mid <= high:\n        if nums[mid] == 0:\n            # A 0: swap it down to the 0s.\n            nums[low], nums[mid] = nums[mid], nums[low]\n            low += 1\n            mid += 1\n        elif nums[mid] == 1:\n            # A 1 is already in the middle.\n            mid += 1\n        else:\n            # A 2: swap it up to the 2s. mid stays, to check the value that came back.\n            nums[mid], nums[high] = nums[high], nums[mid]\n            high -= 1"
     },
     {
       "type": "paragraph",
@@ -2892,5 +2877,5 @@
       "text": "This three-way partition is exactly what makes quicksort fast on arrays with many repeated values (\"3-way quicksort\"). The same zone-and-pointer thinking also splits an array into negatives and positives, or evens and odds, in one pass."
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:14:57.124Z"
 }

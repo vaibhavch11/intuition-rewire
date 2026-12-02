@@ -3200,23 +3200,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maximalSquare(matrix) {\n  const m = matrix.length, n = matrix[0].length;\n  let best = 0;\n  for (let r = 0; r < m; r++) {\n    for (let c = 0; c < n; c++) {\n      let k = 0;                                   // try sides 1, 2, ... with top-left (r, c)\n      grow: while (r + k < m && c + k < n) {\n        for (let i = 0; i <= k; i++) {             // check the new bottom row and right column\n          if (matrix[r + k][c + i] !== \"1\" || matrix[r + i][c + k] !== \"1\") break grow;\n        }\n        k++;\n      }\n      best = Math.max(best, k);\n    }\n  }\n  return best * best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def maximal_square(matrix):\n    m, n = len(matrix), len(matrix[0])\n    best = 0\n    for r in range(m):\n        for c in range(n):\n            k = 0                         # try sides 1, 2, ... with top-left (r, c)\n            while r + k < m and c + k < n and all(\n                matrix[r + k][c + i] == \"1\" and matrix[r + i][c + k] == \"1\" for i in range(k + 1)\n            ):                            # the new bottom row and right column\n                k += 1\n            best = max(best, k)\n    return best * best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int maximalSquare(char[][] matrix) {\n    int m = matrix.length, n = matrix[0].length, best = 0;\n    for (int r = 0; r < m; r++) {\n        for (int c = 0; c < n; c++) {\n            int k = 0;                               // try sides 1, 2, ... with top-left (r, c)\n            grow:\n            while (r + k < m && c + k < n) {\n                for (int i = 0; i <= k; i++) {       // check the new bottom row and right column\n                    if (matrix[r + k][c + i] != '1' || matrix[r + i][c + k] != '1') break grow;\n                }\n                k++;\n            }\n            best = Math.max(best, k);\n        }\n    }\n    return best * best;\n}"
+      "code": "class Solution {\n    public int maximalSquare(char[][] matrix) {\n        int m = matrix.length;\n        int n = matrix[0].length;\n        int best = 0;\n\n        for (int r = 0; r < m; r++) {\n            for (int c = 0; c < n; c++) {\n                // Try sides 1, 2, ... with top-left corner (r, c).\n                int k = 0;\n                boolean ok = true;\n                while (ok && r + k < m && c + k < n) {\n                    // Check the new bottom row and right column.\n                    for (int i = 0; i <= k; i++) {\n                        if (matrix[r + k][c + i] != '1' || matrix[r + i][c + k] != '1') {\n                            ok = false;\n                            break;\n                        }\n                    }\n                    if (ok) {\n                        k++;\n                    }\n                }\n                best = Math.max(best, k);\n            }\n        }\n        return best * best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int maximalSquare(vector<vector<char>>& matrix) {\n    int m = matrix.size(), n = matrix[0].size(), best = 0;\n    for (int r = 0; r < m; r++) {\n        for (int c = 0; c < n; c++) {\n            int k = 0;                               // try sides 1, 2, ... with top-left (r, c)\n            bool ok = true;\n            while (ok && r + k < m && c + k < n) {\n                for (int i = 0; i <= k && ok; i++)   // check the new bottom row and right column\n                    ok = matrix[r + k][c + i] == '1' && matrix[r + i][c + k] == '1';\n                if (ok) k++;\n            }\n            best = max(best, k);\n        }\n    }\n    return best * best;\n}"
+      "code": "class Solution {\npublic:\n    int maximalSquare(vector<vector<char>>& matrix) {\n        int m = matrix.size();\n        int n = matrix[0].size();\n        int best = 0;\n\n        for (int r = 0; r < m; r++) {\n            for (int c = 0; c < n; c++) {\n                // Try sides 1, 2, ... with top-left corner (r, c).\n                int k = 0;\n                bool ok = true;\n                while (ok && r + k < m && c + k < n) {\n                    // Check the new bottom row and right column.\n                    for (int i = 0; i <= k; i++) {\n                        if (matrix[r + k][c + i] != '1' || matrix[r + i][c + k] != '1') {\n                            ok = false;\n                            break;\n                        }\n                    }\n                    if (ok) {\n                        k++;\n                    }\n                }\n                best = max(best, k);\n            }\n        }\n        return best * best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def maximal_square(matrix):\n    m = len(matrix)\n    n = len(matrix[0])\n    best = 0\n\n    for r in range(m):\n        for c in range(n):\n            # Try sides 1, 2, ... with top-left corner (r, c).\n            k = 0\n            ok = True\n            while ok and r + k < m and c + k < n:\n                # Check the new bottom row and right column.\n                for i in range(k + 1):\n                    if matrix[r + k][c + i] != \"1\" or matrix[r + i][c + k] != \"1\":\n                        ok = False\n                        break\n                if ok:\n                    k += 1\n            best = max(best, k)\n    return best * best"
     },
     {
       "type": "paragraph",
@@ -3233,23 +3228,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maximalSquare(matrix) {\n  const m = matrix.length, n = matrix[0].length;\n  const side = Array.from({ length: m }, () => new Array(n).fill(0));\n  let best = 0;\n  for (let r = 0; r < m; r++) {\n    for (let c = 0; c < n; c++) {\n      if (matrix[r][c] !== \"1\") continue;            // a 0 ends every square\n      if (r === 0 || c === 0) side[r][c] = 1;        // on the edge: a 1x1 square at most\n      else side[r][c] = 1 + Math.min(side[r - 1][c], side[r][c - 1], side[r - 1][c - 1]);\n      best = Math.max(best, side[r][c]);\n    }\n  }\n  return best * best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def maximal_square(matrix):\n    m, n = len(matrix), len(matrix[0])\n    side = [[0] * n for _ in range(m)]\n    best = 0\n    for r in range(m):\n        for c in range(n):\n            if matrix[r][c] != \"1\":\n                continue                  # a 0 ends every square\n            if r == 0 or c == 0:\n                side[r][c] = 1            # on the edge: a 1x1 square at most\n            else:\n                side[r][c] = 1 + min(side[r - 1][c], side[r][c - 1], side[r - 1][c - 1])\n            best = max(best, side[r][c])\n    return best * best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int maximalSquare(char[][] matrix) {\n    int m = matrix.length, n = matrix[0].length, best = 0;\n    int[][] side = new int[m][n];\n    for (int r = 0; r < m; r++) {\n        for (int c = 0; c < n; c++) {\n            if (matrix[r][c] != '1') continue;           // a 0 ends every square\n            if (r == 0 || c == 0) side[r][c] = 1;        // on the edge: a 1x1 square at most\n            else side[r][c] = 1 + Math.min(side[r - 1][c], Math.min(side[r][c - 1], side[r - 1][c - 1]));\n            best = Math.max(best, side[r][c]);\n        }\n    }\n    return best * best;\n}"
+      "code": "class Solution {\n    public int maximalSquare(char[][] matrix) {\n        int m = matrix.length;\n        int n = matrix[0].length;\n        int best = 0;\n\n        // side[r][c]: the biggest square whose bottom-right corner is (r, c).\n        int[][] side = new int[m][n];\n\n        for (int r = 0; r < m; r++) {\n            for (int c = 0; c < n; c++) {\n                // A 0 ends every square.\n                if (matrix[r][c] != '1') {\n                    continue;\n                }\n\n                if (r == 0 || c == 0) {\n                    // On the edge: a 1x1 square at most.\n                    side[r][c] = 1;\n                } else {\n                    // Limited by the squares above, to the left, and diagonally.\n                    side[r][c] = 1 + Math.min(side[r - 1][c], Math.min(side[r][c - 1], side[r - 1][c - 1]));\n                }\n                best = Math.max(best, side[r][c]);\n            }\n        }\n        return best * best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int maximalSquare(vector<vector<char>>& matrix) {\n    int m = matrix.size(), n = matrix[0].size(), best = 0;\n    vector<vector<int>> side(m, vector<int>(n, 0));\n    for (int r = 0; r < m; r++) {\n        for (int c = 0; c < n; c++) {\n            if (matrix[r][c] != '1') continue;           // a 0 ends every square\n            if (r == 0 || c == 0) side[r][c] = 1;        // on the edge: a 1x1 square at most\n            else side[r][c] = 1 + min({side[r - 1][c], side[r][c - 1], side[r - 1][c - 1]});\n            best = max(best, side[r][c]);\n        }\n    }\n    return best * best;\n}"
+      "code": "class Solution {\npublic:\n    int maximalSquare(vector<vector<char>>& matrix) {\n        int m = matrix.size();\n        int n = matrix[0].size();\n        int best = 0;\n\n        // side[r][c]: the biggest square whose bottom-right corner is (r, c).\n        vector<vector<int>> side(m, vector<int>(n, 0));\n\n        for (int r = 0; r < m; r++) {\n            for (int c = 0; c < n; c++) {\n                // A 0 ends every square.\n                if (matrix[r][c] != '1') {\n                    continue;\n                }\n\n                if (r == 0 || c == 0) {\n                    // On the edge: a 1x1 square at most.\n                    side[r][c] = 1;\n                } else {\n                    // Limited by the squares above, to the left, and diagonally.\n                    side[r][c] = 1 + min({side[r - 1][c], side[r][c - 1], side[r - 1][c - 1]});\n                }\n                best = max(best, side[r][c]);\n            }\n        }\n        return best * best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def maximal_square(matrix):\n    m = len(matrix)\n    n = len(matrix[0])\n    best = 0\n\n    # side[r][c]: the biggest square whose bottom-right corner is (r, c).\n    side = [[0] * n for _ in range(m)]\n\n    for r in range(m):\n        for c in range(n):\n            # A 0 ends every square.\n            if matrix[r][c] != \"1\":\n                continue\n\n            if r == 0 or c == 0:\n                # On the edge: a 1x1 square at most.\n                side[r][c] = 1\n            else:\n                # Limited by the squares above, to the left, and diagonally.\n                side[r][c] = 1 + min(side[r - 1][c], side[r][c - 1], side[r - 1][c - 1])\n            best = max(best, side[r][c])\n    return best * best"
     },
     {
       "type": "paragraph",
@@ -3306,5 +3296,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T18:52:00.710Z"
 }

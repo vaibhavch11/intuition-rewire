@@ -1338,23 +1338,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function sortArrayByParity(nums) {\n  const out = [];\n  for (const x of nums) if (x % 2 === 0) out.push(x);   // evens first\n  for (const x of nums) if (x % 2 === 1) out.push(x);   // then odds\n  return out;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def sort_array_by_parity(nums):\n    return [x for x in nums if x % 2 == 0] + [x for x in nums if x % 2 == 1]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] sortArrayByParity(int[] nums) {\n    int[] out = new int[nums.length];\n    int k = 0;\n    for (int x : nums) if (x % 2 == 0) out[k++] = x;   // evens first\n    for (int x : nums) if (x % 2 == 1) out[k++] = x;   // then odds\n    return out;\n}"
+      "code": "class Solution {\n    public int[] sortArrayByParity(int[] nums) {\n        int[] out = new int[nums.length];\n        int k = 0;\n\n        // Evens first...\n        for (int x : nums) {\n            if (x % 2 == 0) {\n                out[k] = x;\n                k++;\n            }\n        }\n\n        // ...then odds.\n        for (int x : nums) {\n            if (x % 2 == 1) {\n                out[k] = x;\n                k++;\n            }\n        }\n        return out;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> sortArrayByParity(vector<int>& nums) {\n    vector<int> out;\n    for (int x : nums) if (x % 2 == 0) out.push_back(x);   // evens first\n    for (int x : nums) if (x % 2 == 1) out.push_back(x);   // then odds\n    return out;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> sortArrayByParity(vector<int>& nums) {\n        vector<int> out;\n\n        // Evens first...\n        for (int x : nums) {\n            if (x % 2 == 0) {\n                out.push_back(x);\n            }\n        }\n\n        // ...then odds.\n        for (int x : nums) {\n            if (x % 2 == 1) {\n                out.push_back(x);\n            }\n        }\n        return out;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def sort_array_by_parity(nums):\n    out = []\n\n    # Evens first...\n    for x in nums:\n        if x % 2 == 0:\n            out.append(x)\n\n    # ...then odds.\n    for x in nums:\n        if x % 2 == 1:\n            out.append(x)\n    return out"
     },
     {
       "type": "paragraph",
@@ -1371,23 +1366,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function sortArrayByParity(nums) {\n  let i = 0, j = nums.length - 1;\n  while (i < j) {\n    if (nums[i] % 2 === 0) i++;                     // already an even at the front\n    else if (nums[j] % 2 === 1) j--;                // already an odd at the back\n    else {\n      [nums[i], nums[j]] = [nums[j], nums[i]];      // odd at the front, even at the back: swap\n      i++;\n      j--;\n    }\n  }\n  return nums;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def sort_array_by_parity(nums):\n    i, j = 0, len(nums) - 1\n    while i < j:\n        if nums[i] % 2 == 0:\n            i += 1                        # already an even at the front\n        elif nums[j] % 2 == 1:\n            j -= 1                        # already an odd at the back\n        else:\n            nums[i], nums[j] = nums[j], nums[i]   # odd at the front, even at the back: swap\n            i += 1\n            j -= 1\n    return nums"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] sortArrayByParity(int[] nums) {\n    int i = 0, j = nums.length - 1;\n    while (i < j) {\n        if (nums[i] % 2 == 0) i++;                   // already an even at the front\n        else if (nums[j] % 2 == 1) j--;              // already an odd at the back\n        else {\n            int t = nums[i];                         // odd at the front, even at the back: swap\n            nums[i] = nums[j];\n            nums[j] = t;\n            i++;\n            j--;\n        }\n    }\n    return nums;\n}"
+      "code": "class Solution {\n    public int[] sortArrayByParity(int[] nums) {\n        int i = 0;\n        int j = nums.length - 1;\n\n        while (i < j) {\n            if (nums[i] % 2 == 0) {\n                // Already an even at the front.\n                i++;\n            } else if (nums[j] % 2 == 1) {\n                // Already an odd at the back.\n                j--;\n            } else {\n                // Odd at the front, even at the back: swap them.\n                int temp = nums[i];\n                nums[i] = nums[j];\n                nums[j] = temp;\n                i++;\n                j--;\n            }\n        }\n        return nums;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> sortArrayByParity(vector<int>& nums) {\n    int i = 0, j = (int)nums.size() - 1;\n    while (i < j) {\n        if (nums[i] % 2 == 0) i++;                   // already an even at the front\n        else if (nums[j] % 2 == 1) j--;              // already an odd at the back\n        else swap(nums[i++], nums[j--]);             // odd at the front, even at the back: swap\n    }\n    return nums;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> sortArrayByParity(vector<int>& nums) {\n        int i = 0;\n        int j = nums.size() - 1;\n\n        while (i < j) {\n            if (nums[i] % 2 == 0) {\n                // Already an even at the front.\n                i++;\n            } else if (nums[j] % 2 == 1) {\n                // Already an odd at the back.\n                j--;\n            } else {\n                // Odd at the front, even at the back: swap them.\n                swap(nums[i], nums[j]);\n                i++;\n                j--;\n            }\n        }\n        return nums;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def sort_array_by_parity(nums):\n    i = 0\n    j = len(nums) - 1\n\n    while i < j:\n        if nums[i] % 2 == 0:\n            # Already an even at the front.\n            i += 1\n        elif nums[j] % 2 == 1:\n            # Already an odd at the back.\n            j -= 1\n        else:\n            # Odd at the front, even at the back: swap them.\n            nums[i], nums[j] = nums[j], nums[i]\n            i += 1\n            j -= 1\n    return nums"
     },
     {
       "type": "paragraph",
@@ -1444,5 +1434,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:57:08.723Z"
 }

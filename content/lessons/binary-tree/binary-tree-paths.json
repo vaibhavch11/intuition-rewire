@@ -635,23 +635,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function binaryTreePaths(root) {\n  const paths = [];\n  function dfs(node, soFar) {\n    if (node === null) return;\n    const path = soFar === \"\" ? String(node.val) : soFar + \"->\" + node.val;   // a new string at every node\n    if (node.left === null && node.right === null) paths.push(path);\n    dfs(node.left, path);\n    dfs(node.right, path);\n  }\n  dfs(root, \"\");\n  return paths;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def binary_tree_paths(root):\n    paths = []\n    def dfs(node, so_far):\n        if node is None:\n            return\n        path = str(node.val) if so_far == \"\" else so_far + \"->\" + str(node.val)   # a new string at every node\n        if node.left is None and node.right is None:\n            paths.append(path)\n        dfs(node.left, path)\n        dfs(node.right, path)\n    dfs(root, \"\")\n    return paths"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public List<String> binaryTreePaths(TreeNode root) {\n    List<String> paths = new ArrayList<>();\n    dfs(root, \"\", paths);\n    return paths;\n}\n\nvoid dfs(TreeNode node, String soFar, List<String> paths) {\n    if (node == null) return;\n    String path = soFar.isEmpty() ? String.valueOf(node.val) : soFar + \"->\" + node.val;   // a new string at every node\n    if (node.left == null && node.right == null) paths.add(path);\n    dfs(node.left, path, paths);\n    dfs(node.right, path, paths);\n}"
+      "code": "class Solution {\n    public List<String> binaryTreePaths(TreeNode root) {\n        List<String> paths = new ArrayList<>();\n        dfs(root, \"\", paths);\n        return paths;\n    }\n\n    // soFar is the path text from the root down to node's parent.\n    private void dfs(TreeNode node, String soFar, List<String> paths) {\n        if (node == null) {\n            return;\n        }\n\n        // A brand-new string at every node.\n        String path;\n        if (soFar.isEmpty()) {\n            path = String.valueOf(node.val);\n        } else {\n            path = soFar + \"->\" + node.val;\n        }\n\n        // A leaf: the path is complete.\n        if (node.left == null && node.right == null) {\n            paths.add(path);\n        }\n        dfs(node.left, path, paths);\n        dfs(node.right, path, paths);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void dfs(TreeNode* node, const string& soFar, vector<string>& paths) {\n    if (node == nullptr) return;\n    string path = soFar.empty() ? to_string(node->val) : soFar + \"->\" + to_string(node->val);   // a new string at every node\n    if (!node->left && !node->right) paths.push_back(path);\n    dfs(node->left, path, paths);\n    dfs(node->right, path, paths);\n}\n\nvector<string> binaryTreePaths(TreeNode* root) {\n    vector<string> paths;\n    dfs(root, \"\", paths);\n    return paths;\n}"
+      "code": "class Solution {\npublic:\n    vector<string> binaryTreePaths(TreeNode* root) {\n        vector<string> paths;\n        dfs(root, \"\", paths);\n        return paths;\n    }\n\nprivate:\n    // soFar is the path text from the root down to node's parent.\n    void dfs(TreeNode* node, const string& soFar, vector<string>& paths) {\n        if (node == nullptr) {\n            return;\n        }\n\n        // A brand-new string at every node.\n        string path;\n        if (soFar.empty()) {\n            path = to_string(node->val);\n        } else {\n            path = soFar + \"->\" + to_string(node->val);\n        }\n\n        // A leaf: the path is complete.\n        if (node->left == nullptr && node->right == nullptr) {\n            paths.push_back(path);\n        }\n        dfs(node->left, path, paths);\n        dfs(node->right, path, paths);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def binary_tree_paths(root):\n    paths = []\n    dfs(root, \"\", paths)\n    return paths\n\n\ndef dfs(node, so_far, paths):\n    # so_far is the path text from the root down to node's parent.\n    if node is None:\n        return\n\n    # A brand-new string at every node.\n    if so_far == \"\":\n        path = str(node.val)\n    else:\n        path = so_far + \"->\" + str(node.val)\n\n    # A leaf: the path is complete.\n    if node.left is None and node.right is None:\n        paths.append(path)\n    dfs(node.left, path, paths)\n    dfs(node.right, path, paths)"
     },
     {
       "type": "paragraph",
@@ -1246,23 +1241,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function binaryTreePaths(root) {\n  const parent = new Map([[root, null]]);\n  const leaves = [];\n  const stack = [root];\n  while (stack.length > 0) {                 // one pass: record parents, find leaves\n    const node = stack.pop();\n    if (node.left === null && node.right === null) leaves.push(node);\n    for (const child of [node.right, node.left]) {\n      if (child) {\n        parent.set(child, node);\n        stack.push(child);\n      }\n    }\n  }\n  return leaves.map((leaf) => {\n    const values = [];\n    for (let n = leaf; n !== null; n = parent.get(n)) values.push(n.val);   // climb to the root\n    return values.reverse().join(\"->\");\n  });\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def binary_tree_paths(root):\n    parent = {root: None}\n    leaves = []\n    stack = [root]\n    while stack:                            # one pass: record parents, find leaves\n        node = stack.pop()\n        if node.left is None and node.right is None:\n            leaves.append(node)\n        for child in (node.right, node.left):\n            if child:\n                parent[child] = node\n                stack.append(child)\n    paths = []\n    for leaf in leaves:\n        values = []\n        n = leaf\n        while n is not None:                # climb to the root\n            values.append(str(n.val))\n            n = parent[n]\n        paths.append(\"->\".join(reversed(values)))\n    return paths"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public List<String> binaryTreePaths(TreeNode root) {\n    Map<TreeNode, TreeNode> parent = new HashMap<>();\n    parent.put(root, null);\n    List<TreeNode> leaves = new ArrayList<>();\n    Deque<TreeNode> stack = new ArrayDeque<>();\n    stack.push(root);\n    while (!stack.isEmpty()) {              // one pass: record parents, find leaves\n        TreeNode node = stack.pop();\n        if (node.left == null && node.right == null) leaves.add(node);\n        for (TreeNode child : new TreeNode[]{node.right, node.left}) {\n            if (child != null) {\n                parent.put(child, node);\n                stack.push(child);\n            }\n        }\n    }\n    List<String> paths = new ArrayList<>();\n    for (TreeNode leaf : leaves) {\n        LinkedList<String> values = new LinkedList<>();\n        for (TreeNode n = leaf; n != null; n = parent.get(n)) values.addFirst(String.valueOf(n.val));   // climb to the root\n        paths.add(String.join(\"->\", values));\n    }\n    return paths;\n}"
+      "code": "class Solution {\n    public List<String> binaryTreePaths(TreeNode root) {\n        // One pass: record every node's parent, and find the leaves.\n        Map<TreeNode, TreeNode> parent = new HashMap<>();\n        parent.put(root, null);\n        List<TreeNode> leaves = new ArrayList<>();\n\n        Deque<TreeNode> stack = new ArrayDeque<>();\n        stack.push(root);\n        while (!stack.isEmpty()) {\n            TreeNode node = stack.pop();\n            if (node.left == null && node.right == null) {\n                leaves.add(node);\n            }\n            if (node.right != null) {\n                parent.put(node.right, node);\n                stack.push(node.right);\n            }\n            if (node.left != null) {\n                parent.put(node.left, node);\n                stack.push(node.left);\n            }\n        }\n\n        // From each leaf, climb to the root, adding values at the front.\n        List<String> paths = new ArrayList<>();\n        for (TreeNode leaf : leaves) {\n            LinkedList<String> values = new LinkedList<>();\n            for (TreeNode n = leaf; n != null; n = parent.get(n)) {\n                values.addFirst(String.valueOf(n.val));\n            }\n            paths.add(String.join(\"->\", values));\n        }\n        return paths;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<string> binaryTreePaths(TreeNode* root) {\n    unordered_map<TreeNode*, TreeNode*> parent{{root, nullptr}};\n    vector<TreeNode*> leaves;\n    stack<TreeNode*> st;\n    st.push(root);\n    while (!st.empty()) {                   // one pass: record parents, find leaves\n        TreeNode* node = st.top();\n        st.pop();\n        if (!node->left && !node->right) leaves.push_back(node);\n        for (TreeNode* child : {node->right, node->left}) {\n            if (child) {\n                parent[child] = node;\n                st.push(child);\n            }\n        }\n    }\n    vector<string> paths;\n    for (TreeNode* leaf : leaves) {\n        vector<int> values;\n        for (TreeNode* n = leaf; n != nullptr; n = parent[n]) values.push_back(n->val);   // climb to the root\n        string path;\n        for (int i = (int)values.size() - 1; i >= 0; i--) {\n            path += to_string(values[i]);\n            if (i > 0) path += \"->\";\n        }\n        paths.push_back(path);\n    }\n    return paths;\n}"
+      "code": "class Solution {\npublic:\n    vector<string> binaryTreePaths(TreeNode* root) {\n        // One pass: record every node's parent, and find the leaves.\n        unordered_map<TreeNode*, TreeNode*> parent;\n        parent[root] = nullptr;\n        vector<TreeNode*> leaves;\n\n        stack<TreeNode*> st;\n        st.push(root);\n        while (!st.empty()) {\n            TreeNode* node = st.top();\n            st.pop();\n            if (node->left == nullptr && node->right == nullptr) {\n                leaves.push_back(node);\n            }\n            if (node->right != nullptr) {\n                parent[node->right] = node;\n                st.push(node->right);\n            }\n            if (node->left != nullptr) {\n                parent[node->left] = node;\n                st.push(node->left);\n            }\n        }\n\n        // From each leaf, climb to the root, then write the values top-down.\n        vector<string> paths;\n        for (TreeNode* leaf : leaves) {\n            vector<int> values;\n            for (TreeNode* n = leaf; n != nullptr; n = parent[n]) {\n                values.push_back(n->val);\n            }\n\n            string path;\n            for (int i = values.size() - 1; i >= 0; i--) {\n                path += to_string(values[i]);\n                if (i > 0) {\n                    path += \"->\";\n                }\n            }\n            paths.push_back(path);\n        }\n        return paths;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def binary_tree_paths(root):\n    # One pass: record every node's parent, and find the leaves.\n    parent = {root: None}\n    leaves = []\n\n    stack = [root]\n    while stack:\n        node = stack.pop()\n        if node.left is None and node.right is None:\n            leaves.append(node)\n        if node.right:\n            parent[node.right] = node\n            stack.append(node.right)\n        if node.left:\n            parent[node.left] = node\n            stack.append(node.left)\n\n    # From each leaf, climb to the root, then write the values top-down.\n    paths = []\n    for leaf in leaves:\n        values = []\n        n = leaf\n        while n is not None:\n            values.append(str(n.val))\n            n = parent[n]\n        paths.append(\"->\".join(reversed(values)))\n    return paths"
     },
     {
       "type": "paragraph",
@@ -1882,23 +1872,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function binaryTreePaths(root) {\n  const paths = [];\n  const path = [];                         // values from the root down to here\n  function dfs(node) {\n    if (node === null) return;\n    path.push(node.val);\n    if (node.left === null && node.right === null) {\n      paths.push(path.join(\"->\"));         // a leaf: record the whole path\n    } else {\n      dfs(node.left);\n      dfs(node.right);\n    }\n    path.pop();                            // backtrack: leave this node\n  }\n  dfs(root);\n  return paths;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def binary_tree_paths(root):\n    paths = []\n    path = []                               # values from the root down to here\n    def dfs(node):\n        if node is None:\n            return\n        path.append(str(node.val))\n        if node.left is None and node.right is None:\n            paths.append(\"->\".join(path))   # a leaf: record the whole path\n        else:\n            dfs(node.left)\n            dfs(node.right)\n        path.pop()                          # backtrack: leave this node\n    dfs(root)\n    return paths"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public List<String> binaryTreePaths(TreeNode root) {\n    List<String> paths = new ArrayList<>();\n    dfs(root, new ArrayList<>(), paths);\n    return paths;\n}\n\nvoid dfs(TreeNode node, List<String> path, List<String> paths) {\n    if (node == null) return;\n    path.add(String.valueOf(node.val));\n    if (node.left == null && node.right == null) {\n        paths.add(String.join(\"->\", path));  // a leaf: record the whole path\n    } else {\n        dfs(node.left, path, paths);\n        dfs(node.right, path, paths);\n    }\n    path.remove(path.size() - 1);            // backtrack: leave this node\n}"
+      "code": "class Solution {\n    public List<String> binaryTreePaths(TreeNode root) {\n        List<String> paths = new ArrayList<>();\n        dfs(root, new ArrayList<>(), paths);\n        return paths;\n    }\n\n    // path holds the values from the root down to here, shared by every call.\n    private void dfs(TreeNode node, List<String> path, List<String> paths) {\n        if (node == null) {\n            return;\n        }\n        path.add(String.valueOf(node.val));\n\n        if (node.left == null && node.right == null) {\n            // A leaf: record the whole path.\n            paths.add(String.join(\"->\", path));\n        } else {\n            dfs(node.left, path, paths);\n            dfs(node.right, path, paths);\n        }\n\n        // Backtrack: leave this node.\n        path.remove(path.size() - 1);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void dfs(TreeNode* node, vector<int>& path, vector<string>& paths) {\n    if (node == nullptr) return;\n    path.push_back(node->val);\n    if (!node->left && !node->right) {\n        string s;                            // a leaf: record the whole path\n        for (size_t i = 0; i < path.size(); i++) {\n            if (i > 0) s += \"->\";\n            s += to_string(path[i]);\n        }\n        paths.push_back(s);\n    } else {\n        dfs(node->left, path, paths);\n        dfs(node->right, path, paths);\n    }\n    path.pop_back();                         // backtrack: leave this node\n}\n\nvector<string> binaryTreePaths(TreeNode* root) {\n    vector<string> paths;\n    vector<int> path;\n    dfs(root, path, paths);\n    return paths;\n}"
+      "code": "class Solution {\npublic:\n    vector<string> binaryTreePaths(TreeNode* root) {\n        vector<string> paths;\n        vector<int> path;\n        dfs(root, path, paths);\n        return paths;\n    }\n\nprivate:\n    // path holds the values from the root down to here, shared by every call.\n    void dfs(TreeNode* node, vector<int>& path, vector<string>& paths) {\n        if (node == nullptr) {\n            return;\n        }\n        path.push_back(node->val);\n\n        if (node->left == nullptr && node->right == nullptr) {\n            // A leaf: record the whole path.\n            string s;\n            for (int i = 0; i < path.size(); i++) {\n                if (i > 0) {\n                    s += \"->\";\n                }\n                s += to_string(path[i]);\n            }\n            paths.push_back(s);\n        } else {\n            dfs(node->left, path, paths);\n            dfs(node->right, path, paths);\n        }\n\n        // Backtrack: leave this node.\n        path.pop_back();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def binary_tree_paths(root):\n    paths = []\n    dfs(root, [], paths)\n    return paths\n\n\ndef dfs(node, path, paths):\n    # path holds the values from the root down to here, shared by every call.\n    if node is None:\n        return\n    path.append(str(node.val))\n\n    if node.left is None and node.right is None:\n        # A leaf: record the whole path.\n        paths.append(\"->\".join(path))\n    else:\n        dfs(node.left, path, paths)\n        dfs(node.right, path, paths)\n\n    # Backtrack: leave this node.\n    path.pop()"
     },
     {
       "type": "paragraph",
@@ -1963,5 +1948,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:48:43.804Z"
 }

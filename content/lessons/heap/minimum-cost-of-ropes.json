@@ -1526,23 +1526,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minCost(ropes) {\n  const r = [...ropes];\n  let cost = 0;\n  while (r.length > 1) {\n    r.sort((a, b) => b - a);                 // re-sort every round, longest first\n    const a = r.pop(), b = r.pop();          // the two shortest are at the end\n    cost += a + b;\n    r.push(a + b);                           // the joined rope goes back in\n  }\n  return cost;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def min_cost(ropes):\n    r = list(ropes)\n    cost = 0\n    while len(r) > 1:\n        r.sort(reverse=True)                 # re-sort every round, longest first\n        a, b = r.pop(), r.pop()              # the two shortest are at the end\n        cost += a + b\n        r.append(a + b)                      # the joined rope goes back in\n    return cost"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "long minCost(int[] ropes) {\n    List<Long> r = new ArrayList<>();\n    for (int x : ropes) r.add((long) x);\n    long cost = 0;\n    while (r.size() > 1) {\n        r.sort(Collections.reverseOrder());          // re-sort every round, longest first\n        long a = r.remove(r.size() - 1);             // the two shortest are at the end\n        long b = r.remove(r.size() - 1);\n        cost += a + b;\n        r.add(a + b);                                // the joined rope goes back in\n    }\n    return cost;\n}"
+      "code": "class Solution {\n    public long minCost(int[] ropes) {\n        List<Long> r = new ArrayList<>();\n        for (int x : ropes) {\n            r.add((long) x);\n        }\n\n        long cost = 0;\n        while (r.size() > 1) {\n            // Re-sort every round, longest first, so the two shortest are at the end.\n            r.sort(Collections.reverseOrder());\n            long a = r.remove(r.size() - 1);\n            long b = r.remove(r.size() - 1);\n\n            // Joining costs their total length; the joined rope goes back in.\n            cost += a + b;\n            r.add(a + b);\n        }\n\n        return cost;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long minCost(vector<int>& ropes) {\n    vector<long long> r(ropes.begin(), ropes.end());\n    long long cost = 0;\n    while (r.size() > 1) {\n        sort(r.rbegin(), r.rend());                  // re-sort every round, longest first\n        long long a = r.back(); r.pop_back();        // the two shortest are at the end\n        long long b = r.back(); r.pop_back();\n        cost += a + b;\n        r.push_back(a + b);                          // the joined rope goes back in\n    }\n    return cost;\n}"
+      "code": "class Solution {\npublic:\n    long long minCost(vector<int>& ropes) {\n        vector<long long> r(ropes.begin(), ropes.end());\n\n        long long cost = 0;\n        while (r.size() > 1) {\n            // Re-sort every round, longest first, so the two shortest are at the end.\n            sort(r.rbegin(), r.rend());\n            long long a = r.back();\n            r.pop_back();\n            long long b = r.back();\n            r.pop_back();\n\n            // Joining costs their total length; the joined rope goes back in.\n            cost += a + b;\n            r.push_back(a + b);\n        }\n\n        return cost;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def min_cost(ropes):\n    r = list(ropes)\n\n    cost = 0\n    while len(r) > 1:\n        # Re-sort every round, longest first, so the two shortest are at the end.\n        r.sort(reverse=True)\n        a = r.pop()\n        b = r.pop()\n\n        # Joining costs their total length; the joined rope goes back in.\n        cost += a + b\n        r.append(a + b)\n\n    return cost"
     },
     {
       "type": "paragraph",
@@ -1558,23 +1553,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minCost(ropes) {\n  const r = [...ropes].sort((a, b) => a - b);   // sort once, shortest first\n  let cost = 0;\n  while (r.length > 1) {\n    const a = r.shift(), b = r.shift();         // the two shortest are at the front\n    const joined = a + b;\n    cost += joined;\n    let lo = 0, hi = r.length;                  // binary search for where the new rope belongs\n    while (lo < hi) {\n      const mid = (lo + hi) >> 1;\n      if (r[mid] < joined) lo = mid + 1; else hi = mid;\n    }\n    r.splice(lo, 0, joined);                    // insert: shifts up to n ropes\n  }\n  return cost;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import bisect\n\ndef min_cost(ropes):\n    r = sorted(ropes)                           # sort once, shortest first\n    cost = 0\n    while len(r) > 1:\n        a, b = r.pop(0), r.pop(0)               # the two shortest are at the front\n        cost += a + b\n        bisect.insort(r, a + b)                 # binary search + insert: shifts up to n ropes\n    return cost"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "long minCost(int[] ropes) {\n    List<Long> r = new ArrayList<>();\n    for (int x : ropes) r.add((long) x);\n    Collections.sort(r);                               // sort once, shortest first\n    long cost = 0;\n    while (r.size() > 1) {\n        long joined = r.remove(0) + r.remove(0);       // the two shortest are at the front\n        cost += joined;\n        int lo = 0, hi = r.size();                     // binary search for where the new rope belongs\n        while (lo < hi) {\n            int mid = (lo + hi) >>> 1;\n            if (r.get(mid) < joined) lo = mid + 1; else hi = mid;\n        }\n        r.add(lo, joined);                             // insert: shifts up to n ropes\n    }\n    return cost;\n}"
+      "code": "class Solution {\n    public long minCost(int[] ropes) {\n        List<Long> r = new ArrayList<>();\n        for (int x : ropes) {\n            r.add((long) x);\n        }\n\n        // Sort once, shortest first.\n        Collections.sort(r);\n\n        long cost = 0;\n        while (r.size() > 1) {\n            // The two shortest are at the front.\n            long joined = r.remove(0) + r.remove(0);\n            cost += joined;\n\n            // Binary search for where the new rope belongs...\n            int lo = 0;\n            int hi = r.size();\n            while (lo < hi) {\n                int mid = (lo + hi) / 2;\n                if (r.get(mid) < joined) {\n                    lo = mid + 1;\n                } else {\n                    hi = mid;\n                }\n            }\n\n            // ...and insert it there: shifts up to n ropes.\n            r.add(lo, joined);\n        }\n\n        return cost;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long minCost(vector<int>& ropes) {\n    vector<long long> r(ropes.begin(), ropes.end());\n    sort(r.begin(), r.end());                          // sort once, shortest first\n    long long cost = 0;\n    while (r.size() > 1) {\n        long long joined = r[0] + r[1];                // the two shortest are at the front\n        r.erase(r.begin(), r.begin() + 2);\n        cost += joined;\n        r.insert(lower_bound(r.begin(), r.end(), joined), joined);   // shifts up to n ropes\n    }\n    return cost;\n}"
+      "code": "class Solution {\npublic:\n    long long minCost(vector<int>& ropes) {\n        vector<long long> r(ropes.begin(), ropes.end());\n\n        // Sort once, shortest first.\n        sort(r.begin(), r.end());\n\n        long long cost = 0;\n        while (r.size() > 1) {\n            // The two shortest are at the front.\n            long long joined = r[0] + r[1];\n            r.erase(r.begin(), r.begin() + 2);\n            cost += joined;\n\n            // Insert the new rope where it belongs: shifts up to n ropes.\n            auto where = lower_bound(r.begin(), r.end(), joined);\n            r.insert(where, joined);\n        }\n\n        return cost;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import bisect\n\ndef min_cost(ropes):\n    # Sort once, shortest first.\n    r = sorted(ropes)\n\n    cost = 0\n    while len(r) > 1:\n        # The two shortest are at the front.\n        a = r.pop(0)\n        b = r.pop(0)\n        cost += a + b\n\n        # Insert the new rope where it belongs: shifts up to n ropes.\n        bisect.insort(r, a + b)\n\n    return cost"
     },
     {
       "type": "paragraph",
@@ -2287,23 +2277,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minCost(ropes) {\n  const heap = Heap.from(ropes);             // a min-heap of rope lengths, built in O(n)\n  let cost = 0;\n  while (heap.size() > 1) {\n    const a = heap.pop(), b = heap.pop();    // the two shortest ropes\n    cost += a + b;                           // joining them costs their total length\n    heap.push(a + b);                        // the joined rope goes back in\n  }\n  return cost;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\n\ndef min_cost(ropes):\n    heap = list(ropes)\n    heapq.heapify(heap)                      # a min-heap of rope lengths, built in O(n)\n    cost = 0\n    while len(heap) > 1:\n        a, b = heapq.heappop(heap), heapq.heappop(heap)   # the two shortest ropes\n        cost += a + b                        # joining them costs their total length\n        heapq.heappush(heap, a + b)          # the joined rope goes back in\n    return cost"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "long minCost(int[] ropes) {\n    PriorityQueue<Long> heap = new PriorityQueue<>();   // a min-heap of rope lengths\n    for (int x : ropes) heap.offer((long) x);\n    long cost = 0;\n    while (heap.size() > 1) {\n        long a = heap.poll(), b = heap.poll();          // the two shortest ropes\n        cost += a + b;                                  // joining them costs their total length\n        heap.offer(a + b);                              // the joined rope goes back in\n    }\n    return cost;\n}"
+      "code": "class Solution {\n    public long minCost(int[] ropes) {\n        // A min-heap of rope lengths.\n        PriorityQueue<Long> heap = new PriorityQueue<>();\n        for (int x : ropes) {\n            heap.offer((long) x);\n        }\n\n        long cost = 0;\n        while (heap.size() > 1) {\n            // The two shortest ropes.\n            long a = heap.poll();\n            long b = heap.poll();\n\n            // Joining them costs their total length.\n            cost += a + b;\n\n            // The joined rope goes back in.\n            heap.offer(a + b);\n        }\n\n        return cost;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long minCost(vector<int>& ropes) {\n    priority_queue<long long, vector<long long>, greater<long long>> heap(ropes.begin(), ropes.end());\n    long long cost = 0;\n    while (heap.size() > 1) {\n        long long a = heap.top(); heap.pop();           // the two shortest ropes\n        long long b = heap.top(); heap.pop();\n        cost += a + b;                                  // joining them costs their total length\n        heap.push(a + b);                               // the joined rope goes back in\n    }\n    return cost;\n}"
+      "code": "class Solution {\npublic:\n    long long minCost(vector<int>& ropes) {\n        // A min-heap of rope lengths.\n        priority_queue<long long, vector<long long>, greater<long long>> heap(ropes.begin(), ropes.end());\n\n        long long cost = 0;\n        while (heap.size() > 1) {\n            // The two shortest ropes.\n            long long a = heap.top();\n            heap.pop();\n            long long b = heap.top();\n            heap.pop();\n\n            // Joining them costs their total length.\n            cost += a + b;\n\n            // The joined rope goes back in.\n            heap.push(a + b);\n        }\n\n        return cost;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\ndef min_cost(ropes):\n    # A min-heap of rope lengths, built in O(n).\n    heap = list(ropes)\n    heapq.heapify(heap)\n\n    cost = 0\n    while len(heap) > 1:\n        # The two shortest ropes.\n        a = heapq.heappop(heap)\n        b = heapq.heappop(heap)\n\n        # Joining them costs their total length.\n        cost += a + b\n\n        # The joined rope goes back in.\n        heapq.heappush(heap, a + b)\n\n    return cost"
     },
     {
       "type": "paragraph",
@@ -2368,5 +2353,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:48:18.391Z"
 }

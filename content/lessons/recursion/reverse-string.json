@@ -2037,23 +2037,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function reverseString(s) {\n  const reverse = (left, right) => {\n    if (left >= right) return;                     // 0 or 1 letters left: done\n    [s[left], s[right]] = [s[right], s[left]];     // swap the ends\n    reverse(left + 1, right - 1);                  // reverse the middle\n  };\n  reverse(0, s.length - 1);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def reverse_string(s):\n    def reverse(left, right):\n        if left >= right:\n            return                        # 0 or 1 letters left: done\n        s[left], s[right] = s[right], s[left]   # swap the ends\n        reverse(left + 1, right - 1)      # reverse the middle\n    reverse(0, len(s) - 1)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "void reverseString(char[] s) {\n    reverse(s, 0, s.length - 1);\n}\n\nvoid reverse(char[] s, int left, int right) {\n    if (left >= right) return;            // 0 or 1 letters left: done\n    char t = s[left];                     // swap the ends\n    s[left] = s[right];\n    s[right] = t;\n    reverse(s, left + 1, right - 1);      // reverse the middle\n}"
+      "code": "class Solution {\n    public void reverseString(char[] s) {\n        reverse(s, 0, s.length - 1);\n    }\n\n    // Reverse s[left..right].\n    private void reverse(char[] s, int left, int right) {\n        // 0 or 1 letters left: done.\n        if (left >= right) {\n            return;\n        }\n\n        // Swap the ends...\n        char t = s[left];\n        s[left] = s[right];\n        s[right] = t;\n\n        // ...then reverse the middle.\n        reverse(s, left + 1, right - 1);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void reverse(vector<char>& s, int left, int right) {\n    if (left >= right) return;            // 0 or 1 letters left: done\n    swap(s[left], s[right]);              // swap the ends\n    reverse(s, left + 1, right - 1);      // reverse the middle\n}\n\nvoid reverseString(vector<char>& s) {\n    reverse(s, 0, (int)s.size() - 1);\n}"
+      "code": "class Solution {\npublic:\n    void reverseString(vector<char>& s) {\n        reverse(s, 0, (int)s.size() - 1);\n    }\n\nprivate:\n    // Reverse s[left..right].\n    void reverse(vector<char>& s, int left, int right) {\n        // 0 or 1 letters left: done.\n        if (left >= right) {\n            return;\n        }\n\n        // Swap the ends...\n        swap(s[left], s[right]);\n\n        // ...then reverse the middle.\n        reverse(s, left + 1, right - 1);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def reverse_string(s):\n    reverse(s, 0, len(s) - 1)\n\n\ndef reverse(s, left, right):\n    # Reverse s[left..right].\n    # 0 or 1 letters left: done.\n    if left >= right:\n        return\n\n    # Swap the ends...\n    s[left], s[right] = s[right], s[left]\n\n    # ...then reverse the middle.\n    reverse(s, left + 1, right - 1)"
     },
     {
       "type": "paragraph",
@@ -2069,23 +2064,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function reverseString(s) {\n  let left = 0, right = s.length - 1;\n  while (left < right) {\n    [s[left], s[right]] = [s[right], s[left]];   // swap the ends\n    left++;                                      // then move inwards\n    right--;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def reverse_string(s):\n    left, right = 0, len(s) - 1\n    while left < right:\n        s[left], s[right] = s[right], s[left]   # swap the ends\n        left += 1                         # then move inwards\n        right -= 1"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "void reverseString(char[] s) {\n    int left = 0, right = s.length - 1;\n    while (left < right) {\n        char t = s[left];                 // swap the ends\n        s[left++] = s[right];             // then move inwards\n        s[right--] = t;\n    }\n}"
+      "code": "class Solution {\n    public void reverseString(char[] s) {\n        int left = 0;\n        int right = s.length - 1;\n\n        while (left < right) {\n            // Swap the ends, then move inwards.\n            char t = s[left];\n            s[left] = s[right];\n            s[right] = t;\n            left++;\n            right--;\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void reverseString(vector<char>& s) {\n    int left = 0, right = (int)s.size() - 1;\n    while (left < right) swap(s[left++], s[right--]);   // swap the ends, move inwards\n}"
+      "code": "class Solution {\npublic:\n    void reverseString(vector<char>& s) {\n        int left = 0;\n        int right = (int)s.size() - 1;\n\n        while (left < right) {\n            // Swap the ends, then move inwards.\n            swap(s[left], s[right]);\n            left++;\n            right--;\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def reverse_string(s):\n    left = 0\n    right = len(s) - 1\n\n    while left < right:\n        # Swap the ends, then move inwards.\n        s[left], s[right] = s[right], s[left]\n        left += 1\n        right -= 1"
     },
     {
       "type": "paragraph",
@@ -2141,5 +2131,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:25:31.240Z"
 }

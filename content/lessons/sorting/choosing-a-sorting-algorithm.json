@@ -3888,7 +3888,6 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**JavaScript** `Array.prototype.sort` — Timsort in V8, and **stable** by specification since 2019. Pass a comparator for numbers.",
         "**Python** `sorted` / `list.sort` — Timsort (a merge sort that finds already-sorted runs and uses insertion sort on short ones). **Stable**, O(n) on sorted input.",
         "**Java** `Arrays.sort` — dual-pivot quick sort for primitive arrays (**not stable**, but nobody can tell equal ints apart), Timsort for objects and `Collections.sort` (**stable**).",
         "**C++** `std::sort` — introsort: quick sort, switching to heap sort if recursion gets too deep and insertion sort for small ranges. **Not stable**; use `std::stable_sort` (merge sort) when it must be."
@@ -3948,5 +3947,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-10-25T13:06:54.029Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

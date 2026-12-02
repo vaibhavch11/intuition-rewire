@@ -767,23 +767,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findPeakElement(nums) {\n  const n = nums.length;\n  for (let i = 0; i < n; i++) {\n    const leftOk = i === 0 || nums[i] > nums[i - 1];   // edges count as -infinity\n    const rightOk = i === n - 1 || nums[i] > nums[i + 1];\n    if (leftOk && rightOk) return i;\n  }\n  return -1;   // unreachable: a peak always exists\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_peak_element(nums):\n    n = len(nums)\n    for i in range(n):\n        left_ok = i == 0 or nums[i] > nums[i - 1]   # edges count as -infinity\n        right_ok = i == n - 1 or nums[i] > nums[i + 1]\n        if left_ok and right_ok:\n            return i\n    return -1   # unreachable: a peak always exists"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int findPeakElement(int[] nums) {\n        int n = nums.length;\n        for (int i = 0; i < n; i++) {\n            boolean leftOk = i == 0 || nums[i] > nums[i - 1];   // edges count as -infinity\n            boolean rightOk = i == n - 1 || nums[i] > nums[i + 1];\n            if (leftOk && rightOk) return i;\n        }\n        return -1;   // unreachable: a peak always exists\n    }\n}"
+      "code": "class Solution {\n    public int findPeakElement(int[] nums) {\n        int n = nums.length;\n\n        for (int i = 0; i < n; i++) {\n            // Outside the array counts as minus infinity,\n            // so the first and last values only need to beat one neighbour.\n            boolean beatsLeft = (i == 0) || nums[i] > nums[i - 1];\n            boolean beatsRight = (i == n - 1) || nums[i] > nums[i + 1];\n\n            if (beatsLeft && beatsRight) {\n                return i;\n            }\n        }\n\n        // Never reached: an array always has a peak.\n        return -1;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    int findPeakElement(vector<int>& nums) {\n        int n = nums.size();\n        for (int i = 0; i < n; i++) {\n            bool leftOk = i == 0 || nums[i] > nums[i - 1];   // edges count as -infinity\n            bool rightOk = i == n - 1 || nums[i] > nums[i + 1];\n            if (leftOk && rightOk) return i;\n        }\n        return -1;   // unreachable: a peak always exists\n    }\n};"
+      "code": "class Solution {\npublic:\n    int findPeakElement(vector<int>& nums) {\n        int n = nums.size();\n\n        for (int i = 0; i < n; i++) {\n            // Outside the array counts as minus infinity,\n            // so the first and last values only need to beat one neighbour.\n            bool beatsLeft = (i == 0) || nums[i] > nums[i - 1];\n            bool beatsRight = (i == n - 1) || nums[i] > nums[i + 1];\n\n            if (beatsLeft && beatsRight) {\n                return i;\n            }\n        }\n\n        // Never reached: an array always has a peak.\n        return -1;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_peak_element(nums):\n    n = len(nums)\n\n    for i in range(n):\n        # Outside the list counts as minus infinity,\n        # so the first and last values only need to beat one neighbour.\n        beats_left = i == 0 or nums[i] > nums[i - 1]\n        beats_right = i == n - 1 or nums[i] > nums[i + 1]\n\n        if beats_left and beats_right:\n            return i\n\n    # Never reached: a list always has a peak.\n    return -1"
     },
     {
       "type": "paragraph",
@@ -799,23 +794,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findPeakElement(nums) {\n  for (let i = 0; i < nums.length - 1; i++) {\n    if (nums[i] > nums[i + 1]) return i;   // we climbed to i, and the next step goes down\n  }\n  return nums.length - 1;                  // it only ever rose: the last element is a peak\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_peak_element(nums):\n    for i in range(len(nums) - 1):\n        if nums[i] > nums[i + 1]:   # we climbed to i, and the next step goes down\n            return i\n    return len(nums) - 1            # it only ever rose: the last element is a peak"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int findPeakElement(int[] nums) {\n        for (int i = 0; i < nums.length - 1; i++) {\n            if (nums[i] > nums[i + 1]) return i;   // we climbed to i, and the next step goes down\n        }\n        return nums.length - 1;                    // it only ever rose: the last element is a peak\n    }\n}"
+      "code": "class Solution {\n    public int findPeakElement(int[] nums) {\n        for (int i = 0; i < nums.length - 1; i++) {\n            // We climbed up to i, and the next step goes down: i is a peak.\n            if (nums[i] > nums[i + 1]) {\n                return i;\n            }\n        }\n\n        // It only ever went up: the last value is a peak.\n        return nums.length - 1;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    int findPeakElement(vector<int>& nums) {\n        int n = nums.size();\n        for (int i = 0; i < n - 1; i++) {\n            if (nums[i] > nums[i + 1]) return i;   // we climbed to i, and the next step goes down\n        }\n        return n - 1;                              // it only ever rose: the last element is a peak\n    }\n};"
+      "code": "class Solution {\npublic:\n    int findPeakElement(vector<int>& nums) {\n        int n = nums.size();\n\n        for (int i = 0; i < n - 1; i++) {\n            // We climbed up to i, and the next step goes down: i is a peak.\n            if (nums[i] > nums[i + 1]) {\n                return i;\n            }\n        }\n\n        // It only ever went up: the last value is a peak.\n        return n - 1;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_peak_element(nums):\n    for i in range(len(nums) - 1):\n        # We climbed up to i, and the next step goes down: i is a peak.\n        if nums[i] > nums[i + 1]:\n            return i\n\n    # It only ever went up: the last value is a peak.\n    return len(nums) - 1"
     },
     {
       "type": "paragraph",
@@ -2612,23 +2602,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findPeakElement(nums) {\n  let low = 0;\n  let high = nums.length - 1;\n  while (low < high) {\n    const mid = Math.floor((low + high) / 2);\n    if (nums[mid] > nums[mid + 1]) {\n      high = mid;          // downhill: a peak is at mid or to its left\n    } else {\n      low = mid + 1;       // uphill: a peak is to the right\n    }\n  }\n  return low;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_peak_element(nums):\n    low, high = 0, len(nums) - 1\n    while low < high:\n        mid = (low + high) // 2\n        if nums[mid] > nums[mid + 1]:\n            high = mid         # downhill: a peak is at mid or to its left\n        else:\n            low = mid + 1      # uphill: a peak is to the right\n    return low"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int findPeakElement(int[] nums) {\n        int low = 0, high = nums.length - 1;\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (nums[mid] > nums[mid + 1]) {\n                high = mid;        // downhill: a peak is at mid or to its left\n            } else {\n                low = mid + 1;     // uphill: a peak is to the right\n            }\n        }\n        return low;\n    }\n}"
+      "code": "class Solution {\n    public int findPeakElement(int[] nums) {\n        // A peak is always somewhere in nums[low..high].\n        int low = 0;\n        int high = nums.length - 1;\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n\n            if (nums[mid] > nums[mid + 1]) {\n                // Going downhill: a peak is at mid or to its left.\n                high = mid;\n            } else {\n                // Going uphill: a peak is to the right of mid.\n                low = mid + 1;\n            }\n        }\n\n        return low;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    int findPeakElement(vector<int>& nums) {\n        int low = 0, high = (int)nums.size() - 1;\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (nums[mid] > nums[mid + 1]) {\n                high = mid;        // downhill: a peak is at mid or to its left\n            } else {\n                low = mid + 1;     // uphill: a peak is to the right\n            }\n        }\n        return low;\n    }\n};"
+      "code": "class Solution {\npublic:\n    int findPeakElement(vector<int>& nums) {\n        // A peak is always somewhere in nums[low..high].\n        int low = 0;\n        int high = nums.size() - 1;\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n\n            if (nums[mid] > nums[mid + 1]) {\n                // Going downhill: a peak is at mid or to its left.\n                high = mid;\n            } else {\n                // Going uphill: a peak is to the right of mid.\n                low = mid + 1;\n            }\n        }\n\n        return low;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_peak_element(nums):\n    # A peak is always somewhere in nums[low..high].\n    low = 0\n    high = len(nums) - 1\n\n    while low < high:\n        mid = (low + high) // 2\n\n        if nums[mid] > nums[mid + 1]:\n            # Going downhill: a peak is at mid or to its left.\n            high = mid\n        else:\n            # Going uphill: a peak is to the right of mid.\n            low = mid + 1\n\n    return low"
     },
     {
       "type": "paragraph",
@@ -2687,5 +2672,5 @@
       "text": "Binary search works whenever you can look at the middle and decide which half **must** contain an answer. Searching on a property rather than on sorted values also finds the minimum of a rotated sorted array, and the smallest capacity or speed that \"works\" in scheduling problems."
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:14:57.564Z"
 }

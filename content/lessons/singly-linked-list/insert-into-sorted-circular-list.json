@@ -968,23 +968,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function insert(head, insertVal) {\n  const node = new ListNode(insertVal);\n  if (head === null) {\n    node.next = node;\n    return node;\n  }\n  let max = head;\n  while (max.next !== head && max.val <= max.next.val) max = max.next;   // pass 1: the largest node\n  const min = max.next;\n  let prev = max;                                   // a new max or min goes between max and min\n  if (insertVal > min.val && insertVal < max.val) {\n    prev = min;                                     // pass 2: walk up from the smallest\n    while (prev.next.val < insertVal) prev = prev.next;\n  }\n  node.next = prev.next;\n  prev.next = node;\n  return head;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def insert(head, insert_val):\n    node = ListNode(insert_val)\n    if head is None:\n        node.next = node\n        return node\n    mx = head\n    while mx.next is not head and mx.val <= mx.next.val:   # pass 1: the largest node\n        mx = mx.next\n    mn = mx.next\n    prev = mx                                    # a new max or min goes between max and min\n    if mn.val < insert_val < mx.val:\n        prev = mn                                # pass 2: walk up from the smallest\n        while prev.next.val < insert_val:\n            prev = prev.next\n    node.next = prev.next\n    prev.next = node\n    return head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "ListNode insert(ListNode head, int insertVal) {\n    ListNode node = new ListNode(insertVal);\n    if (head == null) {\n        node.next = node;\n        return node;\n    }\n    ListNode max = head;\n    while (max.next != head && max.val <= max.next.val) max = max.next;   // pass 1: the largest node\n    ListNode min = max.next;\n    ListNode prev = max;                              // a new max or min goes between max and min\n    if (insertVal > min.val && insertVal < max.val) {\n        prev = min;                                   // pass 2: walk up from the smallest\n        while (prev.next.val < insertVal) prev = prev.next;\n    }\n    node.next = prev.next;\n    prev.next = node;\n    return head;\n}"
+      "code": "class Solution {\n    public ListNode insert(ListNode head, int insertVal) {\n        ListNode node = new ListNode(insertVal);\n\n        // Empty: a ring of one.\n        if (head == null) {\n            node.next = node;\n            return node;\n        }\n\n        // Pass 1: find the largest node (where the values drop).\n        ListNode max = head;\n        while (max.next != head && max.val <= max.next.val) {\n            max = max.next;\n        }\n        ListNode min = max.next;\n\n        // A new largest or smallest value goes between max and min.\n        ListNode prev = max;\n\n        // Otherwise, pass 2: walk up from the smallest to the right spot.\n        if (insertVal > min.val && insertVal < max.val) {\n            prev = min;\n            while (prev.next.val < insertVal) {\n                prev = prev.next;\n            }\n        }\n\n        node.next = prev.next;\n        prev.next = node;\n        return head;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "ListNode* insert(ListNode* head, int insertVal) {\n    ListNode* node = new ListNode(insertVal);\n    if (head == nullptr) {\n        node->next = node;\n        return node;\n    }\n    ListNode* mx = head;\n    while (mx->next != head && mx->val <= mx->next->val) mx = mx->next;   // pass 1: the largest node\n    ListNode* mn = mx->next;\n    ListNode* prev = mx;                              // a new max or min goes between max and min\n    if (insertVal > mn->val && insertVal < mx->val) {\n        prev = mn;                                    // pass 2: walk up from the smallest\n        while (prev->next->val < insertVal) prev = prev->next;\n    }\n    node->next = prev->next;\n    prev->next = node;\n    return head;\n}"
+      "code": "class Solution {\npublic:\n    ListNode* insert(ListNode* head, int insertVal) {\n        ListNode* node = new ListNode(insertVal);\n\n        // Empty: a ring of one.\n        if (head == nullptr) {\n            node->next = node;\n            return node;\n        }\n\n        // Pass 1: find the largest node (where the values drop).\n        ListNode* mx = head;\n        while (mx->next != head && mx->val <= mx->next->val) {\n            mx = mx->next;\n        }\n        ListNode* mn = mx->next;\n\n        // A new largest or smallest value goes between max and min.\n        ListNode* prev = mx;\n\n        // Otherwise, pass 2: walk up from the smallest to the right spot.\n        if (insertVal > mn->val && insertVal < mx->val) {\n            prev = mn;\n            while (prev->next->val < insertVal) {\n                prev = prev->next;\n            }\n        }\n\n        node->next = prev->next;\n        prev->next = node;\n        return head;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def insert(head, insert_val):\n    node = ListNode(insert_val)\n\n    # Empty: a ring of one.\n    if head is None:\n        node.next = node\n        return node\n\n    # Pass 1: find the largest node (where the values drop).\n    mx = head\n    while mx.next is not head and mx.val <= mx.next.val:\n        mx = mx.next\n    mn = mx.next\n\n    # A new largest or smallest value goes between max and min.\n    prev = mx\n\n    # Otherwise, pass 2: walk up from the smallest to the right spot.\n    if mn.val < insert_val < mx.val:\n        prev = mn\n        while prev.next.val < insert_val:\n            prev = prev.next\n\n    node.next = prev.next\n    prev.next = node\n    return head"
     },
     {
       "type": "paragraph",
@@ -1001,23 +996,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function insert(head, insertVal) {\n  const node = new ListNode(insertVal);\n  if (head === null) {                 // empty: a ring of one\n    node.next = node;\n    return node;\n  }\n  let prev = head, curr = head.next;\n  do {\n    if (prev.val <= insertVal && insertVal <= curr.val) break;   // fits between two values\n    if (prev.val > curr.val && (insertVal >= prev.val || insertVal <= curr.val)) break;   // at the drop: a new max or min\n    prev = curr;\n    curr = curr.next;\n  } while (prev !== head);             // all the way round: every value is equal, so anywhere works\n  prev.next = node;                    // insert between prev and curr\n  node.next = curr;\n  return head;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def insert(head, insert_val):\n    node = ListNode(insert_val)\n    if head is None:                     # empty: a ring of one\n        node.next = node\n        return node\n    prev, curr = head, head.next\n    while True:\n        if prev.val <= insert_val <= curr.val:          # fits between two values\n            break\n        if prev.val > curr.val and (insert_val >= prev.val or insert_val <= curr.val):\n            break                                       # at the drop: a new max or min\n        prev, curr = curr, curr.next\n        if prev is head:                 # all the way round: every value is equal\n            break\n    prev.next = node                     # insert between prev and curr\n    node.next = curr\n    return head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "ListNode insert(ListNode head, int insertVal) {\n    ListNode node = new ListNode(insertVal);\n    if (head == null) {                  // empty: a ring of one\n        node.next = node;\n        return node;\n    }\n    ListNode prev = head, curr = head.next;\n    do {\n        if (prev.val <= insertVal && insertVal <= curr.val) break;   // fits between two values\n        if (prev.val > curr.val && (insertVal >= prev.val || insertVal <= curr.val)) break;   // at the drop: a new max or min\n        prev = curr;\n        curr = curr.next;\n    } while (prev != head);              // all the way round: every value is equal, so anywhere works\n    prev.next = node;                    // insert between prev and curr\n    node.next = curr;\n    return head;\n}"
+      "code": "class Solution {\n    public ListNode insert(ListNode head, int insertVal) {\n        ListNode node = new ListNode(insertVal);\n\n        // Empty: a ring of one.\n        if (head == null) {\n            node.next = node;\n            return node;\n        }\n\n        ListNode prev = head;\n        ListNode curr = head.next;\n        do {\n            // It fits between two values.\n            if (prev.val <= insertVal && insertVal <= curr.val) {\n                break;\n            }\n\n            // At the drop from largest to smallest: a new largest or smallest goes here.\n            if (prev.val > curr.val && (insertVal >= prev.val || insertVal <= curr.val)) {\n                break;\n            }\n\n            prev = curr;\n            curr = curr.next;\n\n        // All the way round: every value is equal, so anywhere works.\n        } while (prev != head);\n\n        // Insert between prev and curr.\n        prev.next = node;\n        node.next = curr;\n        return head;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "ListNode* insert(ListNode* head, int insertVal) {\n    ListNode* node = new ListNode(insertVal);\n    if (head == nullptr) {               // empty: a ring of one\n        node->next = node;\n        return node;\n    }\n    ListNode* prev = head;\n    ListNode* curr = head->next;\n    do {\n        if (prev->val <= insertVal && insertVal <= curr->val) break;   // fits between two values\n        if (prev->val > curr->val && (insertVal >= prev->val || insertVal <= curr->val)) break;   // at the drop: a new max or min\n        prev = curr;\n        curr = curr->next;\n    } while (prev != head);              // all the way round: every value is equal, so anywhere works\n    prev->next = node;                   // insert between prev and curr\n    node->next = curr;\n    return head;\n}"
+      "code": "class Solution {\npublic:\n    ListNode* insert(ListNode* head, int insertVal) {\n        ListNode* node = new ListNode(insertVal);\n\n        // Empty: a ring of one.\n        if (head == nullptr) {\n            node->next = node;\n            return node;\n        }\n\n        ListNode* prev = head;\n        ListNode* curr = head->next;\n        do {\n            // It fits between two values.\n            if (prev->val <= insertVal && insertVal <= curr->val) {\n                break;\n            }\n\n            // At the drop from largest to smallest: a new largest or smallest goes here.\n            if (prev->val > curr->val && (insertVal >= prev->val || insertVal <= curr->val)) {\n                break;\n            }\n\n            prev = curr;\n            curr = curr->next;\n\n        // All the way round: every value is equal, so anywhere works.\n        } while (prev != head);\n\n        // Insert between prev and curr.\n        prev->next = node;\n        node->next = curr;\n        return head;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def insert(head, insert_val):\n    node = ListNode(insert_val)\n\n    # Empty: a ring of one.\n    if head is None:\n        node.next = node\n        return node\n\n    prev = head\n    curr = head.next\n    while True:\n        # It fits between two values.\n        if prev.val <= insert_val <= curr.val:\n            break\n\n        # At the drop from largest to smallest: a new largest or smallest goes here.\n        if prev.val > curr.val and (insert_val >= prev.val or insert_val <= curr.val):\n            break\n\n        prev = curr\n        curr = curr.next\n\n        # All the way round: every value is equal, so anywhere works.\n        if prev is head:\n            break\n\n    # Insert between prev and curr.\n    prev.next = node\n    node.next = curr\n    return head"
     },
     {
       "type": "paragraph",
@@ -1079,5 +1069,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T16:36:04.617Z"
 }

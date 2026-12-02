@@ -3319,23 +3319,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function buildMinHeap(nums) {\n  const heap = new Heap();                    // push every value into a new heap\n  for (const x of nums) heap.push(x);         // O(log n) each\n  return heap.items;                          // its array is a valid min-heap\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\n\ndef build_min_heap(nums):\n    heap = []\n    for x in nums:\n        heapq.heappush(heap, x)               # O(log n) each, into a new list\n    return heap"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] buildMinHeap(int[] nums) {\n    int[] heap = new int[nums.length];        // a new array, filled one push at a time\n    for (int size = 0; size < nums.length; size++) {\n        heap[size] = nums[size];              // add at the end...\n        int i = size;\n        while (i > 0 && heap[(i - 1) / 2] > heap[i]) {   // ...and sift up\n            int parent = (i - 1) / 2;\n            int t = heap[i]; heap[i] = heap[parent]; heap[parent] = t;\n            i = parent;\n        }\n    }\n    return heap;\n}"
+      "code": "class Solution {\n    public int[] buildMinHeap(int[] nums) {\n        // A new array, filled one push at a time.\n        int[] heap = new int[nums.length];\n\n        for (int size = 0; size < nums.length; size++) {\n            // Add the next value at the end...\n            heap[size] = nums[size];\n\n            // ...and sift it up while its parent is bigger.\n            int i = size;\n            while (i > 0 && heap[(i - 1) / 2] > heap[i]) {\n                int parent = (i - 1) / 2;\n\n                int temp = heap[i];\n                heap[i] = heap[parent];\n                heap[parent] = temp;\n\n                i = parent;\n            }\n        }\n\n        return heap;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> buildMinHeap(vector<int>& nums) {\n    vector<int> heap;                         // a new array, filled one push at a time\n    for (int x : nums) {\n        heap.push_back(x);                    // add at the end...\n        push_heap(heap.begin(), heap.end(), greater<int>());   // ...and sift up: O(log n)\n    }\n    return heap;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> buildMinHeap(vector<int>& nums) {\n        // A new array, filled one push at a time.\n        vector<int> heap;\n\n        for (int x : nums) {\n            // Add the value at the end...\n            heap.push_back(x);\n\n            // ...and sift it up (greater<int> makes it a MIN-heap): O(log n).\n            push_heap(heap.begin(), heap.end(), greater<int>());\n        }\n\n        return heap;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\ndef build_min_heap(nums):\n    heap = []\n\n    # Push every value into a new heap: O(log n) each.\n    for x in nums:\n        heapq.heappush(heap, x)\n\n    return heap"
     },
     {
       "type": "paragraph",
@@ -4189,23 +4184,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function buildMinHeap(nums) {\n  for (let end = 1; end < nums.length; end++) {     // nums[0..end-1] is already a heap\n    let i = end;                                    // let nums[end] join it: sift up\n    while (i > 0) {\n      const parent = Math.floor((i - 1) / 2);\n      if (nums[parent] <= nums[i]) break;\n      [nums[parent], nums[i]] = [nums[i], nums[parent]];\n      i = parent;\n    }\n  }\n  return nums;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def build_min_heap(nums):\n    for end in range(1, len(nums)):            # nums[0..end-1] is already a heap\n        i = end                                # let nums[end] join it: sift up\n        while i > 0:\n            parent = (i - 1) // 2\n            if nums[parent] <= nums[i]:\n                break\n            nums[parent], nums[i] = nums[i], nums[parent]\n            i = parent\n    return nums"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] buildMinHeap(int[] nums) {\n    for (int end = 1; end < nums.length; end++) {   // nums[0..end-1] is already a heap\n        int i = end;                                // let nums[end] join it: sift up\n        while (i > 0) {\n            int parent = (i - 1) / 2;\n            if (nums[parent] <= nums[i]) break;\n            int t = nums[i]; nums[i] = nums[parent]; nums[parent] = t;\n            i = parent;\n        }\n    }\n    return nums;\n}"
+      "code": "class Solution {\n    public int[] buildMinHeap(int[] nums) {\n        // nums[0..end-1] is already a heap; let nums[end] join it.\n        for (int end = 1; end < nums.length; end++) {\n\n            // Sift nums[end] up while its parent is bigger.\n            int i = end;\n            while (i > 0) {\n                int parent = (i - 1) / 2;\n                if (nums[parent] <= nums[i]) {\n                    break;\n                }\n\n                int temp = nums[i];\n                nums[i] = nums[parent];\n                nums[parent] = temp;\n\n                i = parent;\n            }\n        }\n\n        return nums;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> buildMinHeap(vector<int>& nums) {\n    for (int end = 1; end < (int)nums.size(); end++) {   // nums[0..end-1] is already a heap\n        int i = end;                                     // let nums[end] join it: sift up\n        while (i > 0) {\n            int parent = (i - 1) / 2;\n            if (nums[parent] <= nums[i]) break;\n            swap(nums[parent], nums[i]);\n            i = parent;\n        }\n    }\n    return nums;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> buildMinHeap(vector<int>& nums) {\n        int n = nums.size();\n\n        // nums[0..end-1] is already a heap; let nums[end] join it.\n        for (int end = 1; end < n; end++) {\n\n            // Sift nums[end] up while its parent is bigger.\n            int i = end;\n            while (i > 0) {\n                int parent = (i - 1) / 2;\n                if (nums[parent] <= nums[i]) {\n                    break;\n                }\n\n                swap(nums[parent], nums[i]);\n                i = parent;\n            }\n        }\n\n        return nums;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def build_min_heap(nums):\n    # nums[0..end-1] is already a heap; let nums[end] join it.\n    for end in range(1, len(nums)):\n\n        # Sift nums[end] up while its parent is bigger.\n        i = end\n        while i > 0:\n            parent = (i - 1) // 2\n            if nums[parent] <= nums[i]:\n                break\n\n            nums[parent], nums[i] = nums[i], nums[parent]\n            i = parent\n\n    return nums"
     },
     {
       "type": "paragraph",
@@ -12402,23 +12392,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function buildMinHeap(nums) {\n  const n = nums.length;\n  for (let i = Math.floor(n / 2) - 1; i >= 0; i--) siftDown(nums, i, n);   // every parent, bottom up\n  return nums;\n}\n\nfunction siftDown(heap, i, n) {\n  while (true) {\n    const left = 2 * i + 1, right = 2 * i + 2;\n    let smallest = i;\n    if (left < n && heap[left] < heap[smallest]) smallest = left;\n    if (right < n && heap[right] < heap[smallest]) smallest = right;\n    if (smallest === i) return;                     // both children are bigger or equal\n    [heap[i], heap[smallest]] = [heap[smallest], heap[i]];\n    i = smallest;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def build_min_heap(nums):\n    n = len(nums)\n    for i in range(n // 2 - 1, -1, -1):        # every parent, bottom up\n        sift_down(nums, i, n)\n    return nums\n\ndef sift_down(heap, i, n):\n    while True:\n        left, right = 2 * i + 1, 2 * i + 2\n        smallest = i\n        if left < n and heap[left] < heap[smallest]:\n            smallest = left\n        if right < n and heap[right] < heap[smallest]:\n            smallest = right\n        if smallest == i:                      # both children are bigger or equal\n            return\n        heap[i], heap[smallest] = heap[smallest], heap[i]\n        i = smallest"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] buildMinHeap(int[] nums) {\n    int n = nums.length;\n    for (int i = n / 2 - 1; i >= 0; i--) siftDown(nums, i, n);   // every parent, bottom up\n    return nums;\n}\n\nvoid siftDown(int[] heap, int i, int n) {\n    while (true) {\n        int left = 2 * i + 1, right = 2 * i + 2;\n        int smallest = i;\n        if (left < n && heap[left] < heap[smallest]) smallest = left;\n        if (right < n && heap[right] < heap[smallest]) smallest = right;\n        if (smallest == i) return;                  // both children are bigger or equal\n        int t = heap[i]; heap[i] = heap[smallest]; heap[smallest] = t;\n        i = smallest;\n    }\n}"
+      "code": "class Solution {\n    public int[] buildMinHeap(int[] nums) {\n        int n = nums.length;\n\n        // Every parent, from the last one back to the root.\n        for (int i = n / 2 - 1; i >= 0; i--) {\n            siftDown(nums, i, n);\n        }\n\n        return nums;\n    }\n\n    // Move heap[i] down until both its children are bigger or equal.\n    private void siftDown(int[] heap, int i, int n) {\n        while (true) {\n            int left = 2 * i + 1;\n            int right = 2 * i + 2;\n\n            // Which of i, left and right holds the smallest value?\n            int smallest = i;\n            if (left < n && heap[left] < heap[smallest]) {\n                smallest = left;\n            }\n            if (right < n && heap[right] < heap[smallest]) {\n                smallest = right;\n            }\n\n            // Both children are bigger or equal: done.\n            if (smallest == i) {\n                return;\n            }\n\n            int temp = heap[i];\n            heap[i] = heap[smallest];\n            heap[smallest] = temp;\n\n            i = smallest;\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void siftDown(vector<int>& heap, int i, int n) {\n    while (true) {\n        int left = 2 * i + 1, right = 2 * i + 2;\n        int smallest = i;\n        if (left < n && heap[left] < heap[smallest]) smallest = left;\n        if (right < n && heap[right] < heap[smallest]) smallest = right;\n        if (smallest == i) return;                  // both children are bigger or equal\n        swap(heap[i], heap[smallest]);\n        i = smallest;\n    }\n}\n\nvector<int> buildMinHeap(vector<int>& nums) {\n    int n = nums.size();\n    for (int i = n / 2 - 1; i >= 0; i--) siftDown(nums, i, n);   // every parent, bottom up\n    return nums;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> buildMinHeap(vector<int>& nums) {\n        int n = nums.size();\n\n        // Every parent, from the last one back to the root.\n        for (int i = n / 2 - 1; i >= 0; i--) {\n            siftDown(nums, i, n);\n        }\n\n        return nums;\n    }\n\nprivate:\n    // Move heap[i] down until both its children are bigger or equal.\n    void siftDown(vector<int>& heap, int i, int n) {\n        while (true) {\n            int left = 2 * i + 1;\n            int right = 2 * i + 2;\n\n            // Which of i, left and right holds the smallest value?\n            int smallest = i;\n            if (left < n && heap[left] < heap[smallest]) {\n                smallest = left;\n            }\n            if (right < n && heap[right] < heap[smallest]) {\n                smallest = right;\n            }\n\n            // Both children are bigger or equal: done.\n            if (smallest == i) {\n                return;\n            }\n\n            swap(heap[i], heap[smallest]);\n            i = smallest;\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def build_min_heap(nums):\n    n = len(nums)\n\n    # Every parent, from the last one back to the root.\n    for i in range(n // 2 - 1, -1, -1):\n        sift_down(nums, i, n)\n\n    return nums\n\n\ndef sift_down(heap, i, n):\n    # Move heap[i] down until both its children are bigger or equal.\n    while True:\n        left = 2 * i + 1\n        right = 2 * i + 2\n\n        # Which of i, left and right holds the smallest value?\n        smallest = i\n        if left < n and heap[left] < heap[smallest]:\n            smallest = left\n        if right < n and heap[right] < heap[smallest]:\n            smallest = right\n\n        # Both children are bigger or equal: done.\n        if smallest == i:\n            return\n\n        heap[i], heap[smallest] = heap[smallest], heap[i]\n        i = smallest"
     },
     {
       "type": "paragraph",
@@ -12483,5 +12468,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:48:18.352Z"
 }

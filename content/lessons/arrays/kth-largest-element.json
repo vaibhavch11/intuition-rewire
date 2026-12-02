@@ -1312,23 +1312,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findKthLargest(nums, k) {\n  const sorted = [...nums].sort((a, b) => a - b);\n  return sorted[sorted.length - k];   // kth from the end\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_kth_largest(nums, k):\n    return sorted(nums)[len(nums) - k]   # kth from the end"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int findKthLargest(int[] nums, int k) {\n        Arrays.sort(nums);\n        return nums[nums.length - k];   // kth from the end\n    }\n}"
+      "code": "class Solution {\n    public int findKthLargest(int[] nums, int k) {\n        // Sort smallest first: the kth largest is k places from the end.\n        Arrays.sort(nums);\n        return nums[nums.length - k];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    int findKthLargest(vector<int>& nums, int k) {\n        sort(nums.begin(), nums.end());\n        return nums[nums.size() - k];   // kth from the end\n    }\n};"
+      "code": "class Solution {\npublic:\n    int findKthLargest(vector<int>& nums, int k) {\n        // Sort smallest first: the kth largest is k places from the end.\n        sort(nums.begin(), nums.end());\n        return nums[nums.size() - k];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_kth_largest(nums, k):\n    # Sort smallest first: the kth largest is k places from the end.\n    nums.sort()\n    return nums[len(nums) - k]"
     },
     {
       "type": "paragraph",
@@ -2028,27 +2023,22 @@
     },
     {
       "type": "paragraph",
-      "text": "JavaScript has no built-in heap, so the JavaScript version includes a small one; the other languages use their standard priority queues."
-    },
-    {
-      "type": "code",
-      "language": "javascript",
-      "code": "function findKthLargest(nums, k) {\n  const heap = [];   // min-heap holding the k largest values seen so far\n  const swap = (a, b) => ([heap[a], heap[b]] = [heap[b], heap[a]]);\n  const push = (x) => {\n    heap.push(x);\n    for (let i = heap.length - 1; i > 0 && heap[(i - 1) >> 1] > heap[i]; i = (i - 1) >> 1) swap(i, (i - 1) >> 1);\n  };\n  const popMin = () => {\n    const last = heap.pop();\n    if (heap.length === 0) return;\n    heap[0] = last;\n    for (let i = 0; ; ) {\n      const l = 2 * i + 1, r = l + 1;\n      let small = i;\n      if (l < heap.length && heap[l] < heap[small]) small = l;\n      if (r < heap.length && heap[r] < heap[small]) small = r;\n      if (small === i) break;\n      swap(i, small);\n      i = small;\n    }\n  };\n  for (const x of nums) {\n    push(x);\n    if (heap.length > k) popMin();   // drop the smallest: it can't be in the top k\n  }\n  return heap[0];   // the smallest of the k largest\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\n\ndef find_kth_largest(nums, k):\n    heap = []   # min-heap holding the k largest values seen so far\n    for x in nums:\n        heapq.heappush(heap, x)\n        if len(heap) > k:\n            heapq.heappop(heap)   # drop the smallest: it can't be in the top k\n    return heap[0]                # the smallest of the k largest"
+      "text": "Each language has a heap built in: `PriorityQueue` in Java, `priority_queue` in C++, and the `heapq` module in Python."
     },
     {
       "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int findKthLargest(int[] nums, int k) {\n        PriorityQueue<Integer> heap = new PriorityQueue<>();   // min-heap of the k largest so far\n        for (int x : nums) {\n            heap.offer(x);\n            if (heap.size() > k) heap.poll();   // drop the smallest: it can't be in the top k\n        }\n        return heap.peek();                     // the smallest of the k largest\n    }\n}"
+      "code": "class Solution {\n    public int findKthLargest(int[] nums, int k) {\n        // A min-heap holding the k largest values seen so far.\n        PriorityQueue<Integer> heap = new PriorityQueue<>();\n\n        for (int x : nums) {\n            heap.offer(x);\n\n            // More than k? Drop the smallest: it can't be in the top k.\n            if (heap.size() > k) {\n                heap.poll();\n            }\n        }\n\n        // The smallest of the k largest is the kth largest.\n        return heap.peek();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    int findKthLargest(vector<int>& nums, int k) {\n        priority_queue<int, vector<int>, greater<int>> heap;   // min-heap of the k largest so far\n        for (int x : nums) {\n            heap.push(x);\n            if ((int)heap.size() > k) heap.pop();   // drop the smallest: it can't be in the top k\n        }\n        return heap.top();                          // the smallest of the k largest\n    }\n};"
+      "code": "class Solution {\npublic:\n    int findKthLargest(vector<int>& nums, int k) {\n        // A min-heap holding the k largest values seen so far.\n        priority_queue<int, vector<int>, greater<int>> heap;\n\n        for (int x : nums) {\n            heap.push(x);\n\n            // More than k? Drop the smallest: it can't be in the top k.\n            if (heap.size() > k) {\n                heap.pop();\n            }\n        }\n\n        // The smallest of the k largest is the kth largest.\n        return heap.top();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\ndef find_kth_largest(nums, k):\n    # A min-heap holding the k largest values seen so far.\n    heap = []\n\n    for x in nums:\n        heapq.heappush(heap, x)\n\n        # More than k? Drop the smallest: it can't be in the top k.\n        if len(heap) > k:\n            heapq.heappop(heap)\n\n    # The smallest of the k largest is the kth largest.\n    return heap[0]"
     },
     {
       "type": "paragraph",
@@ -2498,23 +2488,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findKthLargest(nums, k) {\n  let lo = 0, hi = nums.length - 1;\n  while (true) {\n    const pivot = nums[lo + Math.floor(Math.random() * (hi - lo + 1))];\n    // Three zones: [lo, lt) bigger than pivot, [lt, gt] equal, (gt, hi] smaller.\n    let lt = lo, i = lo, gt = hi;\n    while (i <= gt) {\n      if (nums[i] > pivot) {\n        [nums[lt], nums[i]] = [nums[i], nums[lt]];\n        lt++; i++;\n      } else if (nums[i] < pivot) {\n        [nums[i], nums[gt]] = [nums[gt], nums[i]];\n        gt--;\n      } else {\n        i++;\n      }\n    }\n    if (k - 1 < lt) hi = lt - 1;        // the answer is among the bigger values\n    else if (k - 1 > gt) lo = gt + 1;   // ... or among the smaller ones\n    else return pivot;                  // index k - 1 holds the pivot\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import random\n\ndef find_kth_largest(nums, k):\n    lo, hi = 0, len(nums) - 1\n    while True:\n        pivot = nums[random.randint(lo, hi)]\n        # Three zones: [lo, lt) bigger than pivot, [lt, gt] equal, (gt, hi] smaller.\n        lt, i, gt = lo, lo, hi\n        while i <= gt:\n            if nums[i] > pivot:\n                nums[lt], nums[i] = nums[i], nums[lt]\n                lt += 1\n                i += 1\n            elif nums[i] < pivot:\n                nums[i], nums[gt] = nums[gt], nums[i]\n                gt -= 1\n            else:\n                i += 1\n        if k - 1 < lt:\n            hi = lt - 1        # the answer is among the bigger values\n        elif k - 1 > gt:\n            lo = gt + 1        # ... or among the smaller ones\n        else:\n            return pivot       # index k - 1 holds the pivot"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    private final Random random = new Random();\n\n    public int findKthLargest(int[] nums, int k) {\n        int lo = 0, hi = nums.length - 1;\n        while (true) {\n            int pivot = nums[lo + random.nextInt(hi - lo + 1)];\n            // Three zones: [lo, lt) bigger than pivot, [lt, gt] equal, (gt, hi] smaller.\n            int lt = lo, i = lo, gt = hi;\n            while (i <= gt) {\n                if (nums[i] > pivot) swap(nums, lt++, i++);\n                else if (nums[i] < pivot) swap(nums, i, gt--);\n                else i++;\n            }\n            if (k - 1 < lt) hi = lt - 1;        // the answer is among the bigger values\n            else if (k - 1 > gt) lo = gt + 1;   // ... or among the smaller ones\n            else return pivot;                  // index k - 1 holds the pivot\n        }\n    }\n\n    private void swap(int[] nums, int a, int b) {\n        int t = nums[a];\n        nums[a] = nums[b];\n        nums[b] = t;\n    }\n}"
+      "code": "class Solution {\n    Random random = new Random();\n\n    public int findKthLargest(int[] nums, int k) {\n        // The answer is at index k - 1 once nums is sorted largest first.\n        // Only search the part nums[lo..hi] that can still hold it.\n        int lo = 0;\n        int hi = nums.length - 1;\n\n        while (true) {\n            // Pick a random pivot value from the part we're searching.\n            int pivot = nums[lo + random.nextInt(hi - lo + 1)];\n\n            // Split nums[lo..hi] into three zones:\n            // [lo, lt) bigger than pivot, [lt, gt] equal to it, (gt, hi] smaller.\n            int lt = lo;\n            int i = lo;\n            int gt = hi;\n            while (i <= gt) {\n                if (nums[i] > pivot) {\n                    swap(nums, lt, i);\n                    lt++;\n                    i++;\n                } else if (nums[i] < pivot) {\n                    swap(nums, i, gt);\n                    gt--;\n                } else {\n                    i++;\n                }\n            }\n\n            if (k - 1 < lt) {\n                // The answer is among the bigger values.\n                hi = lt - 1;\n            } else if (k - 1 > gt) {\n                // ... or among the smaller ones.\n                lo = gt + 1;\n            } else {\n                // Index k - 1 holds the pivot value.\n                return pivot;\n            }\n        }\n    }\n\n    void swap(int[] nums, int a, int b) {\n        int temp = nums[a];\n        nums[a] = nums[b];\n        nums[b] = temp;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    int findKthLargest(vector<int>& nums, int k) {\n        int lo = 0, hi = nums.size() - 1;\n        while (true) {\n            int pivot = nums[lo + rand() % (hi - lo + 1)];\n            // Three zones: [lo, lt) bigger than pivot, [lt, gt] equal, (gt, hi] smaller.\n            int lt = lo, i = lo, gt = hi;\n            while (i <= gt) {\n                if (nums[i] > pivot) swap(nums[lt++], nums[i++]);\n                else if (nums[i] < pivot) swap(nums[i], nums[gt--]);\n                else i++;\n            }\n            if (k - 1 < lt) hi = lt - 1;        // the answer is among the bigger values\n            else if (k - 1 > gt) lo = gt + 1;   // ... or among the smaller ones\n            else return pivot;                  // index k - 1 holds the pivot\n        }\n    }\n};"
+      "code": "class Solution {\npublic:\n    int findKthLargest(vector<int>& nums, int k) {\n        // The answer is at index k - 1 once nums is sorted largest first.\n        // Only search the part nums[lo..hi] that can still hold it.\n        int lo = 0;\n        int hi = nums.size() - 1;\n\n        while (true) {\n            // Pick a random pivot value from the part we're searching.\n            int pivot = nums[lo + rand() % (hi - lo + 1)];\n\n            // Split nums[lo..hi] into three zones:\n            // [lo, lt) bigger than pivot, [lt, gt] equal to it, (gt, hi] smaller.\n            int lt = lo;\n            int i = lo;\n            int gt = hi;\n            while (i <= gt) {\n                if (nums[i] > pivot) {\n                    swap(nums[lt], nums[i]);\n                    lt++;\n                    i++;\n                } else if (nums[i] < pivot) {\n                    swap(nums[i], nums[gt]);\n                    gt--;\n                } else {\n                    i++;\n                }\n            }\n\n            if (k - 1 < lt) {\n                // The answer is among the bigger values.\n                hi = lt - 1;\n            } else if (k - 1 > gt) {\n                // ... or among the smaller ones.\n                lo = gt + 1;\n            } else {\n                // Index k - 1 holds the pivot value.\n                return pivot;\n            }\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import random\n\ndef find_kth_largest(nums, k):\n    # The answer is at index k - 1 once nums is sorted largest first.\n    # Only search the part nums[lo..hi] that can still hold it.\n    lo = 0\n    hi = len(nums) - 1\n\n    while True:\n        # Pick a random pivot value from the part we're searching.\n        pivot = nums[random.randint(lo, hi)]\n\n        # Split nums[lo..hi] into three zones:\n        # [lo, lt) bigger than pivot, [lt, gt] equal to it, (gt, hi] smaller.\n        lt = lo\n        i = lo\n        gt = hi\n        while i <= gt:\n            if nums[i] > pivot:\n                nums[lt], nums[i] = nums[i], nums[lt]\n                lt += 1\n                i += 1\n            elif nums[i] < pivot:\n                nums[i], nums[gt] = nums[gt], nums[i]\n                gt -= 1\n            else:\n                i += 1\n\n        if k - 1 < lt:\n            # The answer is among the bigger values.\n            hi = lt - 1\n        elif k - 1 > gt:\n            # ... or among the smaller ones.\n            lo = gt + 1\n        else:\n            # Index k - 1 holds the pivot value.\n            return pivot"
     },
     {
       "type": "paragraph",
@@ -2569,5 +2554,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T15:37:53.997242Z"
 }

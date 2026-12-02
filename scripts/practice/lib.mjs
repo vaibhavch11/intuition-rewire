@@ -19,6 +19,7 @@
 //        TreeRef: a node inside another argument's tree. As a parameter it's written ["p", "TreeRef", "root"]
 //        and its example value is the node's value; as a return type, the answer node's value is printed.
 //        TreeInorder (return type only): a tree answer printed as its in-order values, when several shapes are right.
+//        ListRef (return type only): a node inside a linked-list argument; its value is printed (or null).
 //        GraphNode: an undirected graph as an adjacency list, [[2, 4], [1, 3], ...] (node 1 first); the start node is node 1.
 
 export const LANGUAGES = ["java", "cpp", "python"];
@@ -32,7 +33,7 @@ const JAVA = {
   "int[][]": "int[][]", "char[][]": "char[][]", "string[][]": "String[][]",
   "List<int>": "List<Integer>", "List<long>": "List<Long>", "List<double>": "List<Double>", "List<string>": "List<String>",
   "List<bool>": "List<Boolean>", "List<List<int>>": "List<List<Integer>>", "List<List<string>>": "List<List<String>>",
-  ListNode: "ListNode", TreeNode: "TreeNode", "ListNode[]": "ListNode[]", TreeRef: "TreeNode", TreeInorder: "TreeNode", GraphNode: "Node",
+  ListNode: "ListNode", TreeNode: "TreeNode", "ListNode[]": "ListNode[]", TreeRef: "TreeNode", TreeInorder: "TreeNode", GraphNode: "Node", ListRef: "ListNode",
 };
 const CPP = {
   int: "int", long: "long long", double: "double", bool: "bool", string: "string", char: "char", void: "void",
@@ -41,10 +42,10 @@ const CPP = {
   "string[][]": "vector<vector<string>>", "List<int>": "vector<int>", "List<long>": "vector<long long>",
   "List<double>": "vector<double>", "List<string>": "vector<string>", "List<bool>": "vector<bool>",
   "List<List<int>>": "vector<vector<int>>", "List<List<string>>": "vector<vector<string>>",
-  ListNode: "ListNode*", TreeNode: "TreeNode*", "ListNode[]": "vector<ListNode*>", TreeRef: "TreeNode*", TreeInorder: "TreeNode*", GraphNode: "Node*",
+  ListNode: "ListNode*", TreeNode: "TreeNode*", "ListNode[]": "vector<ListNode*>", TreeRef: "TreeNode*", TreeInorder: "TreeNode*", GraphNode: "Node*", ListRef: "ListNode*",
 };
 const isScalar = (t) => ["int", "long", "double", "bool", "string", "char"].includes(t);
-const isNode = (t) => t === "ListNode" || t === "TreeNode" || t === "TreeRef" || t === "TreeInorder" || t === "GraphNode";
+const isNode = (t) => t === "ListNode" || t === "ListRef" || t === "TreeNode" || t === "TreeRef" || t === "TreeInorder" || t === "GraphNode";
 const elementType = (t) => (t.endsWith("[]") ? t.slice(0, -2) : t.startsWith("List<") ? t.slice(5, -1) : null);
 
 export function javaType(t) {
@@ -116,7 +117,7 @@ function pyLiteral(t, v) {
 
 // ------------------------------------------------------------------ how answers print (must match each language's show())
 function display(lang, t, v) {
-  if (t === "TreeRef") return v === null || v === undefined ? "null" : String(v);
+  if (t === "TreeRef" || t === "ListRef") return v === null || v === undefined ? "null" : String(v);
   if (t === "TreeInorder") return `[${(v ?? []).join(", ")}]`;
   if (t === "GraphNode") return `[${(v ?? []).map((row) => `[${row.join(", ")}]`).join(", ")}]`;
   if (isNode(t)) return t === "TreeNode" ? treeText(v ?? []) : `[${(v ?? []).join(", ")}]`;
@@ -405,6 +406,12 @@ function javaHelpers(uses) {
         return node == null ? "null" : String.valueOf(node.val);
     }
 `;
+  if (uses.has("listref")) out += `
+    // Prints just a node's value.
+    static String nodeValue(ListNode node) {
+        return node == null ? "null" : String.valueOf(node.val);
+    }
+`;
   if (uses.has("TreeNode")) out += `
     // Builds a binary tree from level-order text like "[3, 9, 20, null, null, 15, 7]".
     static TreeNode buildTree(String text) {
@@ -597,6 +604,12 @@ string nodeValue(TreeNode* node) {
     return node == nullptr ? "null" : to_string(node->val);
 }
 `;
+  if (uses.has("listref")) out += `
+// Prints just a node's value.
+string nodeValue(ListNode* node) {
+    return node == nullptr ? "null" : to_string(node->val);
+}
+`;
   if (uses.has("TreeNode")) out += `
 // Builds a binary tree from level-order text like "[3, 9, 20, null, null, 15, 7]".
 TreeNode* buildTree(string text) {
@@ -755,6 +768,12 @@ def node_value(node):
     """Prints just a node's value."""
     return "null" if node is None else str(node.val)
 `;
+  if (uses.has("listref") && !uses.has("treeref")) out += `
+
+def node_value(node):
+    """Prints just a node's value."""
+    return "null" if node is None else str(node.val)
+`;
   if (uses.has("TreeNode")) out += `
 
 def build_tree(text):
@@ -797,9 +816,15 @@ function typesUsed(spec) {
       uses.add("inorder");
     }
     if (t === "GraphNode") uses.add("GraphNode");
+    if (t === "ListRef") {
+      uses.add("ListNode");
+      uses.add("listref");
+    }
   }
   if (spec.order) uses.add("sort");
   if (spec.cycle) uses.add("cycle");
+  // A design whose own code builds nodes asks for the node class: "needs": ["ListNode"].
+  for (const extra of spec.needs ?? []) uses.add(extra);
   return uses;
 }
 
@@ -807,9 +832,9 @@ const pyName = (spec) => spec.py ?? snake(spec.fn);
 /** A design method's name in a language: Python may use its own (is_empty for isEmpty). */
 const methodName = (lang, spec, name) => (lang === "python" ? spec.pyMethods?.[name] ?? name : name);
 /** Python's printer for a type: node structures have their own. */
-const pyShow = (t) => (t === "ListNode" ? "show_list" : t === "TreeNode" ? "show_tree" : t === "TreeRef" ? "node_value" : t === "TreeInorder" ? "show_inorder" : t === "GraphNode" ? "show_graph" : "show");
+const pyShow = (t) => (t === "ListNode" ? "show_list" : t === "TreeNode" ? "show_tree" : t === "TreeRef" || t === "ListRef" ? "node_value" : t === "TreeInorder" ? "show_inorder" : t === "GraphNode" ? "show_graph" : "show");
 /** Java / C++: a TreeRef answer prints its value, a TreeInorder its in-order values; everything else goes through show(). */
-const showCall = (t, expr) => (t === "TreeRef" ? `nodeValue(${expr})` : t === "TreeInorder" ? `show(inorder(${expr}))` : t === "GraphNode" ? `showGraph(${expr})` : `show(${expr})`);
+const showCall = (t, expr) => (t === "TreeRef" || t === "ListRef" ? `nodeValue(${expr})` : t === "TreeInorder" ? `show(inorder(${expr}))` : t === "GraphNode" ? `showGraph(${expr})` : `show(${expr})`);
 
 const defaultReturn = {
   java: (t) => (t === "void" ? null : t === "bool" ? "false" : t === "string" ? '""' : t === "char" ? "' '" : t === "double" ? "0.0" : isScalar(t) ? "0" : isNode(t) ? "null" : t.startsWith("List<") ? "new ArrayList<>()" : `new ${javaType(t).replace(/\[\]/, "[0]")}`),
@@ -889,7 +914,7 @@ class ${spec.design} {
     // Your fields (the data this class keeps) go here.
 
 public:
-    ${spec.design}(${ctor.map(([n, t]) => `${cppType(t)} ${n}`).join(", ")}) {
+    ${spec.design}(${ctor.map(([n, t]) => `${cppType(t, true)} ${n}`).join(", ")}) {
         // Set up an empty ${spec.design}.
     }
 
@@ -924,7 +949,7 @@ const divider = (lang) => DIVIDER_LINES.map((l) => `${lang === "python" ? "#" : 
 /** What goes above the solution: imports, and the node classes it uses. */
 export function header(lang, spec) {
   const uses = typesUsed(spec);
-  if (lang === "java") return `import java.util.*;\n\n${uses.has("ListNode") ? JAVA_LISTNODE + "\n" : ""}${uses.has("TreeNode") ? JAVA_TREENODE + "\n" : ""}${uses.has("GraphNode") ? JAVA_GRAPHNODE + "\n" : ""}`;
+  if (lang === "java") return `import java.util.*;\nimport java.util.function.*;\n\n${uses.has("ListNode") ? JAVA_LISTNODE + "\n" : ""}${uses.has("TreeNode") ? JAVA_TREENODE + "\n" : ""}${uses.has("GraphNode") ? JAVA_GRAPHNODE + "\n" : ""}`;
   if (lang === "cpp") return `#include <bits/stdc++.h>\nusing namespace std;\n\n${uses.has("ListNode") ? CPP_LISTNODE + "\n" : ""}${uses.has("TreeNode") ? CPP_TREENODE + "\n" : ""}${uses.has("GraphNode") ? CPP_GRAPHNODE + "\n" : ""}`;
   const imports = "from typing import List, Optional\nfrom collections import defaultdict, deque, Counter\nimport heapq\nimport math\n";
   return `${imports}\n${uses.has("ListNode") ? "\n" + PY_LISTNODE + "\n" : ""}${uses.has("TreeNode") ? "\n" + PY_TREENODE + "\n" : ""}${uses.has("GraphNode") ? "\n" + PY_GRAPHNODE + "\n" : ""}`;
@@ -1027,7 +1052,17 @@ function designTests(lang, spec, uses) {
     const lines = [];
     if (lang === "python") lines.push(`# Example ${n}`, `${obj} = ${cls}(${ctorArgs.map((a) => pyLiteral(a.t, a.v)).join(", ")})`);
     if (lang === "java") lines.push(`// Example ${n}`, `${cls} ${obj} = new ${cls}(${ctorArgs.map((a) => javaArg(a.t, a.v)).join(", ")});`);
-    if (lang === "cpp") lines.push(`// Example ${n}`, ctorArgs.length ? `${cls} ${obj}(${ctorArgs.map((a) => cppLiteral(a.t, a.v)).join(", ")});` : `${cls} ${obj};`);
+    if (lang === "cpp") {
+      // Containers and strings go in named variables first: the constructor takes them by reference.
+      lines.push(`// Example ${n}`);
+      const passed = ctorArgs.map((a, k) => {
+        if (cppType(a.t, true) === cppType(a.t)) return cppLiteral(a.t, a.v);
+        const name = `${spec.ctor[k][0]}${n}`;
+        lines.push(`${cppType(a.t)} ${name} = ${cppLiteral(a.t, a.v)};`);
+        return name;
+      });
+      lines.push(ctorArgs.length ? `${cls} ${obj}(${passed.join(", ")});` : `${cls} ${obj};`);
+    }
     for (const [name, args = [], expected] of ex.calls) {
       const [ps, r] = spec.methods[name];
       const argText = (l) => ps.map(([, t], k) => (l === "python" ? pyLiteral(t, args[k]) : l === "java" ? javaArg(t, args[k]) : cppLiteral(t, args[k]))).join(", ");
