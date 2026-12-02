@@ -2555,23 +2555,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function permute(nums) {\n  const result = [];\n  const path = [];\n  const used = new Array(nums.length).fill(false);\n  const build = () => {\n    if (path.length === nums.length) {      // every number placed: one permutation\n      result.push([...path]);\n      return;\n    }\n    for (let i = 0; i < nums.length; i++) {\n      if (used[i]) continue;                 // already in the path\n      used[i] = true;                        // choose\n      path.push(nums[i]);\n      build();                               // explore\n      path.pop();                            // un-choose\n      used[i] = false;\n    }\n  };\n  build();\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def permute(nums):\n    result, path = [], []\n    used = [False] * len(nums)\n\n    def build():\n        if len(path) == len(nums):        # every number placed: one permutation\n            result.append(path[:])\n            return\n        for i in range(len(nums)):\n            if used[i]:\n                continue                  # already in the path\n            used[i] = True                # choose\n            path.append(nums[i])\n            build()                       # explore\n            path.pop()                    # un-choose\n            used[i] = False\n\n    build()\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<List<Integer>> permute(int[] nums) {\n    List<List<Integer>> result = new ArrayList<>();\n    build(nums, new boolean[nums.length], new ArrayList<>(), result);\n    return result;\n}\n\nvoid build(int[] nums, boolean[] used, List<Integer> path, List<List<Integer>> result) {\n    if (path.size() == nums.length) {            // every number placed: one permutation\n        result.add(new ArrayList<>(path));\n        return;\n    }\n    for (int i = 0; i < nums.length; i++) {\n        if (used[i]) continue;                   // already in the path\n        used[i] = true;                          // choose\n        path.add(nums[i]);\n        build(nums, used, path, result);         // explore\n        path.remove(path.size() - 1);            // un-choose\n        used[i] = false;\n    }\n}"
+      "code": "class Solution {\n    // Every permutation found so far.\n    List<List<Integer>> result;\n    // The permutation being built right now.\n    List<Integer> path;\n    // used[i] is true while nums[i] is in path.\n    boolean[] used;\n\n    public List<List<Integer>> permute(int[] nums) {\n        result = new ArrayList<>();\n        path = new ArrayList<>();\n        used = new boolean[nums.length];\n        build(nums);\n        return result;\n    }\n\n    void build(int[] nums) {\n        // Every number placed: path is one complete permutation.\n        if (path.size() == nums.length) {\n            result.add(new ArrayList<>(path));\n            return;\n        }\n\n        for (int i = 0; i < nums.length; i++) {\n            // Already in the path: can't use it twice.\n            if (used[i]) {\n                continue;\n            }\n\n            // Choose nums[i] for the next position ...\n            used[i] = true;\n            path.add(nums[i]);\n\n            // ... explore everything that follows ...\n            build(nums);\n\n            // ... then un-choose it, to try the next number here.\n            path.remove(path.size() - 1);\n            used[i] = false;\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void build(vector<int>& nums, vector<bool>& used, vector<int>& path, vector<vector<int>>& result) {\n    if (path.size() == nums.size()) {            // every number placed: one permutation\n        result.push_back(path);\n        return;\n    }\n    for (int i = 0; i < (int)nums.size(); i++) {\n        if (used[i]) continue;                   // already in the path\n        used[i] = true;                          // choose\n        path.push_back(nums[i]);\n        build(nums, used, path, result);         // explore\n        path.pop_back();                         // un-choose\n        used[i] = false;\n    }\n}\n\nvector<vector<int>> permute(vector<int>& nums) {\n    vector<vector<int>> result;\n    vector<int> path;\n    vector<bool> used(nums.size(), false);\n    build(nums, used, path, result);\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    // Every permutation found so far.\n    vector<vector<int>> result;\n    // The permutation being built right now.\n    vector<int> path;\n    // used[i] is true while nums[i] is in path.\n    vector<bool> used;\n\n    vector<vector<int>> permute(vector<int>& nums) {\n        result.clear();\n        path.clear();\n        used.assign(nums.size(), false);\n        build(nums);\n        return result;\n    }\n\n    void build(vector<int>& nums) {\n        // Every number placed: path is one complete permutation.\n        if (path.size() == nums.size()) {\n            result.push_back(path);\n            return;\n        }\n\n        for (int i = 0; i < nums.size(); i++) {\n            // Already in the path: can't use it twice.\n            if (used[i]) {\n                continue;\n            }\n\n            // Choose nums[i] for the next position ...\n            used[i] = true;\n            path.push_back(nums[i]);\n\n            // ... explore everything that follows ...\n            build(nums);\n\n            // ... then un-choose it, to try the next number here.\n            path.pop_back();\n            used[i] = false;\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def permute(nums):\n    # Every permutation found so far, and the one being built right now.\n    result = []\n    path = []\n    # used[i] is True while nums[i] is in path.\n    used = [False] * len(nums)\n\n    def build():\n        # Every number placed: path is one complete permutation.\n        if len(path) == len(nums):\n            result.append(path[:])\n            return\n\n        for i in range(len(nums)):\n            # Already in the path: can't use it twice.\n            if used[i]:\n                continue\n\n            # Choose nums[i] for the next position ...\n            used[i] = True\n            path.append(nums[i])\n\n            # ... explore everything that follows ...\n            build()\n\n            # ... then un-choose it, to try the next number here.\n            path.pop()\n            used[i] = False\n\n    build()\n    return result"
     },
     {
       "type": "paragraph",
@@ -2587,23 +2582,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function permute(nums) {\n  const a = [...nums];\n  const result = [];\n  const fill = (i) => {\n    if (i === a.length) {\n      result.push([...a]);\n      return;\n    }\n    for (let j = i; j < a.length; j++) {\n      [a[i], a[j]] = [a[j], a[i]];   // put a[j] at position i\n      fill(i + 1);\n      [a[i], a[j]] = [a[j], a[i]];   // swap back\n    }\n  };\n  fill(0);\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def permute(nums):\n    a, result = nums[:], []\n\n    def fill(i):\n        if i == len(a):\n            result.append(a[:])\n            return\n        for j in range(i, len(a)):\n            a[i], a[j] = a[j], a[i]       # put a[j] at position i\n            fill(i + 1)\n            a[i], a[j] = a[j], a[i]       # swap back\n\n    fill(0)\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<List<Integer>> permute(int[] nums) {\n    List<List<Integer>> result = new ArrayList<>();\n    fill(nums.clone(), 0, result);\n    return result;\n}\n\nvoid fill(int[] a, int i, List<List<Integer>> result) {\n    if (i == a.length) {\n        List<Integer> p = new ArrayList<>();\n        for (int x : a) p.add(x);\n        result.add(p);\n        return;\n    }\n    for (int j = i; j < a.length; j++) {\n        int t = a[i]; a[i] = a[j]; a[j] = t;     // put a[j] at position i\n        fill(a, i + 1, result);\n        t = a[i]; a[i] = a[j]; a[j] = t;         // swap back\n    }\n}"
+      "code": "class Solution {\n    List<List<Integer>> result;\n\n    public List<List<Integer>> permute(int[] nums) {\n        result = new ArrayList<>();\n        // Work on a copy, so the caller's array isn't shuffled.\n        fill(nums.clone(), 0);\n        return result;\n    }\n\n    // Positions 0..i-1 are fixed; choose what goes at position i.\n    void fill(int[] a, int i) {\n        // Every position filled: record this order.\n        if (i == a.length) {\n            List<Integer> order = new ArrayList<>();\n            for (int x : a) {\n                order.add(x);\n            }\n            result.add(order);\n            return;\n        }\n\n        for (int j = i; j < a.length; j++) {\n            // Put a[j] at position i ...\n            swap(a, i, j);\n            fill(a, i + 1);\n            // ... then swap it back, to try the next one.\n            swap(a, i, j);\n        }\n    }\n\n    void swap(int[] a, int i, int j) {\n        int temp = a[i];\n        a[i] = a[j];\n        a[j] = temp;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void fill(vector<int>& a, int i, vector<vector<int>>& result) {\n    if (i == (int)a.size()) {\n        result.push_back(a);\n        return;\n    }\n    for (int j = i; j < (int)a.size(); j++) {\n        swap(a[i], a[j]);                        // put a[j] at position i\n        fill(a, i + 1, result);\n        swap(a[i], a[j]);                        // swap back\n    }\n}\n\nvector<vector<int>> permute(vector<int>& nums) {\n    vector<vector<int>> result;\n    vector<int> a = nums;\n    fill(a, 0, result);\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> result;\n\n    vector<vector<int>> permute(vector<int>& nums) {\n        result.clear();\n        // Work on a copy, so the caller's vector isn't shuffled.\n        vector<int> a = nums;\n        fill(a, 0);\n        return result;\n    }\n\n    // Positions 0..i-1 are fixed; choose what goes at position i.\n    void fill(vector<int>& a, int i) {\n        // Every position filled: record this order.\n        if (i == a.size()) {\n            result.push_back(a);\n            return;\n        }\n\n        for (int j = i; j < a.size(); j++) {\n            // Put a[j] at position i ...\n            swap(a[i], a[j]);\n            fill(a, i + 1);\n            // ... then swap it back, to try the next one.\n            swap(a[i], a[j]);\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def permute(nums):\n    # Work on a copy, so the caller's list isn't shuffled.\n    a = nums[:]\n    result = []\n\n    # Positions 0..i-1 are fixed; choose what goes at position i.\n    def fill(i):\n        # Every position filled: record this order.\n        if i == len(a):\n            result.append(a[:])\n            return\n\n        for j in range(i, len(a)):\n            # Put a[j] at position i ...\n            a[i], a[j] = a[j], a[i]\n            fill(i + 1)\n            # ... then swap it back, to try the next one.\n            a[i], a[j] = a[j], a[i]\n\n    fill(0)\n    return result"
     },
     {
       "type": "paragraph",
@@ -2660,5 +2650,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:35:46.828Z"
 }

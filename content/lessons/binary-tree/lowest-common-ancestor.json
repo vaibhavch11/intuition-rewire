@@ -1269,23 +1269,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function lowestCommonAncestor(root, p, q) {\n  let node = root;\n  while (true) {\n    if (contains(node.left, p) && contains(node.left, q)) node = node.left;           // both on the left\n    else if (contains(node.right, p) && contains(node.right, q)) node = node.right;   // both on the right\n    else return node;                        // they split here, or one of them is here\n  }\n}\n\nfunction contains(node, target) {\n  if (node === null) return false;\n  return node === target || contains(node.left, target) || contains(node.right, target);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def lowest_common_ancestor(root, p, q):\n    def contains(node, target):\n        if node is None:\n            return False\n        return node is target or contains(node.left, target) or contains(node.right, target)\n\n    node = root\n    while True:\n        if contains(node.left, p) and contains(node.left, q):\n            node = node.left                 # both on the left\n        elif contains(node.right, p) and contains(node.right, q):\n            node = node.right                # both on the right\n        else:\n            return node                      # they split here, or one of them is here"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n    TreeNode node = root;\n    while (true) {\n        if (contains(node.left, p) && contains(node.left, q)) node = node.left;           // both on the left\n        else if (contains(node.right, p) && contains(node.right, q)) node = node.right;   // both on the right\n        else return node;                    // they split here, or one of them is here\n    }\n}\n\nboolean contains(TreeNode node, TreeNode target) {\n    if (node == null) return false;\n    return node == target || contains(node.left, target) || contains(node.right, target);\n}"
+      "code": "class Solution {\n    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n        TreeNode node = root;\n\n        while (true) {\n            if (contains(node.left, p) && contains(node.left, q)) {\n                // Both are on the left: go left.\n                node = node.left;\n            } else if (contains(node.right, p) && contains(node.right, q)) {\n                // Both are on the right: go right.\n                node = node.right;\n            } else {\n                // They split here (or one of them is this node): the answer.\n                return node;\n            }\n        }\n    }\n\n    // Is target somewhere in the tree below node (or node itself)?\n    boolean contains(TreeNode node, TreeNode target) {\n        if (node == null) {\n            return false;\n        }\n        return node == target || contains(node.left, target) || contains(node.right, target);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool contains(TreeNode* node, TreeNode* target) {\n    if (node == nullptr) return false;\n    return node == target || contains(node->left, target) || contains(node->right, target);\n}\n\nTreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {\n    TreeNode* node = root;\n    while (true) {\n        if (contains(node->left, p) && contains(node->left, q)) node = node->left;           // both on the left\n        else if (contains(node->right, p) && contains(node->right, q)) node = node->right;   // both on the right\n        else return node;                    // they split here, or one of them is here\n    }\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {\n        TreeNode* node = root;\n\n        while (true) {\n            if (contains(node->left, p) && contains(node->left, q)) {\n                // Both are on the left: go left.\n                node = node->left;\n            } else if (contains(node->right, p) && contains(node->right, q)) {\n                // Both are on the right: go right.\n                node = node->right;\n            } else {\n                // They split here (or one of them is this node): the answer.\n                return node;\n            }\n        }\n    }\n\n    // Is target somewhere in the tree below node (or node itself)?\n    bool contains(TreeNode* node, TreeNode* target) {\n        if (node == nullptr) {\n            return false;\n        }\n        return node == target || contains(node->left, target) || contains(node->right, target);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def lowest_common_ancestor(root, p, q):\n    # Is target somewhere in the tree below node (or node itself)?\n    def contains(node, target):\n        if node is None:\n            return False\n        return node is target or contains(node.left, target) or contains(node.right, target)\n\n    node = root\n    while True:\n        if contains(node.left, p) and contains(node.left, q):\n            # Both are on the left: go left.\n            node = node.left\n        elif contains(node.right, p) and contains(node.right, q):\n            # Both are on the right: go right.\n            node = node.right\n        else:\n            # They split here (or one of them is this node): the answer.\n            return node"
     },
     {
       "type": "paragraph",
@@ -2021,23 +2016,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function lowestCommonAncestor(root, p, q) {\n  const pathP = [], pathQ = [];\n  findPath(root, p, pathP);\n  findPath(root, q, pathQ);\n  let i = 0;\n  while (i < pathP.length && i < pathQ.length && pathP[i] === pathQ[i]) i++;   // walk while they agree\n  return pathP[i - 1];                       // the last shared node\n}\n\nfunction findPath(node, target, path) {\n  if (node === null) return false;\n  path.push(node);\n  if (node === target || findPath(node.left, target, path) || findPath(node.right, target, path)) return true;\n  path.pop();                                // not on this branch: backtrack\n  return false;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def lowest_common_ancestor(root, p, q):\n    def find_path(node, target, path):\n        if node is None:\n            return False\n        path.append(node)\n        if node is target or find_path(node.left, target, path) or find_path(node.right, target, path):\n            return True\n        path.pop()                           # not on this branch: backtrack\n        return False\n\n    path_p, path_q = [], []\n    find_path(root, p, path_p)\n    find_path(root, q, path_q)\n    i = 0\n    while i < len(path_p) and i < len(path_q) and path_p[i] is path_q[i]:\n        i += 1                               # walk while they agree\n    return path_p[i - 1]                     # the last shared node"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n    List<TreeNode> pathP = new ArrayList<>(), pathQ = new ArrayList<>();\n    findPath(root, p, pathP);\n    findPath(root, q, pathQ);\n    int i = 0;\n    while (i < pathP.size() && i < pathQ.size() && pathP.get(i) == pathQ.get(i)) i++;   // walk while they agree\n    return pathP.get(i - 1);                 // the last shared node\n}\n\nboolean findPath(TreeNode node, TreeNode target, List<TreeNode> path) {\n    if (node == null) return false;\n    path.add(node);\n    if (node == target || findPath(node.left, target, path) || findPath(node.right, target, path)) return true;\n    path.remove(path.size() - 1);            // not on this branch: backtrack\n    return false;\n}"
+      "code": "class Solution {\n    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n        // The path from the root down to each node.\n        List<TreeNode> pathP = new ArrayList<>();\n        List<TreeNode> pathQ = new ArrayList<>();\n        findPath(root, p, pathP);\n        findPath(root, q, pathQ);\n\n        // Walk both paths while they agree.\n        int i = 0;\n        while (i < pathP.size() && i < pathQ.size() && pathP.get(i) == pathQ.get(i)) {\n            i++;\n        }\n\n        // The last node they share is the answer.\n        return pathP.get(i - 1);\n    }\n\n    // Fill path with the nodes from node down to target. Returns false if target isn't below.\n    boolean findPath(TreeNode node, TreeNode target, List<TreeNode> path) {\n        if (node == null) {\n            return false;\n        }\n\n        path.add(node);\n        if (node == target || findPath(node.left, target, path) || findPath(node.right, target, path)) {\n            return true;\n        }\n\n        // Not on this branch: take this node back off the path.\n        path.remove(path.size() - 1);\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool findPath(TreeNode* node, TreeNode* target, vector<TreeNode*>& path) {\n    if (node == nullptr) return false;\n    path.push_back(node);\n    if (node == target || findPath(node->left, target, path) || findPath(node->right, target, path)) return true;\n    path.pop_back();                         // not on this branch: backtrack\n    return false;\n}\n\nTreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {\n    vector<TreeNode*> pathP, pathQ;\n    findPath(root, p, pathP);\n    findPath(root, q, pathQ);\n    size_t i = 0;\n    while (i < pathP.size() && i < pathQ.size() && pathP[i] == pathQ[i]) i++;   // walk while they agree\n    return pathP[i - 1];                     // the last shared node\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {\n        // The path from the root down to each node.\n        vector<TreeNode*> pathP;\n        vector<TreeNode*> pathQ;\n        findPath(root, p, pathP);\n        findPath(root, q, pathQ);\n\n        // Walk both paths while they agree.\n        int i = 0;\n        while (i < pathP.size() && i < pathQ.size() && pathP[i] == pathQ[i]) {\n            i++;\n        }\n\n        // The last node they share is the answer.\n        return pathP[i - 1];\n    }\n\n    // Fill path with the nodes from node down to target. Returns false if target isn't below.\n    bool findPath(TreeNode* node, TreeNode* target, vector<TreeNode*>& path) {\n        if (node == nullptr) {\n            return false;\n        }\n\n        path.push_back(node);\n        if (node == target || findPath(node->left, target, path) || findPath(node->right, target, path)) {\n            return true;\n        }\n\n        // Not on this branch: take this node back off the path.\n        path.pop_back();\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def lowest_common_ancestor(root, p, q):\n    # Fill path with the nodes from node down to target. Returns False if target isn't below.\n    def find_path(node, target, path):\n        if node is None:\n            return False\n\n        path.append(node)\n        if node is target or find_path(node.left, target, path) or find_path(node.right, target, path):\n            return True\n\n        # Not on this branch: take this node back off the path.\n        path.pop()\n        return False\n\n    # The path from the root down to each node.\n    path_p = []\n    path_q = []\n    find_path(root, p, path_p)\n    find_path(root, q, path_q)\n\n    # Walk both paths while they agree.\n    i = 0\n    while i < len(path_p) and i < len(path_q) and path_p[i] is path_q[i]:\n        i += 1\n\n    # The last node they share is the answer.\n    return path_p[i - 1]"
     },
     {
       "type": "paragraph",
@@ -3319,23 +3309,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function lowestCommonAncestor(node, p, q) {\n  if (node === null || node === p || node === q) return node;\n  const left = lowestCommonAncestor(node.left, p, q);\n  const right = lowestCommonAncestor(node.right, p, q);\n  if (left !== null && right !== null) return node;   // p and q on different sides\n  return left !== null ? left : right;                // pass up whatever was found\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def lowest_common_ancestor(node, p, q):\n    if node is None or node is p or node is q:\n        return node\n    left = lowest_common_ancestor(node.left, p, q)\n    right = lowest_common_ancestor(node.right, p, q)\n    if left and right:\n        return node                          # p and q on different sides\n    return left if left else right           # pass up whatever was found"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public TreeNode lowestCommonAncestor(TreeNode node, TreeNode p, TreeNode q) {\n    if (node == null || node == p || node == q) return node;\n    TreeNode left = lowestCommonAncestor(node.left, p, q);\n    TreeNode right = lowestCommonAncestor(node.right, p, q);\n    if (left != null && right != null) return node;   // p and q on different sides\n    return left != null ? left : right;               // pass up whatever was found\n}"
+      "code": "class Solution {\n    public TreeNode lowestCommonAncestor(TreeNode node, TreeNode p, TreeNode q) {\n        // Found nothing, or found p or q itself: report it upwards.\n        if (node == null || node == p || node == q) {\n            return node;\n        }\n\n        // What did each side find?\n        TreeNode left = lowestCommonAncestor(node.left, p, q);\n        TreeNode right = lowestCommonAncestor(node.right, p, q);\n\n        // p and q are on different sides: this node is where they meet.\n        if (left != null && right != null) {\n            return node;\n        }\n\n        // Otherwise pass up whatever was found.\n        return left != null ? left : right;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* lowestCommonAncestor(TreeNode* node, TreeNode* p, TreeNode* q) {\n    if (node == nullptr || node == p || node == q) return node;\n    TreeNode* left = lowestCommonAncestor(node->left, p, q);\n    TreeNode* right = lowestCommonAncestor(node->right, p, q);\n    if (left && right) return node;          // p and q on different sides\n    return left ? left : right;              // pass up whatever was found\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* lowestCommonAncestor(TreeNode* node, TreeNode* p, TreeNode* q) {\n        // Found nothing, or found p or q itself: report it upwards.\n        if (node == nullptr || node == p || node == q) {\n            return node;\n        }\n\n        // What did each side find?\n        TreeNode* left = lowestCommonAncestor(node->left, p, q);\n        TreeNode* right = lowestCommonAncestor(node->right, p, q);\n\n        // p and q are on different sides: this node is where they meet.\n        if (left != nullptr && right != nullptr) {\n            return node;\n        }\n\n        // Otherwise pass up whatever was found.\n        return left != nullptr ? left : right;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def lowest_common_ancestor(node, p, q):\n    # Found nothing, or found p or q itself: report it upwards.\n    if node is None or node is p or node is q:\n        return node\n\n    # What did each side find?\n    left = lowest_common_ancestor(node.left, p, q)\n    right = lowest_common_ancestor(node.right, p, q)\n\n    # p and q are on different sides: this node is where they meet.\n    if left is not None and right is not None:\n        return node\n\n    # Otherwise pass up whatever was found.\n    return left if left is not None else right"
     },
     {
       "type": "paragraph",
@@ -3400,5 +3385,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:56:03.417Z"
 }

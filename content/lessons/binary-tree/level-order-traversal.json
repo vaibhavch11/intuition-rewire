@@ -833,23 +833,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function levelOrder(root) {\n  const result = [];\n  const h = height(root);\n  for (let d = 0; d < h; d++) {\n    const level = [];\n    collect(root, d, level);               // a fresh walk for every level\n    result.push(level);\n  }\n  return result;\n}\n\nfunction height(node) {\n  return node === null ? 0 : 1 + Math.max(height(node.left), height(node.right));\n}\n\nfunction collect(node, d, level) {\n  if (node === null) return;\n  if (d === 0) {\n    level.push(node.val);                  // this node is on the level we want\n    return;\n  }\n  collect(node.left, d - 1, level);\n  collect(node.right, d - 1, level);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def level_order(root):\n    def height(node):\n        return 0 if node is None else 1 + max(height(node.left), height(node.right))\n\n    def collect(node, d, level):\n        if node is None:\n            return\n        if d == 0:\n            level.append(node.val)          # this node is on the level we want\n            return\n        collect(node.left, d - 1, level)\n        collect(node.right, d - 1, level)\n\n    result = []\n    for d in range(height(root)):\n        level = []\n        collect(root, d, level)             # a fresh walk for every level\n        result.append(level)\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public List<List<Integer>> levelOrder(TreeNode root) {\n    List<List<Integer>> result = new ArrayList<>();\n    int h = height(root);\n    for (int d = 0; d < h; d++) {\n        List<Integer> level = new ArrayList<>();\n        collect(root, d, level);            // a fresh walk for every level\n        result.add(level);\n    }\n    return result;\n}\n\nint height(TreeNode node) {\n    return node == null ? 0 : 1 + Math.max(height(node.left), height(node.right));\n}\n\nvoid collect(TreeNode node, int d, List<Integer> level) {\n    if (node == null) return;\n    if (d == 0) {\n        level.add(node.val);                // this node is on the level we want\n        return;\n    }\n    collect(node.left, d - 1, level);\n    collect(node.right, d - 1, level);\n}"
+      "code": "class Solution {\n    public List<List<Integer>> levelOrder(TreeNode root) {\n        List<List<Integer>> result = new ArrayList<>();\n\n        // One full walk of the tree for every level d.\n        int h = height(root);\n        for (int d = 0; d < h; d++) {\n            List<Integer> level = new ArrayList<>();\n            collect(root, d, level);\n            result.add(level);\n        }\n\n        return result;\n    }\n\n    // How many levels the tree has.\n    int height(TreeNode node) {\n        if (node == null) {\n            return 0;\n        }\n        return 1 + Math.max(height(node.left), height(node.right));\n    }\n\n    // Add every node that is d levels below node, left to right.\n    void collect(TreeNode node, int d, List<Integer> level) {\n        if (node == null) {\n            return;\n        }\n        if (d == 0) {\n            // This node is on the level we want.\n            level.add(node.val);\n            return;\n        }\n        collect(node.left, d - 1, level);\n        collect(node.right, d - 1, level);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int height(TreeNode* node) {\n    return node == nullptr ? 0 : 1 + max(height(node->left), height(node->right));\n}\n\nvoid collect(TreeNode* node, int d, vector<int>& level) {\n    if (node == nullptr) return;\n    if (d == 0) {\n        level.push_back(node->val);         // this node is on the level we want\n        return;\n    }\n    collect(node->left, d - 1, level);\n    collect(node->right, d - 1, level);\n}\n\nvector<vector<int>> levelOrder(TreeNode* root) {\n    vector<vector<int>> result;\n    int h = height(root);\n    for (int d = 0; d < h; d++) {\n        vector<int> level;\n        collect(root, d, level);            // a fresh walk for every level\n        result.push_back(level);\n    }\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> levelOrder(TreeNode* root) {\n        vector<vector<int>> result;\n\n        // One full walk of the tree for every level d.\n        int h = height(root);\n        for (int d = 0; d < h; d++) {\n            vector<int> level;\n            collect(root, d, level);\n            result.push_back(level);\n        }\n\n        return result;\n    }\n\n    // How many levels the tree has.\n    int height(TreeNode* node) {\n        if (node == nullptr) {\n            return 0;\n        }\n        return 1 + max(height(node->left), height(node->right));\n    }\n\n    // Add every node that is d levels below node, left to right.\n    void collect(TreeNode* node, int d, vector<int>& level) {\n        if (node == nullptr) {\n            return;\n        }\n        if (d == 0) {\n            // This node is on the level we want.\n            level.push_back(node->val);\n            return;\n        }\n        collect(node->left, d - 1, level);\n        collect(node->right, d - 1, level);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def level_order(root):\n    # How many levels the tree has.\n    def height(node):\n        if node is None:\n            return 0\n        return 1 + max(height(node.left), height(node.right))\n\n    # Add every node that is d levels below node, left to right.\n    def collect(node, d, level):\n        if node is None:\n            return\n        if d == 0:\n            # This node is on the level we want.\n            level.append(node.val)\n            return\n        collect(node.left, d - 1, level)\n        collect(node.right, d - 1, level)\n\n    result = []\n\n    # One full walk of the tree for every level d.\n    for d in range(height(root)):\n        level = []\n        collect(root, d, level)\n        result.append(level)\n\n    return result"
     },
     {
       "type": "paragraph",
@@ -865,23 +860,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function levelOrder(root) {\n  const result = [];\n  function dfs(node, depth) {\n    if (node === null) return;\n    if (depth === result.length) result.push([]);   // first node at this depth\n    result[depth].push(node.val);\n    dfs(node.left, depth + 1);              // left before right keeps each level in order\n    dfs(node.right, depth + 1);\n  }\n  dfs(root, 0);\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def level_order(root):\n    result = []\n    def dfs(node, depth):\n        if node is None:\n            return\n        if depth == len(result):\n            result.append([])               # first node at this depth\n        result[depth].append(node.val)\n        dfs(node.left, depth + 1)           # left before right keeps each level in order\n        dfs(node.right, depth + 1)\n    dfs(root, 0)\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public List<List<Integer>> levelOrder(TreeNode root) {\n    List<List<Integer>> result = new ArrayList<>();\n    dfs(root, 0, result);\n    return result;\n}\n\nvoid dfs(TreeNode node, int depth, List<List<Integer>> result) {\n    if (node == null) return;\n    if (depth == result.size()) result.add(new ArrayList<>());   // first node at this depth\n    result.get(depth).add(node.val);\n    dfs(node.left, depth + 1, result);      // left before right keeps each level in order\n    dfs(node.right, depth + 1, result);\n}"
+      "code": "class Solution {\n    List<List<Integer>> result;\n\n    public List<List<Integer>> levelOrder(TreeNode root) {\n        result = new ArrayList<>();\n        dfs(root, 0);\n        return result;\n    }\n\n    // Visit every node once, remembering how deep it is.\n    void dfs(TreeNode node, int depth) {\n        if (node == null) {\n            return;\n        }\n\n        // The first node we meet at this depth starts a new level.\n        if (depth == result.size()) {\n            result.add(new ArrayList<>());\n        }\n        result.get(depth).add(node.val);\n\n        // Left before right keeps each level in order.\n        dfs(node.left, depth + 1);\n        dfs(node.right, depth + 1);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void dfs(TreeNode* node, int depth, vector<vector<int>>& result) {\n    if (node == nullptr) return;\n    if (depth == (int)result.size()) result.push_back({});   // first node at this depth\n    result[depth].push_back(node->val);\n    dfs(node->left, depth + 1, result);     // left before right keeps each level in order\n    dfs(node->right, depth + 1, result);\n}\n\nvector<vector<int>> levelOrder(TreeNode* root) {\n    vector<vector<int>> result;\n    dfs(root, 0, result);\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> result;\n\n    vector<vector<int>> levelOrder(TreeNode* root) {\n        result.clear();\n        dfs(root, 0);\n        return result;\n    }\n\n    // Visit every node once, remembering how deep it is.\n    void dfs(TreeNode* node, int depth) {\n        if (node == nullptr) {\n            return;\n        }\n\n        // The first node we meet at this depth starts a new level.\n        if (depth == result.size()) {\n            result.push_back({});\n        }\n        result[depth].push_back(node->val);\n\n        // Left before right keeps each level in order.\n        dfs(node->left, depth + 1);\n        dfs(node->right, depth + 1);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def level_order(root):\n    result = []\n\n    # Visit every node once, remembering how deep it is.\n    def dfs(node, depth):\n        if node is None:\n            return\n\n        # The first node we meet at this depth starts a new level.\n        if depth == len(result):\n            result.append([])\n        result[depth].append(node.val)\n\n        # Left before right keeps each level in order.\n        dfs(node.left, depth + 1)\n        dfs(node.right, depth + 1)\n\n    dfs(root, 0)\n    return result"
     },
     {
       "type": "paragraph",
@@ -1588,23 +1578,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function levelOrder(root) {\n  if (root === null) return [];\n  const result = [];\n  const queue = [root];\n  while (queue.length > 0) {\n    const size = queue.length;             // everything in the queue is one level\n    const level = [];\n    for (let i = 0; i < size; i++) {\n      const node = queue.shift();\n      level.push(node.val);\n      if (node.left) queue.push(node.left);\n      if (node.right) queue.push(node.right);\n    }\n    result.push(level);\n  }\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import deque\n\ndef level_order(root):\n    if root is None:\n        return []\n    result = []\n    queue = deque([root])\n    while queue:\n        size = len(queue)                   # everything in the queue is one level\n        level = []\n        for _ in range(size):\n            node = queue.popleft()\n            level.append(node.val)\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n        result.append(level)\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public List<List<Integer>> levelOrder(TreeNode root) {\n    List<List<Integer>> result = new ArrayList<>();\n    if (root == null) return result;\n    Queue<TreeNode> queue = new ArrayDeque<>();\n    queue.offer(root);\n    while (!queue.isEmpty()) {\n        int size = queue.size();            // everything in the queue is one level\n        List<Integer> level = new ArrayList<>();\n        for (int i = 0; i < size; i++) {\n            TreeNode node = queue.poll();\n            level.add(node.val);\n            if (node.left != null) queue.offer(node.left);\n            if (node.right != null) queue.offer(node.right);\n        }\n        result.add(level);\n    }\n    return result;\n}"
+      "code": "class Solution {\n    public List<List<Integer>> levelOrder(TreeNode root) {\n        List<List<Integer>> result = new ArrayList<>();\n        if (root == null) {\n            return result;\n        }\n\n        // Nodes waiting to be visited, in the order we found them.\n        Queue<TreeNode> queue = new ArrayDeque<>();\n        queue.offer(root);\n\n        while (!queue.isEmpty()) {\n            // Everything in the queue right now is one level.\n            int size = queue.size();\n            List<Integer> level = new ArrayList<>();\n\n            for (int i = 0; i < size; i++) {\n                TreeNode node = queue.poll();\n                level.add(node.val);\n\n                // Its children belong to the next level.\n                if (node.left != null) {\n                    queue.offer(node.left);\n                }\n                if (node.right != null) {\n                    queue.offer(node.right);\n                }\n            }\n\n            result.add(level);\n        }\n\n        return result;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<vector<int>> levelOrder(TreeNode* root) {\n    vector<vector<int>> result;\n    if (root == nullptr) return result;\n    queue<TreeNode*> q;\n    q.push(root);\n    while (!q.empty()) {\n        int size = q.size();                // everything in the queue is one level\n        vector<int> level;\n        for (int i = 0; i < size; i++) {\n            TreeNode* node = q.front();\n            q.pop();\n            level.push_back(node->val);\n            if (node->left) q.push(node->left);\n            if (node->right) q.push(node->right);\n        }\n        result.push_back(level);\n    }\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> levelOrder(TreeNode* root) {\n        vector<vector<int>> result;\n        if (root == nullptr) {\n            return result;\n        }\n\n        // Nodes waiting to be visited, in the order we found them.\n        queue<TreeNode*> pending;\n        pending.push(root);\n\n        while (!pending.empty()) {\n            // Everything in the queue right now is one level.\n            int size = pending.size();\n            vector<int> level;\n\n            for (int i = 0; i < size; i++) {\n                TreeNode* node = pending.front();\n                pending.pop();\n                level.push_back(node->val);\n\n                // Its children belong to the next level.\n                if (node->left != nullptr) {\n                    pending.push(node->left);\n                }\n                if (node->right != nullptr) {\n                    pending.push(node->right);\n                }\n            }\n\n            result.push_back(level);\n        }\n\n        return result;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from collections import deque\n\ndef level_order(root):\n    if root is None:\n        return []\n\n    result = []\n\n    # Nodes waiting to be visited, in the order we found them.\n    queue = deque([root])\n\n    while queue:\n        # Everything in the queue right now is one level.\n        size = len(queue)\n        level = []\n\n        for i in range(size):\n            node = queue.popleft()\n            level.append(node.val)\n\n            # Its children belong to the next level.\n            if node.left is not None:\n                queue.append(node.left)\n            if node.right is not None:\n                queue.append(node.right)\n\n        result.append(level)\n\n    return result"
     },
     {
       "type": "paragraph",
@@ -1671,5 +1656,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:56:03.364Z"
 }

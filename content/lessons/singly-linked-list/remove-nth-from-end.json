@@ -1370,23 +1370,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function removeNthFromEnd(head, n) {\n  const nodes = [];\n  for (let c = head; c !== null; c = c.next) nodes.push(c);\n  const target = nodes.length - n;\n  if (target === 0) return head.next;                 // removing the head\n  nodes[target - 1].next = nodes[target].next;        // skip over the target\n  return head;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def remove_nth_from_end(head, n):\n    nodes = []\n    c = head\n    while c is not None:\n        nodes.append(c)\n        c = c.next\n    target = len(nodes) - n\n    if target == 0:                              # removing the head\n        return head.next\n    nodes[target - 1].next = nodes[target].next  # skip over the target\n    return head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode removeNthFromEnd(ListNode head, int n) {\n        List<ListNode> nodes = new ArrayList<>();\n        for (ListNode c = head; c != null; c = c.next) nodes.add(c);\n        int target = nodes.size() - n;\n        if (target == 0) return head.next;                        // removing the head\n        nodes.get(target - 1).next = nodes.get(target).next;      // skip over the target\n        return head;\n    }\n}"
+      "code": "class Solution {\n    public ListNode removeNthFromEnd(ListNode head, int n) {\n        // Copy every node into a list, so we can jump to any position.\n        List<ListNode> nodes = new ArrayList<>();\n        for (ListNode curr = head; curr != null; curr = curr.next) {\n            nodes.add(curr);\n        }\n\n        // The nth from the end is at this index from the front.\n        int target = nodes.size() - n;\n\n        // Removing the head: the second node becomes the head.\n        if (target == 0) {\n            return head.next;\n        }\n\n        // Otherwise the node before the target skips over it.\n        nodes.get(target - 1).next = nodes.get(target).next;\n        return head;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* removeNthFromEnd(ListNode* head, int n) {\n        vector<ListNode*> nodes;\n        for (ListNode* c = head; c != nullptr; c = c->next) nodes.push_back(c);\n        int target = nodes.size() - n;\n        if (target == 0) return head->next;                // removing the head\n        nodes[target - 1]->next = nodes[target]->next;     // skip over the target\n        return head;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* removeNthFromEnd(ListNode* head, int n) {\n        // Copy every node into a vector, so we can jump to any position.\n        vector<ListNode*> nodes;\n        for (ListNode* curr = head; curr != nullptr; curr = curr->next) {\n            nodes.push_back(curr);\n        }\n\n        // The nth from the end is at this index from the front.\n        int target = nodes.size() - n;\n\n        // Removing the head: the second node becomes the head.\n        if (target == 0) {\n            return head->next;\n        }\n\n        // Otherwise the node before the target skips over it.\n        nodes[target - 1]->next = nodes[target]->next;\n        return head;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def remove_nth_from_end(head, n):\n    # Copy every node into a list, so we can jump to any position.\n    nodes = []\n    curr = head\n    while curr is not None:\n        nodes.append(curr)\n        curr = curr.next\n\n    # The nth from the end is at this index from the front.\n    target = len(nodes) - n\n\n    # Removing the head: the second node becomes the head.\n    if target == 0:\n        return head.next\n\n    # Otherwise the node before the target skips over it.\n    nodes[target - 1].next = nodes[target].next\n    return head"
     },
     {
       "type": "paragraph",
@@ -1402,23 +1397,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function removeNthFromEnd(head, n) {\n  let length = 0;\n  for (let c = head; c !== null; c = c.next) length++;   // pass 1: count\n  const dummy = new ListNode(0, head);\n  let prev = dummy;\n  for (let i = 0; i < length - n; i++) prev = prev.next; // pass 2: node before the target\n  prev.next = prev.next.next;\n  return dummy.next;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def remove_nth_from_end(head, n):\n    length = 0\n    c = head\n    while c is not None:            # pass 1: count\n        length += 1\n        c = c.next\n    dummy = ListNode(0, head)\n    prev = dummy\n    for _ in range(length - n):     # pass 2: node before the target\n        prev = prev.next\n    prev.next = prev.next.next\n    return dummy.next"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode removeNthFromEnd(ListNode head, int n) {\n        int length = 0;\n        for (ListNode c = head; c != null; c = c.next) length++;    // pass 1: count\n        ListNode dummy = new ListNode(0, head);\n        ListNode prev = dummy;\n        for (int i = 0; i < length - n; i++) prev = prev.next;      // pass 2: node before the target\n        prev.next = prev.next.next;\n        return dummy.next;\n    }\n}"
+      "code": "class Solution {\n    public ListNode removeNthFromEnd(ListNode head, int n) {\n        // Pass 1: count the nodes.\n        int length = 0;\n        for (ListNode curr = head; curr != null; curr = curr.next) {\n            length++;\n        }\n\n        // A dummy node before the head, so removing the head needs no special case.\n        ListNode dummy = new ListNode(0);\n        dummy.next = head;\n\n        // Pass 2: walk to the node just before the target.\n        ListNode prev = dummy;\n        for (int i = 0; i < length - n; i++) {\n            prev = prev.next;\n        }\n\n        // Skip over the target.\n        prev.next = prev.next.next;\n        return dummy.next;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* removeNthFromEnd(ListNode* head, int n) {\n        int length = 0;\n        for (ListNode* c = head; c != nullptr; c = c->next) length++;   // pass 1: count\n        ListNode dummy(0, head);\n        ListNode* prev = &dummy;\n        for (int i = 0; i < length - n; i++) prev = prev->next;         // pass 2: node before the target\n        prev->next = prev->next->next;\n        return dummy.next;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* removeNthFromEnd(ListNode* head, int n) {\n        // Pass 1: count the nodes.\n        int length = 0;\n        for (ListNode* curr = head; curr != nullptr; curr = curr->next) {\n            length++;\n        }\n\n        // A dummy node before the head, so removing the head needs no special case.\n        ListNode dummy(0);\n        dummy.next = head;\n\n        // Pass 2: walk to the node just before the target.\n        ListNode* prev = &dummy;\n        for (int i = 0; i < length - n; i++) {\n            prev = prev->next;\n        }\n\n        // Skip over the target.\n        prev->next = prev->next->next;\n        return dummy.next;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def remove_nth_from_end(head, n):\n    # Pass 1: count the nodes.\n    length = 0\n    curr = head\n    while curr is not None:\n        length += 1\n        curr = curr.next\n\n    # A dummy node before the head, so removing the head needs no special case.\n    dummy = ListNode(0)\n    dummy.next = head\n\n    # Pass 2: walk to the node just before the target.\n    prev = dummy\n    for i in range(length - n):\n        prev = prev.next\n\n    # Skip over the target.\n    prev.next = prev.next.next\n    return dummy.next"
     },
     {
       "type": "paragraph",
@@ -2829,23 +2819,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function removeNthFromEnd(head, n) {\n  const dummy = new ListNode(0, head);\n  let fast = dummy;\n  let slow = dummy;\n  for (let i = 0; i <= n; i++) fast = fast.next;   // n + 1 steps ahead\n  while (fast !== null) {\n    slow = slow.next;\n    fast = fast.next;\n  }\n  slow.next = slow.next.next;   // skip the nth from the end\n  return dummy.next;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def remove_nth_from_end(head, n):\n    dummy = ListNode(0, head)\n    fast = slow = dummy\n    for _ in range(n + 1):        # n + 1 steps ahead\n        fast = fast.next\n    while fast is not None:\n        slow = slow.next\n        fast = fast.next\n    slow.next = slow.next.next    # skip the nth from the end\n    return dummy.next"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode removeNthFromEnd(ListNode head, int n) {\n        ListNode dummy = new ListNode(0, head);\n        ListNode fast = dummy, slow = dummy;\n        for (int i = 0; i <= n; i++) fast = fast.next;   // n + 1 steps ahead\n        while (fast != null) {\n            slow = slow.next;\n            fast = fast.next;\n        }\n        slow.next = slow.next.next;   // skip the nth from the end\n        return dummy.next;\n    }\n}"
+      "code": "class Solution {\n    public ListNode removeNthFromEnd(ListNode head, int n) {\n        // A dummy node before the head, so removing the head needs no special case.\n        ListNode dummy = new ListNode(0);\n        dummy.next = head;\n\n        // Move fast n + 1 steps ahead of slow ...\n        ListNode fast = dummy;\n        ListNode slow = dummy;\n        for (int i = 0; i <= n; i++) {\n            fast = fast.next;\n        }\n\n        // ... then move both until fast falls off the end.\n        // slow is now just before the nth node from the end.\n        while (fast != null) {\n            slow = slow.next;\n            fast = fast.next;\n        }\n\n        // Skip over it.\n        slow.next = slow.next.next;\n        return dummy.next;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* removeNthFromEnd(ListNode* head, int n) {\n        ListNode dummy(0, head);\n        ListNode* fast = &dummy;\n        ListNode* slow = &dummy;\n        for (int i = 0; i <= n; i++) fast = fast->next;   // n + 1 steps ahead\n        while (fast != nullptr) {\n            slow = slow->next;\n            fast = fast->next;\n        }\n        slow->next = slow->next->next;   // skip the nth from the end\n        return dummy.next;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* removeNthFromEnd(ListNode* head, int n) {\n        // A dummy node before the head, so removing the head needs no special case.\n        ListNode dummy(0);\n        dummy.next = head;\n\n        // Move fast n + 1 steps ahead of slow ...\n        ListNode* fast = &dummy;\n        ListNode* slow = &dummy;\n        for (int i = 0; i <= n; i++) {\n            fast = fast->next;\n        }\n\n        // ... then move both until fast falls off the end.\n        // slow is now just before the nth node from the end.\n        while (fast != nullptr) {\n            slow = slow->next;\n            fast = fast->next;\n        }\n\n        // Skip over it.\n        slow->next = slow->next->next;\n        return dummy.next;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def remove_nth_from_end(head, n):\n    # A dummy node before the head, so removing the head needs no special case.\n    dummy = ListNode(0)\n    dummy.next = head\n\n    # Move fast n + 1 steps ahead of slow ...\n    fast = dummy\n    slow = dummy\n    for i in range(n + 1):\n        fast = fast.next\n\n    # ... then move both until fast falls off the end.\n    # slow is now just before the nth node from the end.\n    while fast is not None:\n        slow = slow.next\n        fast = fast.next\n\n    # Skip over it.\n    slow.next = slow.next.next\n    return dummy.next"
     },
     {
       "type": "paragraph",
@@ -2900,5 +2885,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:50:51.667Z"
 }

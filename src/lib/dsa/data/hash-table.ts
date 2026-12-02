@@ -13,7 +13,7 @@ export const hashTableSection: Section = {
     "What a hash map is: keys, values, and the O(1) put, get and remove that make it special",
     "How it works inside: hash functions, buckets, collisions, load factor and resizing",
     "When a problem wants a hash map: counting, “have I seen this before?”, prefix sums and sliding windows",
-    "How to use the built-in map in JavaScript, Python, Java and C++, and the traps in each",
+    "How to use the built-in map in Java, C++ and Python, and the traps in each",
     "The prefix sum + hash map trick behind every “subarray with sum …” question",
     "Brute force, optimal and best solutions for 11 interview questions, each with a dry-run simulator",
   ],

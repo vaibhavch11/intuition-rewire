@@ -1,0 +1,38 @@
+{
+  "subarray-sum-equals-k": {
+    "describe": "Return how many runs of neighbouring numbers add up to exactly k.",
+    "fn": "subarraySum",
+    "params": [["nums", "int[]"], ["k", "int"]],
+    "returns": "int",
+    "examples": [
+      [[1, 1, 1], 2, 2],
+      [[1, 2, 3], 3, 2],
+      [[3, 4, 7, 2, -3, 1, 4, 2], 7, 4],
+      [[1, -1, 0], 0, 3]
+    ]
+  },
+  "longest-substring-without-repeating-characters": {
+    "describe": "Return the length of the longest substring with no repeated character.",
+    "fn": "lengthOfLongestSubstring",
+    "params": [["s", "string"]],
+    "returns": "int",
+    "examples": [
+      ["abcabcbb", 3],
+      ["bbbbb", 1],
+      ["pwwkew", 3],
+      ["", 0],
+      ["abba", 2]
+    ]
+  },
+  "count-distinct-in-every-window": {
+    "describe": "Return the number of distinct values in every window of k neighbouring numbers.",
+    "fn": "countDistinct",
+    "params": [["arr", "int[]"], ["k", "int"]],
+    "returns": "List<int>",
+    "examples": [
+      [[1, 2, 1, 3, 4, 2, 3], 4, [3, 4, 4, 3]],
+      [[4, 1, 1], 2, [2, 1]],
+      [[5, 5, 5, 5], 3, [1, 1]]
+    ]
+  }
+}

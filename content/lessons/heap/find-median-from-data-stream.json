@@ -1029,23 +1029,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class MedianFinder {\n  constructor() {\n    this.values = [];\n  }\n  addNum(num) {\n    this.values.push(num);                   // O(1)\n  }\n  findMedian() {\n    const s = [...this.values].sort((a, b) => a - b);   // sort on every query: O(n log n)\n    const mid = Math.floor(s.length / 2);\n    return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "class MedianFinder:\n    def __init__(self):\n        self.values = []\n\n    def addNum(self, num):\n        self.values.append(num)              # O(1)\n\n    def findMedian(self):\n        s = sorted(self.values)              # sort on every query: O(n log n)\n        mid = len(s) // 2\n        return float(s[mid]) if len(s) % 2 else (s[mid - 1] + s[mid]) / 2"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class MedianFinder {\n    private final List<Integer> values = new ArrayList<>();\n\n    void addNum(int num) {\n        values.add(num);                         // O(1)\n    }\n\n    double findMedian() {\n        List<Integer> s = new ArrayList<>(values);\n        Collections.sort(s);                     // sort on every query: O(n log n)\n        int mid = s.size() / 2;\n        return s.size() % 2 == 1 ? s.get(mid) : (s.get(mid - 1) + s.get(mid)) / 2.0;\n    }\n}"
+      "code": "class MedianFinder {\n    // Every number added so far, in the order they came.\n    private List<Integer> values = new ArrayList<>();\n\n    public void addNum(int num) {\n        // O(1): just remember it.\n        values.add(num);\n    }\n\n    public double findMedian() {\n        // Sort a copy on every query: O(n log n).\n        List<Integer> sorted = new ArrayList<>(values);\n        Collections.sort(sorted);\n\n        int mid = sorted.size() / 2;\n        if (sorted.size() % 2 == 1) {\n            // An odd count: the middle value.\n            return sorted.get(mid);\n        }\n        // An even count: the average of the two middle values.\n        return (sorted.get(mid - 1) + sorted.get(mid)) / 2.0;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class MedianFinder {\n    vector<int> values;\n\npublic:\n    void addNum(int num) {\n        values.push_back(num);                   // O(1)\n    }\n\n    double findMedian() {\n        vector<int> s = values;\n        sort(s.begin(), s.end());                // sort on every query: O(n log n)\n        int mid = s.size() / 2;\n        return s.size() % 2 ? s[mid] : (s[mid - 1] + (double)s[mid]) / 2;\n    }\n};"
+      "code": "class MedianFinder {\n    // Every number added so far, in the order they came.\n    vector<int> values;\n\npublic:\n    void addNum(int num) {\n        // O(1): just remember it.\n        values.push_back(num);\n    }\n\n    double findMedian() {\n        // Sort a copy on every query: O(n log n).\n        vector<int> sorted = values;\n        sort(sorted.begin(), sorted.end());\n\n        int mid = sorted.size() / 2;\n        if (sorted.size() % 2 == 1) {\n            // An odd count: the middle value.\n            return sorted[mid];\n        }\n        // An even count: the average of the two middle values.\n        return (sorted[mid - 1] + sorted[mid]) / 2.0;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "class MedianFinder:\n    def __init__(self):\n        # Every number added so far, in the order they came.\n        self.values = []\n\n    def addNum(self, num):\n        # O(1): just remember it.\n        self.values.append(num)\n\n    def findMedian(self):\n        # Sort a copy on every query: O(n log n).\n        s = sorted(self.values)\n\n        mid = len(s) // 2\n        if len(s) % 2 == 1:\n            # An odd count: the middle value.\n            return float(s[mid])\n        # An even count: the average of the two middle values.\n        return (s[mid - 1] + s[mid]) / 2"
     },
     {
       "type": "paragraph",
@@ -1061,23 +1056,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class MedianFinder {\n  constructor() {\n    this.sorted = [];\n  }\n  addNum(num) {\n    let lo = 0, hi = this.sorted.length;     // binary search for where num belongs\n    while (lo < hi) {\n      const mid = (lo + hi) >> 1;\n      if (this.sorted[mid] < num) lo = mid + 1; else hi = mid;\n    }\n    this.sorted.splice(lo, 0, num);          // insert: shifts up to n values\n  }\n  findMedian() {\n    const s = this.sorted, mid = Math.floor(s.length / 2);\n    return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import bisect\n\nclass MedianFinder:\n    def __init__(self):\n        self.sorted = []\n\n    def addNum(self, num):\n        bisect.insort(self.sorted, num)      # binary search + insert: shifts up to n values\n\n    def findMedian(self):\n        s, mid = self.sorted, len(self.sorted) // 2\n        return float(s[mid]) if len(s) % 2 else (s[mid - 1] + s[mid]) / 2"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class MedianFinder {\n    private final List<Integer> sorted = new ArrayList<>();\n\n    void addNum(int num) {\n        int lo = 0, hi = sorted.size();          // binary search for where num belongs\n        while (lo < hi) {\n            int mid = (lo + hi) >>> 1;\n            if (sorted.get(mid) < num) lo = mid + 1; else hi = mid;\n        }\n        sorted.add(lo, num);                     // insert: shifts up to n values\n    }\n\n    double findMedian() {\n        int mid = sorted.size() / 2;\n        return sorted.size() % 2 == 1 ? sorted.get(mid) : (sorted.get(mid - 1) + sorted.get(mid)) / 2.0;\n    }\n}"
+      "code": "class MedianFinder {\n    // The numbers, always kept in sorted order.\n    private List<Integer> sorted = new ArrayList<>();\n\n    public void addNum(int num) {\n        // Binary search for where num belongs ...\n        int low = 0;\n        int high = sorted.size();\n        while (low < high) {\n            int mid = (low + high) / 2;\n            if (sorted.get(mid) < num) {\n                low = mid + 1;\n            } else {\n                high = mid;\n            }\n        }\n\n        // ... and insert it there (this shifts up to n values).\n        sorted.add(low, num);\n    }\n\n    public double findMedian() {\n        int mid = sorted.size() / 2;\n        if (sorted.size() % 2 == 1) {\n            return sorted.get(mid);\n        }\n        return (sorted.get(mid - 1) + sorted.get(mid)) / 2.0;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class MedianFinder {\n    vector<int> sorted;\n\npublic:\n    void addNum(int num) {\n        sorted.insert(lower_bound(sorted.begin(), sorted.end(), num), num);   // shifts up to n values\n    }\n\n    double findMedian() {\n        int mid = sorted.size() / 2;\n        return sorted.size() % 2 ? sorted[mid] : (sorted[mid - 1] + (double)sorted[mid]) / 2;\n    }\n};"
+      "code": "class MedianFinder {\n    // The numbers, always kept in sorted order.\n    vector<int> sorted;\n\npublic:\n    void addNum(int num) {\n        // Insert num where it belongs (this shifts up to n values).\n        // lower_bound finds that place with a binary search.\n        sorted.insert(lower_bound(sorted.begin(), sorted.end(), num), num);\n    }\n\n    double findMedian() {\n        int mid = sorted.size() / 2;\n        if (sorted.size() % 2 == 1) {\n            return sorted[mid];\n        }\n        return (sorted[mid - 1] + sorted[mid]) / 2.0;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import bisect\n\nclass MedianFinder:\n    def __init__(self):\n        # The numbers, always kept in sorted order.\n        self.sorted = []\n\n    def addNum(self, num):\n        # Insert num where it belongs (this shifts up to n values).\n        # bisect.insort finds that place with a binary search.\n        bisect.insort(self.sorted, num)\n\n    def findMedian(self):\n        s = self.sorted\n        mid = len(s) // 2\n        if len(s) % 2 == 1:\n            return float(s[mid])\n        return (s[mid - 1] + s[mid]) / 2"
     },
     {
       "type": "paragraph",
@@ -1918,23 +1908,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class MedianFinder {\n  constructor() {\n    this.low = new Heap((a, b) => b - a);    // max-heap: the smaller half\n    this.high = new Heap();                  // min-heap: the larger half\n  }\n  addNum(num) {\n    this.low.push(num);                      // 1. join the smaller half...\n    this.high.push(this.low.pop());          // 2. ...whose largest moves to the larger half\n    if (this.high.size() > this.low.size()) this.low.push(this.high.pop());   // 3. low keeps the extra one\n  }\n  findMedian() {\n    if (this.low.size() > this.high.size()) return this.low.peek();\n    return (this.low.peek() + this.high.peek()) / 2;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\n\nclass MedianFinder:\n    def __init__(self):\n        self.low = []                        # the smaller half, negated: a max-heap\n        self.high = []                       # the larger half: a min-heap\n\n    def addNum(self, num):\n        heapq.heappush(self.low, -num)                        # 1. join the smaller half...\n        heapq.heappush(self.high, -heapq.heappop(self.low))   # 2. ...whose largest moves up\n        if len(self.high) > len(self.low):                    # 3. low keeps the extra one\n            heapq.heappush(self.low, -heapq.heappop(self.high))\n\n    def findMedian(self):\n        if len(self.low) > len(self.high):\n            return float(-self.low[0])\n        return (-self.low[0] + self.high[0]) / 2"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class MedianFinder {\n    private final PriorityQueue<Integer> low = new PriorityQueue<>(Collections.reverseOrder());   // smaller half\n    private final PriorityQueue<Integer> high = new PriorityQueue<>();                           // larger half\n\n    void addNum(int num) {\n        low.offer(num);                      // 1. join the smaller half...\n        high.offer(low.poll());              // 2. ...whose largest moves to the larger half\n        if (high.size() > low.size()) low.offer(high.poll());   // 3. low keeps the extra one\n    }\n\n    double findMedian() {\n        if (low.size() > high.size()) return low.peek();\n        return (low.peek() + high.peek()) / 2.0;\n    }\n}"
+      "code": "class MedianFinder {\n    // The smaller half, as a max-heap: its top is the biggest of the small numbers.\n    private PriorityQueue<Integer> low = new PriorityQueue<>(Collections.reverseOrder());\n    // The larger half, as a min-heap: its top is the smallest of the big numbers.\n    private PriorityQueue<Integer> high = new PriorityQueue<>();\n\n    public void addNum(int num) {\n        // 1. The new number joins the smaller half ...\n        low.offer(num);\n        // 2. ... whose largest number moves over to the larger half.\n        high.offer(low.poll());\n\n        // 3. Keep the halves balanced: low may hold one extra, never fewer.\n        if (high.size() > low.size()) {\n            low.offer(high.poll());\n        }\n    }\n\n    public double findMedian() {\n        // An odd count: the extra number in low is the middle.\n        if (low.size() > high.size()) {\n            return low.peek();\n        }\n        // An even count: the average of the two middle values.\n        return (low.peek() + high.peek()) / 2.0;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class MedianFinder {\n    priority_queue<int> low;                                   // the smaller half: a max-heap\n    priority_queue<int, vector<int>, greater<int>> high;       // the larger half: a min-heap\n\npublic:\n    void addNum(int num) {\n        low.push(num);                       // 1. join the smaller half...\n        high.push(low.top());                // 2. ...whose largest moves to the larger half\n        low.pop();\n        if (high.size() > low.size()) {      // 3. low keeps the extra one\n            low.push(high.top());\n            high.pop();\n        }\n    }\n\n    double findMedian() {\n        if (low.size() > high.size()) return low.top();\n        return (low.top() + (double)high.top()) / 2;\n    }\n};"
+      "code": "class MedianFinder {\n    // The smaller half, as a max-heap: its top is the biggest of the small numbers.\n    priority_queue<int> low;\n    // The larger half, as a min-heap: its top is the smallest of the big numbers.\n    priority_queue<int, vector<int>, greater<int>> high;\n\npublic:\n    void addNum(int num) {\n        // 1. The new number joins the smaller half ...\n        low.push(num);\n        // 2. ... whose largest number moves over to the larger half.\n        high.push(low.top());\n        low.pop();\n\n        // 3. Keep the halves balanced: low may hold one extra, never fewer.\n        if (high.size() > low.size()) {\n            low.push(high.top());\n            high.pop();\n        }\n    }\n\n    double findMedian() {\n        // An odd count: the extra number in low is the middle.\n        if (low.size() > high.size()) {\n            return low.top();\n        }\n        // An even count: the average of the two middle values.\n        return (low.top() + high.top()) / 2.0;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\nclass MedianFinder:\n    def __init__(self):\n        # The smaller half, stored negated so heapq's min-heap acts as a max-heap.\n        self.low = []\n        # The larger half, as a min-heap.\n        self.high = []\n\n    def addNum(self, num):\n        # 1. The new number joins the smaller half ...\n        heapq.heappush(self.low, -num)\n        # 2. ... whose largest number moves over to the larger half.\n        heapq.heappush(self.high, -heapq.heappop(self.low))\n\n        # 3. Keep the halves balanced: low may hold one extra, never fewer.\n        if len(self.high) > len(self.low):\n            heapq.heappush(self.low, -heapq.heappop(self.high))\n\n    def findMedian(self):\n        # An odd count: the extra number in low is the middle.\n        if len(self.low) > len(self.high):\n            return float(-self.low[0])\n        # An even count: the average of the two middle values.\n        return (-self.low[0] + self.high[0]) / 2"
     },
     {
       "type": "paragraph",
@@ -1999,5 +1984,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:44:49.181Z"
 }

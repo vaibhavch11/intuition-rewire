@@ -1927,23 +1927,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function lengthOfLongestSubstring(s) {\n  let best = 0;\n  for (let i = 0; i < s.length; i++) {\n    for (let j = i; j < s.length; j++) {\n      if (new Set(s.slice(i, j + 1)).size === j - i + 1) {   // all characters different?\n        best = Math.max(best, j - i + 1);\n      }\n    }\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def length_of_longest_substring(s):\n    best = 0\n    for i in range(len(s)):\n        for j in range(i, len(s)):\n            if len(set(s[i:j + 1])) == j - i + 1:    # all characters different?\n                best = max(best, j - i + 1)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int lengthOfLongestSubstring(String s) {\n    int best = 0;\n    for (int i = 0; i < s.length(); i++) {\n        for (int j = i; j < s.length(); j++) {\n            Set<Character> seen = new HashSet<>();\n            boolean unique = true;\n            for (int t = i; t <= j && unique; t++) unique = seen.add(s.charAt(t));   // add() is false for a repeat\n            if (unique) best = Math.max(best, j - i + 1);\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int lengthOfLongestSubstring(String s) {\n        int best = 0;\n\n        // Every substring s[i..j].\n        for (int i = 0; i < s.length(); i++) {\n            for (int j = i; j < s.length(); j++) {\n\n                // Are all its characters different?\n                Set<Character> seen = new HashSet<>();\n                boolean allDifferent = true;\n                for (int t = i; t <= j; t++) {\n                    if (seen.contains(s.charAt(t))) {\n                        allDifferent = false;\n                        break;\n                    }\n                    seen.add(s.charAt(t));\n                }\n\n                if (allDifferent) {\n                    best = Math.max(best, j - i + 1);\n                }\n            }\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int lengthOfLongestSubstring(string s) {\n    int best = 0;\n    for (int i = 0; i < (int)s.size(); i++) {\n        for (int j = i; j < (int)s.size(); j++) {\n            unordered_set<char> seen;\n            bool unique = true;\n            for (int t = i; t <= j && unique; t++) unique = seen.insert(s[t]).second;   // false for a repeat\n            if (unique) best = max(best, j - i + 1);\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int lengthOfLongestSubstring(string s) {\n        int n = s.size();\n        int best = 0;\n\n        // Every substring s[i..j].\n        for (int i = 0; i < n; i++) {\n            for (int j = i; j < n; j++) {\n\n                // Are all its characters different?\n                unordered_set<char> seen;\n                bool allDifferent = true;\n                for (int t = i; t <= j; t++) {\n                    if (seen.count(s[t])) {\n                        allDifferent = false;\n                        break;\n                    }\n                    seen.insert(s[t]);\n                }\n\n                if (allDifferent) {\n                    best = max(best, j - i + 1);\n                }\n            }\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def length_of_longest_substring(s):\n    best = 0\n\n    # Every substring s[i..j].\n    for i in range(len(s)):\n        for j in range(i, len(s)):\n\n            # Are all its characters different?\n            # A set drops repeats, so its size tells us.\n            if len(set(s[i:j + 1])) == j - i + 1:\n                best = max(best, j - i + 1)\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -3464,23 +3459,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function lengthOfLongestSubstring(s) {\n  const inWindow = new Set();\n  let left = 0, best = 0;\n  for (let right = 0; right < s.length; right++) {\n    while (inWindow.has(s[right])) {\n      inWindow.delete(s[left++]);                     // shrink until the old copy is gone\n    }\n    inWindow.add(s[right]);\n    best = Math.max(best, right - left + 1);\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def length_of_longest_substring(s):\n    in_window = set()\n    left = best = 0\n    for right, ch in enumerate(s):\n        while ch in in_window:\n            in_window.remove(s[left])            # shrink until the old copy is gone\n            left += 1\n        in_window.add(ch)\n        best = max(best, right - left + 1)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int lengthOfLongestSubstring(String s) {\n    Set<Character> inWindow = new HashSet<>();\n    int left = 0, best = 0;\n    for (int right = 0; right < s.length(); right++) {\n        while (inWindow.contains(s.charAt(right))) {\n            inWindow.remove(s.charAt(left++));           // shrink until the old copy is gone\n        }\n        inWindow.add(s.charAt(right));\n        best = Math.max(best, right - left + 1);\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int lengthOfLongestSubstring(String s) {\n        // The characters in the window s[left..right].\n        Set<Character> inWindow = new HashSet<>();\n        int left = 0;\n        int best = 0;\n\n        for (int right = 0; right < s.length(); right++) {\n            char ch = s.charAt(right);\n\n            // ch is already in the window: shrink from the left until it's gone.\n            while (inWindow.contains(ch)) {\n                inWindow.remove(s.charAt(left));\n                left++;\n            }\n\n            // Now ch can join, and the window has no repeats.\n            inWindow.add(ch);\n            best = Math.max(best, right - left + 1);\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int lengthOfLongestSubstring(string s) {\n    unordered_set<char> inWindow;\n    int left = 0, best = 0;\n    for (int right = 0; right < (int)s.size(); right++) {\n        while (inWindow.count(s[right])) {\n            inWindow.erase(s[left++]);                   // shrink until the old copy is gone\n        }\n        inWindow.insert(s[right]);\n        best = max(best, right - left + 1);\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int lengthOfLongestSubstring(string s) {\n        // The characters in the window s[left..right].\n        unordered_set<char> inWindow;\n        int left = 0;\n        int best = 0;\n\n        for (int right = 0; right < s.size(); right++) {\n            char ch = s[right];\n\n            // ch is already in the window: shrink from the left until it's gone.\n            while (inWindow.count(ch)) {\n                inWindow.erase(s[left]);\n                left++;\n            }\n\n            // Now ch can join, and the window has no repeats.\n            inWindow.insert(ch);\n            best = max(best, right - left + 1);\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def length_of_longest_substring(s):\n    # The characters in the window s[left..right].\n    in_window = set()\n    left = 0\n    best = 0\n\n    for right in range(len(s)):\n        ch = s[right]\n\n        # ch is already in the window: shrink from the left until it's gone.\n        while ch in in_window:\n            in_window.remove(s[left])\n            left += 1\n\n        # Now ch can join, and the window has no repeats.\n        in_window.add(ch)\n        best = max(best, right - left + 1)\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -4403,23 +4393,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function lengthOfLongestSubstring(s) {\n  const last = new Map();                            // char -> last index it was seen\n  let left = 0, best = 0;\n  for (let right = 0; right < s.length; right++) {\n    const ch = s[right];\n    if (last.has(ch) && last.get(ch) >= left) {\n      left = last.get(ch) + 1;                        // jump just past the earlier copy\n    }\n    last.set(ch, right);\n    best = Math.max(best, right - left + 1);\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def length_of_longest_substring(s):\n    last = {}                                    # char -> last index it was seen\n    left = best = 0\n    for right, ch in enumerate(s):\n        if ch in last and last[ch] >= left:\n            left = last[ch] + 1                  # jump just past the earlier copy\n        last[ch] = right\n        best = max(best, right - left + 1)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int lengthOfLongestSubstring(String s) {\n    Map<Character, Integer> last = new HashMap<>();     // char -> last index it was seen\n    int left = 0, best = 0;\n    for (int right = 0; right < s.length(); right++) {\n        char ch = s.charAt(right);\n        if (last.containsKey(ch) && last.get(ch) >= left) {\n            left = last.get(ch) + 1;                     // jump just past the earlier copy\n        }\n        last.put(ch, right);\n        best = Math.max(best, right - left + 1);\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int lengthOfLongestSubstring(String s) {\n        // Each character -> the last index where we saw it.\n        Map<Character, Integer> last = new HashMap<>();\n\n        // The window s[left..right] never has a repeat.\n        int left = 0;\n        int best = 0;\n\n        for (int right = 0; right < s.length(); right++) {\n            char ch = s.charAt(right);\n\n            // ch already appears inside the window: jump just past that copy.\n            if (last.containsKey(ch) && last.get(ch) >= left) {\n                left = last.get(ch) + 1;\n            }\n\n            last.put(ch, right);\n            best = Math.max(best, right - left + 1);\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int lengthOfLongestSubstring(string s) {\n    unordered_map<char, int> last;                     // char -> last index it was seen\n    int left = 0, best = 0;\n    for (int right = 0; right < (int)s.size(); right++) {\n        char ch = s[right];\n        auto it = last.find(ch);\n        if (it != last.end() && it->second >= left) {\n            left = it->second + 1;                       // jump just past the earlier copy\n        }\n        last[ch] = right;\n        best = max(best, right - left + 1);\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int lengthOfLongestSubstring(string s) {\n        // Each character -> the last index where we saw it.\n        unordered_map<char, int> last;\n\n        // The window s[left..right] never has a repeat.\n        int left = 0;\n        int best = 0;\n\n        for (int right = 0; right < s.size(); right++) {\n            char ch = s[right];\n\n            // ch already appears inside the window: jump just past that copy.\n            if (last.count(ch) && last[ch] >= left) {\n                left = last[ch] + 1;\n            }\n\n            last[ch] = right;\n            best = max(best, right - left + 1);\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def length_of_longest_substring(s):\n    # Each character -> the last index where we saw it.\n    last = {}\n\n    # The window s[left..right] never has a repeat.\n    left = 0\n    best = 0\n\n    for right in range(len(s)):\n        ch = s[right]\n\n        # ch already appears inside the window: jump just past that copy.\n        if ch in last and last[ch] >= left:\n            left = last[ch] + 1\n\n        last[ch] = right\n        best = max(best, right - left + 1)\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -4485,5 +4470,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:41:18.453Z"
 }

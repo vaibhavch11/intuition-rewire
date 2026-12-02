@@ -883,23 +883,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function containsDuplicate(nums) {\n  for (let i = 0; i < nums.length; i++) {\n    for (let j = i + 1; j < nums.length; j++) {\n      if (nums[i] === nums[j]) return true;\n    }\n  }\n  return false;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def contains_duplicate(nums):\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] == nums[j]:\n                return True\n    return False"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean containsDuplicate(int[] nums) {\n    for (int i = 0; i < nums.length; i++) {\n        for (int j = i + 1; j < nums.length; j++) {\n            if (nums[i] == nums[j]) return true;\n        }\n    }\n    return false;\n}"
+      "code": "class Solution {\n    public boolean containsDuplicate(int[] nums) {\n        // Compare every pair (i, j), with j after i.\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = i + 1; j < nums.length; j++) {\n                if (nums[i] == nums[j]) {\n                    return true;\n                }\n            }\n        }\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool containsDuplicate(vector<int>& nums) {\n    for (size_t i = 0; i < nums.size(); i++) {\n        for (size_t j = i + 1; j < nums.size(); j++) {\n            if (nums[i] == nums[j]) return true;\n        }\n    }\n    return false;\n}"
+      "code": "class Solution {\npublic:\n    bool containsDuplicate(vector<int>& nums) {\n        int n = nums.size();\n\n        // Compare every pair (i, j), with j after i.\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                if (nums[i] == nums[j]) {\n                    return true;\n                }\n            }\n        }\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def contains_duplicate(nums):\n    # Compare every pair (i, j), with j after i.\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] == nums[j]:\n                return True\n    return False"
     },
     {
       "type": "paragraph",
@@ -916,23 +911,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function containsDuplicate(nums) {\n  const sorted = [...nums].sort((a, b) => a - b);   // equal values end up side by side\n  for (let i = 1; i < sorted.length; i++) {\n    if (sorted[i] === sorted[i - 1]) return true;   // a value equal to its neighbour\n  }\n  return false;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def contains_duplicate(nums):\n    s = sorted(nums)                      # equal values end up side by side\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:              # a value equal to its neighbour\n            return True\n    return False"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean containsDuplicate(int[] nums) {\n    int[] sorted = nums.clone();\n    Arrays.sort(sorted);                          // equal values end up side by side\n    for (int i = 1; i < sorted.length; i++) {\n        if (sorted[i] == sorted[i - 1]) return true;   // a value equal to its neighbour\n    }\n    return false;\n}"
+      "code": "class Solution {\n    public boolean containsDuplicate(int[] nums) {\n        // Sort a copy: equal values end up side by side.\n        int[] sorted = nums.clone();\n        Arrays.sort(sorted);\n\n        // A value equal to its neighbour is a duplicate.\n        for (int i = 1; i < sorted.length; i++) {\n            if (sorted[i] == sorted[i - 1]) {\n                return true;\n            }\n        }\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool containsDuplicate(vector<int>& nums) {\n    vector<int> sorted = nums;\n    sort(sorted.begin(), sorted.end());           // equal values end up side by side\n    for (size_t i = 1; i < sorted.size(); i++) {\n        if (sorted[i] == sorted[i - 1]) return true;   // a value equal to its neighbour\n    }\n    return false;\n}"
+      "code": "class Solution {\npublic:\n    bool containsDuplicate(vector<int>& nums) {\n        // Sort a copy: equal values end up side by side.\n        vector<int> sorted = nums;\n        sort(sorted.begin(), sorted.end());\n\n        // A value equal to its neighbour is a duplicate.\n        for (int i = 1; i < sorted.size(); i++) {\n            if (sorted[i] == sorted[i - 1]) {\n                return true;\n            }\n        }\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def contains_duplicate(nums):\n    # Sort a copy: equal values end up side by side.\n    s = sorted(nums)\n\n    # A value equal to its neighbour is a duplicate.\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            return True\n    return False"
     },
     {
       "type": "paragraph",
@@ -944,23 +934,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function containsDuplicate(nums) {\n  const seen = new Set();\n  for (const x of nums) {\n    if (seen.has(x)) return true;                 // seen before: a duplicate\n    seen.add(x);\n  }\n  return false;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def contains_duplicate(nums):\n    seen = set()\n    for x in nums:\n        if x in seen:                     # seen before: a duplicate\n            return True\n        seen.add(x)\n    return False"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean containsDuplicate(int[] nums) {\n    Set<Integer> seen = new HashSet<>();\n    for (int x : nums) {\n        if (!seen.add(x)) return true;            // add() is false when it was already there\n    }\n    return false;\n}"
+      "code": "class Solution {\n    public boolean containsDuplicate(int[] nums) {\n        // Every value we've passed so far.\n        Set<Integer> seen = new HashSet<>();\n\n        for (int x : nums) {\n            // Seen it before: a duplicate.\n            if (seen.contains(x)) {\n                return true;\n            }\n            seen.add(x);\n        }\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool containsDuplicate(vector<int>& nums) {\n    unordered_set<int> seen;\n    for (int x : nums) {\n        if (!seen.insert(x).second) return true;  // already there: a duplicate\n    }\n    return false;\n}"
+      "code": "class Solution {\npublic:\n    bool containsDuplicate(vector<int>& nums) {\n        // Every value we've passed so far.\n        unordered_set<int> seen;\n\n        for (int x : nums) {\n            // Seen it before: a duplicate.\n            if (seen.count(x)) {\n                return true;\n            }\n            seen.insert(x);\n        }\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def contains_duplicate(nums):\n    # Every value we've passed so far.\n    seen = set()\n\n    for x in nums:\n        # Seen it before: a duplicate.\n        if x in seen:\n            return True\n        seen.add(x)\n    return False"
     },
     {
       "type": "paragraph",
@@ -1028,5 +1013,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:40:03.533Z"
 }

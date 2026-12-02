@@ -32,7 +32,7 @@ export const arraysSection: Section = {
   slideCount: 45,
   outcomes: [
     "Why arrays exist, and what their contiguous memory layout makes cheap and expensive",
-    "How to create, read, update and loop over arrays in JavaScript, Python, Java and C++",
+    "How to create, read, update and loop over arrays in Java, C++ and Python",
     "When an array is the right tool, and how a problem's constraints point to the approach",
     "The 16 most asked array interview questions, from Two Sum to Merge Intervals",
     "A repeatable method for every problem: brute force, then optimal, then the best solution",

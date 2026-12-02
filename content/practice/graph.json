@@ -1,0 +1,56 @@
+{
+  "flood-fill": {
+    "describe": "Starting at (sr, sc), repaint the connected same-colour region with color and return the image.",
+    "fn": "floodFill",
+    "params": [["image", "int[][]"], ["sr", "int"], ["sc", "int"], ["color", "int"]],
+    "returns": "int[][]",
+    "examples": [
+      [[[1, 1, 1], [1, 1, 0], [1, 0, 1]], 1, 1, 2, [[2, 2, 2], [2, 2, 0], [2, 0, 1]]],
+      [[[0, 0, 0], [0, 0, 0]], 0, 0, 0, [[0, 0, 0], [0, 0, 0]]]
+    ]
+  },
+  "number-of-islands": {
+    "describe": "'1' is land and '0' is water. Return how many islands (connected land) there are.",
+    "fn": "numIslands",
+    "params": [["grid", "char[][]"]],
+    "returns": "int",
+    "examples": [
+      [[["1", "1", "0", "0", "0"], ["1", "1", "0", "0", "1"], ["0", "0", "1", "0", "1"], ["0", "0", "0", "1", "1"]], 3],
+      [[["1", "1", "1"], ["0", "1", "0"], ["1", "1", "1"]], 1],
+      [[["0"]], 0]
+    ]
+  },
+  "rotting-oranges": {
+    "describe": "Each minute, rotten oranges (2) rot their fresh neighbours (1). Return the minutes until none are fresh, or -1.",
+    "fn": "orangesRotting",
+    "params": [["grid", "int[][]"]],
+    "returns": "int",
+    "examples": [
+      [[[2, 1, 1], [1, 1, 0], [0, 1, 1]], 4],
+      [[[2, 1, 1], [0, 1, 1], [1, 0, 1]], -1],
+      [[[0, 2]], 0]
+    ]
+  },
+  "course-schedule": {
+    "describe": "Each pair [a, b] means you must take b before a. Return true if you can finish every course.",
+    "fn": "canFinish",
+    "params": [["numCourses", "int"], ["prerequisites", "int[][]"]],
+    "returns": "bool",
+    "examples": [
+      [2, [[1, 0]], true],
+      [2, [[1, 0], [0, 1]], false],
+      [4, [[1, 0], [2, 0], [3, 1], [3, 2]], true]
+    ]
+  },
+  "clone-graph": {
+    "describe": "Return a deep copy of the graph: brand-new nodes, wired the same way.",
+    "fn": "cloneGraph",
+    "params": [["node", "GraphNode"]],
+    "returns": "GraphNode",
+    "examples": [
+      [[[2, 4], [1, 3], [2, 4], [1, 3]], [[2, 4], [1, 3], [2, 4], [1, 3]]],
+      [[[]], [[]]],
+      [[], []]
+    ]
+  }
+}

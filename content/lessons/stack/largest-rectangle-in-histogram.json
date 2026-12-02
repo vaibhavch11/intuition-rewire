@@ -678,23 +678,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function largestRectangleArea(heights) {\n  let best = 0;\n  for (let i = 0; i < heights.length; i++) {\n    let minH = Infinity;\n    for (let j = i; j < heights.length; j++) {\n      minH = Math.min(minH, heights[j]);       // the shortest bar in i..j sets the height\n      best = Math.max(best, minH * (j - i + 1));\n    }\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def largest_rectangle_area(heights):\n    best = 0\n    for i in range(len(heights)):\n        min_h = float(\"inf\")\n        for j in range(i, len(heights)):\n            min_h = min(min_h, heights[j])     # the shortest bar in i..j sets the height\n            best = max(best, min_h * (j - i + 1))\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int largestRectangleArea(int[] heights) {\n    int best = 0;\n    for (int i = 0; i < heights.length; i++) {\n        int minH = Integer.MAX_VALUE;\n        for (int j = i; j < heights.length; j++) {\n            minH = Math.min(minH, heights[j]);   // the shortest bar in i..j sets the height\n            best = Math.max(best, minH * (j - i + 1));\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int largestRectangleArea(int[] heights) {\n        int best = 0;\n\n        // Every range of bars i..j.\n        for (int i = 0; i < heights.length; i++) {\n            // The shortest bar in i..j sets how tall the rectangle can be.\n            int minHeight = Integer.MAX_VALUE;\n\n            for (int j = i; j < heights.length; j++) {\n                minHeight = Math.min(minHeight, heights[j]);\n                int area = minHeight * (j - i + 1);\n                best = Math.max(best, area);\n            }\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int largestRectangleArea(vector<int>& heights) {\n    int best = 0;\n    for (size_t i = 0; i < heights.size(); i++) {\n        int minH = INT_MAX;\n        for (size_t j = i; j < heights.size(); j++) {\n            minH = min(minH, heights[j]);        // the shortest bar in i..j sets the height\n            best = max(best, minH * (int)(j - i + 1));\n        }\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int largestRectangleArea(vector<int>& heights) {\n        int n = heights.size();\n        int best = 0;\n\n        // Every range of bars i..j.\n        for (int i = 0; i < n; i++) {\n            // The shortest bar in i..j sets how tall the rectangle can be.\n            int minHeight = INT_MAX;\n\n            for (int j = i; j < n; j++) {\n                minHeight = min(minHeight, heights[j]);\n                int area = minHeight * (j - i + 1);\n                best = max(best, area);\n            }\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def largest_rectangle_area(heights):\n    best = 0\n\n    # Every range of bars i..j.\n    for i in range(len(heights)):\n        # The shortest bar in i..j sets how tall the rectangle can be.\n        min_height = float(\"inf\")\n\n        for j in range(i, len(heights)):\n            min_height = min(min_height, heights[j])\n            area = min_height * (j - i + 1)\n            best = max(best, area)\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -1689,23 +1684,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function largestRectangleArea(heights) {\n  const n = heights.length;\n  const left = new Array(n).fill(-1);      // nearest shorter bar on the left\n  const right = new Array(n).fill(n);      // nearest shorter bar on the right\n  let stack = [];\n  for (let i = 0; i < n; i++) {\n    while (stack.length > 0 && heights[stack[stack.length - 1]] >= heights[i]) stack.pop();\n    if (stack.length > 0) left[i] = stack[stack.length - 1];\n    stack.push(i);\n  }\n  stack = [];\n  for (let i = n - 1; i >= 0; i--) {\n    while (stack.length > 0 && heights[stack[stack.length - 1]] >= heights[i]) stack.pop();\n    if (stack.length > 0) right[i] = stack[stack.length - 1];\n    stack.push(i);\n  }\n  let best = 0;\n  for (let i = 0; i < n; i++) {\n    best = Math.max(best, heights[i] * (right[i] - left[i] - 1));   // bar i at full height\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def largest_rectangle_area(heights):\n    n = len(heights)\n    left = [-1] * n                          # nearest shorter bar on the left\n    right = [n] * n                          # nearest shorter bar on the right\n    stack = []\n    for i in range(n):\n        while stack and heights[stack[-1]] >= heights[i]:\n            stack.pop()\n        if stack:\n            left[i] = stack[-1]\n        stack.append(i)\n    stack = []\n    for i in range(n - 1, -1, -1):\n        while stack and heights[stack[-1]] >= heights[i]:\n            stack.pop()\n        if stack:\n            right[i] = stack[-1]\n        stack.append(i)\n    return max((heights[i] * (right[i] - left[i] - 1) for i in range(n)), default=0)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int largestRectangleArea(int[] heights) {\n    int n = heights.length;\n    int[] left = new int[n], right = new int[n];   // nearest shorter bar on each side\n    Deque<Integer> stack = new ArrayDeque<>();\n    for (int i = 0; i < n; i++) {\n        while (!stack.isEmpty() && heights[stack.peek()] >= heights[i]) stack.pop();\n        left[i] = stack.isEmpty() ? -1 : stack.peek();\n        stack.push(i);\n    }\n    stack.clear();\n    for (int i = n - 1; i >= 0; i--) {\n        while (!stack.isEmpty() && heights[stack.peek()] >= heights[i]) stack.pop();\n        right[i] = stack.isEmpty() ? n : stack.peek();\n        stack.push(i);\n    }\n    int best = 0;\n    for (int i = 0; i < n; i++) {\n        best = Math.max(best, heights[i] * (right[i] - left[i] - 1));   // bar i at full height\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int largestRectangleArea(int[] heights) {\n        int n = heights.length;\n\n        // left[i]: index of the nearest shorter bar to the left of i (-1 if none).\n        int[] left = new int[n];\n        Deque<Integer> stack = new ArrayDeque<>();\n        for (int i = 0; i < n; i++) {\n            while (!stack.isEmpty() && heights[stack.peek()] >= heights[i]) {\n                stack.pop();\n            }\n            left[i] = stack.isEmpty() ? -1 : stack.peek();\n            stack.push(i);\n        }\n\n        // right[i]: index of the nearest shorter bar to the right of i (n if none).\n        int[] right = new int[n];\n        stack.clear();\n        for (int i = n - 1; i >= 0; i--) {\n            while (!stack.isEmpty() && heights[stack.peek()] >= heights[i]) {\n                stack.pop();\n            }\n            right[i] = stack.isEmpty() ? n : stack.peek();\n            stack.push(i);\n        }\n\n        // Bar i at full height stretches between those two walls.\n        int best = 0;\n        for (int i = 0; i < n; i++) {\n            int width = right[i] - left[i] - 1;\n            best = Math.max(best, heights[i] * width);\n        }\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int largestRectangleArea(vector<int>& heights) {\n    int n = heights.size();\n    vector<int> left(n, -1), right(n, n);    // nearest shorter bar on each side\n    stack<int> st;\n    for (int i = 0; i < n; i++) {\n        while (!st.empty() && heights[st.top()] >= heights[i]) st.pop();\n        if (!st.empty()) left[i] = st.top();\n        st.push(i);\n    }\n    st = stack<int>();\n    for (int i = n - 1; i >= 0; i--) {\n        while (!st.empty() && heights[st.top()] >= heights[i]) st.pop();\n        if (!st.empty()) right[i] = st.top();\n        st.push(i);\n    }\n    int best = 0;\n    for (int i = 0; i < n; i++) {\n        best = max(best, heights[i] * (right[i] - left[i] - 1));   // bar i at full height\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int largestRectangleArea(vector<int>& heights) {\n        int n = heights.size();\n\n        // left[i]: index of the nearest shorter bar to the left of i (-1 if none).\n        vector<int> left(n, -1);\n        stack<int> bars;\n        for (int i = 0; i < n; i++) {\n            while (!bars.empty() && heights[bars.top()] >= heights[i]) {\n                bars.pop();\n            }\n            if (!bars.empty()) {\n                left[i] = bars.top();\n            }\n            bars.push(i);\n        }\n\n        // right[i]: index of the nearest shorter bar to the right of i (n if none).\n        vector<int> right(n, n);\n        bars = stack<int>();\n        for (int i = n - 1; i >= 0; i--) {\n            while (!bars.empty() && heights[bars.top()] >= heights[i]) {\n                bars.pop();\n            }\n            if (!bars.empty()) {\n                right[i] = bars.top();\n            }\n            bars.push(i);\n        }\n\n        // Bar i at full height stretches between those two walls.\n        int best = 0;\n        for (int i = 0; i < n; i++) {\n            int width = right[i] - left[i] - 1;\n            best = max(best, heights[i] * width);\n        }\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def largest_rectangle_area(heights):\n    n = len(heights)\n\n    # left[i]: index of the nearest shorter bar to the left of i (-1 if none).\n    left = [-1] * n\n    stack = []\n    for i in range(n):\n        while stack and heights[stack[-1]] >= heights[i]:\n            stack.pop()\n        if stack:\n            left[i] = stack[-1]\n        stack.append(i)\n\n    # right[i]: index of the nearest shorter bar to the right of i (n if none).\n    right = [n] * n\n    stack = []\n    for i in range(n - 1, -1, -1):\n        while stack and heights[stack[-1]] >= heights[i]:\n            stack.pop()\n        if stack:\n            right[i] = stack[-1]\n        stack.append(i)\n\n    # Bar i at full height stretches between those two walls.\n    best = 0\n    for i in range(n):\n        width = right[i] - left[i] - 1\n        best = max(best, heights[i] * width)\n    return best"
     },
     {
       "type": "paragraph",
@@ -2945,23 +2935,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function largestRectangleArea(heights) {\n  const stack = [];                  // indexes; their heights increase upward\n  let best = 0;\n  for (let i = 0; i <= heights.length; i++) {\n    const h = i === heights.length ? 0 : heights[i];   // a 0 at the end empties the stack\n    while (stack.length > 0 && heights[stack[stack.length - 1]] > h) {\n      const height = heights[stack.pop()];\n      const left = stack.length > 0 ? stack[stack.length - 1] : -1;\n      const width = i - left - 1;          // between the shorter bars on each side\n      best = Math.max(best, height * width);\n    }\n    stack.push(i);\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def largest_rectangle_area(heights):\n    stack = []                       # indexes; their heights increase upward\n    best = 0\n    for i in range(len(heights) + 1):\n        h = 0 if i == len(heights) else heights[i]   # a 0 at the end empties the stack\n        while stack and heights[stack[-1]] > h:\n            height = heights[stack.pop()]\n            left = stack[-1] if stack else -1\n            width = i - left - 1             # between the shorter bars on each side\n            best = max(best, height * width)\n        stack.append(i)\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int largestRectangleArea(int[] heights) {\n    Deque<Integer> stack = new ArrayDeque<>();   // indexes; their heights increase upward\n    int best = 0;\n    for (int i = 0; i <= heights.length; i++) {\n        int h = i == heights.length ? 0 : heights[i];   // a 0 at the end empties the stack\n        while (!stack.isEmpty() && heights[stack.peek()] > h) {\n            int height = heights[stack.pop()];\n            int left = stack.isEmpty() ? -1 : stack.peek();\n            int width = i - left - 1;            // between the shorter bars on each side\n            best = Math.max(best, height * width);\n        }\n        stack.push(i);\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int largestRectangleArea(int[] heights) {\n        // Indexes of bars; their heights get taller towards the top.\n        Deque<Integer> stack = new ArrayDeque<>();\n        int best = 0;\n\n        // One extra step at the end, with height 0, empties the stack.\n        for (int i = 0; i <= heights.length; i++) {\n            int h = (i == heights.length) ? 0 : heights[i];\n\n            // A shorter bar: every taller bar on the stack ends here.\n            while (!stack.isEmpty() && heights[stack.peek()] > h) {\n                int height = heights[stack.pop()];\n\n                // It stretches between the shorter bars on each side.\n                int left = stack.isEmpty() ? -1 : stack.peek();\n                int width = i - left - 1;\n                best = Math.max(best, height * width);\n            }\n            stack.push(i);\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int largestRectangleArea(vector<int>& heights) {\n    stack<int> st;                       // indexes; their heights increase upward\n    int best = 0;\n    int n = heights.size();\n    for (int i = 0; i <= n; i++) {\n        int h = i == n ? 0 : heights[i];     // a 0 at the end empties the stack\n        while (!st.empty() && heights[st.top()] > h) {\n            int height = heights[st.top()];\n            st.pop();\n            int left = st.empty() ? -1 : st.top();\n            int width = i - left - 1;        // between the shorter bars on each side\n            best = max(best, height * width);\n        }\n        st.push(i);\n    }\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    int largestRectangleArea(vector<int>& heights) {\n        // Indexes of bars; their heights get taller towards the top.\n        stack<int> bars;\n        int best = 0;\n        int n = heights.size();\n\n        // One extra step at the end, with height 0, empties the stack.\n        for (int i = 0; i <= n; i++) {\n            int h = (i == n) ? 0 : heights[i];\n\n            // A shorter bar: every taller bar on the stack ends here.\n            while (!bars.empty() && heights[bars.top()] > h) {\n                int height = heights[bars.top()];\n                bars.pop();\n\n                // It stretches between the shorter bars on each side.\n                int left = bars.empty() ? -1 : bars.top();\n                int width = i - left - 1;\n                best = max(best, height * width);\n            }\n            bars.push(i);\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def largest_rectangle_area(heights):\n    # Indexes of bars; their heights get taller towards the top.\n    stack = []\n    best = 0\n\n    # One extra step at the end, with height 0, empties the stack.\n    for i in range(len(heights) + 1):\n        h = 0 if i == len(heights) else heights[i]\n\n        # A shorter bar: every taller bar on the stack ends here.\n        while stack and heights[stack[-1]] > h:\n            height = heights[stack.pop()]\n\n            # It stretches between the shorter bars on each side.\n            left = stack[-1] if stack else -1\n            width = i - left - 1\n            best = max(best, height * width)\n        stack.append(i)\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -3017,5 +3002,5 @@
       "text": "**Related:** **Maximal Rectangle** (the largest rectangle of 1s in a binary matrix) runs this exact algorithm once per row, treating each row as the floor of a histogram."
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:27:02.599Z"
 }

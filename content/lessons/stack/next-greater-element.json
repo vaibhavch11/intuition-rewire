@@ -839,23 +839,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function nextGreaterElement(nums1, nums2) {\n  return nums1.map((x) => {\n    let j = nums2.indexOf(x);              // find x in nums2\n    for (j = j + 1; j < nums2.length; j++) {\n      if (nums2[j] > x) return nums2[j];   // the first bigger one to its right\n    }\n    return -1;\n  });\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def next_greater_element(nums1, nums2):\n    ans = []\n    for x in nums1:\n        j = nums2.index(x)                 # find x in nums2\n        found = -1\n        for k in range(j + 1, len(nums2)):\n            if nums2[k] > x:\n                found = nums2[k]           # the first bigger one to its right\n                break\n        ans.append(found)\n    return ans"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int[] nextGreaterElement(int[] nums1, int[] nums2) {\n    int[] ans = new int[nums1.length];\n    for (int i = 0; i < nums1.length; i++) {\n        int j = 0;\n        while (nums2[j] != nums1[i]) j++;  // find x in nums2\n        ans[i] = -1;\n        for (j = j + 1; j < nums2.length; j++) {\n            if (nums2[j] > nums1[i]) {\n                ans[i] = nums2[j];         // the first bigger one to its right\n                break;\n            }\n        }\n    }\n    return ans;\n}"
+      "code": "class Solution {\n    public int[] nextGreaterElement(int[] nums1, int[] nums2) {\n        int[] ans = new int[nums1.length];\n\n        for (int i = 0; i < nums1.length; i++) {\n            // Find where nums1[i] sits in nums2.\n            int j = 0;\n            while (nums2[j] != nums1[i]) {\n                j++;\n            }\n\n            // Scan to its right for the first bigger number.\n            ans[i] = -1;\n            for (int k = j + 1; k < nums2.length; k++) {\n                if (nums2[k] > nums1[i]) {\n                    ans[i] = nums2[k];\n                    break;\n                }\n            }\n        }\n\n        return ans;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> nextGreaterElement(vector<int>& nums1, vector<int>& nums2) {\n    vector<int> ans;\n    for (int x : nums1) {\n        int j = find(nums2.begin(), nums2.end(), x) - nums2.begin();   // find x in nums2\n        int found = -1;\n        for (j = j + 1; j < (int)nums2.size(); j++) {\n            if (nums2[j] > x) {\n                found = nums2[j];          // the first bigger one to its right\n                break;\n            }\n        }\n        ans.push_back(found);\n    }\n    return ans;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> nextGreaterElement(vector<int>& nums1, vector<int>& nums2) {\n        vector<int> ans;\n\n        for (int x : nums1) {\n            // Find where x sits in nums2.\n            int j = 0;\n            while (nums2[j] != x) {\n                j++;\n            }\n\n            // Scan to its right for the first bigger number.\n            int found = -1;\n            for (int k = j + 1; k < nums2.size(); k++) {\n                if (nums2[k] > x) {\n                    found = nums2[k];\n                    break;\n                }\n            }\n            ans.push_back(found);\n        }\n\n        return ans;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def next_greater_element(nums1, nums2):\n    ans = []\n\n    for x in nums1:\n        # Find where x sits in nums2.\n        j = nums2.index(x)\n\n        # Scan to its right for the first bigger number.\n        found = -1\n        for k in range(j + 1, len(nums2)):\n            if nums2[k] > x:\n                found = nums2[k]\n                break\n        ans.append(found)\n\n    return ans"
     },
     {
       "type": "paragraph",
@@ -1732,23 +1727,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function nextGreaterElement(nums1, nums2) {\n  const next = new Map();                  // value -> its next greater element\n  const stack = [];                        // candidates, decreasing upward\n  for (let i = nums2.length - 1; i >= 0; i--) {\n    const x = nums2[i];\n    while (stack.length > 0 && stack[stack.length - 1] <= x) stack.pop();\n    next.set(x, stack.length > 0 ? stack[stack.length - 1] : -1);\n    stack.push(x);\n  }\n  return nums1.map((x) => next.get(x));\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def next_greater_element(nums1, nums2):\n    nxt = {}                               # value -> its next greater element\n    stack = []                             # candidates, decreasing upward\n    for x in reversed(nums2):\n        while stack and stack[-1] <= x:\n            stack.pop()\n        nxt[x] = stack[-1] if stack else -1\n        stack.append(x)\n    return [nxt[x] for x in nums1]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int[] nextGreaterElement(int[] nums1, int[] nums2) {\n    Map<Integer, Integer> next = new HashMap<>();   // value -> its next greater element\n    Deque<Integer> stack = new ArrayDeque<>();      // candidates, decreasing upward\n    for (int i = nums2.length - 1; i >= 0; i--) {\n        int x = nums2[i];\n        while (!stack.isEmpty() && stack.peek() <= x) stack.pop();\n        next.put(x, stack.isEmpty() ? -1 : stack.peek());\n        stack.push(x);\n    }\n    int[] ans = new int[nums1.length];\n    for (int i = 0; i < nums1.length; i++) ans[i] = next.get(nums1[i]);\n    return ans;\n}"
+      "code": "class Solution {\n    public int[] nextGreaterElement(int[] nums1, int[] nums2) {\n        // Each value in nums2 -> its next greater element.\n        Map<Integer, Integer> next = new HashMap<>();\n\n        // Candidates seen so far (to the right), getting smaller towards the top.\n        Deque<Integer> stack = new ArrayDeque<>();\n\n        // Walk nums2 from right to left.\n        for (int i = nums2.length - 1; i >= 0; i--) {\n            int x = nums2[i];\n\n            // Anything not bigger than x can never be an answer again.\n            while (!stack.isEmpty() && stack.peek() <= x) {\n                stack.pop();\n            }\n\n            // What's left on top is the first bigger number to x's right.\n            if (stack.isEmpty()) {\n                next.put(x, -1);\n            } else {\n                next.put(x, stack.peek());\n            }\n            stack.push(x);\n        }\n\n        // Look up the answer for each number of nums1.\n        int[] ans = new int[nums1.length];\n        for (int i = 0; i < nums1.length; i++) {\n            ans[i] = next.get(nums1[i]);\n        }\n        return ans;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> nextGreaterElement(vector<int>& nums1, vector<int>& nums2) {\n    unordered_map<int, int> next;          // value -> its next greater element\n    stack<int> st;                         // candidates, decreasing upward\n    for (int i = (int)nums2.size() - 1; i >= 0; i--) {\n        int x = nums2[i];\n        while (!st.empty() && st.top() <= x) st.pop();\n        next[x] = st.empty() ? -1 : st.top();\n        st.push(x);\n    }\n    vector<int> ans;\n    for (int x : nums1) ans.push_back(next[x]);\n    return ans;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> nextGreaterElement(vector<int>& nums1, vector<int>& nums2) {\n        // Each value in nums2 -> its next greater element.\n        unordered_map<int, int> next;\n\n        // Candidates seen so far (to the right), getting smaller towards the top.\n        stack<int> candidates;\n\n        // Walk nums2 from right to left.\n        for (int i = nums2.size() - 1; i >= 0; i--) {\n            int x = nums2[i];\n\n            // Anything not bigger than x can never be an answer again.\n            while (!candidates.empty() && candidates.top() <= x) {\n                candidates.pop();\n            }\n\n            // What's left on top is the first bigger number to x's right.\n            if (candidates.empty()) {\n                next[x] = -1;\n            } else {\n                next[x] = candidates.top();\n            }\n            candidates.push(x);\n        }\n\n        // Look up the answer for each number of nums1.\n        vector<int> ans;\n        for (int x : nums1) {\n            ans.push_back(next[x]);\n        }\n        return ans;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def next_greater_element(nums1, nums2):\n    # Each value in nums2 -> its next greater element.\n    nxt = {}\n\n    # Candidates seen so far (to the right), getting smaller towards the top.\n    stack = []\n\n    # Walk nums2 from right to left.\n    for i in range(len(nums2) - 1, -1, -1):\n        x = nums2[i]\n\n        # Anything not bigger than x can never be an answer again.\n        while stack and stack[-1] <= x:\n            stack.pop()\n\n        # What's left on top is the first bigger number to x's right.\n        if stack:\n            nxt[x] = stack[-1]\n        else:\n            nxt[x] = -1\n        stack.append(x)\n\n    # Look up the answer for each number of nums1.\n    ans = []\n    for x in nums1:\n        ans.append(nxt[x])\n    return ans"
     },
     {
       "type": "paragraph",
@@ -2620,23 +2610,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function nextGreaterElement(nums1, nums2) {\n  const ans = new Array(nums1.length).fill(-1);\n  const slot = new Map();                 // value -> its index in nums1\n  nums1.forEach((x, i) => slot.set(x, i));\n  const waiting = [];                     // still looking for something bigger\n  for (const x of nums2) {\n    while (waiting.length > 0 && waiting[waiting.length - 1] < x) {\n      const y = waiting.pop();            // x is y's next greater element\n      if (slot.has(y)) ans[slot.get(y)] = x;\n    }\n    waiting.push(x);\n  }\n  return ans;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def next_greater_element(nums1, nums2):\n    ans = [-1] * len(nums1)\n    slot = {x: i for i, x in enumerate(nums1)}   # value -> its index in nums1\n    waiting = []                                 # still looking for something bigger\n    for x in nums2:\n        while waiting and waiting[-1] < x:\n            y = waiting.pop()                    # x is y's next greater element\n            if y in slot:\n                ans[slot[y]] = x\n        waiting.append(x)\n    return ans"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int[] nextGreaterElement(int[] nums1, int[] nums2) {\n    int[] ans = new int[nums1.length];\n    Arrays.fill(ans, -1);\n    Map<Integer, Integer> slot = new HashMap<>();   // value -> its index in nums1\n    for (int i = 0; i < nums1.length; i++) slot.put(nums1[i], i);\n    Deque<Integer> waiting = new ArrayDeque<>();    // still looking for something bigger\n    for (int x : nums2) {\n        while (!waiting.isEmpty() && waiting.peek() < x) {\n            int y = waiting.pop();                  // x is y's next greater element\n            Integer i = slot.get(y);\n            if (i != null) ans[i] = x;\n        }\n        waiting.push(x);\n    }\n    return ans;\n}"
+      "code": "class Solution {\n    public int[] nextGreaterElement(int[] nums1, int[] nums2) {\n        // Every answer starts as -1 (\"nothing bigger\").\n        int[] ans = new int[nums1.length];\n        Arrays.fill(ans, -1);\n\n        // Each value of nums1 -> its index in nums1.\n        Map<Integer, Integer> slot = new HashMap<>();\n        for (int i = 0; i < nums1.length; i++) {\n            slot.put(nums1[i], i);\n        }\n\n        // Numbers still waiting for something bigger to show up.\n        Deque<Integer> waiting = new ArrayDeque<>();\n\n        for (int x : nums2) {\n            // x is the next greater element of every smaller number waiting.\n            while (!waiting.isEmpty() && waiting.peek() < x) {\n                int y = waiting.pop();\n                if (slot.containsKey(y)) {\n                    ans[slot.get(y)] = x;\n                }\n            }\n            waiting.push(x);\n        }\n\n        return ans;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> nextGreaterElement(vector<int>& nums1, vector<int>& nums2) {\n    vector<int> ans(nums1.size(), -1);\n    unordered_map<int, int> slot;           // value -> its index in nums1\n    for (int i = 0; i < (int)nums1.size(); i++) slot[nums1[i]] = i;\n    stack<int> waiting;                     // still looking for something bigger\n    for (int x : nums2) {\n        while (!waiting.empty() && waiting.top() < x) {\n            int y = waiting.top();          // x is y's next greater element\n            waiting.pop();\n            auto it = slot.find(y);\n            if (it != slot.end()) ans[it->second] = x;\n        }\n        waiting.push(x);\n    }\n    return ans;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> nextGreaterElement(vector<int>& nums1, vector<int>& nums2) {\n        // Every answer starts as -1 (\"nothing bigger\").\n        vector<int> ans(nums1.size(), -1);\n\n        // Each value of nums1 -> its index in nums1.\n        unordered_map<int, int> slot;\n        for (int i = 0; i < nums1.size(); i++) {\n            slot[nums1[i]] = i;\n        }\n\n        // Numbers still waiting for something bigger to show up.\n        stack<int> waiting;\n\n        for (int x : nums2) {\n            // x is the next greater element of every smaller number waiting.\n            while (!waiting.empty() && waiting.top() < x) {\n                int y = waiting.top();\n                waiting.pop();\n                if (slot.count(y)) {\n                    ans[slot[y]] = x;\n                }\n            }\n            waiting.push(x);\n        }\n\n        return ans;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def next_greater_element(nums1, nums2):\n    # Every answer starts as -1 (\"nothing bigger\").\n    ans = [-1] * len(nums1)\n\n    # Each value of nums1 -> its index in nums1.\n    slot = {}\n    for i in range(len(nums1)):\n        slot[nums1[i]] = i\n\n    # Numbers still waiting for something bigger to show up.\n    waiting = []\n\n    for x in nums2:\n        # x is the next greater element of every smaller number waiting.\n        while waiting and waiting[-1] < x:\n            y = waiting.pop()\n            if y in slot:\n                ans[slot[y]] = x\n        waiting.append(x)\n\n    return ans"
     },
     {
       "type": "paragraph",
@@ -2687,5 +2672,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:27:02.572Z"
 }

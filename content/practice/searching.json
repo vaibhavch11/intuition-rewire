@@ -1,0 +1,61 @@
+{
+  "binary-search": {
+    "describe": "nums is sorted. Return the index of target, or -1 if it isn't there.",
+    "fn": "search",
+    "params": [["nums", "int[]"], ["target", "int"]],
+    "returns": "int",
+    "examples": [
+      [[-1, 0, 3, 5, 9, 12], 9, 4],
+      [[-1, 0, 3, 5, 9, 12], 2, -1],
+      [[5], 5, 0],
+      [[2, 4, 6, 8], 2, 0]
+    ]
+  },
+  "first-and-last-position": {
+    "describe": "nums is sorted. Return [first index, last index] of target, or [-1, -1].",
+    "fn": "searchRange",
+    "params": [["nums", "int[]"], ["target", "int"]],
+    "returns": "int[]",
+    "examples": [
+      [[5, 7, 7, 8, 8, 10], 8, [3, 4]],
+      [[5, 7, 7, 8, 8, 10], 6, [-1, -1]],
+      [[], 0, [-1, -1]],
+      [[2, 2, 2], 2, [0, 2]]
+    ]
+  },
+  "search-in-rotated-sorted-array": {
+    "describe": "nums is a sorted array rotated at some point. Return the index of target, or -1.",
+    "fn": "search",
+    "params": [["nums", "int[]"], ["target", "int"]],
+    "returns": "int",
+    "examples": [
+      [[4, 5, 6, 7, 0, 1, 2], 0, 4],
+      [[4, 5, 6, 7, 0, 1, 2], 3, -1],
+      [[1], 0, -1],
+      [[3, 1], 1, 1]
+    ]
+  },
+  "find-peak-element": {
+    "describe": "Return the index of a peak: a value bigger than its neighbours.",
+    "fn": "findPeakElement",
+    "params": [["nums", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[1, 2, 3, 1], 2],
+      [[10, 20, 30, 40, 50], 4],
+      [[5, 4, 3], 0],
+      [[1, 3, 2], 1]
+    ]
+  },
+  "koko-eating-bananas": {
+    "describe": "Return the slowest eating speed (bananas an hour) that finishes every pile within h hours.",
+    "fn": "minEatingSpeed",
+    "params": [["piles", "int[]"], ["h", "int"]],
+    "returns": "int",
+    "examples": [
+      [[3, 6, 7, 11], 8, 4],
+      [[30, 11, 23, 4, 20], 5, 30],
+      [[30, 11, 23, 4, 20], 6, 23]
+    ]
+  }
+}

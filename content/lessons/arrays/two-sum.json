@@ -633,23 +633,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function twoSum(nums, target) {\n  for (let i = 0; i < nums.length; i++) {\n    for (let j = i + 1; j < nums.length; j++) {\n      if (nums[i] + nums[j] === target) return [i, j];\n    }\n  }\n  return [];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def two_sum(nums, target):\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                return [i, j]\n    return []"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = i + 1; j < nums.length; j++) {\n                if (nums[i] + nums[j] == target) return new int[]{i, j};\n            }\n        }\n        return new int[0];\n    }\n}"
+      "code": "class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        // Try every pair (i, j), with j always after i.\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = i + 1; j < nums.length; j++) {\n\n                // Found two numbers that add up to target.\n                if (nums[i] + nums[j] == target) {\n                    return new int[]{i, j};\n                }\n            }\n        }\n\n        // No pair adds up to target.\n        return new int[0];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    vector<int> twoSum(vector<int>& nums, int target) {\n        for (int i = 0; i < nums.size(); i++) {\n            for (int j = i + 1; j < nums.size(); j++) {\n                if (nums[i] + nums[j] == target) return {i, j};\n            }\n        }\n        return {};\n    }\n};"
+      "code": "class Solution {\npublic:\n    vector<int> twoSum(vector<int>& nums, int target) {\n        int n = nums.size();\n\n        // Try every pair (i, j), with j always after i.\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n\n                // Found two numbers that add up to target.\n                if (nums[i] + nums[j] == target) {\n                    return {i, j};\n                }\n            }\n        }\n\n        // No pair adds up to target.\n        return {};\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def two_sum(nums, target):\n    # Try every pair (i, j), with j always after i.\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n\n            # Found two numbers that add up to target.\n            if nums[i] + nums[j] == target:\n                return [i, j]\n\n    # No pair adds up to target.\n    return []"
     },
     {
       "type": "paragraph",
@@ -678,23 +673,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function twoSum(nums, target) {\n  // Indices ordered by value, so we can still report original positions.\n  const order = nums.map((_, i) => i).sort((a, b) => nums[a] - nums[b]);\n  let left = 0, right = order.length - 1;\n  while (left < right) {\n    const sum = nums[order[left]] + nums[order[right]];\n    if (sum === target) return [order[left], order[right]].sort((a, b) => a - b);\n    if (sum < target) left++;\n    else right--;\n  }\n  return [];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def two_sum(nums, target):\n    # Indices ordered by value, so we can still report original positions.\n    order = sorted(range(len(nums)), key=lambda i: nums[i])\n    left, right = 0, len(nums) - 1\n    while left < right:\n        total = nums[order[left]] + nums[order[right]]\n        if total == target:\n            return sorted([order[left], order[right]])\n        if total < target:\n            left += 1\n        else:\n            right -= 1\n    return []"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        // Indices ordered by value, so we can still report original positions.\n        Integer[] order = new Integer[nums.length];\n        for (int i = 0; i < nums.length; i++) order[i] = i;\n        Arrays.sort(order, (a, b) -> Integer.compare(nums[a], nums[b]));\n        int left = 0, right = nums.length - 1;\n        while (left < right) {\n            int sum = nums[order[left]] + nums[order[right]];\n            if (sum == target) {\n                int a = order[left], b = order[right];\n                return new int[]{Math.min(a, b), Math.max(a, b)};\n            }\n            if (sum < target) left++;\n            else right--;\n        }\n        return new int[0];\n    }\n}"
+      "code": "class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        int n = nums.length;\n\n        // Sorting the numbers would lose their original positions,\n        // so sort their indices instead: smallest value first.\n        Integer[] order = new Integer[n];\n        for (int i = 0; i < n; i++) {\n            order[i] = i;\n        }\n        Arrays.sort(order, (a, b) -> Integer.compare(nums[a], nums[b]));\n\n        // Start at both ends: the smallest value and the largest.\n        int left = 0;\n        int right = n - 1;\n\n        while (left < right) {\n            int sum = nums[order[left]] + nums[order[right]];\n\n            if (sum == target) {\n                // Found it: return the two original indices, smaller first.\n                int first = Math.min(order[left], order[right]);\n                int second = Math.max(order[left], order[right]);\n                return new int[]{first, second};\n            } else if (sum < target) {\n                // Too small: move left to a bigger value.\n                left++;\n            } else {\n                // Too big: move right to a smaller value.\n                right--;\n            }\n        }\n\n        return new int[0];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    vector<int> twoSum(vector<int>& nums, int target) {\n        // Indices ordered by value, so we can still report original positions.\n        vector<int> order(nums.size());\n        iota(order.begin(), order.end(), 0);\n        sort(order.begin(), order.end(), [&](int a, int b) { return nums[a] < nums[b]; });\n        int left = 0, right = nums.size() - 1;\n        while (left < right) {\n            int sum = nums[order[left]] + nums[order[right]];\n            if (sum == target) {\n                return {min(order[left], order[right]), max(order[left], order[right])};\n            }\n            if (sum < target) left++;\n            else right--;\n        }\n        return {};\n    }\n};"
+      "code": "class Solution {\npublic:\n    vector<int> twoSum(vector<int>& nums, int target) {\n        int n = nums.size();\n\n        // Sorting the numbers would lose their original positions,\n        // so sort their indices instead: smallest value first.\n        vector<int> order(n);\n        for (int i = 0; i < n; i++) {\n            order[i] = i;\n        }\n        sort(order.begin(), order.end(), [&](int a, int b) {\n            return nums[a] < nums[b];\n        });\n\n        // Start at both ends: the smallest value and the largest.\n        int left = 0;\n        int right = n - 1;\n\n        while (left < right) {\n            int sum = nums[order[left]] + nums[order[right]];\n\n            if (sum == target) {\n                // Found it: return the two original indices, smaller first.\n                int first = min(order[left], order[right]);\n                int second = max(order[left], order[right]);\n                return {first, second};\n            } else if (sum < target) {\n                // Too small: move left to a bigger value.\n                left++;\n            } else {\n                // Too big: move right to a smaller value.\n                right--;\n            }\n        }\n\n        return {};\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def two_sum(nums, target):\n    n = len(nums)\n\n    # Sorting the numbers would lose their original positions,\n    # so sort their indices instead: smallest value first.\n    order = list(range(n))\n    order.sort(key=lambda i: nums[i])\n\n    # Start at both ends: the smallest value and the largest.\n    left = 0\n    right = n - 1\n\n    while left < right:\n        total = nums[order[left]] + nums[order[right]]\n\n        if total == target:\n            # Found it: return the two original indices, smaller first.\n            first = min(order[left], order[right])\n            second = max(order[left], order[right])\n            return [first, second]\n        elif total < target:\n            # Too small: move left to a bigger value.\n            left += 1\n        else:\n            # Too big: move right to a smaller value.\n            right -= 1\n\n    return []"
     },
     {
       "type": "paragraph",
@@ -1531,23 +1521,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function twoSum(nums, target) {\n  const seen = new Map();   // value -> index\n  for (let i = 0; i < nums.length; i++) {\n    const need = target - nums[i];\n    if (seen.has(need)) return [seen.get(need), i];\n    seen.set(nums[i], i);\n  }\n  return [];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def two_sum(nums, target):\n    seen = {}   # value -> index\n    for i, x in enumerate(nums):\n        need = target - x\n        if need in seen:\n            return [seen[need], i]\n        seen[x] = i\n    return []"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        Map<Integer, Integer> seen = new HashMap<>();   // value -> index\n        for (int i = 0; i < nums.length; i++) {\n            int need = target - nums[i];\n            if (seen.containsKey(need)) return new int[]{seen.get(need), i};\n            seen.put(nums[i], i);\n        }\n        return new int[0];\n    }\n}"
+      "code": "class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        // Every number we've passed so far: value -> its index.\n        Map<Integer, Integer> seen = new HashMap<>();\n\n        for (int i = 0; i < nums.length; i++) {\n            // The partner nums[i] needs to reach target.\n            int need = target - nums[i];\n\n            // Seen that partner already? Then this pair is the answer.\n            if (seen.containsKey(need)) {\n                return new int[]{seen.get(need), i};\n            }\n\n            // Not yet: remember this number and where it was.\n            seen.put(nums[i], i);\n        }\n\n        return new int[0];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    vector<int> twoSum(vector<int>& nums, int target) {\n        unordered_map<int, int> seen;   // value -> index\n        for (int i = 0; i < nums.size(); i++) {\n            int need = target - nums[i];\n            if (seen.count(need)) return {seen[need], i};\n            seen[nums[i]] = i;\n        }\n        return {};\n    }\n};"
+      "code": "class Solution {\npublic:\n    vector<int> twoSum(vector<int>& nums, int target) {\n        // Every number we've passed so far: value -> its index.\n        unordered_map<int, int> seen;\n\n        for (int i = 0; i < nums.size(); i++) {\n            // The partner nums[i] needs to reach target.\n            int need = target - nums[i];\n\n            // Seen that partner already? Then this pair is the answer.\n            if (seen.count(need)) {\n                return {seen[need], i};\n            }\n\n            // Not yet: remember this number and where it was.\n            seen[nums[i]] = i;\n        }\n\n        return {};\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def two_sum(nums, target):\n    # Every number we've passed so far: value -> its index.\n    seen = {}\n\n    for i in range(len(nums)):\n        # The partner nums[i] needs to reach target.\n        need = target - nums[i]\n\n        # Seen that partner already? Then this pair is the answer.\n        if need in seen:\n            return [seen[need], i]\n\n        # Not yet: remember this number and where it was.\n        seen[nums[i]] = i\n\n    return []"
     },
     {
       "type": "paragraph",
@@ -1598,5 +1583,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:19:49.189Z"
 }

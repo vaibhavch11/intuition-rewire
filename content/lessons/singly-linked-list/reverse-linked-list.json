@@ -2070,23 +2070,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function reverseList(head) {\n  const values = [];\n  for (let curr = head; curr !== null; curr = curr.next) values.push(curr.val);\n  for (let curr = head; curr !== null; curr = curr.next) {\n    curr.val = values.pop();   // last value first\n  }\n  return head;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def reverse_list(head):\n    values = []\n    curr = head\n    while curr is not None:\n        values.append(curr.val)\n        curr = curr.next\n    curr = head\n    while curr is not None:\n        curr.val = values.pop()   # last value first\n        curr = curr.next\n    return head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode reverseList(ListNode head) {\n        List<Integer> values = new ArrayList<>();\n        for (ListNode curr = head; curr != null; curr = curr.next) values.add(curr.val);\n        int i = values.size() - 1;\n        for (ListNode curr = head; curr != null; curr = curr.next) {\n            curr.val = values.get(i--);   // last value first\n        }\n        return head;\n    }\n}"
+      "code": "class Solution {\n    public ListNode reverseList(ListNode head) {\n        // Pass 1: copy every value into a list.\n        List<Integer> values = new ArrayList<>();\n        ListNode curr = head;\n        while (curr != null) {\n            values.add(curr.val);\n            curr = curr.next;\n        }\n\n        // Pass 2: write the values back, last one first.\n        int i = values.size() - 1;\n        curr = head;\n        while (curr != null) {\n            curr.val = values.get(i);\n            i--;\n            curr = curr.next;\n        }\n\n        return head;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* reverseList(ListNode* head) {\n        vector<int> values;\n        for (ListNode* curr = head; curr != nullptr; curr = curr->next) values.push_back(curr->val);\n        for (ListNode* curr = head; curr != nullptr; curr = curr->next) {\n            curr->val = values.back();   // last value first\n            values.pop_back();\n        }\n        return head;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* reverseList(ListNode* head) {\n        // Pass 1: copy every value into a vector.\n        vector<int> values;\n        ListNode* curr = head;\n        while (curr != nullptr) {\n            values.push_back(curr->val);\n            curr = curr->next;\n        }\n\n        // Pass 2: write the values back, last one first.\n        curr = head;\n        while (curr != nullptr) {\n            curr->val = values.back();\n            values.pop_back();\n            curr = curr->next;\n        }\n\n        return head;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def reverse_list(head):\n    # Pass 1: copy every value into a list.\n    values = []\n    curr = head\n    while curr is not None:\n        values.append(curr.val)\n        curr = curr.next\n\n    # Pass 2: write the values back, last one first.\n    curr = head\n    while curr is not None:\n        curr.val = values.pop()\n        curr = curr.next\n\n    return head"
     },
     {
       "type": "paragraph",
@@ -3307,23 +3302,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function reverseList(head) {\n  if (head === null || head.next === null) return head;   // 0 or 1 node: already reversed\n  const newHead = reverseList(head.next);   // reverse everything after head\n  head.next.next = head;   // the node after head now points back to it\n  head.next = null;        // head becomes the tail\n  return newHead;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def reverse_list(head):\n    if head is None or head.next is None:   # 0 or 1 node: already reversed\n        return head\n    new_head = reverse_list(head.next)      # reverse everything after head\n    head.next.next = head    # the node after head now points back to it\n    head.next = None         # head becomes the tail\n    return new_head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode reverseList(ListNode head) {\n        if (head == null || head.next == null) return head;   // 0 or 1 node: already reversed\n        ListNode newHead = reverseList(head.next);   // reverse everything after head\n        head.next.next = head;   // the node after head now points back to it\n        head.next = null;        // head becomes the tail\n        return newHead;\n    }\n}"
+      "code": "class Solution {\n    public ListNode reverseList(ListNode head) {\n        // 0 or 1 node: already reversed.\n        if (head == null || head.next == null) {\n            return head;\n        }\n\n        // Trust the recursion to reverse everything after head.\n        ListNode newHead = reverseList(head.next);\n\n        // The node after head is now the tail of that reversed part:\n        // make it point back to head, and make head the new tail.\n        head.next.next = head;\n        head.next = null;\n\n        return newHead;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* reverseList(ListNode* head) {\n        if (head == nullptr || head->next == nullptr) return head;   // 0 or 1 node: already reversed\n        ListNode* newHead = reverseList(head->next);   // reverse everything after head\n        head->next->next = head;   // the node after head now points back to it\n        head->next = nullptr;      // head becomes the tail\n        return newHead;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* reverseList(ListNode* head) {\n        // 0 or 1 node: already reversed.\n        if (head == nullptr || head->next == nullptr) {\n            return head;\n        }\n\n        // Trust the recursion to reverse everything after head.\n        ListNode* newHead = reverseList(head->next);\n\n        // The node after head is now the tail of that reversed part:\n        // make it point back to head, and make head the new tail.\n        head->next->next = head;\n        head->next = nullptr;\n\n        return newHead;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def reverse_list(head):\n    # 0 or 1 node: already reversed.\n    if head is None or head.next is None:\n        return head\n\n    # Trust the recursion to reverse everything after head.\n    new_head = reverse_list(head.next)\n\n    # The node after head is now the tail of that reversed part:\n    # make it point back to head, and make head the new tail.\n    head.next.next = head\n    head.next = None\n\n    return new_head"
     },
     {
       "type": "paragraph",
@@ -4620,23 +4610,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function reverseList(head) {\n  let prev = null;\n  let curr = head;\n  while (curr !== null) {\n    const next = curr.next;   // 1. bookmark the rest\n    curr.next = prev;         // 2. flip the arrow\n    prev = curr;              // 3. step prev forward\n    curr = next;              // 4. step curr forward\n  }\n  return prev;                // the old tail is the new head\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def reverse_list(head):\n    prev, curr = None, head\n    while curr is not None:\n        nxt = curr.next     # 1. bookmark the rest\n        curr.next = prev    # 2. flip the arrow\n        prev = curr         # 3. step prev forward\n        curr = nxt          # 4. step curr forward\n    return prev             # the old tail is the new head"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode reverseList(ListNode head) {\n        ListNode prev = null, curr = head;\n        while (curr != null) {\n            ListNode next = curr.next;   // 1. bookmark the rest\n            curr.next = prev;            // 2. flip the arrow\n            prev = curr;                 // 3. step prev forward\n            curr = next;                 // 4. step curr forward\n        }\n        return prev;                     // the old tail is the new head\n    }\n}"
+      "code": "class Solution {\n    public ListNode reverseList(ListNode head) {\n        // prev: the part already reversed. curr: the node we're working on.\n        ListNode prev = null;\n        ListNode curr = head;\n\n        while (curr != null) {\n            // 1. Bookmark the rest of the list before we break the link.\n            ListNode next = curr.next;\n            // 2. Flip the arrow: point back instead of forward.\n            curr.next = prev;\n            // 3. Step prev forward ...\n            prev = curr;\n            // 4. ... and step curr forward.\n            curr = next;\n        }\n\n        // The old tail is the new head.\n        return prev;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* reverseList(ListNode* head) {\n        ListNode* prev = nullptr;\n        ListNode* curr = head;\n        while (curr != nullptr) {\n            ListNode* next = curr->next;   // 1. bookmark the rest\n            curr->next = prev;             // 2. flip the arrow\n            prev = curr;                   // 3. step prev forward\n            curr = next;                   // 4. step curr forward\n        }\n        return prev;                       // the old tail is the new head\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* reverseList(ListNode* head) {\n        // prev: the part already reversed. curr: the node we're working on.\n        ListNode* prev = nullptr;\n        ListNode* curr = head;\n\n        while (curr != nullptr) {\n            // 1. Bookmark the rest of the list before we break the link.\n            ListNode* next = curr->next;\n            // 2. Flip the arrow: point back instead of forward.\n            curr->next = prev;\n            // 3. Step prev forward ...\n            prev = curr;\n            // 4. ... and step curr forward.\n            curr = next;\n        }\n\n        // The old tail is the new head.\n        return prev;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def reverse_list(head):\n    # prev: the part already reversed. curr: the node we're working on.\n    prev = None\n    curr = head\n\n    while curr is not None:\n        # 1. Bookmark the rest of the list before we break the link.\n        nxt = curr.next\n        # 2. Flip the arrow: point back instead of forward.\n        curr.next = prev\n        # 3. Step prev forward ...\n        prev = curr\n        # 4. ... and step curr forward.\n        curr = nxt\n\n    # The old tail is the new head.\n    return prev"
     },
     {
       "type": "paragraph",
@@ -4694,5 +4679,5 @@
       "text": "Reversing is a building block: **Palindrome Linked List** and **Reorder List** later in this chapter both reverse the second half of a list as one of their steps."
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:50:51.616Z"
 }

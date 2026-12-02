@@ -18,7 +18,7 @@ export function courseTitle(section: Section): string {
 
 export function courseDescription(section: Section): string {
   return fitDescription(section.tagline ?? section.description, [
-    "Visual lessons, step-by-step dry runs and interview problems with code in JavaScript, Python, Java and C++.",
+    "Visual lessons, step-by-step dry runs and interview problems with code in Java, C++ and Python.",
     "Free to learn on IntuitionRewire.",
   ]);
 }
@@ -95,7 +95,7 @@ export function lessonDescription(section: Section, topic: Topic, content: Lesso
   const ways = topic.kind === "problem" && content ? approachNames(content) : [];
   if (ways.length >= 2) {
     const title = plainText(topic.title);
-    const solved = `${title} solved ${ways.length} ways in Python, Java, C++ and JavaScript`;
+    const solved = `${title} solved ${ways.length} ways in Java, C++ and Python`;
     // Name the approaches only when every name is short; a heading that is a
     // sentence ("optimal: sort, then walk…") or holds its own "and" would garble the list.
     const tidy = ways.every((w) => !/[,:;]| and /.test(w) && w.split(" ").length <= 5);
@@ -114,7 +114,7 @@ export function lessonDescription(section: Section, topic: Topic, content: Lesso
   return fitDescription(
     opening,
     topic.kind === "problem"
-      ? ["Solved visually, from brute force to optimal, with a dry-run simulator and code in JavaScript, Python, Java and C++."]
+      ? ["Solved visually, from brute force to optimal, with a dry-run simulator and code in Java, C++ and Python."]
       : [`Part of the free ${section.title} course on IntuitionRewire, with hand-drawn diagrams and a dry-run simulator.`]
   );
 }

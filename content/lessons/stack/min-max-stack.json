@@ -679,23 +679,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class MinMaxStack {\n  constructor() {\n    this.items = [];\n  }\n  push(x) {\n    this.items.push(x);\n  }\n  pop() {\n    this.items.pop();\n  }\n  top() {\n    return this.items[this.items.length - 1];\n  }\n  getMin() {\n    let min = Infinity;\n    for (const x of this.items) min = Math.min(min, x);   // look at everything\n    return min;\n  }\n  getMax() {\n    let max = -Infinity;\n    for (const x of this.items) max = Math.max(max, x);\n    return max;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "class MinMaxStack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, x):\n        self.items.append(x)\n\n    def pop(self):\n        self.items.pop()\n\n    def top(self):\n        return self.items[-1]\n\n    def getMin(self):\n        return min(self.items)        # looks at everything: O(n)\n\n    def getMax(self):\n        return max(self.items)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class MinMaxStack {\n    private final Deque<Integer> items = new ArrayDeque<>();\n\n    public void push(int x) {\n        items.push(x);\n    }\n\n    public void pop() {\n        items.pop();\n    }\n\n    public int top() {\n        return items.peek();\n    }\n\n    public int getMin() {\n        int min = Integer.MAX_VALUE;\n        for (int x : items) min = Math.min(min, x);   // look at everything\n        return min;\n    }\n\n    public int getMax() {\n        int max = Integer.MIN_VALUE;\n        for (int x : items) max = Math.max(max, x);\n        return max;\n    }\n}"
+      "code": "class MinMaxStack {\n    // The values, newest on top.\n    private Deque<Integer> items = new ArrayDeque<>();\n\n    public void push(int x) {\n        items.push(x);\n    }\n\n    public void pop() {\n        items.pop();\n    }\n\n    public int top() {\n        return items.peek();\n    }\n\n    // Look at every value: O(n).\n    public int getMin() {\n        int min = Integer.MAX_VALUE;\n        for (int x : items) {\n            min = Math.min(min, x);\n        }\n        return min;\n    }\n\n    // Look at every value: O(n).\n    public int getMax() {\n        int max = Integer.MIN_VALUE;\n        for (int x : items) {\n            max = Math.max(max, x);\n        }\n        return max;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class MinMaxStack {\n    vector<int> items;\n\npublic:\n    void push(int x) {\n        items.push_back(x);\n    }\n\n    void pop() {\n        items.pop_back();\n    }\n\n    int top() {\n        return items.back();\n    }\n\n    int getMin() {\n        return *min_element(items.begin(), items.end());   // looks at everything\n    }\n\n    int getMax() {\n        return *max_element(items.begin(), items.end());\n    }\n};"
+      "code": "class MinMaxStack {\n    // The values, newest at the back.\n    vector<int> items;\n\npublic:\n    void push(int x) {\n        items.push_back(x);\n    }\n\n    void pop() {\n        items.pop_back();\n    }\n\n    int top() {\n        return items.back();\n    }\n\n    // Look at every value: O(n).\n    int getMin() {\n        int smallest = items[0];\n        for (int x : items) {\n            smallest = min(smallest, x);\n        }\n        return smallest;\n    }\n\n    // Look at every value: O(n).\n    int getMax() {\n        int largest = items[0];\n        for (int x : items) {\n            largest = max(largest, x);\n        }\n        return largest;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "class MinMaxStack:\n    def __init__(self):\n        # The values, newest at the end.\n        self.items = []\n\n    def push(self, x):\n        self.items.append(x)\n\n    def pop(self):\n        self.items.pop()\n\n    def top(self):\n        return self.items[-1]\n\n    # Look at every value: O(n).\n    def getMin(self):\n        return min(self.items)\n\n    # Look at every value: O(n).\n    def getMax(self):\n        return max(self.items)"
     },
     {
       "type": "paragraph",
@@ -1172,23 +1167,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class MinMaxStack {\n  constructor() {\n    this.items = [];     // each entry: [value, min so far, max so far]\n  }\n  push(x) {\n    if (this.items.length === 0) {\n      this.items.push([x, x, x]);\n    } else {\n      const [, min, max] = this.items[this.items.length - 1];\n      this.items.push([x, Math.min(min, x), Math.max(max, x)]);\n    }\n  }\n  pop() {\n    this.items.pop();    // the entry below still knows its own min and max\n  }\n  top() {\n    return this.items[this.items.length - 1][0];\n  }\n  getMin() {\n    return this.items[this.items.length - 1][1];\n  }\n  getMax() {\n    return this.items[this.items.length - 1][2];\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "class MinMaxStack:\n    def __init__(self):\n        self.items = []          # each entry: (value, min so far, max so far)\n\n    def push(self, x):\n        if not self.items:\n            self.items.append((x, x, x))\n        else:\n            _, lo, hi = self.items[-1]\n            self.items.append((x, min(lo, x), max(hi, x)))\n\n    def pop(self):\n        self.items.pop()         # the entry below still knows its own min and max\n\n    def top(self):\n        return self.items[-1][0]\n\n    def getMin(self):\n        return self.items[-1][1]\n\n    def getMax(self):\n        return self.items[-1][2]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class MinMaxStack {\n    private final Deque<int[]> items = new ArrayDeque<>();   // {value, min so far, max so far}\n\n    public void push(int x) {\n        if (items.isEmpty()) {\n            items.push(new int[]{x, x, x});\n        } else {\n            int[] below = items.peek();\n            items.push(new int[]{x, Math.min(below[1], x), Math.max(below[2], x)});\n        }\n    }\n\n    public void pop() {\n        items.pop();             // the entry below still knows its own min and max\n    }\n\n    public int top() {\n        return items.peek()[0];\n    }\n\n    public int getMin() {\n        return items.peek()[1];\n    }\n\n    public int getMax() {\n        return items.peek()[2];\n    }\n}"
+      "code": "class MinMaxStack {\n    // Each entry is {value, min so far, max so far}, newest on top.\n    private Deque<int[]> items = new ArrayDeque<>();\n\n    public void push(int x) {\n        if (items.isEmpty()) {\n            // The first value is both the min and the max.\n            items.push(new int[]{x, x, x});\n        } else {\n            // Compare with the min and max of everything below.\n            int[] below = items.peek();\n            int min = Math.min(below[1], x);\n            int max = Math.max(below[2], x);\n            items.push(new int[]{x, min, max});\n        }\n    }\n\n    public void pop() {\n        // The entry below still knows its own min and max.\n        items.pop();\n    }\n\n    public int top() {\n        return items.peek()[0];\n    }\n\n    public int getMin() {\n        return items.peek()[1];\n    }\n\n    public int getMax() {\n        return items.peek()[2];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class MinMaxStack {\n    vector<array<int, 3>> items;     // {value, min so far, max so far}\n\npublic:\n    void push(int x) {\n        if (items.empty()) {\n            items.push_back({x, x, x});\n        } else {\n            int lo = items.back()[1], hi = items.back()[2];\n            items.push_back({x, min(lo, x), max(hi, x)});\n        }\n    }\n\n    void pop() {\n        items.pop_back();            // the entry below still knows its own min and max\n    }\n\n    int top() {\n        return items.back()[0];\n    }\n\n    int getMin() {\n        return items.back()[1];\n    }\n\n    int getMax() {\n        return items.back()[2];\n    }\n};"
+      "code": "class MinMaxStack {\n    // Each entry is {value, min so far, max so far}, newest at the back.\n    vector<vector<int>> items;\n\npublic:\n    void push(int x) {\n        if (items.empty()) {\n            // The first value is both the min and the max.\n            items.push_back({x, x, x});\n        } else {\n            // Compare with the min and max of everything below.\n            int smallest = min(items.back()[1], x);\n            int largest = max(items.back()[2], x);\n            items.push_back({x, smallest, largest});\n        }\n    }\n\n    void pop() {\n        // The entry below still knows its own min and max.\n        items.pop_back();\n    }\n\n    int top() {\n        return items.back()[0];\n    }\n\n    int getMin() {\n        return items.back()[1];\n    }\n\n    int getMax() {\n        return items.back()[2];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "class MinMaxStack:\n    def __init__(self):\n        # Each entry is (value, min so far, max so far), newest at the end.\n        self.items = []\n\n    def push(self, x):\n        if not self.items:\n            # The first value is both the min and the max.\n            self.items.append((x, x, x))\n        else:\n            # Compare with the min and max of everything below.\n            _, smallest, largest = self.items[-1]\n            self.items.append((x, min(smallest, x), max(largest, x)))\n\n    def pop(self):\n        # The entry below still knows its own min and max.\n        self.items.pop()\n\n    def top(self):\n        return self.items[-1][0]\n\n    def getMin(self):\n        return self.items[-1][1]\n\n    def getMax(self):\n        return self.items[-1][2]"
     },
     {
       "type": "paragraph",
@@ -2279,23 +2269,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class MinMaxStack {\n  constructor() {\n    this.items = [];\n    this.mins = [];      // top of mins = the current minimum\n    this.maxs = [];      // top of maxs = the current maximum\n  }\n  push(x) {\n    this.items.push(x);\n    if (this.mins.length === 0 || x <= this.getMin()) this.mins.push(x);\n    if (this.maxs.length === 0 || x >= this.getMax()) this.maxs.push(x);\n  }\n  pop() {\n    const x = this.items.pop();\n    if (x === this.getMin()) this.mins.pop();\n    if (x === this.getMax()) this.maxs.pop();\n  }\n  top() {\n    return this.items[this.items.length - 1];\n  }\n  getMin() {\n    return this.mins[this.mins.length - 1];\n  }\n  getMax() {\n    return this.maxs[this.maxs.length - 1];\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "class MinMaxStack:\n    def __init__(self):\n        self.items = []\n        self.mins = []           # top of mins = the current minimum\n        self.maxs = []           # top of maxs = the current maximum\n\n    def push(self, x):\n        self.items.append(x)\n        if not self.mins or x <= self.mins[-1]:\n            self.mins.append(x)\n        if not self.maxs or x >= self.maxs[-1]:\n            self.maxs.append(x)\n\n    def pop(self):\n        x = self.items.pop()\n        if x == self.mins[-1]:\n            self.mins.pop()\n        if x == self.maxs[-1]:\n            self.maxs.pop()\n\n    def top(self):\n        return self.items[-1]\n\n    def getMin(self):\n        return self.mins[-1]\n\n    def getMax(self):\n        return self.maxs[-1]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class MinMaxStack {\n    private final Deque<Integer> items = new ArrayDeque<>();\n    private final Deque<Integer> mins = new ArrayDeque<>();   // top of mins = the current minimum\n    private final Deque<Integer> maxs = new ArrayDeque<>();   // top of maxs = the current maximum\n\n    public void push(int x) {\n        items.push(x);\n        if (mins.isEmpty() || x <= mins.peek()) mins.push(x);\n        if (maxs.isEmpty() || x >= maxs.peek()) maxs.push(x);\n    }\n\n    public void pop() {\n        int x = items.pop();\n        if (x == mins.peek()) mins.pop();\n        if (x == maxs.peek()) maxs.pop();\n    }\n\n    public int top() {\n        return items.peek();\n    }\n\n    public int getMin() {\n        return mins.peek();\n    }\n\n    public int getMax() {\n        return maxs.peek();\n    }\n}"
+      "code": "class MinMaxStack {\n    private Deque<Integer> items = new ArrayDeque<>();\n    // The top of mins is always the current minimum ...\n    private Deque<Integer> mins = new ArrayDeque<>();\n    // ... and the top of maxs the current maximum.\n    private Deque<Integer> maxs = new ArrayDeque<>();\n\n    public void push(int x) {\n        items.push(x);\n\n        // A new record low (or a tie) goes on mins.\n        if (mins.isEmpty() || x <= getMin()) {\n            mins.push(x);\n        }\n        // A new record high (or a tie) goes on maxs.\n        if (maxs.isEmpty() || x >= getMax()) {\n            maxs.push(x);\n        }\n    }\n\n    public void pop() {\n        int x = items.pop();\n\n        // If we removed the current record, the one before it takes over.\n        if (x == getMin()) {\n            mins.pop();\n        }\n        if (x == getMax()) {\n            maxs.pop();\n        }\n    }\n\n    public int top() {\n        return items.peek();\n    }\n\n    public int getMin() {\n        return mins.peek();\n    }\n\n    public int getMax() {\n        return maxs.peek();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class MinMaxStack {\n    stack<int> items, mins, maxs;    // tops of mins and maxs: the current min and max\n\npublic:\n    void push(int x) {\n        items.push(x);\n        if (mins.empty() || x <= mins.top()) mins.push(x);\n        if (maxs.empty() || x >= maxs.top()) maxs.push(x);\n    }\n\n    void pop() {\n        int x = items.top();\n        items.pop();\n        if (x == mins.top()) mins.pop();\n        if (x == maxs.top()) maxs.pop();\n    }\n\n    int top() {\n        return items.top();\n    }\n\n    int getMin() {\n        return mins.top();\n    }\n\n    int getMax() {\n        return maxs.top();\n    }\n};"
+      "code": "class MinMaxStack {\n    stack<int> items;\n    // The top of mins is always the current minimum ...\n    stack<int> mins;\n    // ... and the top of maxs the current maximum.\n    stack<int> maxs;\n\npublic:\n    void push(int x) {\n        items.push(x);\n\n        // A new record low (or a tie) goes on mins.\n        if (mins.empty() || x <= getMin()) {\n            mins.push(x);\n        }\n        // A new record high (or a tie) goes on maxs.\n        if (maxs.empty() || x >= getMax()) {\n            maxs.push(x);\n        }\n    }\n\n    void pop() {\n        int x = items.top();\n        items.pop();\n\n        // If we removed the current record, the one before it takes over.\n        if (x == getMin()) {\n            mins.pop();\n        }\n        if (x == getMax()) {\n            maxs.pop();\n        }\n    }\n\n    int top() {\n        return items.top();\n    }\n\n    int getMin() {\n        return mins.top();\n    }\n\n    int getMax() {\n        return maxs.top();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "class MinMaxStack:\n    def __init__(self):\n        self.items = []\n        # The top of mins is always the current minimum ...\n        self.mins = []\n        # ... and the top of maxs the current maximum.\n        self.maxs = []\n\n    def push(self, x):\n        self.items.append(x)\n\n        # A new record low (or a tie) goes on mins.\n        if not self.mins or x <= self.getMin():\n            self.mins.append(x)\n        # A new record high (or a tie) goes on maxs.\n        if not self.maxs or x >= self.getMax():\n            self.maxs.append(x)\n\n    def pop(self):\n        x = self.items.pop()\n\n        # If we removed the current record, the one before it takes over.\n        if x == self.getMin():\n            self.mins.pop()\n        if x == self.getMax():\n            self.maxs.pop()\n\n    def top(self):\n        return self.items[-1]\n\n    def getMin(self):\n        return self.mins[-1]\n\n    def getMax(self):\n        return self.maxs[-1]"
     },
     {
       "type": "paragraph",
@@ -2350,5 +2335,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:27:02.581Z"
 }

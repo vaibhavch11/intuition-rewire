@@ -2491,23 +2491,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function subsets(nums) {\n  let result = [[]];\n  for (const x of nums) {\n    result = [...result, ...result.map((s) => [...s, x])];   // every subset, with and without x\n  }\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def subsets(nums):\n    result = [[]]\n    for x in nums:\n        result += [s + [x] for s in result]   # every subset, with and without x\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<List<Integer>> subsets(int[] nums) {\n    List<List<Integer>> result = new ArrayList<>();\n    result.add(new ArrayList<>());\n    for (int x : nums) {\n        int size = result.size();\n        for (int i = 0; i < size; i++) {      // every subset so far, now with x too\n            List<Integer> s = new ArrayList<>(result.get(i));\n            s.add(x);\n            result.add(s);\n        }\n    }\n    return result;\n}"
+      "code": "class Solution {\n    public List<List<Integer>> subsets(int[] nums) {\n        // Start with just the empty subset.\n        List<List<Integer>> result = new ArrayList<>();\n        result.add(new ArrayList<>());\n\n        for (int x : nums) {\n            // Every subset we have so far, copied with x added.\n            int size = result.size();\n            for (int i = 0; i < size; i++) {\n                List<Integer> withX = new ArrayList<>(result.get(i));\n                withX.add(x);\n                result.add(withX);\n            }\n        }\n\n        return result;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<vector<int>> subsets(vector<int>& nums) {\n    vector<vector<int>> result = {{}};\n    for (int x : nums) {\n        int size = result.size();\n        for (int i = 0; i < size; i++) {      // every subset so far, now with x too\n            vector<int> s = result[i];\n            s.push_back(x);\n            result.push_back(s);\n        }\n    }\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> subsets(vector<int>& nums) {\n        // Start with just the empty subset.\n        vector<vector<int>> result = {{}};\n\n        for (int x : nums) {\n            // Every subset we have so far, copied with x added.\n            int size = result.size();\n            for (int i = 0; i < size; i++) {\n                vector<int> withX = result[i];\n                withX.push_back(x);\n                result.push_back(withX);\n            }\n        }\n\n        return result;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def subsets(nums):\n    # Start with just the empty subset.\n    result = [[]]\n\n    for x in nums:\n        # Every subset we have so far, copied with x added.\n        size = len(result)\n        for i in range(size):\n            with_x = result[i] + [x]\n            result.append(with_x)\n\n    return result"
     },
     {
       "type": "paragraph",
@@ -2524,23 +2519,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function subsets(nums) {\n  const result = [];\n  const path = [];\n  const decide = (i) => {\n    if (i === nums.length) {                 // every number decided: one subset\n      result.push([...path]);\n      return;\n    }\n    path.push(nums[i]);                      // take nums[i]\n    decide(i + 1);\n    path.pop();                              // un-take it ...\n    decide(i + 1);                           // ... and skip it\n  };\n  decide(0);\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def subsets(nums):\n    result, path = [], []\n\n    def decide(i):\n        if i == len(nums):                # every number decided: one subset\n            result.append(path[:])\n            return\n        path.append(nums[i])              # take nums[i]\n        decide(i + 1)\n        path.pop()                        # un-take it ...\n        decide(i + 1)                     # ... and skip it\n\n    decide(0)\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<List<Integer>> subsets(int[] nums) {\n    List<List<Integer>> result = new ArrayList<>();\n    decide(nums, 0, new ArrayList<>(), result);\n    return result;\n}\n\nvoid decide(int[] nums, int i, List<Integer> path, List<List<Integer>> result) {\n    if (i == nums.length) {                  // every number decided: one subset\n        result.add(new ArrayList<>(path));\n        return;\n    }\n    path.add(nums[i]);                       // take nums[i]\n    decide(nums, i + 1, path, result);\n    path.remove(path.size() - 1);            // un-take it ...\n    decide(nums, i + 1, path, result);       // ... and skip it\n}"
+      "code": "class Solution {\n    // Every subset found so far.\n    List<List<Integer>> result;\n    // The subset being built right now.\n    List<Integer> path;\n\n    public List<List<Integer>> subsets(int[] nums) {\n        result = new ArrayList<>();\n        path = new ArrayList<>();\n        decide(nums, 0);\n        return result;\n    }\n\n    // Decide, for nums[i], whether it goes in the subset.\n    void decide(int[] nums, int i) {\n        // Every number decided: path is one complete subset.\n        if (i == nums.length) {\n            result.add(new ArrayList<>(path));\n            return;\n        }\n\n        // Choice 1: take nums[i].\n        path.add(nums[i]);\n        decide(nums, i + 1);\n\n        // Choice 2: un-take it, and skip it.\n        path.remove(path.size() - 1);\n        decide(nums, i + 1);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void decide(vector<int>& nums, int i, vector<int>& path, vector<vector<int>>& result) {\n    if (i == (int)nums.size()) {             // every number decided: one subset\n        result.push_back(path);\n        return;\n    }\n    path.push_back(nums[i]);                 // take nums[i]\n    decide(nums, i + 1, path, result);\n    path.pop_back();                         // un-take it ...\n    decide(nums, i + 1, path, result);       // ... and skip it\n}\n\nvector<vector<int>> subsets(vector<int>& nums) {\n    vector<vector<int>> result;\n    vector<int> path;\n    decide(nums, 0, path, result);\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    // Every subset found so far.\n    vector<vector<int>> result;\n    // The subset being built right now.\n    vector<int> path;\n\n    vector<vector<int>> subsets(vector<int>& nums) {\n        result.clear();\n        path.clear();\n        decide(nums, 0);\n        return result;\n    }\n\n    // Decide, for nums[i], whether it goes in the subset.\n    void decide(vector<int>& nums, int i) {\n        // Every number decided: path is one complete subset.\n        if (i == nums.size()) {\n            result.push_back(path);\n            return;\n        }\n\n        // Choice 1: take nums[i].\n        path.push_back(nums[i]);\n        decide(nums, i + 1);\n\n        // Choice 2: un-take it, and skip it.\n        path.pop_back();\n        decide(nums, i + 1);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def subsets(nums):\n    # Every subset found so far, and the one being built right now.\n    result = []\n    path = []\n\n    # Decide, for nums[i], whether it goes in the subset.\n    def decide(i):\n        # Every number decided: path is one complete subset.\n        if i == len(nums):\n            result.append(path[:])\n            return\n\n        # Choice 1: take nums[i].\n        path.append(nums[i])\n        decide(i + 1)\n\n        # Choice 2: un-take it, and skip it.\n        path.pop()\n        decide(i + 1)\n\n    decide(0)\n    return result"
     },
     {
       "type": "paragraph",
@@ -2556,23 +2546,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function subsets(nums) {\n  const result = [];\n  for (let mask = 0; mask < 1 << nums.length; mask++) {\n    result.push(nums.filter((_, j) => mask & (1 << j)));   // bit j on: nums[j] is in\n  }\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def subsets(nums):\n    n = len(nums)\n    return [[nums[j] for j in range(n) if mask >> j & 1] for mask in range(1 << n)]   # bit j: nums[j] in"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<List<Integer>> subsets(int[] nums) {\n    List<List<Integer>> result = new ArrayList<>();\n    for (int mask = 0; mask < 1 << nums.length; mask++) {\n        List<Integer> s = new ArrayList<>();\n        for (int j = 0; j < nums.length; j++) if ((mask >> j & 1) == 1) s.add(nums[j]);   // bit j on\n        result.add(s);\n    }\n    return result;\n}"
+      "code": "class Solution {\n    public List<List<Integer>> subsets(int[] nums) {\n        int n = nums.length;\n        List<List<Integer>> result = new ArrayList<>();\n\n        // Each number from 0 to 2^n - 1 is one subset:\n        // if bit j of mask is 1, nums[j] is in it.\n        for (int mask = 0; mask < (1 << n); mask++) {\n            List<Integer> subset = new ArrayList<>();\n            for (int j = 0; j < n; j++) {\n                if (((mask >> j) & 1) == 1) {\n                    subset.add(nums[j]);\n                }\n            }\n            result.add(subset);\n        }\n\n        return result;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<vector<int>> subsets(vector<int>& nums) {\n    vector<vector<int>> result;\n    int n = nums.size();\n    for (int mask = 0; mask < 1 << n; mask++) {\n        vector<int> s;\n        for (int j = 0; j < n; j++) if (mask >> j & 1) s.push_back(nums[j]);   // bit j on\n        result.push_back(s);\n    }\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> subsets(vector<int>& nums) {\n        int n = nums.size();\n        vector<vector<int>> result;\n\n        // Each number from 0 to 2^n - 1 is one subset:\n        // if bit j of mask is 1, nums[j] is in it.\n        for (int mask = 0; mask < (1 << n); mask++) {\n            vector<int> subset;\n            for (int j = 0; j < n; j++) {\n                if ((mask >> j) & 1) {\n                    subset.push_back(nums[j]);\n                }\n            }\n            result.push_back(subset);\n        }\n\n        return result;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def subsets(nums):\n    n = len(nums)\n    result = []\n\n    # Each number from 0 to 2^n - 1 is one subset:\n    # if bit j of mask is 1, nums[j] is in it.\n    for mask in range(1 << n):\n        subset = []\n        for j in range(n):\n            if (mask >> j) & 1:\n                subset.append(nums[j])\n        result.append(subset)\n\n    return result"
     },
     {
       "type": "paragraph",
@@ -2636,5 +2621,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:35:46.815Z"
 }

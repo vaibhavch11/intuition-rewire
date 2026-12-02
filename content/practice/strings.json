@@ -1,0 +1,72 @@
+{
+  "valid-anagram": {
+    "describe": "Return true if t uses exactly the same letters as s (lowercase a-z).",
+    "fn": "isAnagram",
+    "params": [["s", "string"], ["t", "string"]],
+    "returns": "bool",
+    "examples": [
+      ["listen", "silent", true],
+      ["anagram", "nagaram", true],
+      ["rat", "car", false],
+      ["ab", "a", false]
+    ]
+  },
+  "valid-palindrome": {
+    "describe": "Return true if s reads the same both ways, ignoring case and anything that isn't a letter or digit.",
+    "fn": "isPalindrome",
+    "params": [["s", "string"]],
+    "returns": "bool",
+    "examples": [
+      ["A man, a plan, a canal: Panama", true],
+      ["race a car", false],
+      [" ", true],
+      ["No lemon, no melon", true]
+    ]
+  },
+  "group-anagrams": {
+    "describe": "Group the words that are anagrams of each other (any order).",
+    "fn": "groupAnagrams",
+    "params": [["strs", "string[]"]],
+    "returns": "List<List<string>>",
+    "order": "any-deep",
+    "examples": [
+      [["eat", "tea", "tan", "ate", "nat", "bat"], [["ate", "eat", "tea"], ["bat"], ["nat", "tan"]]],
+      [[""], [[""]]],
+      [["a"], [["a"]]]
+    ]
+  },
+  "longest-common-prefix": {
+    "describe": "Return the longest prefix that every word starts with (\"\" if none).",
+    "fn": "longestCommonPrefix",
+    "params": [["strs", "string[]"]],
+    "returns": "string",
+    "examples": [
+      [["flower", "flow", "flight"], "fl"],
+      [["dog", "racecar", "car"], ""],
+      [["interview", "inter", "internet"], "inter"]
+    ]
+  },
+  "reverse-words-in-a-string": {
+    "describe": "Return the words of s in reverse order, separated by single spaces.",
+    "fn": "reverseWords",
+    "params": [["s", "string"]],
+    "returns": "string",
+    "examples": [
+      ["the sky is blue", "blue is sky the"],
+      ["  hello world  ", "world hello"],
+      ["a good   example", "example good a"]
+    ]
+  },
+  "longest-palindromic-substring": {
+    "describe": "Return the longest substring of s that reads the same both ways.",
+    "fn": "longestPalindrome",
+    "params": [["s", "string"]],
+    "returns": "string",
+    "examples": [
+      ["cbbd", "bb"],
+      ["forgeeksskeegfor", "geeksskeeg"],
+      ["racecar", "racecar"],
+      ["a", "a"]
+    ]
+  }
+}

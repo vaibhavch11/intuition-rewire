@@ -2256,23 +2256,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function merge(intervals) {\n  const list = intervals.map(([s, e]) => [s, e]);\n  let changed = true;\n  while (changed) {   // repeat until no two intervals overlap\n    changed = false;\n    for (let i = 0; i < list.length && !changed; i++) {\n      for (let j = i + 1; j < list.length && !changed; j++) {\n        const [a, b] = [list[i], list[j]];\n        if (a[0] <= b[1] && b[0] <= a[1]) {   // they overlap\n          list[i] = [Math.min(a[0], b[0]), Math.max(a[1], b[1])];\n          list.splice(j, 1);\n          changed = true;\n        }\n      }\n    }\n  }\n  return list.sort((a, b) => a[0] - b[0]);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def merge(intervals):\n    merged = [list(it) for it in intervals]\n    changed = True\n    while changed:   # repeat until no two intervals overlap\n        changed = False\n        for i in range(len(merged)):\n            for j in range(i + 1, len(merged)):\n                a, b = merged[i], merged[j]\n                if a[0] <= b[1] and b[0] <= a[1]:   # they overlap\n                    merged[i] = [min(a[0], b[0]), max(a[1], b[1])]\n                    merged.pop(j)\n                    changed = True\n                    break\n            if changed:\n                break\n    return sorted(merged)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int[][] merge(int[][] intervals) {\n        List<int[]> list = new ArrayList<>();\n        for (int[] it : intervals) list.add(it.clone());\n        boolean changed = true;\n        while (changed) {   // repeat until no two intervals overlap\n            changed = false;\n            for (int i = 0; i < list.size() && !changed; i++) {\n                for (int j = i + 1; j < list.size() && !changed; j++) {\n                    int[] a = list.get(i), b = list.get(j);\n                    if (a[0] <= b[1] && b[0] <= a[1]) {   // they overlap\n                        list.set(i, new int[]{Math.min(a[0], b[0]), Math.max(a[1], b[1])});\n                        list.remove(j);\n                        changed = true;\n                    }\n                }\n            }\n        }\n        list.sort((a, b) -> Integer.compare(a[0], b[0]));\n        return list.toArray(new int[0][]);\n    }\n}"
+      "code": "class Solution {\n    public int[][] merge(int[][] intervals) {\n        // Work on a copy we can shrink.\n        List<int[]> list = new ArrayList<>();\n        for (int[] interval : intervals) {\n            list.add(interval.clone());\n        }\n\n        // Keep merging any two overlapping intervals until none overlap.\n        boolean changed = true;\n        while (changed) {\n            changed = false;\n\n            for (int i = 0; i < list.size() && !changed; i++) {\n                for (int j = i + 1; j < list.size() && !changed; j++) {\n                    int[] a = list.get(i);\n                    int[] b = list.get(j);\n\n                    // Two intervals overlap if each starts before the other ends.\n                    if (a[0] <= b[1] && b[0] <= a[1]) {\n                        int start = Math.min(a[0], b[0]);\n                        int end = Math.max(a[1], b[1]);\n                        list.set(i, new int[]{start, end});\n                        list.remove(j);\n                        changed = true;\n                    }\n                }\n            }\n        }\n\n        // Return them in order of start.\n        list.sort((a, b) -> Integer.compare(a[0], b[0]));\n        return list.toArray(new int[0][]);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    vector<vector<int>> merge(vector<vector<int>>& intervals) {\n        vector<vector<int>> list = intervals;\n        bool changed = true;\n        while (changed) {   // repeat until no two intervals overlap\n            changed = false;\n            for (int i = 0; i < (int)list.size() && !changed; i++) {\n                for (int j = i + 1; j < (int)list.size() && !changed; j++) {\n                    if (list[i][0] <= list[j][1] && list[j][0] <= list[i][1]) {   // they overlap\n                        int start = min(list[i][0], list[j][0]);\n                        int end = max(list[i][1], list[j][1]);\n                        list[i] = {start, end};\n                        list.erase(list.begin() + j);\n                        changed = true;\n                    }\n                }\n            }\n        }\n        sort(list.begin(), list.end());\n        return list;\n    }\n};"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> merge(vector<vector<int>>& intervals) {\n        // Work on a copy we can shrink.\n        vector<vector<int>> list = intervals;\n\n        // Keep merging any two overlapping intervals until none overlap.\n        bool changed = true;\n        while (changed) {\n            changed = false;\n\n            for (int i = 0; i < list.size() && !changed; i++) {\n                for (int j = i + 1; j < list.size() && !changed; j++) {\n\n                    // Two intervals overlap if each starts before the other ends.\n                    if (list[i][0] <= list[j][1] && list[j][0] <= list[i][1]) {\n                        int start = min(list[i][0], list[j][0]);\n                        int end = max(list[i][1], list[j][1]);\n                        list[i] = {start, end};\n                        list.erase(list.begin() + j);\n                        changed = true;\n                    }\n                }\n            }\n        }\n\n        // Return them in order of start.\n        sort(list.begin(), list.end());\n        return list;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def merge(intervals):\n    # Work on a copy we can shrink.\n    merged = [list(interval) for interval in intervals]\n\n    # Keep merging any two overlapping intervals until none overlap.\n    changed = True\n    while changed:\n        changed = False\n\n        for i in range(len(merged)):\n            for j in range(i + 1, len(merged)):\n                a = merged[i]\n                b = merged[j]\n\n                # Two intervals overlap if each starts before the other ends.\n                if a[0] <= b[1] and b[0] <= a[1]:\n                    merged[i] = [min(a[0], b[0]), max(a[1], b[1])]\n                    merged.pop(j)\n                    changed = True\n                    break\n\n            if changed:\n                break\n\n    # Return them in order of start.\n    return sorted(merged)"
     },
     {
       "type": "paragraph",
@@ -3905,23 +3900,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function merge(intervals) {\n  intervals.sort((a, b) => a[0] - b[0]);          // 1. sort by start\n  const merged = [[...intervals[0]]];\n  for (let i = 1; i < intervals.length; i++) {\n    const last = merged[merged.length - 1];\n    const [start, end] = intervals[i];\n    if (start <= last[1]) {\n      last[1] = Math.max(last[1], end);           // overlap: extend\n    } else {\n      merged.push([start, end]);                  // gap: start a new one\n    }\n  }\n  return merged;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def merge(intervals):\n    intervals.sort(key=lambda it: it[0])          # 1. sort by start\n    merged = [list(intervals[0])]\n    for start, end in intervals[1:]:\n        last = merged[-1]\n        if start <= last[1]:\n            last[1] = max(last[1], end)           # overlap: extend\n        else:\n            merged.append([start, end])           # gap: start a new one\n    return merged"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int[][] merge(int[][] intervals) {\n        Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));   // 1. sort by start\n        List<int[]> merged = new ArrayList<>();\n        merged.add(intervals[0].clone());\n        for (int i = 1; i < intervals.length; i++) {\n            int[] last = merged.get(merged.size() - 1);\n            if (intervals[i][0] <= last[1]) {\n                last[1] = Math.max(last[1], intervals[i][1]);            // overlap: extend\n            } else {\n                merged.add(intervals[i].clone());                        // gap: start a new one\n            }\n        }\n        return merged.toArray(new int[0][]);\n    }\n}"
+      "code": "class Solution {\n    public int[][] merge(int[][] intervals) {\n        // Step 1: sort by start, so overlapping intervals end up side by side.\n        Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));\n\n        List<int[]> merged = new ArrayList<>();\n        merged.add(intervals[0].clone());\n\n        // Step 2: compare each interval with the last merged one.\n        for (int i = 1; i < intervals.length; i++) {\n            int[] last = merged.get(merged.size() - 1);\n\n            if (intervals[i][0] <= last[1]) {\n                // Overlap: stretch the last one to cover this one too.\n                last[1] = Math.max(last[1], intervals[i][1]);\n            } else {\n                // A gap: this interval starts a new merged one.\n                merged.add(intervals[i].clone());\n            }\n        }\n\n        return merged.toArray(new int[0][]);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    vector<vector<int>> merge(vector<vector<int>>& intervals) {\n        sort(intervals.begin(), intervals.end());          // 1. sort by start\n        vector<vector<int>> merged = {intervals[0]};\n        for (size_t i = 1; i < intervals.size(); i++) {\n            vector<int>& last = merged.back();\n            if (intervals[i][0] <= last[1]) {\n                last[1] = max(last[1], intervals[i][1]);   // overlap: extend\n            } else {\n                merged.push_back(intervals[i]);            // gap: start a new one\n            }\n        }\n        return merged;\n    }\n};"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> merge(vector<vector<int>>& intervals) {\n        // Step 1: sort by start, so overlapping intervals end up side by side.\n        sort(intervals.begin(), intervals.end());\n\n        vector<vector<int>> merged;\n        merged.push_back(intervals[0]);\n\n        // Step 2: compare each interval with the last merged one.\n        for (int i = 1; i < intervals.size(); i++) {\n            vector<int>& last = merged.back();\n\n            if (intervals[i][0] <= last[1]) {\n                // Overlap: stretch the last one to cover this one too.\n                last[1] = max(last[1], intervals[i][1]);\n            } else {\n                // A gap: this interval starts a new merged one.\n                merged.push_back(intervals[i]);\n            }\n        }\n\n        return merged;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def merge(intervals):\n    # Step 1: sort by start, so overlapping intervals end up side by side.\n    intervals.sort(key=lambda interval: interval[0])\n\n    merged = [list(intervals[0])]\n\n    # Step 2: compare each interval with the last merged one.\n    for i in range(1, len(intervals)):\n        start = intervals[i][0]\n        end = intervals[i][1]\n        last = merged[-1]\n\n        if start <= last[1]:\n            # Overlap: stretch the last one to cover this one too.\n            last[1] = max(last[1], end)\n        else:\n            # A gap: this interval starts a new merged one.\n            merged.append([start, end])\n\n    return merged"
     },
     {
       "type": "paragraph",
@@ -4638,23 +4628,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function merge(intervals) {\n  intervals.sort((a, b) => a[0] - b[0]);   // 1. sort by start\n  let write = 0;                           // intervals[0..write] is the answer so far\n  for (let read = 1; read < intervals.length; read++) {\n    const [start, end] = intervals[read];\n    if (start <= intervals[write][1]) {\n      intervals[write][1] = Math.max(intervals[write][1], end);   // overlap: extend\n    } else {\n      write++;\n      intervals[write] = [start, end];                            // gap: start a new one\n    }\n  }\n  intervals.length = write + 1;   // cut off the leftovers\n  return intervals;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def merge(intervals):\n    intervals.sort(key=lambda it: it[0])   # 1. sort by start\n    write = 0                              # intervals[0..write] is the answer so far\n    for start, end in intervals[1:]:\n        if start <= intervals[write][1]:\n            intervals[write][1] = max(intervals[write][1], end)   # overlap: extend\n        else:\n            write += 1\n            intervals[write] = [start, end]                       # gap: start a new one\n    del intervals[write + 1:]              # cut off the leftovers\n    return intervals"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int[][] merge(int[][] intervals) {\n        Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));   // 1. sort by start\n        int write = 0;                                                   // intervals[0..write] is the answer so far\n        for (int read = 1; read < intervals.length; read++) {\n            if (intervals[read][0] <= intervals[write][1]) {\n                intervals[write][1] = Math.max(intervals[write][1], intervals[read][1]);   // overlap: extend\n            } else {\n                intervals[++write] = intervals[read];                                     // gap: start a new one\n            }\n        }\n        return Arrays.copyOf(intervals, write + 1);   // Java arrays can't shrink: return the first write + 1\n    }\n}"
+      "code": "class Solution {\n    public int[][] merge(int[][] intervals) {\n        // Step 1: sort by start.\n        Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));\n\n        // intervals[0..write] holds the merged answer so far.\n        int write = 0;\n\n        // Step 2: read every other interval, left to right.\n        for (int read = 1; read < intervals.length; read++) {\n            if (intervals[read][0] <= intervals[write][1]) {\n                // Overlap: stretch the interval at write.\n                intervals[write][1] = Math.max(intervals[write][1], intervals[read][1]);\n            } else {\n                // A gap: it becomes the next merged interval.\n                write++;\n                intervals[write] = intervals[read];\n            }\n        }\n\n        // Java arrays can't shrink, so return a copy of the first write + 1.\n        return Arrays.copyOf(intervals, write + 1);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    vector<vector<int>> merge(vector<vector<int>>& intervals) {\n        sort(intervals.begin(), intervals.end());    // 1. sort by start\n        int write = 0;                               // intervals[0..write] is the answer so far\n        for (int read = 1; read < (int)intervals.size(); read++) {\n            if (intervals[read][0] <= intervals[write][1]) {\n                intervals[write][1] = max(intervals[write][1], intervals[read][1]);   // overlap: extend\n            } else {\n                intervals[++write] = intervals[read];                                // gap: start a new one\n            }\n        }\n        intervals.resize(write + 1);                 // cut off the leftovers\n        return intervals;\n    }\n};"
+      "code": "class Solution {\npublic:\n    vector<vector<int>> merge(vector<vector<int>>& intervals) {\n        // Step 1: sort by start.\n        sort(intervals.begin(), intervals.end());\n\n        // intervals[0..write] holds the merged answer so far.\n        int write = 0;\n\n        // Step 2: read every other interval, left to right.\n        for (int read = 1; read < intervals.size(); read++) {\n            if (intervals[read][0] <= intervals[write][1]) {\n                // Overlap: stretch the interval at write.\n                intervals[write][1] = max(intervals[write][1], intervals[read][1]);\n            } else {\n                // A gap: it becomes the next merged interval.\n                write++;\n                intervals[write] = intervals[read];\n            }\n        }\n\n        // Cut off what's left after the answer.\n        intervals.resize(write + 1);\n        return intervals;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def merge(intervals):\n    # Step 1: sort by start.\n    intervals.sort(key=lambda interval: interval[0])\n\n    # intervals[0..write] holds the merged answer so far.\n    write = 0\n\n    # Step 2: read every other interval, left to right.\n    for read in range(1, len(intervals)):\n        if intervals[read][0] <= intervals[write][1]:\n            # Overlap: stretch the interval at write.\n            intervals[write][1] = max(intervals[write][1], intervals[read][1])\n        else:\n            # A gap: it becomes the next merged interval.\n            write += 1\n            intervals[write] = intervals[read]\n\n    # Cut off what's left after the answer.\n    del intervals[write + 1:]\n    return intervals"
     },
     {
       "type": "paragraph",
@@ -4714,5 +4699,5 @@
       "text": "\"Sort by start, then sweep once\" also inserts a new interval into a sorted list, counts how many meeting rooms are needed, and finds the busiest moment of a schedule."
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:19:49.225Z"
 }

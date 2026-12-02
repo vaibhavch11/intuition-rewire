@@ -1764,23 +1764,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function longestCommonPrefix(strs) {\n  const sorted = [...strs].sort();            // the first and last words differ the most\n  const first = sorted[0], last = sorted[sorted.length - 1];\n  let i = 0;\n  while (i < first.length && first[i] === last[i]) i++;\n  return first.slice(0, i);                   // what they share, everyone shares\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def longest_common_prefix(strs):\n    words = sorted(strs)                  # the first and last words differ the most\n    first, last = words[0], words[-1]\n    i = 0\n    while i < len(first) and first[i] == last[i]:\n        i += 1\n    return first[:i]                      # what they share, everyone shares"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "String longestCommonPrefix(String[] strs) {\n    String[] sorted = strs.clone();\n    Arrays.sort(sorted);                         // the first and last words differ the most\n    String first = sorted[0], last = sorted[sorted.length - 1];\n    int i = 0;\n    while (i < first.length() && i < last.length() && first.charAt(i) == last.charAt(i)) i++;\n    return first.substring(0, i);                // what they share, everyone shares\n}"
+      "code": "class Solution {\n    public String longestCommonPrefix(String[] strs) {\n        // After sorting, the first and last words are the most different,\n        // so whatever they share, every word shares.\n        String[] sorted = strs.clone();\n        Arrays.sort(sorted);\n        String first = sorted[0];\n        String last = sorted[sorted.length - 1];\n\n        // Count how many leading letters the two have in common.\n        int i = 0;\n        while (i < first.length() && i < last.length() && first.charAt(i) == last.charAt(i)) {\n            i++;\n        }\n\n        return first.substring(0, i);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "string longestCommonPrefix(vector<string> strs) {   // a copy, so sorting is harmless\n    sort(strs.begin(), strs.end());              // the first and last words differ the most\n    const string& first = strs.front();\n    const string& last = strs.back();\n    size_t i = 0;\n    while (i < first.size() && i < last.size() && first[i] == last[i]) i++;\n    return first.substr(0, i);                   // what they share, everyone shares\n}"
+      "code": "class Solution {\npublic:\n    string longestCommonPrefix(vector<string>& strs) {\n        // After sorting, the first and last words are the most different,\n        // so whatever they share, every word shares.\n        vector<string> sorted = strs;\n        sort(sorted.begin(), sorted.end());\n        string first = sorted.front();\n        string last = sorted.back();\n\n        // Count how many leading letters the two have in common.\n        int i = 0;\n        while (i < first.size() && i < last.size() && first[i] == last[i]) {\n            i++;\n        }\n\n        return first.substr(0, i);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def longest_common_prefix(strs):\n    # After sorting, the first and last words are the most different,\n    # so whatever they share, every word shares.\n    words = sorted(strs)\n    first = words[0]\n    last = words[-1]\n\n    # Count how many leading letters the two have in common.\n    i = 0\n    while i < len(first) and i < len(last) and first[i] == last[i]:\n        i += 1\n\n    return first[:i]"
     },
     {
       "type": "paragraph",
@@ -1801,23 +1796,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function longestCommonPrefix(strs) {\n  const first = strs[0];\n  for (let i = 0; i < first.length; i++) {    // column i\n    for (const word of strs) {\n      if (i === word.length || word[i] !== first[i]) {\n        return first.slice(0, i);             // a word ended or disagreed: stop here\n      }\n    }\n  }\n  return first;                               // the whole first word is shared\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def longest_common_prefix(strs):\n    first = strs[0]\n    for i in range(len(first)):           # column i\n        for word in strs:\n            if i == len(word) or word[i] != first[i]:\n                return first[:i]          # a word ended or disagreed: stop here\n    return first                          # the whole first word is shared"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "String longestCommonPrefix(String[] strs) {\n    String first = strs[0];\n    for (int i = 0; i < first.length(); i++) {   // column i\n        for (String word : strs) {\n            if (i == word.length() || word.charAt(i) != first.charAt(i)) {\n                return first.substring(0, i);    // a word ended or disagreed: stop here\n            }\n        }\n    }\n    return first;                                // the whole first word is shared\n}"
+      "code": "class Solution {\n    public String longestCommonPrefix(String[] strs) {\n        String first = strs[0];\n\n        // Check column i (the i-th letter) of every word.\n        for (int i = 0; i < first.length(); i++) {\n            for (String word : strs) {\n                // A word ended, or disagreed with the first word: stop here.\n                if (i == word.length() || word.charAt(i) != first.charAt(i)) {\n                    return first.substring(0, i);\n                }\n            }\n        }\n\n        // The whole first word is shared.\n        return first;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "string longestCommonPrefix(vector<string>& strs) {\n    const string& first = strs[0];\n    for (size_t i = 0; i < first.size(); i++) {  // column i\n        for (const string& word : strs) {\n            if (i == word.size() || word[i] != first[i]) {\n                return first.substr(0, i);       // a word ended or disagreed: stop here\n            }\n        }\n    }\n    return first;                                // the whole first word is shared\n}"
+      "code": "class Solution {\npublic:\n    string longestCommonPrefix(vector<string>& strs) {\n        string first = strs[0];\n\n        // Check column i (the i-th letter) of every word.\n        for (int i = 0; i < first.size(); i++) {\n            for (string word : strs) {\n                // A word ended, or disagreed with the first word: stop here.\n                if (i == word.size() || word[i] != first[i]) {\n                    return first.substr(0, i);\n                }\n            }\n        }\n\n        // The whole first word is shared.\n        return first;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def longest_common_prefix(strs):\n    first = strs[0]\n\n    # Check column i (the i-th letter) of every word.\n    for i in range(len(first)):\n        for word in strs:\n            # A word ended, or disagreed with the first word: stop here.\n            if i == len(word) or word[i] != first[i]:\n                return first[:i]\n\n    # The whole first word is shared.\n    return first"
     },
     {
       "type": "paragraph",
@@ -1878,5 +1868,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:23:59.267Z"
 }

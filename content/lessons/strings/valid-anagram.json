@@ -1609,23 +1609,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isAnagram(s, t) {\n  if (s.length !== t.length) return false;\n  const sorted = (x) => [...x].sort().join(\"\");\n  return sorted(s) === sorted(t);             // anagrams sort to the same string\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_anagram(s, t):\n    return sorted(s) == sorted(t)         # anagrams sort to the same list of letters"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean isAnagram(String s, String t) {\n    if (s.length() != t.length()) return false;\n    char[] a = s.toCharArray(), b = t.toCharArray();\n    Arrays.sort(a);\n    Arrays.sort(b);\n    return Arrays.equals(a, b);                  // anagrams sort to the same letters\n}"
+      "code": "class Solution {\n    public boolean isAnagram(String s, String t) {\n        // Different lengths can never be anagrams.\n        if (s.length() != t.length()) {\n            return false;\n        }\n\n        // Sort the letters of both words.\n        char[] a = s.toCharArray();\n        char[] b = t.toCharArray();\n        Arrays.sort(a);\n        Arrays.sort(b);\n\n        // Anagrams sort to exactly the same letters.\n        return Arrays.equals(a, b);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool isAnagram(string s, string t) {             // taken by value: we sort our own copies\n    sort(s.begin(), s.end());\n    sort(t.begin(), t.end());\n    return s == t;                               // anagrams sort to the same string\n}"
+      "code": "class Solution {\npublic:\n    bool isAnagram(string s, string t) {\n        // s and t are copies here, so sorting them is safe.\n        sort(s.begin(), s.end());\n        sort(t.begin(), t.end());\n\n        // Anagrams sort to exactly the same string.\n        return s == t;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_anagram(s, t):\n    # Anagrams sort to exactly the same list of letters.\n    return sorted(s) == sorted(t)"
     },
     {
       "type": "paragraph",
@@ -1646,23 +1641,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isAnagram(s, t) {\n  if (s.length !== t.length) return false;   // different lengths can't match\n  const count = new Array(26).fill(0);\n  for (let i = 0; i < s.length; i++) {\n    count[s.charCodeAt(i) - 97]++;            // s adds one\n    count[t.charCodeAt(i) - 97]--;            // t takes one away\n  }\n  return count.every((c) => c === 0);         // every letter balanced out?\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_anagram(s, t):\n    if len(s) != len(t):\n        return False                      # different lengths can't match\n    count = [0] * 26\n    for a, b in zip(s, t):\n        count[ord(a) - ord(\"a\")] += 1     # s adds one\n        count[ord(b) - ord(\"a\")] -= 1     # t takes one away\n    return all(c == 0 for c in count)     # every letter balanced out?"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean isAnagram(String s, String t) {\n    if (s.length() != t.length()) return false;  // different lengths can't match\n    int[] count = new int[26];\n    for (int i = 0; i < s.length(); i++) {\n        count[s.charAt(i) - 'a']++;              // s adds one\n        count[t.charAt(i) - 'a']--;              // t takes one away\n    }\n    for (int c : count) if (c != 0) return false;\n    return true;                                 // every letter balanced out\n}"
+      "code": "class Solution {\n    public boolean isAnagram(String s, String t) {\n        // Different lengths can't match.\n        if (s.length() != t.length()) {\n            return false;\n        }\n\n        // count[0] is for 'a', count[1] for 'b', ... count[25] for 'z'.\n        int[] count = new int[26];\n\n        for (int i = 0; i < s.length(); i++) {\n            // s adds one ...\n            count[s.charAt(i) - 'a']++;\n            // ... and t takes one away.\n            count[t.charAt(i) - 'a']--;\n        }\n\n        // Every letter balanced out?\n        for (int c : count) {\n            if (c != 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool isAnagram(string s, string t) {\n    if (s.size() != t.size()) return false;      // different lengths can't match\n    int count[26] = {0};\n    for (size_t i = 0; i < s.size(); i++) {\n        count[s[i] - 'a']++;                     // s adds one\n        count[t[i] - 'a']--;                     // t takes one away\n    }\n    for (int c : count) if (c != 0) return false;\n    return true;                                 // every letter balanced out\n}"
+      "code": "class Solution {\npublic:\n    bool isAnagram(string s, string t) {\n        // Different lengths can't match.\n        if (s.size() != t.size()) {\n            return false;\n        }\n\n        // count[0] is for 'a', count[1] for 'b', ... count[25] for 'z'.\n        vector<int> count(26, 0);\n\n        for (int i = 0; i < s.size(); i++) {\n            // s adds one ...\n            count[s[i] - 'a']++;\n            // ... and t takes one away.\n            count[t[i] - 'a']--;\n        }\n\n        // Every letter balanced out?\n        for (int c : count) {\n            if (c != 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_anagram(s, t):\n    # Different lengths can't match.\n    if len(s) != len(t):\n        return False\n\n    # count[0] is for 'a', count[1] for 'b', ... count[25] for 'z'.\n    count = [0] * 26\n\n    for i in range(len(s)):\n        # s adds one ...\n        count[ord(s[i]) - ord(\"a\")] += 1\n        # ... and t takes one away.\n        count[ord(t[i]) - ord(\"a\")] -= 1\n\n    # Every letter balanced out?\n    for c in count:\n        if c != 0:\n            return False\n    return True"
     },
     {
       "type": "paragraph",
@@ -1723,5 +1713,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:23:59.244Z"
 }

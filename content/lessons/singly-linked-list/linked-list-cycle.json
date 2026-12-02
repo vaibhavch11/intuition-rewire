@@ -879,23 +879,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function hasCycle(head) {\n  const visited = [];\n  for (let curr = head; curr !== null; curr = curr.next) {\n    if (visited.includes(curr)) return true;   // linear search\n    visited.push(curr);\n  }\n  return false;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def has_cycle(head):\n    visited = []\n    curr = head\n    while curr is not None:\n        if any(node is curr for node in visited):   # linear search\n            return True\n        visited.append(curr)\n        curr = curr.next\n    return False"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public boolean hasCycle(ListNode head) {\n        List<ListNode> visited = new ArrayList<>();\n        for (ListNode curr = head; curr != null; curr = curr.next) {\n            for (ListNode node : visited) {\n                if (node == curr) return true;   // linear search\n            }\n            visited.add(curr);\n        }\n        return false;\n    }\n}"
+      "code": "class Solution {\n    public boolean hasCycle(ListNode head) {\n        // Every node we've visited, in a plain list.\n        List<ListNode> visited = new ArrayList<>();\n\n        ListNode curr = head;\n        while (curr != null) {\n            // Search the list for this exact node (O(n) each time).\n            for (ListNode node : visited) {\n                if (node == curr) {\n                    // Been here before: the list loops.\n                    return true;\n                }\n            }\n            visited.add(curr);\n            curr = curr.next;\n        }\n\n        // We reached the end, so there's no loop.\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    bool hasCycle(ListNode* head) {\n        vector<ListNode*> visited;\n        for (ListNode* curr = head; curr != nullptr; curr = curr->next) {\n            if (find(visited.begin(), visited.end(), curr) != visited.end()) return true;   // linear search\n            visited.push_back(curr);\n        }\n        return false;\n    }\n};"
+      "code": "class Solution {\npublic:\n    bool hasCycle(ListNode* head) {\n        // Every node we've visited, in a plain vector.\n        vector<ListNode*> visited;\n\n        ListNode* curr = head;\n        while (curr != nullptr) {\n            // Search the vector for this exact node (O(n) each time).\n            for (ListNode* node : visited) {\n                if (node == curr) {\n                    // Been here before: the list loops.\n                    return true;\n                }\n            }\n            visited.push_back(curr);\n            curr = curr->next;\n        }\n\n        // We reached the end, so there's no loop.\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def has_cycle(head):\n    # Every node we've visited, in a plain list.\n    visited = []\n\n    curr = head\n    while curr is not None:\n        # Search the list for this exact node (O(n) each time).\n        for node in visited:\n            if node is curr:\n                # Been here before: the list loops.\n                return True\n        visited.append(curr)\n        curr = curr.next\n\n    # We reached the end, so there's no loop.\n    return False"
     },
     {
       "type": "paragraph",
@@ -911,23 +906,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function hasCycle(head) {\n  const visited = new Set();\n  for (let curr = head; curr !== null; curr = curr.next) {\n    if (visited.has(curr)) return true;   // been here before\n    visited.add(curr);\n  }\n  return false;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def has_cycle(head):\n    visited = set()\n    curr = head\n    while curr is not None:\n        if curr in visited:      # been here before\n            return True\n        visited.add(curr)\n        curr = curr.next\n    return False"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public boolean hasCycle(ListNode head) {\n        Set<ListNode> visited = new HashSet<>();\n        for (ListNode curr = head; curr != null; curr = curr.next) {\n            if (!visited.add(curr)) return true;   // already in the set: been here before\n        }\n        return false;\n    }\n}"
+      "code": "class Solution {\n    public boolean hasCycle(ListNode head) {\n        // Every node we've visited, in a hash set: O(1) to check.\n        Set<ListNode> visited = new HashSet<>();\n\n        ListNode curr = head;\n        while (curr != null) {\n            // Been here before: the list loops.\n            if (visited.contains(curr)) {\n                return true;\n            }\n            visited.add(curr);\n            curr = curr.next;\n        }\n\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    bool hasCycle(ListNode* head) {\n        unordered_set<ListNode*> visited;\n        for (ListNode* curr = head; curr != nullptr; curr = curr->next) {\n            if (!visited.insert(curr).second) return true;   // been here before\n        }\n        return false;\n    }\n};"
+      "code": "class Solution {\npublic:\n    bool hasCycle(ListNode* head) {\n        // Every node we've visited, in a hash set: O(1) to check.\n        unordered_set<ListNode*> visited;\n\n        ListNode* curr = head;\n        while (curr != nullptr) {\n            // Been here before: the list loops.\n            if (visited.count(curr)) {\n                return true;\n            }\n            visited.insert(curr);\n            curr = curr->next;\n        }\n\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def has_cycle(head):\n    # Every node we've visited, in a set: O(1) to check.\n    visited = set()\n\n    curr = head\n    while curr is not None:\n        # Been here before: the list loops.\n        if curr in visited:\n            return True\n        visited.add(curr)\n        curr = curr.next\n\n    return False"
     },
     {
       "type": "paragraph",
@@ -1871,23 +1861,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function hasCycle(head) {\n  let slow = head;\n  let fast = head;\n  while (fast !== null && fast.next !== null) {\n    slow = slow.next;          // 1 step\n    fast = fast.next.next;     // 2 steps\n    if (slow === fast) return true;   // fast lapped slow: a loop\n  }\n  return false;                // fast reached the end\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def has_cycle(head):\n    slow = fast = head\n    while fast is not None and fast.next is not None:\n        slow = slow.next           # 1 step\n        fast = fast.next.next      # 2 steps\n        if slow is fast:           # fast lapped slow: a loop\n            return True\n    return False                   # fast reached the end"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public boolean hasCycle(ListNode head) {\n        ListNode slow = head, fast = head;\n        while (fast != null && fast.next != null) {\n            slow = slow.next;          // 1 step\n            fast = fast.next.next;     // 2 steps\n            if (slow == fast) return true;   // fast lapped slow: a loop\n        }\n        return false;                  // fast reached the end\n    }\n}"
+      "code": "class Solution {\n    public boolean hasCycle(ListNode head) {\n        // The tortoise (slow) takes 1 step, the hare (fast) takes 2.\n        ListNode slow = head;\n        ListNode fast = head;\n\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n\n            // The hare caught up with the tortoise: they're going round a loop.\n            if (slow == fast) {\n                return true;\n            }\n        }\n\n        // The hare reached the end: no loop.\n        return false;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    bool hasCycle(ListNode* head) {\n        ListNode* slow = head;\n        ListNode* fast = head;\n        while (fast != nullptr && fast->next != nullptr) {\n            slow = slow->next;          // 1 step\n            fast = fast->next->next;    // 2 steps\n            if (slow == fast) return true;   // fast lapped slow: a loop\n        }\n        return false;                   // fast reached the end\n    }\n};"
+      "code": "class Solution {\npublic:\n    bool hasCycle(ListNode* head) {\n        // The tortoise (slow) takes 1 step, the hare (fast) takes 2.\n        ListNode* slow = head;\n        ListNode* fast = head;\n\n        while (fast != nullptr && fast->next != nullptr) {\n            slow = slow->next;\n            fast = fast->next->next;\n\n            // The hare caught up with the tortoise: they're going round a loop.\n            if (slow == fast) {\n                return true;\n            }\n        }\n\n        // The hare reached the end: no loop.\n        return false;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def has_cycle(head):\n    # The tortoise (slow) takes 1 step, the hare (fast) takes 2.\n    slow = head\n    fast = head\n\n    while fast is not None and fast.next is not None:\n        slow = slow.next\n        fast = fast.next.next\n\n        # The hare caught up with the tortoise: they're going round a loop.\n        if slow is fast:\n            return True\n\n    # The hare reached the end: no loop.\n    return False"
     },
     {
       "type": "paragraph",
@@ -1942,5 +1927,5 @@
       "text": "**Linked List Cycle II**, later in this chapter, extends the same two runners to find **where** the loop begins."
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:50:51.662Z"
 }

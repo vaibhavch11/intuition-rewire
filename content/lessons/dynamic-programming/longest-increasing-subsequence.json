@@ -2096,23 +2096,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function lengthOfLIS(nums) {\n  const best = (i, prev) => {                    // longest from nums[i..], all above nums[prev]\n    if (i === nums.length) return 0;\n    let result = best(i + 1, prev);              // skip nums[i]\n    if (prev === -1 || nums[i] > nums[prev]) result = Math.max(result, 1 + best(i + 1, i));   // take it\n    return result;\n  };\n  return best(0, -1);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def length_of_lis(nums):\n    def best(i, prev):                    # longest from nums[i:], all above nums[prev]\n        if i == len(nums):\n            return 0\n        result = best(i + 1, prev)        # skip nums[i]\n        if prev == -1 or nums[i] > nums[prev]:\n            result = max(result, 1 + best(i + 1, i))   # take it\n        return result\n\n    return best(0, -1)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int lengthOfLIS(int[] nums) {\n    return best(nums, 0, -1);\n}\n\nint best(int[] nums, int i, int prev) {          // longest from nums[i..], all above nums[prev]\n    if (i == nums.length) return 0;\n    int result = best(nums, i + 1, prev);        // skip nums[i]\n    if (prev == -1 || nums[i] > nums[prev]) result = Math.max(result, 1 + best(nums, i + 1, i));   // take it\n    return result;\n}"
+      "code": "class Solution {\n    public int lengthOfLIS(int[] nums) {\n        return best(nums, 0, -1);\n    }\n\n    // The longest increasing run we can pick from nums[i..],\n    // where every pick must be bigger than nums[prev] (prev = -1: no pick yet).\n    int best(int[] nums, int i, int prev) {\n        if (i == nums.length) {\n            return 0;\n        }\n\n        // Choice 1: skip nums[i].\n        int result = best(nums, i + 1, prev);\n\n        // Choice 2: take it, if it's bigger than the last pick.\n        if (prev == -1 || nums[i] > nums[prev]) {\n            result = Math.max(result, 1 + best(nums, i + 1, i));\n        }\n\n        return result;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int best(vector<int>& nums, int i, int prev) {   // longest from nums[i..], all above nums[prev]\n    if (i == (int)nums.size()) return 0;\n    int result = best(nums, i + 1, prev);        // skip nums[i]\n    if (prev == -1 || nums[i] > nums[prev]) result = max(result, 1 + best(nums, i + 1, i));   // take it\n    return result;\n}\n\nint lengthOfLIS(vector<int>& nums) {\n    return best(nums, 0, -1);\n}"
+      "code": "class Solution {\npublic:\n    int lengthOfLIS(vector<int>& nums) {\n        return best(nums, 0, -1);\n    }\n\n    // The longest increasing run we can pick from nums[i..],\n    // where every pick must be bigger than nums[prev] (prev = -1: no pick yet).\n    int best(vector<int>& nums, int i, int prev) {\n        if (i == nums.size()) {\n            return 0;\n        }\n\n        // Choice 1: skip nums[i].\n        int result = best(nums, i + 1, prev);\n\n        // Choice 2: take it, if it's bigger than the last pick.\n        if (prev == -1 || nums[i] > nums[prev]) {\n            result = max(result, 1 + best(nums, i + 1, i));\n        }\n\n        return result;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def length_of_lis(nums):\n    # The longest increasing run we can pick from nums[i:],\n    # where every pick must be bigger than nums[prev] (prev = -1: no pick yet).\n    def best(i, prev):\n        if i == len(nums):\n            return 0\n\n        # Choice 1: skip nums[i].\n        result = best(i + 1, prev)\n\n        # Choice 2: take it, if it's bigger than the last pick.\n        if prev == -1 or nums[i] > nums[prev]:\n            result = max(result, 1 + best(i + 1, i))\n\n        return result\n\n    return best(0, -1)"
     },
     {
       "type": "paragraph",
@@ -2129,23 +2124,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function lengthOfLIS(nums) {\n  const n = nums.length;\n  const dp = new Array(n).fill(1);               // dp[i]: longest increasing subsequence ending at nums[i]\n  for (let i = 1; i < n; i++) {\n    for (let j = 0; j < i; j++) {\n      if (nums[j] < nums[i]) dp[i] = Math.max(dp[i], dp[j] + 1);   // put nums[i] after the one ending at j\n    }\n  }\n  return Math.max(...dp);                        // it can end anywhere\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def length_of_lis(nums):\n    n = len(nums)\n    dp = [1] * n                          # dp[i]: longest increasing subsequence ending at nums[i]\n    for i in range(1, n):\n        for j in range(i):\n            if nums[j] < nums[i]:\n                dp[i] = max(dp[i], dp[j] + 1)   # put nums[i] after the one ending at j\n    return max(dp)                        # it can end anywhere"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int lengthOfLIS(int[] nums) {\n    int n = nums.length, best = 1;\n    int[] dp = new int[n];                       // dp[i]: longest increasing subsequence ending at nums[i]\n    Arrays.fill(dp, 1);\n    for (int i = 1; i < n; i++) {\n        for (int j = 0; j < i; j++) {\n            if (nums[j] < nums[i]) dp[i] = Math.max(dp[i], dp[j] + 1);   // put nums[i] after the one ending at j\n        }\n        best = Math.max(best, dp[i]);            // it can end anywhere\n    }\n    return best;\n}"
+      "code": "class Solution {\n    public int lengthOfLIS(int[] nums) {\n        int n = nums.length;\n\n        // dp[i]: the longest increasing subsequence that ends at nums[i].\n        // On its own, every number is a run of length 1.\n        int[] dp = new int[n];\n        Arrays.fill(dp, 1);\n        int best = 1;\n\n        for (int i = 1; i < n; i++) {\n            for (int j = 0; j < i; j++) {\n                // nums[i] can go after any smaller number before it.\n                if (nums[j] < nums[i]) {\n                    dp[i] = Math.max(dp[i], dp[j] + 1);\n                }\n            }\n            // The answer can end anywhere.\n            best = Math.max(best, dp[i]);\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int lengthOfLIS(vector<int>& nums) {\n    int n = nums.size();\n    vector<int> dp(n, 1);                        // dp[i]: longest increasing subsequence ending at nums[i]\n    for (int i = 1; i < n; i++) {\n        for (int j = 0; j < i; j++) {\n            if (nums[j] < nums[i]) dp[i] = max(dp[i], dp[j] + 1);   // put nums[i] after the one ending at j\n        }\n    }\n    return *max_element(dp.begin(), dp.end());   // it can end anywhere\n}"
+      "code": "class Solution {\npublic:\n    int lengthOfLIS(vector<int>& nums) {\n        int n = nums.size();\n\n        // dp[i]: the longest increasing subsequence that ends at nums[i].\n        // On its own, every number is a run of length 1.\n        vector<int> dp(n, 1);\n        int best = 1;\n\n        for (int i = 1; i < n; i++) {\n            for (int j = 0; j < i; j++) {\n                // nums[i] can go after any smaller number before it.\n                if (nums[j] < nums[i]) {\n                    dp[i] = max(dp[i], dp[j] + 1);\n                }\n            }\n            // The answer can end anywhere.\n            best = max(best, dp[i]);\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def length_of_lis(nums):\n    n = len(nums)\n\n    # dp[i]: the longest increasing subsequence that ends at nums[i].\n    # On its own, every number is a run of length 1.\n    dp = [1] * n\n\n    for i in range(1, n):\n        for j in range(i):\n            # nums[i] can go after any smaller number before it.\n            if nums[j] < nums[i]:\n                dp[i] = max(dp[i], dp[j] + 1)\n\n    # The answer can end anywhere.\n    return max(dp)"
     },
     {
       "type": "paragraph",
@@ -2161,23 +2151,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function lengthOfLIS(nums) {\n  const tails = [];                              // tails[k]: smallest end of an increasing run of length k + 1\n  for (const x of nums) {\n    let lo = 0, hi = tails.length;               // find the first tail >= x\n    while (lo < hi) {\n      const mid = (lo + hi) >> 1;\n      if (tails[mid] < x) lo = mid + 1;\n      else hi = mid;\n    }\n    tails[lo] = x;                               // append (lo === tails.length) or lower a tail\n  }\n  return tails.length;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from bisect import bisect_left\n\ndef length_of_lis(nums):\n    tails = []                            # tails[k]: smallest end of an increasing run of length k + 1\n    for x in nums:\n        k = bisect_left(tails, x)         # the first tail >= x\n        if k == len(tails):\n            tails.append(x)               # x extends the longest run\n        else:\n            tails[k] = x                  # x is a smaller end for length k + 1\n    return len(tails)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int lengthOfLIS(int[] nums) {\n    int[] tails = new int[nums.length];          // tails[k]: smallest end of an increasing run of length k + 1\n    int size = 0;\n    for (int x : nums) {\n        int lo = 0, hi = size;                   // find the first tail >= x\n        while (lo < hi) {\n            int mid = (lo + hi) >>> 1;\n            if (tails[mid] < x) lo = mid + 1;\n            else hi = mid;\n        }\n        tails[lo] = x;                           // append (lo == size) or lower a tail\n        if (lo == size) size++;\n    }\n    return size;\n}"
+      "code": "class Solution {\n    public int lengthOfLIS(int[] nums) {\n        // tails[k]: the smallest number that can end an increasing run of length k + 1.\n        // Only tails[0..size-1] are in use, and they're always sorted.\n        int[] tails = new int[nums.length];\n        int size = 0;\n\n        for (int x : nums) {\n            // Binary search for the first tail >= x.\n            int low = 0;\n            int high = size;\n            while (low < high) {\n                int mid = (low + high) / 2;\n                if (tails[mid] < x) {\n                    low = mid + 1;\n                } else {\n                    high = mid;\n                }\n            }\n\n            // Either x extends the longest run (low == size),\n            // or it becomes a smaller ending for a run of length low + 1.\n            tails[low] = x;\n            if (low == size) {\n                size++;\n            }\n        }\n\n        return size;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int lengthOfLIS(vector<int>& nums) {\n    vector<int> tails;                           // tails[k]: smallest end of an increasing run of length k + 1\n    for (int x : nums) {\n        auto it = lower_bound(tails.begin(), tails.end(), x);   // the first tail >= x\n        if (it == tails.end()) tails.push_back(x);   // x extends the longest run\n        else *it = x;                                // x is a smaller end for that length\n    }\n    return tails.size();\n}"
+      "code": "class Solution {\npublic:\n    int lengthOfLIS(vector<int>& nums) {\n        // tails[k]: the smallest number that can end an increasing run of length k + 1.\n        // It's always sorted.\n        vector<int> tails;\n\n        for (int x : nums) {\n            // Binary search for the first tail >= x.\n            auto it = lower_bound(tails.begin(), tails.end(), x);\n\n            if (it == tails.end()) {\n                // x is bigger than every tail: it extends the longest run.\n                tails.push_back(x);\n            } else {\n                // x is a smaller ending for a run of that length.\n                *it = x;\n            }\n        }\n\n        return tails.size();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from bisect import bisect_left\n\ndef length_of_lis(nums):\n    # tails[k]: the smallest number that can end an increasing run of length k + 1.\n    # It's always sorted.\n    tails = []\n\n    for x in nums:\n        # Binary search for the first tail >= x.\n        k = bisect_left(tails, x)\n\n        if k == len(tails):\n            # x is bigger than every tail: it extends the longest run.\n            tails.append(x)\n        else:\n            # x is a smaller ending for a run of length k + 1.\n            tails[k] = x\n\n    return len(tails)"
     },
     {
       "type": "paragraph",
@@ -2242,5 +2227,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T09:04:54.363Z"
 }

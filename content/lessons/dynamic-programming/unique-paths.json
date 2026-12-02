@@ -1490,23 +1490,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function uniquePaths(m, n) {\n  const paths = (r, c) => {\n    if (r === 0 || c === 0) return 1;          // along an edge: one way\n    return paths(r - 1, c) + paths(r, c - 1);  // from above, or from the left\n  };\n  return paths(m - 1, n - 1);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def unique_paths(m, n):\n    def paths(r, c):\n        if r == 0 or c == 0:\n            return 1                      # along an edge: one way\n        return paths(r - 1, c) + paths(r, c - 1)   # from above, or from the left\n    return paths(m - 1, n - 1)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int uniquePaths(int m, int n) {\n    return paths(m - 1, n - 1);\n}\n\nint paths(int r, int c) {\n    if (r == 0 || c == 0) return 1;              // along an edge: one way\n    return paths(r - 1, c) + paths(r, c - 1);    // from above, or from the left\n}"
+      "code": "class Solution {\n    public int uniquePaths(int m, int n) {\n        return paths(m - 1, n - 1);\n    }\n\n    // The number of ways to reach cell (r, c) from the top-left corner.\n    int paths(int r, int c) {\n        // Along the top row or the left column: only one way.\n        if (r == 0 || c == 0) {\n            return 1;\n        }\n\n        // Arrive from above, or from the left.\n        return paths(r - 1, c) + paths(r, c - 1);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int paths(int r, int c) {\n    if (r == 0 || c == 0) return 1;              // along an edge: one way\n    return paths(r - 1, c) + paths(r, c - 1);    // from above, or from the left\n}\n\nint uniquePaths(int m, int n) {\n    return paths(m - 1, n - 1);\n}"
+      "code": "class Solution {\npublic:\n    int uniquePaths(int m, int n) {\n        return paths(m - 1, n - 1);\n    }\n\n    // The number of ways to reach cell (r, c) from the top-left corner.\n    int paths(int r, int c) {\n        // Along the top row or the left column: only one way.\n        if (r == 0 || c == 0) {\n            return 1;\n        }\n\n        // Arrive from above, or from the left.\n        return paths(r - 1, c) + paths(r, c - 1);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def unique_paths(m, n):\n    # The number of ways to reach cell (r, c) from the top-left corner.\n    def paths(r, c):\n        # Along the top row or the left column: only one way.\n        if r == 0 or c == 0:\n            return 1\n\n        # Arrive from above, or from the left.\n        return paths(r - 1, c) + paths(r, c - 1)\n\n    return paths(m - 1, n - 1)"
     },
     {
       "type": "paragraph",
@@ -1523,23 +1518,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function uniquePaths(m, n) {\n  const paths = Array.from({ length: m }, () => new Array(n).fill(1));   // edges: one way\n  for (let r = 1; r < m; r++) {\n    for (let c = 1; c < n; c++) {\n      paths[r][c] = paths[r - 1][c] + paths[r][c - 1];   // from above, or from the left\n    }\n  }\n  return paths[m - 1][n - 1];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def unique_paths(m, n):\n    paths = [[1] * n for _ in range(m)]   # edges: one way\n    for r in range(1, m):\n        for c in range(1, n):\n            paths[r][c] = paths[r - 1][c] + paths[r][c - 1]   # from above, or from the left\n    return paths[m - 1][n - 1]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int uniquePaths(int m, int n) {\n    int[][] paths = new int[m][n];\n    for (int[] row : paths) Arrays.fill(row, 1);       // edges: one way\n    for (int r = 1; r < m; r++) {\n        for (int c = 1; c < n; c++) {\n            paths[r][c] = paths[r - 1][c] + paths[r][c - 1];   // from above, or from the left\n        }\n    }\n    return paths[m - 1][n - 1];\n}"
+      "code": "class Solution {\n    public int uniquePaths(int m, int n) {\n        // paths[r][c]: the number of ways to reach cell (r, c).\n        // Every cell starts at 1: the top row and left column stay that way.\n        int[][] paths = new int[m][n];\n        for (int r = 0; r < m; r++) {\n            Arrays.fill(paths[r], 1);\n        }\n\n        for (int r = 1; r < m; r++) {\n            for (int c = 1; c < n; c++) {\n                // Arrive from above, or from the left.\n                paths[r][c] = paths[r - 1][c] + paths[r][c - 1];\n            }\n        }\n\n        return paths[m - 1][n - 1];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int uniquePaths(int m, int n) {\n    vector<vector<int>> paths(m, vector<int>(n, 1));   // edges: one way\n    for (int r = 1; r < m; r++) {\n        for (int c = 1; c < n; c++) {\n            paths[r][c] = paths[r - 1][c] + paths[r][c - 1];   // from above, or from the left\n        }\n    }\n    return paths[m - 1][n - 1];\n}"
+      "code": "class Solution {\npublic:\n    int uniquePaths(int m, int n) {\n        // paths[r][c]: the number of ways to reach cell (r, c).\n        // Every cell starts at 1: the top row and left column stay that way.\n        vector<vector<int>> paths(m, vector<int>(n, 1));\n\n        for (int r = 1; r < m; r++) {\n            for (int c = 1; c < n; c++) {\n                // Arrive from above, or from the left.\n                paths[r][c] = paths[r - 1][c] + paths[r][c - 1];\n            }\n        }\n\n        return paths[m - 1][n - 1];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def unique_paths(m, n):\n    # paths[r][c]: the number of ways to reach cell (r, c).\n    # Every cell starts at 1: the top row and left column stay that way.\n    paths = [[1] * n for _ in range(m)]\n\n    for r in range(1, m):\n        for c in range(1, n):\n            # Arrive from above, or from the left.\n            paths[r][c] = paths[r - 1][c] + paths[r][c - 1]\n\n    return paths[m - 1][n - 1]"
     },
     {
       "type": "paragraph",
@@ -1555,23 +1545,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function uniquePaths(m, n) {\n  const row = new Array(n).fill(1);\n  for (let r = 1; r < m; r++) {\n    for (let c = 1; c < n; c++) row[c] += row[c - 1];   // above (old row[c]) + left (new row[c - 1])\n  }\n  return row[n - 1];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def unique_paths(m, n):\n    row = [1] * n\n    for _ in range(1, m):\n        for c in range(1, n):\n            row[c] += row[c - 1]          # above (old row[c]) + left (new row[c - 1])\n    return row[n - 1]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int uniquePaths(int m, int n) {\n    int[] row = new int[n];\n    Arrays.fill(row, 1);\n    for (int r = 1; r < m; r++) {\n        for (int c = 1; c < n; c++) row[c] += row[c - 1];   // above (old row[c]) + left (new row[c - 1])\n    }\n    return row[n - 1];\n}"
+      "code": "class Solution {\n    public int uniquePaths(int m, int n) {\n        // One row is enough: row[c] holds the answer for the row above,\n        // until we overwrite it with the answer for this row.\n        int[] row = new int[n];\n        Arrays.fill(row, 1);\n\n        for (int r = 1; r < m; r++) {\n            for (int c = 1; c < n; c++) {\n                // From above (the old row[c]) + from the left (the new row[c - 1]).\n                row[c] = row[c] + row[c - 1];\n            }\n        }\n\n        return row[n - 1];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int uniquePaths(int m, int n) {\n    vector<int> row(n, 1);\n    for (int r = 1; r < m; r++) {\n        for (int c = 1; c < n; c++) row[c] += row[c - 1];   // above (old row[c]) + left (new row[c - 1])\n    }\n    return row[n - 1];\n}"
+      "code": "class Solution {\npublic:\n    int uniquePaths(int m, int n) {\n        // One row is enough: row[c] holds the answer for the row above,\n        // until we overwrite it with the answer for this row.\n        vector<int> row(n, 1);\n\n        for (int r = 1; r < m; r++) {\n            for (int c = 1; c < n; c++) {\n                // From above (the old row[c]) + from the left (the new row[c - 1]).\n                row[c] = row[c] + row[c - 1];\n            }\n        }\n\n        return row[n - 1];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def unique_paths(m, n):\n    # One row is enough: row[c] holds the answer for the row above,\n    # until we overwrite it with the answer for this row.\n    row = [1] * n\n\n    for r in range(1, m):\n        for c in range(1, n):\n            # From above (the old row[c]) + from the left (the new row[c - 1]).\n            row[c] = row[c] + row[c - 1]\n\n    return row[n - 1]"
     },
     {
       "type": "paragraph",
@@ -1587,23 +1572,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function uniquePaths(m, n) {\n  let result = 1;\n  for (let i = 1; i <= m - 1; i++) {\n    result = (result * (n - 1 + i)) / i;         // C(n - 1 + i, i), exact at every step\n  }\n  return Math.round(result);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from math import comb\n\ndef unique_paths(m, n):\n    return comb(m + n - 2, m - 1)         # choose which of the moves go down"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int uniquePaths(int m, int n) {\n    long result = 1;\n    for (int i = 1; i <= m - 1; i++) {\n        result = result * (n - 1 + i) / i;       // C(n - 1 + i, i), exact at every step\n    }\n    return (int) result;\n}"
+      "code": "class Solution {\n    public int uniquePaths(int m, int n) {\n        // Every path is (m - 1) downs and (n - 1) rights, in some order.\n        // So we count the ways to choose which moves go down: C(m + n - 2, m - 1).\n        long result = 1;\n        for (int i = 1; i <= m - 1; i++) {\n            // Multiply then divide: the result stays a whole number at every step.\n            result = result * (n - 1 + i) / i;\n        }\n        return (int) result;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int uniquePaths(int m, int n) {\n    long long result = 1;\n    for (int i = 1; i <= m - 1; i++) {\n        result = result * (n - 1 + i) / i;       // C(n - 1 + i, i), exact at every step\n    }\n    return (int)result;\n}"
+      "code": "class Solution {\npublic:\n    int uniquePaths(int m, int n) {\n        // Every path is (m - 1) downs and (n - 1) rights, in some order.\n        // So we count the ways to choose which moves go down: C(m + n - 2, m - 1).\n        long long result = 1;\n        for (int i = 1; i <= m - 1; i++) {\n            // Multiply then divide: the result stays a whole number at every step.\n            result = result * (n - 1 + i) / i;\n        }\n        return (int)result;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def unique_paths(m, n):\n    # Every path is (m - 1) downs and (n - 1) rights, in some order.\n    # So we count the ways to choose which moves go down: C(m + n - 2, m - 1).\n    result = 1\n    for i in range(1, m):\n        # Multiply then divide: the result stays a whole number at every step.\n        result = result * (n - 1 + i) // i\n    return result"
     },
     {
       "type": "paragraph",
@@ -1673,5 +1653,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T09:04:54.326Z"
 }

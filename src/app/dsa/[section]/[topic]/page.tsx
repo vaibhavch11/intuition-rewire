@@ -18,6 +18,8 @@ import JsonLd from "@/components/seo/JsonLd";
 import LessonBody from "@/components/dsa/LessonBody";
 import LessonFooter from "@/components/dsa/LessonFooter";
 import LessonGate from "@/components/dsa/LessonGate";
+import CodePlayground from "@/components/dsa/CodePlayground";
+import { hasPractice } from "@/lib/dsa/practice";
 import LessonReactions from "@/components/dsa/LessonReactions";
 import RelatedCourses from "@/components/dsa/RelatedCourses";
 
@@ -122,6 +124,11 @@ export default async function TopicPage(
             <p className="font-body-lg text-body-lg text-on-surface-variant italic">
               This lesson is still being written.
             </p>
+          )}
+
+          {/* Problems with starter code get an editor to solve them in, once the lesson is readable. */}
+          {content && !locked && hasPractice(`${section.slug}/${topic.slug}`) && (
+            <CodePlayground lesson={`${section.slug}/${topic.slug}`} />
           )}
 
           {!signedIn && <LessonGate path={path} rest={preview?.rest.blocks ? preview.rest : null} />}

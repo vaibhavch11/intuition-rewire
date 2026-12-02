@@ -1,0 +1,68 @@
+{
+  "level-order-traversal": {
+    "describe": "Return the values level by level, left to right.",
+    "fn": "levelOrder",
+    "params": [["root", "TreeNode"]],
+    "returns": "List<List<int>>",
+    "examples": [
+      [[3, 9, 20, null, null, 15, 7], [[3], [9, 20], [15, 7]]],
+      [[1], [[1]]],
+      [[], []]
+    ]
+  },
+  "maximum-depth": {
+    "describe": "Return how many levels the tree has.",
+    "fn": "maxDepth",
+    "params": [["root", "TreeNode"]],
+    "returns": "int",
+    "examples": [
+      [[3, 9, 20, null, null, 15, 7], 3],
+      [[1, null, 2], 2],
+      [[], 0]
+    ]
+  },
+  "invert-binary-tree": {
+    "describe": "Mirror the tree (swap left and right everywhere) and return its root.",
+    "fn": "invertTree",
+    "params": [["root", "TreeNode"]],
+    "returns": "TreeNode",
+    "examples": [
+      [[4, 2, 7, 1, 3, 6, 9], [4, 7, 2, 9, 6, 3, 1]],
+      [[2, 1, 3], [2, 3, 1]],
+      [[], []]
+    ]
+  },
+  "same-and-symmetric-tree": {
+    "describe": "Return true if the tree is a mirror image of itself.\n(Also try isSameTree(p, q): are two trees identical?)",
+    "fn": "isSymmetric",
+    "params": [["root", "TreeNode"]],
+    "returns": "bool",
+    "examples": [
+      [[1, 2, 2, 3, 4, 4, 3], true],
+      [[1, 2, 2, null, 3, null, 3], false],
+      [[1], true]
+    ]
+  },
+  "lowest-common-ancestor": {
+    "describe": "Return the lowest node that has both p and q below it (a node counts as below itself).",
+    "fn": "lowestCommonAncestor",
+    "params": [["root", "TreeNode"], ["p", "TreeRef", "root"], ["q", "TreeRef", "root"]],
+    "returns": "TreeRef",
+    "examples": [
+      [[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 5, 1, 3],
+      [[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 5, 4, 5],
+      [[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 7, 6, 5]
+    ]
+  },
+  "merge-two-binary-trees": {
+    "describe": "Overlay the two trees: where both have a node, add the values.",
+    "fn": "mergeTrees",
+    "params": [["a", "TreeNode"], ["b", "TreeNode"]],
+    "returns": "TreeNode",
+    "examples": [
+      [[1, 3, 2, 5], [2, 1, 3, null, 4, null, 7], [3, 4, 5, 5, 4, null, 7]],
+      [[1], [1, 2], [2, 2]],
+      [[], [], []]
+    ]
+  }
+}

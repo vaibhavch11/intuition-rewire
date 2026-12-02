@@ -1301,23 +1301,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function fib(n) {\n  if (n <= 1) return n;                  // base cases: fib(0) = 0, fib(1) = 1\n  return fib(n - 1) + fib(n - 2);        // two calls: the call tree branches\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def fib(n):\n    if n <= 1:\n        return n                          # base cases: fib(0) = 0, fib(1) = 1\n    return fib(n - 1) + fib(n - 2)        # two calls: the call tree branches"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int fib(int n) {\n    if (n <= 1) return n;                 // base cases: fib(0) = 0, fib(1) = 1\n    return fib(n - 1) + fib(n - 2);       // two calls: the call tree branches\n}"
+      "code": "class Solution {\n    public int fib(int n) {\n        // Base cases: fib(0) = 0 and fib(1) = 1.\n        if (n <= 1) {\n            return n;\n        }\n\n        // Two calls: the call tree branches at every level.\n        return fib(n - 1) + fib(n - 2);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int fib(int n) {\n    if (n <= 1) return n;                 // base cases: fib(0) = 0, fib(1) = 1\n    return fib(n - 1) + fib(n - 2);       // two calls: the call tree branches\n}"
+      "code": "class Solution {\npublic:\n    int fib(int n) {\n        // Base cases: fib(0) = 0 and fib(1) = 1.\n        if (n <= 1) {\n            return n;\n        }\n\n        // Two calls: the call tree branches at every level.\n        return fib(n - 1) + fib(n - 2);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def fib(n):\n    # Base cases: fib(0) = 0 and fib(1) = 1.\n    if n <= 1:\n        return n\n\n    # Two calls: the call tree branches at every level.\n    return fib(n - 1) + fib(n - 2)"
     },
     {
       "type": "paragraph",
@@ -1333,23 +1328,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function fib(n, memo = new Map()) {\n  if (n <= 1) return n;\n  if (memo.has(n)) return memo.get(n);   // computed before: reuse it\n  const value = fib(n - 1, memo) + fib(n - 2, memo);\n  memo.set(n, value);\n  return value;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from functools import cache\n\n@cache                                    # remembers every fib(k) it has returned\ndef fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Map<Integer, Integer> memo = new HashMap<>();\n\nint fib(int n) {\n    if (n <= 1) return n;\n    if (memo.containsKey(n)) return memo.get(n);   // computed before: reuse it\n    int value = fib(n - 1) + fib(n - 2);\n    memo.put(n, value);\n    return value;\n}"
+      "code": "class Solution {\n    // Answers we've already worked out: n -> fib(n).\n    Map<Integer, Integer> memo = new HashMap<>();\n\n    public int fib(int n) {\n        if (n <= 1) {\n            return n;\n        }\n\n        // Worked this one out before? Reuse it instead of recomputing.\n        if (memo.containsKey(n)) {\n            return memo.get(n);\n        }\n\n        // Work it out once, and remember it.\n        int value = fib(n - 1) + fib(n - 2);\n        memo.put(n, value);\n        return value;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "unordered_map<int, int> memo;\n\nint fib(int n) {\n    if (n <= 1) return n;\n    if (memo.count(n)) return memo[n];    // computed before: reuse it\n    int value = fib(n - 1) + fib(n - 2);\n    memo[n] = value;\n    return value;\n}"
+      "code": "class Solution {\npublic:\n    // Answers we've already worked out: n -> fib(n).\n    unordered_map<int, int> memo;\n\n    int fib(int n) {\n        if (n <= 1) {\n            return n;\n        }\n\n        // Worked this one out before? Reuse it instead of recomputing.\n        if (memo.count(n)) {\n            return memo[n];\n        }\n\n        // Work it out once, and remember it.\n        int value = fib(n - 1) + fib(n - 2);\n        memo[n] = value;\n        return value;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "# Answers we've already worked out: n -> fib(n).\nmemo = {}\n\ndef fib(n):\n    if n <= 1:\n        return n\n\n    # Worked this one out before? Reuse it instead of recomputing.\n    if n in memo:\n        return memo[n]\n\n    # Work it out once, and remember it.\n    value = fib(n - 1) + fib(n - 2)\n    memo[n] = value\n    return value"
     },
     {
       "type": "paragraph",
@@ -1361,23 +1351,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function fib(n) {\n  let prev = 0, cur = 1;                 // F(0), F(1)\n  if (n === 0) return 0;\n  for (let i = 2; i <= n; i++) [prev, cur] = [cur, prev + cur];   // slide one step forward\n  return cur;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def fib(n):\n    prev, cur = 0, 1                      # F(0), F(1)\n    if n == 0:\n        return 0\n    for _ in range(2, n + 1):\n        prev, cur = cur, prev + cur       # slide one step forward\n    return cur"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int fib(int n) {\n    if (n == 0) return 0;\n    int prev = 0, cur = 1;                // F(0), F(1)\n    for (int i = 2; i <= n; i++) {\n        int next = prev + cur;            // slide one step forward\n        prev = cur;\n        cur = next;\n    }\n    return cur;\n}"
+      "code": "class Solution {\n    public int fib(int n) {\n        if (n == 0) {\n            return 0;\n        }\n\n        // The last two numbers: fib(0) and fib(1) to start.\n        int prev = 0;\n        int cur = 1;\n\n        // Slide one step forward each time, up to fib(n).\n        for (int i = 2; i <= n; i++) {\n            int next = prev + cur;\n            prev = cur;\n            cur = next;\n        }\n\n        return cur;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int fib(int n) {\n    if (n == 0) return 0;\n    int prev = 0, cur = 1;                // F(0), F(1)\n    for (int i = 2; i <= n; i++) {\n        int next = prev + cur;            // slide one step forward\n        prev = cur;\n        cur = next;\n    }\n    return cur;\n}"
+      "code": "class Solution {\npublic:\n    int fib(int n) {\n        if (n == 0) {\n            return 0;\n        }\n\n        // The last two numbers: fib(0) and fib(1) to start.\n        int prev = 0;\n        int cur = 1;\n\n        // Slide one step forward each time, up to fib(n).\n        for (int i = 2; i <= n; i++) {\n            int next = prev + cur;\n            prev = cur;\n            cur = next;\n        }\n\n        return cur;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def fib(n):\n    if n == 0:\n        return 0\n\n    # The last two numbers: fib(0) and fib(1) to start.\n    prev = 0\n    cur = 1\n\n    # Slide one step forward each time, up to fib(n).\n    for i in range(2, n + 1):\n        nxt = prev + cur\n        prev = cur\n        cur = nxt\n\n    return cur"
     },
     {
       "type": "paragraph",
@@ -1440,5 +1425,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:35:46.759Z"
 }

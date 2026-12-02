@@ -863,8 +863,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxOrNull(nums) {\n  if (nums.length === 0) return null;   // handle the edge case first\n  let max = nums[0];\n  for (const x of nums) max = Math.max(max, x);\n  return max;\n}"
+      "language": "java",
+      "code": "// Returns the largest number, or null when the array is empty.\nInteger maxOrNull(int[] nums) {\n    // Handle the edge case first: nums[0] doesn't exist yet.\n    if (nums.length == 0) {\n        return null;\n    }\n\n    int max = nums[0];\n    for (int x : nums) {\n        max = Math.max(max, x);\n    }\n    return max;\n}"
+    },
+    {
+      "type": "code",
+      "language": "cpp",
+      "code": "// Returns the largest number, or nothing when the vector is empty.\noptional<int> maxOrNothing(vector<int>& nums) {\n    // Handle the edge case first: nums[0] doesn't exist yet.\n    if (nums.empty()) {\n        return nullopt;\n    }\n\n    int best = nums[0];\n    for (int x : nums) {\n        best = max(best, x);\n    }\n    return best;\n}"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "# Returns the largest number, or None when the list is empty.\ndef max_or_none(nums):\n    # Handle the edge case first: nums[0] doesn't exist yet.\n    if len(nums) == 0:\n        return None\n\n    largest = nums[0]\n    for x in nums:\n        largest = max(largest, x)\n    return largest"
     },
     {
       "type": "heading",
@@ -1399,8 +1409,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "const nums = [2, 4, 4, 5];\nfor (let i = 0; i < nums.length; i++) {\n  if (nums[i] === 4) nums.splice(i, 1);   // ✗ the second 4 slides into i and is skipped\n}\nconsole.log(nums);                          // [2, 4, 5]\n\nconst kept = nums.filter((x) => x !== 4);  // ✓ build a new array instead"
+      "language": "java",
+      "code": "List<Integer> nums = new ArrayList<>(List.of(2, 4, 4, 5));\n\n// Wrong: removing shifts the next 4 into slot i, and i++ skips it.\nfor (int i = 0; i < nums.size(); i++) {\n    if (nums.get(i) == 4) {\n        nums.remove(i);\n    }\n}\nSystem.out.println(nums);   // [2, 4, 5]\n\n// Right: build a new list of the numbers to keep.\nList<Integer> kept = new ArrayList<>();\nfor (int x : List.of(2, 4, 4, 5)) {\n    if (x != 4) {\n        kept.add(x);\n    }\n}\nSystem.out.println(kept);   // [2, 5]"
+    },
+    {
+      "type": "code",
+      "language": "cpp",
+      "code": "vector<int> nums = {2, 4, 4, 5};\n\n// Wrong: erasing shifts the next 4 into slot i, and i++ skips it.\nfor (int i = 0; i < nums.size(); i++) {\n    if (nums[i] == 4) {\n        nums.erase(nums.begin() + i);\n    }\n}\n// nums is now {2, 4, 5}\n\n// Right: build a new vector of the numbers to keep.\nvector<int> kept;\nfor (int x : {2, 4, 4, 5}) {\n    if (x != 4) {\n        kept.push_back(x);\n    }\n}\n// kept is {2, 5}"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "nums = [2, 4, 4, 5]\n\n# Wrong: removing shifts the next 4 into slot i, and the loop skips it.\n# (range(len(nums)) was fixed at 4 steps, so check i is still in range.)\nfor i in range(len(nums)):\n    if i < len(nums) and nums[i] == 4:\n        nums.pop(i)\nprint(nums)   # [2, 4, 5]\n\n# Right: build a new list of the numbers to keep.\nkept = []\nfor x in [2, 4, 4, 5]:\n    if x != 4:\n        kept.append(x)\nprint(kept)   # [2, 5]"
     },
     {
       "type": "paragraph",
@@ -1453,5 +1473,5 @@
       "text": "You'll find these checks repeated as **Edge cases to test** at the end of every problem in this course."
     }
   ],
-  "updatedAt": "2026-09-29T16:34:54.524Z"
+  "updatedAt": "2026-12-02T08:19:49.241Z"
 }

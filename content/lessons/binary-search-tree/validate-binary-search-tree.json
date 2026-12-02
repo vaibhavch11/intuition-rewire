@@ -1010,23 +1010,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isValidBST(node) {\n  if (node === null) return true;\n  if (node.left !== null && max(node.left) >= node.val) return false;\n  if (node.right !== null && min(node.right) <= node.val) return false;\n  return isValidBST(node.left) && isValidBST(node.right);\n}\n\nfunction max(n) {                                // the largest value in this subtree\n  let m = n.val;\n  if (n.left !== null) m = Math.max(m, max(n.left));\n  if (n.right !== null) m = Math.max(m, max(n.right));\n  return m;\n}\n\nfunction min(n) {                                // the smallest value in this subtree\n  let m = n.val;\n  if (n.left !== null) m = Math.min(m, min(n.left));\n  if (n.right !== null) m = Math.min(m, min(n.right));\n  return m;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_valid_bst(node):\n    if node is None:\n        return True\n\n    def values(n):\n        return [] if n is None else [n.val] + values(n.left) + values(n.right)\n\n    left, right = values(node.left), values(node.right)\n    if left and max(left) >= node.val:\n        return False\n    if right and min(right) <= node.val:\n        return False\n    return is_valid_bst(node.left) and is_valid_bst(node.right)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean isValidBST(TreeNode node) {\n    if (node == null) return true;\n    if (node.left != null && max(node.left) >= node.val) return false;\n    if (node.right != null && min(node.right) <= node.val) return false;\n    return isValidBST(node.left) && isValidBST(node.right);\n}\n\nint max(TreeNode n) {\n    int m = n.val;\n    if (n.left != null) m = Math.max(m, max(n.left));\n    if (n.right != null) m = Math.max(m, max(n.right));\n    return m;\n}\n\nint min(TreeNode n) {\n    int m = n.val;\n    if (n.left != null) m = Math.min(m, min(n.left));\n    if (n.right != null) m = Math.min(m, min(n.right));\n    return m;\n}"
+      "code": "class Solution {\n    public boolean isValidBST(TreeNode node) {\n        if (node == null) {\n            return true;\n        }\n\n        // Everything on the left must be smaller than this node ...\n        if (node.left != null && largest(node.left) >= node.val) {\n            return false;\n        }\n        // ... and everything on the right bigger.\n        if (node.right != null && smallest(node.right) <= node.val) {\n            return false;\n        }\n\n        // Then check every node below the same way.\n        return isValidBST(node.left) && isValidBST(node.right);\n    }\n\n    // The largest value in a subtree (it visits every node).\n    int largest(TreeNode n) {\n        int best = n.val;\n        if (n.left != null) {\n            best = Math.max(best, largest(n.left));\n        }\n        if (n.right != null) {\n            best = Math.max(best, largest(n.right));\n        }\n        return best;\n    }\n\n    // The smallest value in a subtree (it visits every node).\n    int smallest(TreeNode n) {\n        int best = n.val;\n        if (n.left != null) {\n            best = Math.min(best, smallest(n.left));\n        }\n        if (n.right != null) {\n            best = Math.min(best, smallest(n.right));\n        }\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int maxOf(TreeNode* n) {\n    int m = n->val;\n    if (n->left) m = max(m, maxOf(n->left));\n    if (n->right) m = max(m, maxOf(n->right));\n    return m;\n}\n\nint minOf(TreeNode* n) {\n    int m = n->val;\n    if (n->left) m = min(m, minOf(n->left));\n    if (n->right) m = min(m, minOf(n->right));\n    return m;\n}\n\nbool isValidBST(TreeNode* node) {\n    if (node == nullptr) return true;\n    if (node->left && maxOf(node->left) >= node->val) return false;\n    if (node->right && minOf(node->right) <= node->val) return false;\n    return isValidBST(node->left) && isValidBST(node->right);\n}"
+      "code": "class Solution {\npublic:\n    bool isValidBST(TreeNode* node) {\n        if (node == nullptr) {\n            return true;\n        }\n\n        // Everything on the left must be smaller than this node ...\n        if (node->left != nullptr && largest(node->left) >= node->val) {\n            return false;\n        }\n        // ... and everything on the right bigger.\n        if (node->right != nullptr && smallest(node->right) <= node->val) {\n            return false;\n        }\n\n        // Then check every node below the same way.\n        return isValidBST(node->left) && isValidBST(node->right);\n    }\n\n    // The largest value in a subtree (it visits every node).\n    int largest(TreeNode* n) {\n        int best = n->val;\n        if (n->left != nullptr) {\n            best = max(best, largest(n->left));\n        }\n        if (n->right != nullptr) {\n            best = max(best, largest(n->right));\n        }\n        return best;\n    }\n\n    // The smallest value in a subtree (it visits every node).\n    int smallest(TreeNode* n) {\n        int best = n->val;\n        if (n->left != nullptr) {\n            best = min(best, smallest(n->left));\n        }\n        if (n->right != nullptr) {\n            best = min(best, smallest(n->right));\n        }\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_valid_bst(node):\n    if node is None:\n        return True\n\n    # Every value in a subtree.\n    def values(n):\n        if n is None:\n            return []\n        return [n.val] + values(n.left) + values(n.right)\n\n    # Everything on the left must be smaller than this node ...\n    left = values(node.left)\n    if left and max(left) >= node.val:\n        return False\n    # ... and everything on the right bigger.\n    right = values(node.right)\n    if right and min(right) <= node.val:\n        return False\n\n    # Then check every node below the same way.\n    return is_valid_bst(node.left) and is_valid_bst(node.right)"
     },
     {
       "type": "paragraph",
@@ -1047,23 +1042,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isValidBST(root) {\n  const fits = (node, low, high) => {        // every value here must be strictly between low and high\n    if (node === null) return true;\n    if (node.val <= low || node.val >= high) return false;\n    return fits(node.left, low, node.val) && fits(node.right, node.val, high);\n  };\n  return fits(root, -Infinity, Infinity);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_valid_bst(root):\n    def fits(node, low, high):            # every value here must be strictly between low and high\n        if node is None:\n            return True\n        if not low < node.val < high:\n            return False\n        return fits(node.left, low, node.val) and fits(node.right, node.val, high)\n\n    return fits(root, float(\"-inf\"), float(\"inf\"))"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean isValidBST(TreeNode root) {\n    return fits(root, Long.MIN_VALUE, Long.MAX_VALUE);\n}\n\nboolean fits(TreeNode node, long low, long high) {   // strictly between low and high\n    if (node == null) return true;\n    if (node.val <= low || node.val >= high) return false;\n    return fits(node.left, low, node.val) && fits(node.right, node.val, high);\n}"
+      "code": "class Solution {\n    public boolean isValidBST(TreeNode root) {\n        // Long, so the limits sit outside every possible int value.\n        return fits(root, Long.MIN_VALUE, Long.MAX_VALUE);\n    }\n\n    // Every value in this subtree must be strictly between low and high.\n    boolean fits(TreeNode node, long low, long high) {\n        if (node == null) {\n            return true;\n        }\n        if (node.val <= low || node.val >= high) {\n            return false;\n        }\n\n        // The left side must stay below this node; the right side above it.\n        return fits(node.left, low, node.val) && fits(node.right, node.val, high);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool fits(TreeNode* node, long long low, long long high) {   // strictly between low and high\n    if (node == nullptr) return true;\n    if (node->val <= low || node->val >= high) return false;\n    return fits(node->left, low, node->val) && fits(node->right, node->val, high);\n}\n\nbool isValidBST(TreeNode* root) {\n    return fits(root, LLONG_MIN, LLONG_MAX);\n}"
+      "code": "class Solution {\npublic:\n    bool isValidBST(TreeNode* root) {\n        // long long, so the limits sit outside every possible int value.\n        return fits(root, LLONG_MIN, LLONG_MAX);\n    }\n\n    // Every value in this subtree must be strictly between low and high.\n    bool fits(TreeNode* node, long long low, long long high) {\n        if (node == nullptr) {\n            return true;\n        }\n        if (node->val <= low || node->val >= high) {\n            return false;\n        }\n\n        // The left side must stay below this node; the right side above it.\n        return fits(node->left, low, node->val) && fits(node->right, node->val, high);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_valid_bst(root):\n    # Every value in this subtree must be strictly between low and high.\n    def fits(node, low, high):\n        if node is None:\n            return True\n        if node.val <= low or node.val >= high:\n            return False\n\n        # The left side must stay below this node; the right side above it.\n        return fits(node.left, low, node.val) and fits(node.right, node.val, high)\n\n    return fits(root, float(\"-inf\"), float(\"inf\"))"
     },
     {
       "type": "paragraph",
@@ -1079,23 +1069,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function isValidBST(root) {\n  let prev = null;\n  const inorder = (node) => {\n    if (node === null) return true;\n    if (!inorder(node.left)) return false;\n    if (prev !== null && node.val <= prev) return false;   // not bigger than the value before it\n    prev = node.val;\n    return inorder(node.right);\n  };\n  return inorder(root);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def is_valid_bst(root):\n    prev = None\n\n    def inorder(node):\n        nonlocal prev\n        if node is None:\n            return True\n        if not inorder(node.left):\n            return False\n        if prev is not None and node.val <= prev:\n            return False                  # not bigger than the value before it\n        prev = node.val\n        return inorder(node.right)\n\n    return inorder(root)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Integer prev;\n\nboolean isValidBST(TreeNode root) {\n    prev = null;\n    return inorder(root);\n}\n\nboolean inorder(TreeNode node) {\n    if (node == null) return true;\n    if (!inorder(node.left)) return false;\n    if (prev != null && node.val <= prev) return false;   // not bigger than the value before it\n    prev = node.val;\n    return inorder(node.right);\n}"
+      "code": "class Solution {\n    // The value visited just before the current one (null at the start).\n    Integer prev;\n\n    public boolean isValidBST(TreeNode root) {\n        prev = null;\n        return inorder(root);\n    }\n\n    // Visit left, node, right: in a valid BST the values come out strictly increasing.\n    boolean inorder(TreeNode node) {\n        if (node == null) {\n            return true;\n        }\n        if (!inorder(node.left)) {\n            return false;\n        }\n\n        // Not bigger than the value before it: not a valid BST.\n        if (prev != null && node.val <= prev) {\n            return false;\n        }\n        prev = node.val;\n\n        return inorder(node.right);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool inorder(TreeNode* node, TreeNode*& prev) {\n    if (node == nullptr) return true;\n    if (!inorder(node->left, prev)) return false;\n    if (prev != nullptr && node->val <= prev->val) return false;   // not bigger than the value before it\n    prev = node;\n    return inorder(node->right, prev);\n}\n\nbool isValidBST(TreeNode* root) {\n    TreeNode* prev = nullptr;\n    return inorder(root, prev);\n}"
+      "code": "class Solution {\npublic:\n    // The node visited just before the current one (nullptr at the start).\n    TreeNode* prev = nullptr;\n\n    bool isValidBST(TreeNode* root) {\n        prev = nullptr;\n        return inorder(root);\n    }\n\n    // Visit left, node, right: in a valid BST the values come out strictly increasing.\n    bool inorder(TreeNode* node) {\n        if (node == nullptr) {\n            return true;\n        }\n        if (!inorder(node->left)) {\n            return false;\n        }\n\n        // Not bigger than the value before it: not a valid BST.\n        if (prev != nullptr && node->val <= prev->val) {\n            return false;\n        }\n        prev = node;\n\n        return inorder(node->right);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def is_valid_bst(root):\n    # The value visited just before the current one (None at the start).\n    prev = None\n\n    # Visit left, node, right: in a valid BST the values come out strictly increasing.\n    def inorder(node):\n        nonlocal prev\n        if node is None:\n            return True\n        if not inorder(node.left):\n            return False\n\n        # Not bigger than the value before it: not a valid BST.\n        if prev is not None and node.val <= prev:\n            return False\n        prev = node.val\n\n        return inorder(node.right)\n\n    return inorder(root)"
     },
     {
       "type": "paragraph",
@@ -1159,5 +1144,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T09:00:54.212Z"
 }

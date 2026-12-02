@@ -14,8 +14,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "const third = ages[3];   // read  — instant\nages[3] = 22;            // write — instant"
+      "language": "java",
+      "code": "// Read slot 3: instant, however long the array is.\nint third = ages[3];\n\n// Write slot 3: also instant.\nages[3] = 22;"
+    },
+    {
+      "type": "code",
+      "language": "cpp",
+      "code": "// Read slot 3: instant, however long the array is.\nint third = ages[3];\n\n// Write slot 3: also instant.\nages[3] = 22;"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "# Read slot 3: instant, however long the list is.\nthird = ages[3]\n\n# Write slot 3: also instant.\nages[3] = 22"
     },
     {
       "type": "paragraph",
@@ -1474,5 +1484,5 @@
       "text": "Read that list as a description of what arrays are *for*. They are superb when you mostly read by index and append at the end, and a poor fit when you are constantly inserting into the middle. When a problem is dominated by middle insertions, that is the signal to reach for a linked list instead — which is exactly where this course goes next."
     }
   ],
-  "updatedAt": "2026-09-13T08:54:36.701Z"
+  "updatedAt": "2026-12-02T08:19:49.238Z"
 }

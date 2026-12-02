@@ -4,6 +4,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { Check, Copy } from "lucide-react";
 import { useStoredString, writeStored } from "@/lib/browserStore";
 import CodeLines from "./CodeLines";
+import { pickVersion, shownVersions } from "@/lib/dsa/languages";
 
 export const LANGUAGE_KEY = "ir:code-language";
 
@@ -49,9 +50,12 @@ export function LanguageName({ language }: { language: string }) {
  * reader's pick is remembered, so every lesson opens on the language they
  * chose last.
  */
-export default function CodeTabs({ blocks }: { blocks: { language: string; code: string }[] }) {
+export default function CodeTabs({ blocks: all }: { blocks: { language: string; code: string }[] }) {
   const stored = useStoredString(LANGUAGE_KEY);
-  const active = blocks.find((b) => b.language === stored) ?? blocks[0];
+  // Java, C++, Python; a lesson that only has other languages shows them as they are.
+  const shown = shownVersions(all);
+  const blocks = shown.length ? shown : all;
+  const active = pickVersion(blocks, stored)!;
   const [copied, setCopied] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const lineCount = active.code.split("\n").length;
@@ -124,8 +128,19 @@ export default function CodeTabs({ blocks }: { blocks: { language: string; code:
         </button>
       </div>
 
-      <div role="tabpanel" aria-label={`${languageLabel(active.language)} code`}>
-        <CodeLines code={active.code} language={active.language} className="max-h-[560px]" />
+      {/* Every language sits in the same spot and only the chosen one shows, so the
+          box keeps one size (the largest version's) whichever tab is open. */}
+      <div role="tabpanel" aria-label={`${languageLabel(active.language)} code`} className="max-h-[560px] overflow-auto">
+        <div className="grid min-w-max">
+          {blocks.map((block) => {
+            const selected = block === active;
+            return (
+              <div key={block.language} aria-hidden={!selected || undefined} className={`col-start-1 row-start-1 ${selected ? "" : "invisible"}`}>
+                <CodeLines code={block.code} language={block.language} className="!overflow-visible" />
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       <div className="flex items-center justify-between border-t border-white/10 bg-black/20 px-space-md py-1 font-code-sm text-[11px] text-[var(--editor-muted)]">

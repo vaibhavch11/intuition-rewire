@@ -43,8 +43,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "let largest = -Infinity, second = -Infinity;\nfor (let i = 0; i < nums.length; i++) {\n  if (nums[i] > largest) { second = largest; largest = nums[i]; }\n  else if (nums[i] < largest && nums[i] > second) { second = nums[i]; }\n}"
+      "language": "java",
+      "code": "// The largest and second-largest values seen so far.\nint largest = Integer.MIN_VALUE;\nint second = Integer.MIN_VALUE;\n\nfor (int i = 0; i < nums.length; i++) {\n    if (nums[i] > largest) {\n        // A new largest: the old largest becomes second.\n        second = largest;\n        largest = nums[i];\n    } else if (nums[i] < largest && nums[i] > second) {\n        // Not the largest, but bigger than the second.\n        second = nums[i];\n    }\n}"
+    },
+    {
+      "type": "code",
+      "language": "cpp",
+      "code": "// The largest and second-largest values seen so far.\nint largest = INT_MIN;\nint second = INT_MIN;\n\nfor (int i = 0; i < nums.size(); i++) {\n    if (nums[i] > largest) {\n        // A new largest: the old largest becomes second.\n        second = largest;\n        largest = nums[i];\n    } else if (nums[i] < largest && nums[i] > second) {\n        // Not the largest, but bigger than the second.\n        second = nums[i];\n    }\n}"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "# The largest and second-largest values seen so far.\nlargest = float(\"-inf\")\nsecond = float(\"-inf\")\n\nfor i in range(len(nums)):\n    if nums[i] > largest:\n        # A new largest: the old largest becomes second.\n        second = largest\n        largest = nums[i]\n    elif nums[i] < largest and nums[i] > second:\n        # Not the largest, but bigger than the second.\n        second = nums[i]"
     },
     {
       "type": "drawing",
@@ -2361,5 +2371,5 @@
       "caption": "Predict each step first, then press Next to check — exactly like a paper dry run."
     }
   ],
-  "updatedAt": "2026-09-29T16:35:18.727Z"
+  "updatedAt": "2026-12-02T08:19:49.246Z"
 }

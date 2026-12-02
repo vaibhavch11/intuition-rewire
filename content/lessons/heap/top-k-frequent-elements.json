@@ -1139,23 +1139,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function topKFrequent(nums, k) {\n  const count = new Map();\n  for (const x of nums) count.set(x, (count.get(x) ?? 0) + 1);\n  return [...count.keys()].sort((a, b) => count.get(b) - count.get(a)).slice(0, k);   // most frequent first\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import Counter\n\ndef top_k_frequent(nums, k):\n    count = Counter(nums)\n    return sorted(count, key=count.get, reverse=True)[:k]   # most frequent first"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] topKFrequent(int[] nums, int k) {\n    Map<Integer, Integer> count = new HashMap<>();\n    for (int x : nums) count.merge(x, 1, Integer::sum);\n    List<Integer> values = new ArrayList<>(count.keySet());\n    values.sort((a, b) -> Integer.compare(count.get(b), count.get(a)));   // most frequent first\n    int[] out = new int[k];\n    for (int i = 0; i < k; i++) out[i] = values.get(i);\n    return out;\n}"
+      "code": "class Solution {\n    public int[] topKFrequent(int[] nums, int k) {\n        // Count how often each value appears.\n        Map<Integer, Integer> count = new HashMap<>();\n        for (int x : nums) {\n            count.put(x, count.getOrDefault(x, 0) + 1);\n        }\n\n        // Sort the distinct values, most frequent first.\n        List<Integer> values = new ArrayList<>(count.keySet());\n        values.sort((a, b) -> count.get(b) - count.get(a));\n\n        // The first k are the answer.\n        int[] out = new int[k];\n        for (int i = 0; i < k; i++) {\n            out[i] = values.get(i);\n        }\n        return out;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> topKFrequent(vector<int>& nums, int k) {\n    unordered_map<int, int> count;\n    for (int x : nums) count[x]++;\n    vector<pair<int, int>> byCount;                    // (count, value)\n    for (auto& [value, c] : count) byCount.push_back({c, value});\n    sort(byCount.rbegin(), byCount.rend());            // most frequent first\n    vector<int> out;\n    for (int i = 0; i < k; i++) out.push_back(byCount[i].second);\n    return out;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> topKFrequent(vector<int>& nums, int k) {\n        // Count how often each value appears.\n        unordered_map<int, int> count;\n        for (int x : nums) {\n            count[x]++;\n        }\n\n        // Sort the distinct values, most frequent first.\n        vector<int> values;\n        for (auto& entry : count) {\n            values.push_back(entry.first);\n        }\n        sort(values.begin(), values.end(), [&](int a, int b) {\n            return count[a] > count[b];\n        });\n\n        // The first k are the answer.\n        return vector<int>(values.begin(), values.begin() + k);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def top_k_frequent(nums, k):\n    # Count how often each value appears.\n    count = {}\n    for x in nums:\n        count[x] = count.get(x, 0) + 1\n\n    # Sort the distinct values, most frequent first.\n    values = sorted(count, key=lambda value: count[value], reverse=True)\n\n    # The first k are the answer.\n    return values[:k]"
     },
     {
       "type": "paragraph",
@@ -1881,23 +1876,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function topKFrequent(nums, k) {\n  const count = new Map();\n  for (const x of nums) count.set(x, (count.get(x) ?? 0) + 1);\n  const heap = new Heap((a, b) => a[1] - b[1]);       // [value, count]: the least frequent on top\n  for (const entry of count) {\n    heap.push(entry);\n    if (heap.size() > k) heap.pop();                  // drop the least frequent: not in the top k\n  }\n  return heap.items.map(([value]) => value);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\nfrom collections import Counter\n\ndef top_k_frequent(nums, k):\n    heap = []                                   # (count, value): the least frequent on top\n    for value, c in Counter(nums).items():\n        heapq.heappush(heap, (c, value))\n        if len(heap) > k:\n            heapq.heappop(heap)                 # drop the least frequent: not in the top k\n    return [value for _, value in heap]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] topKFrequent(int[] nums, int k) {\n    Map<Integer, Integer> count = new HashMap<>();\n    for (int x : nums) count.merge(x, 1, Integer::sum);\n    PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> Integer.compare(a[1], b[1]));   // {value, count}\n    for (Map.Entry<Integer, Integer> e : count.entrySet()) {\n        heap.offer(new int[]{e.getKey(), e.getValue()});\n        if (heap.size() > k) heap.poll();       // drop the least frequent: not in the top k\n    }\n    int[] out = new int[k];\n    for (int i = 0; i < k; i++) out[i] = heap.poll()[0];\n    return out;\n}"
+      "code": "class Solution {\n    public int[] topKFrequent(int[] nums, int k) {\n        // Count how often each value appears.\n        Map<Integer, Integer> count = new HashMap<>();\n        for (int x : nums) {\n            count.put(x, count.getOrDefault(x, 0) + 1);\n        }\n\n        // A min-heap of {value, count}, ordered by count:\n        // the least frequent of our top k sits on top.\n        PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> a[1] - b[1]);\n\n        for (int value : count.keySet()) {\n            heap.offer(new int[]{value, count.get(value)});\n\n            // More than k? Drop the least frequent: it's not in the top k.\n            if (heap.size() > k) {\n                heap.poll();\n            }\n        }\n\n        // Whatever is left is the top k.\n        int[] out = new int[k];\n        for (int i = 0; i < k; i++) {\n            out[i] = heap.poll()[0];\n        }\n        return out;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> topKFrequent(vector<int>& nums, int k) {\n    unordered_map<int, int> count;\n    for (int x : nums) count[x]++;\n    // (count, value) with greater<>: a min-heap, the least frequent on top\n    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<>> heap;\n    for (auto& [value, c] : count) {\n        heap.push({c, value});\n        if ((int)heap.size() > k) heap.pop();   // drop the least frequent: not in the top k\n    }\n    vector<int> out;\n    while (!heap.empty()) {\n        out.push_back(heap.top().second);\n        heap.pop();\n    }\n    return out;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> topKFrequent(vector<int>& nums, int k) {\n        // Count how often each value appears.\n        unordered_map<int, int> count;\n        for (int x : nums) {\n            count[x]++;\n        }\n\n        // A min-heap of (count, value) pairs: the least frequent of our top k on top.\n        // Pairs compare by their first item, the count.\n        priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> heap;\n\n        for (auto& entry : count) {\n            heap.push({entry.second, entry.first});\n\n            // More than k? Drop the least frequent: it's not in the top k.\n            if (heap.size() > k) {\n                heap.pop();\n            }\n        }\n\n        // Whatever is left is the top k.\n        vector<int> out;\n        while (!heap.empty()) {\n            out.push_back(heap.top().second);\n            heap.pop();\n        }\n        return out;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\ndef top_k_frequent(nums, k):\n    # Count how often each value appears.\n    count = {}\n    for x in nums:\n        count[x] = count.get(x, 0) + 1\n\n    # A min-heap of (count, value) pairs: the least frequent of our top k on top.\n    heap = []\n\n    for value in count:\n        heapq.heappush(heap, (count[value], value))\n\n        # More than k? Drop the least frequent: it's not in the top k.\n        if len(heap) > k:\n            heapq.heappop(heap)\n\n    # Whatever is left is the top k.\n    return [value for (c, value) in heap]"
     },
     {
       "type": "paragraph",
@@ -2612,23 +2602,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function topKFrequent(nums, k) {\n  const count = new Map();\n  for (const x of nums) count.set(x, (count.get(x) ?? 0) + 1);\n  const buckets = Array.from({ length: nums.length + 1 }, () => []);   // buckets[c] = values seen c times\n  for (const [value, c] of count) buckets[c].push(value);\n  const out = [];\n  for (let c = nums.length; c > 0 && out.length < k; c--) out.push(...buckets[c]);   // most frequent first\n  return out.slice(0, k);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import Counter\n\ndef top_k_frequent(nums, k):\n    buckets = [[] for _ in range(len(nums) + 1)]   # buckets[c] = values seen exactly c times\n    for value, c in Counter(nums).items():\n        buckets[c].append(value)\n    out = []\n    for c in range(len(nums), 0, -1):              # most frequent first\n        out.extend(buckets[c])\n        if len(out) >= k:\n            break\n    return out[:k]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] topKFrequent(int[] nums, int k) {\n    Map<Integer, Integer> count = new HashMap<>();\n    for (int x : nums) count.merge(x, 1, Integer::sum);\n    List<List<Integer>> buckets = new ArrayList<>();       // buckets.get(c) = values seen c times\n    for (int c = 0; c <= nums.length; c++) buckets.add(new ArrayList<>());\n    for (Map.Entry<Integer, Integer> e : count.entrySet()) buckets.get(e.getValue()).add(e.getKey());\n    int[] out = new int[k];\n    int filled = 0;\n    for (int c = nums.length; c > 0 && filled < k; c--)    // most frequent first\n        for (int value : buckets.get(c)) if (filled < k) out[filled++] = value;\n    return out;\n}"
+      "code": "class Solution {\n    public int[] topKFrequent(int[] nums, int k) {\n        // Count how often each value appears.\n        Map<Integer, Integer> count = new HashMap<>();\n        for (int x : nums) {\n            count.put(x, count.getOrDefault(x, 0) + 1);\n        }\n\n        // buckets.get(c): the values that appear exactly c times.\n        // A count can't be bigger than nums.length.\n        List<List<Integer>> buckets = new ArrayList<>();\n        for (int c = 0; c <= nums.length; c++) {\n            buckets.add(new ArrayList<>());\n        }\n        for (int value : count.keySet()) {\n            buckets.get(count.get(value)).add(value);\n        }\n\n        // Walk the buckets from the highest count down, until we have k values.\n        int[] out = new int[k];\n        int filled = 0;\n        for (int c = nums.length; c > 0 && filled < k; c--) {\n            for (int value : buckets.get(c)) {\n                if (filled < k) {\n                    out[filled] = value;\n                    filled++;\n                }\n            }\n        }\n        return out;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> topKFrequent(vector<int>& nums, int k) {\n    unordered_map<int, int> count;\n    for (int x : nums) count[x]++;\n    vector<vector<int>> buckets(nums.size() + 1);         // buckets[c] = values seen c times\n    for (auto& [value, c] : count) buckets[c].push_back(value);\n    vector<int> out;\n    for (int c = nums.size(); c > 0 && (int)out.size() < k; c--)   // most frequent first\n        for (int value : buckets[c]) if ((int)out.size() < k) out.push_back(value);\n    return out;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> topKFrequent(vector<int>& nums, int k) {\n        // Count how often each value appears.\n        unordered_map<int, int> count;\n        for (int x : nums) {\n            count[x]++;\n        }\n\n        // buckets[c]: the values that appear exactly c times.\n        // A count can't be bigger than nums.size().\n        vector<vector<int>> buckets(nums.size() + 1);\n        for (auto& entry : count) {\n            buckets[entry.second].push_back(entry.first);\n        }\n\n        // Walk the buckets from the highest count down, until we have k values.\n        vector<int> out;\n        for (int c = nums.size(); c > 0 && out.size() < k; c--) {\n            for (int value : buckets[c]) {\n                if (out.size() < k) {\n                    out.push_back(value);\n                }\n            }\n        }\n        return out;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def top_k_frequent(nums, k):\n    # Count how often each value appears.\n    count = {}\n    for x in nums:\n        count[x] = count.get(x, 0) + 1\n\n    # buckets[c]: the values that appear exactly c times.\n    # A count can't be bigger than len(nums).\n    buckets = [[] for _ in range(len(nums) + 1)]\n    for value in count:\n        buckets[count[value]].append(value)\n\n    # Walk the buckets from the highest count down, until we have k values.\n    out = []\n    for c in range(len(nums), 0, -1):\n        for value in buckets[c]:\n            if len(out) < k:\n                out.append(value)\n    return out"
     },
     {
       "type": "paragraph",
@@ -2693,5 +2678,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:44:49.160Z"
 }

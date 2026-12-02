@@ -78,7 +78,8 @@ function tokens(line: string): string[] {
     let t = raw === "===" ? "==" : raw === "!==" ? "!=" : raw;
     if (TYPE_WORDS.has(t) || t === "0" || t === "1") continue;
     if (Object.hasOwn(SAME, t)) t = SAME[t];
-    if (t) out.push(t.toLowerCase());
+    // Python's min_price is JavaScript's minPrice: compare names without case or underscores.
+    if (t) out.push(t.toLowerCase().replace(/(?<=\w)_(?=\w)/g, ""));
   }
   return out;
 }

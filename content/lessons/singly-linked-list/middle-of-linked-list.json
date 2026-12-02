@@ -2377,23 +2377,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function middleNode(head) {\n  const nodes = [];\n  for (let curr = head; curr !== null; curr = curr.next) nodes.push(curr);\n  return nodes[Math.floor(nodes.length / 2)];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def middle_node(head):\n    nodes = []\n    curr = head\n    while curr is not None:\n        nodes.append(curr)\n        curr = curr.next\n    return nodes[len(nodes) // 2]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode middleNode(ListNode head) {\n        List<ListNode> nodes = new ArrayList<>();\n        for (ListNode curr = head; curr != null; curr = curr.next) nodes.add(curr);\n        return nodes.get(nodes.size() / 2);\n    }\n}"
+      "code": "class Solution {\n    public ListNode middleNode(ListNode head) {\n        // Copy every node into a list, so we can jump to any position.\n        List<ListNode> nodes = new ArrayList<>();\n        ListNode curr = head;\n        while (curr != null) {\n            nodes.add(curr);\n            curr = curr.next;\n        }\n\n        // The middle (the second middle when the count is even).\n        return nodes.get(nodes.size() / 2);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* middleNode(ListNode* head) {\n        vector<ListNode*> nodes;\n        for (ListNode* curr = head; curr != nullptr; curr = curr->next) nodes.push_back(curr);\n        return nodes[nodes.size() / 2];\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* middleNode(ListNode* head) {\n        // Copy every node into a vector, so we can jump to any position.\n        vector<ListNode*> nodes;\n        ListNode* curr = head;\n        while (curr != nullptr) {\n            nodes.push_back(curr);\n            curr = curr->next;\n        }\n\n        // The middle (the second middle when the count is even).\n        return nodes[nodes.size() / 2];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def middle_node(head):\n    # Copy every node into a list, so we can jump to any position.\n    nodes = []\n    curr = head\n    while curr is not None:\n        nodes.append(curr)\n        curr = curr.next\n\n    # The middle (the second middle when the count is even).\n    return nodes[len(nodes) // 2]"
     },
     {
       "type": "paragraph",
@@ -2409,23 +2404,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function middleNode(head) {\n  let n = 0;\n  for (let curr = head; curr !== null; curr = curr.next) n++;   // pass 1: count\n  let mid = head;\n  for (let i = 0; i < Math.floor(n / 2); i++) mid = mid.next;   // pass 2: walk n/2\n  return mid;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def middle_node(head):\n    n = 0\n    curr = head\n    while curr is not None:      # pass 1: count\n        n += 1\n        curr = curr.next\n    mid = head\n    for _ in range(n // 2):      # pass 2: walk n/2\n        mid = mid.next\n    return mid"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode middleNode(ListNode head) {\n        int n = 0;\n        for (ListNode curr = head; curr != null; curr = curr.next) n++;   // pass 1: count\n        ListNode mid = head;\n        for (int i = 0; i < n / 2; i++) mid = mid.next;                    // pass 2: walk n/2\n        return mid;\n    }\n}"
+      "code": "class Solution {\n    public ListNode middleNode(ListNode head) {\n        // Pass 1: count the nodes.\n        int n = 0;\n        ListNode curr = head;\n        while (curr != null) {\n            n++;\n            curr = curr.next;\n        }\n\n        // Pass 2: walk n / 2 steps from the head.\n        ListNode mid = head;\n        for (int i = 0; i < n / 2; i++) {\n            mid = mid.next;\n        }\n        return mid;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* middleNode(ListNode* head) {\n        int n = 0;\n        for (ListNode* curr = head; curr != nullptr; curr = curr->next) n++;   // pass 1: count\n        ListNode* mid = head;\n        for (int i = 0; i < n / 2; i++) mid = mid->next;                        // pass 2: walk n/2\n        return mid;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* middleNode(ListNode* head) {\n        // Pass 1: count the nodes.\n        int n = 0;\n        ListNode* curr = head;\n        while (curr != nullptr) {\n            n++;\n            curr = curr->next;\n        }\n\n        // Pass 2: walk n / 2 steps from the head.\n        ListNode* mid = head;\n        for (int i = 0; i < n / 2; i++) {\n            mid = mid->next;\n        }\n        return mid;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def middle_node(head):\n    # Pass 1: count the nodes.\n    n = 0\n    curr = head\n    while curr is not None:\n        n += 1\n        curr = curr.next\n\n    # Pass 2: walk n / 2 steps from the head.\n    mid = head\n    for i in range(n // 2):\n        mid = mid.next\n    return mid"
     },
     {
       "type": "paragraph",
@@ -5843,23 +5833,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function middleNode(head) {\n  let slow = head;\n  let fast = head;\n  while (fast !== null && fast.next !== null) {\n    slow = slow.next;        // 1 step\n    fast = fast.next.next;   // 2 steps\n  }\n  return slow;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def middle_node(head):\n    slow = fast = head\n    while fast is not None and fast.next is not None:\n        slow = slow.next          # 1 step\n        fast = fast.next.next     # 2 steps\n    return slow"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public ListNode middleNode(ListNode head) {\n        ListNode slow = head, fast = head;\n        while (fast != null && fast.next != null) {\n            slow = slow.next;        // 1 step\n            fast = fast.next.next;   // 2 steps\n        }\n        return slow;\n    }\n}"
+      "code": "class Solution {\n    public ListNode middleNode(ListNode head) {\n        // slow moves 1 step at a time, fast moves 2.\n        ListNode slow = head;\n        ListNode fast = head;\n\n        // When fast reaches the end, slow has gone half as far: the middle.\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n        }\n\n        return slow;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    ListNode* middleNode(ListNode* head) {\n        ListNode* slow = head;\n        ListNode* fast = head;\n        while (fast != nullptr && fast->next != nullptr) {\n            slow = slow->next;          // 1 step\n            fast = fast->next->next;    // 2 steps\n        }\n        return slow;\n    }\n};"
+      "code": "class Solution {\npublic:\n    ListNode* middleNode(ListNode* head) {\n        // slow moves 1 step at a time, fast moves 2.\n        ListNode* slow = head;\n        ListNode* fast = head;\n\n        // When fast reaches the end, slow has gone half as far: the middle.\n        while (fast != nullptr && fast->next != nullptr) {\n            slow = slow->next;\n            fast = fast->next->next;\n        }\n\n        return slow;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def middle_node(head):\n    # slow moves 1 step at a time, fast moves 2.\n    slow = head\n    fast = head\n\n    # When fast reaches the end, slow has gone half as far: the middle.\n    while fast is not None and fast.next is not None:\n        slow = slow.next\n        fast = fast.next.next\n\n    return slow"
     },
     {
       "type": "paragraph",
@@ -5917,5 +5902,5 @@
       "text": "Slow and fast pointers come back again and again: **Linked List Cycle**, **Palindrome Linked List** and **Reorder List** all start with this exact loop."
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:50:51.652Z"
 }

@@ -688,23 +688,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function eraseOverlapIntervals(intervals) {\n  const a = [...intervals].sort((x, y) => x[0] - y[0]);   // by start time\n  const keep = new Array(a.length).fill(1);\n  let most = 0;\n  for (let i = 0; i < a.length; i++) {\n    for (let j = 0; j < i; j++) {\n      if (a[j][1] <= a[i][0]) keep[i] = Math.max(keep[i], keep[j] + 1);   // i can follow j\n    }\n    most = Math.max(most, keep[i]);\n  }\n  return a.length - most;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def erase_overlap_intervals(intervals):\n    a = sorted(intervals)                 # by start time\n    keep = [1] * len(a)\n    for i in range(len(a)):\n        for j in range(i):\n            if a[j][1] <= a[i][0]:        # i can follow j\n                keep[i] = max(keep[i], keep[j] + 1)\n    return len(a) - max(keep, default=0)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int eraseOverlapIntervals(int[][] intervals) {\n    int[][] a = intervals.clone();\n    Arrays.sort(a, (x, y) -> Integer.compare(x[0], y[0]));   // by start time\n    int[] keep = new int[a.length];\n    int most = 0;\n    for (int i = 0; i < a.length; i++) {\n        keep[i] = 1;\n        for (int j = 0; j < i; j++) {\n            if (a[j][1] <= a[i][0]) keep[i] = Math.max(keep[i], keep[j] + 1);   // i can follow j\n        }\n        most = Math.max(most, keep[i]);\n    }\n    return a.length - most;\n}"
+      "code": "class Solution {\n    public int eraseOverlapIntervals(int[][] intervals) {\n        int n = intervals.length;\n\n        // Sort a copy by start time.\n        int[][] a = intervals.clone();\n        Arrays.sort(a, (x, y) -> Integer.compare(x[0], y[0]));\n\n        // keep[i]: the most intervals we can keep, ending with interval i.\n        int[] keep = new int[n];\n        int most = 0;\n\n        for (int i = 0; i < n; i++) {\n            keep[i] = 1;\n            for (int j = 0; j < i; j++) {\n                // Interval i can come after interval j if j ends before i starts.\n                if (a[j][1] <= a[i][0]) {\n                    keep[i] = Math.max(keep[i], keep[j] + 1);\n                }\n            }\n            most = Math.max(most, keep[i]);\n        }\n\n        // Remove everything we couldn't keep.\n        return n - most;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int eraseOverlapIntervals(vector<vector<int>>& intervals) {\n    vector<vector<int>> a = intervals;\n    sort(a.begin(), a.end());                                 // by start time\n    vector<int> keep(a.size(), 1);\n    int most = 0;\n    for (size_t i = 0; i < a.size(); i++) {\n        for (size_t j = 0; j < i; j++) {\n            if (a[j][1] <= a[i][0]) keep[i] = max(keep[i], keep[j] + 1);   // i can follow j\n        }\n        most = max(most, keep[i]);\n    }\n    return a.size() - most;\n}"
+      "code": "class Solution {\npublic:\n    int eraseOverlapIntervals(vector<vector<int>>& intervals) {\n        int n = intervals.size();\n\n        // Sort a copy by start time.\n        vector<vector<int>> a = intervals;\n        sort(a.begin(), a.end());\n\n        // keep[i]: the most intervals we can keep, ending with interval i.\n        vector<int> keep(n, 1);\n        int most = 0;\n\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < i; j++) {\n                // Interval i can come after interval j if j ends before i starts.\n                if (a[j][1] <= a[i][0]) {\n                    keep[i] = max(keep[i], keep[j] + 1);\n                }\n            }\n            most = max(most, keep[i]);\n        }\n\n        // Remove everything we couldn't keep.\n        return n - most;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def erase_overlap_intervals(intervals):\n    n = len(intervals)\n\n    # Sort a copy by start time.\n    a = sorted(intervals)\n\n    # keep[i]: the most intervals we can keep, ending with interval i.\n    keep = [1] * n\n    most = 0\n\n    for i in range(n):\n        for j in range(i):\n            # Interval i can come after interval j if j ends before i starts.\n            if a[j][1] <= a[i][0]:\n                keep[i] = max(keep[i], keep[j] + 1)\n        most = max(most, keep[i])\n\n    # Remove everything we couldn't keep.\n    return n - most"
     },
     {
       "type": "paragraph",
@@ -721,23 +716,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function eraseOverlapIntervals(intervals) {\n  const sorted = [...intervals].sort((a, b) => a[1] - b[1]);   // by end time\n  let kept = 0, lastEnd = -Infinity;\n  for (const [start, end] of sorted) {\n    if (start >= lastEnd) {          // fits after the last kept interval: keep it\n      kept++;\n      lastEnd = end;\n    }                                // otherwise it overlaps: remove it\n  }\n  return sorted.length - kept;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def erase_overlap_intervals(intervals):\n    kept, last_end = 0, float(\"-inf\")\n    for start, end in sorted(intervals, key=lambda iv: iv[1]):   # by end time\n        if start >= last_end:             # fits after the last kept interval: keep it\n            kept += 1\n            last_end = end\n    return len(intervals) - kept"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int eraseOverlapIntervals(int[][] intervals) {\n    int[][] sorted = intervals.clone();\n    Arrays.sort(sorted, (a, b) -> Integer.compare(a[1], b[1]));   // by end time\n    int kept = 0;\n    long lastEnd = Long.MIN_VALUE;\n    for (int[] iv : sorted) {\n        if (iv[0] >= lastEnd) {          // fits after the last kept interval: keep it\n            kept++;\n            lastEnd = iv[1];\n        }                                // otherwise it overlaps: remove it\n    }\n    return sorted.length - kept;\n}"
+      "code": "class Solution {\n    public int eraseOverlapIntervals(int[][] intervals) {\n        // Sort a copy by end time: the interval that ends first leaves the most room.\n        int[][] sorted = intervals.clone();\n        Arrays.sort(sorted, (a, b) -> Integer.compare(a[1], b[1]));\n\n        int kept = 0;\n        // Where the last kept interval ends.\n        long lastEnd = Long.MIN_VALUE;\n\n        for (int[] interval : sorted) {\n            int start = interval[0];\n            int end = interval[1];\n\n            // It fits after the last kept interval: keep it.\n            // Otherwise it overlaps, and we remove it.\n            if (start >= lastEnd) {\n                kept++;\n                lastEnd = end;\n            }\n        }\n\n        return sorted.length - kept;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int eraseOverlapIntervals(vector<vector<int>>& intervals) {\n    vector<vector<int>> sorted = intervals;\n    sort(sorted.begin(), sorted.end(), [](auto& a, auto& b) { return a[1] < b[1]; });   // by end time\n    int kept = 0;\n    long long lastEnd = LLONG_MIN;\n    for (auto& iv : sorted) {\n        if (iv[0] >= lastEnd) {          // fits after the last kept interval: keep it\n            kept++;\n            lastEnd = iv[1];\n        }                                // otherwise it overlaps: remove it\n    }\n    return sorted.size() - kept;\n}"
+      "code": "class Solution {\npublic:\n    int eraseOverlapIntervals(vector<vector<int>>& intervals) {\n        // Sort a copy by end time: the interval that ends first leaves the most room.\n        vector<vector<int>> sorted = intervals;\n        sort(sorted.begin(), sorted.end(), [](vector<int>& a, vector<int>& b) {\n            return a[1] < b[1];\n        });\n\n        int kept = 0;\n        // Where the last kept interval ends.\n        long long lastEnd = LLONG_MIN;\n\n        for (vector<int>& interval : sorted) {\n            int start = interval[0];\n            int end = interval[1];\n\n            // It fits after the last kept interval: keep it.\n            // Otherwise it overlaps, and we remove it.\n            if (start >= lastEnd) {\n                kept++;\n                lastEnd = end;\n            }\n        }\n\n        return sorted.size() - kept;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def erase_overlap_intervals(intervals):\n    # Sort a copy by end time: the interval that ends first leaves the most room.\n    # (a is one interval, and a[1] is where it ends.)\n    sorted_intervals = sorted(intervals, key=lambda a: a[1])\n\n    kept = 0\n    # Where the last kept interval ends.\n    last_end = float(\"-inf\")\n\n    for start, end in sorted_intervals:\n        # It fits after the last kept interval: keep it.\n        # Otherwise it overlaps, and we remove it.\n        if start >= last_end:\n            kept += 1\n            last_end = end\n\n    return len(sorted_intervals) - kept"
     },
     {
       "type": "paragraph",
@@ -798,5 +788,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:40:03.582Z"
 }

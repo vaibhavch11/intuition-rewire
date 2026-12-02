@@ -1899,23 +1899,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function merge(nums1, m, nums2, n) {\n  for (let j = 0; j < n; j++) nums1[m + j] = nums2[j];   // fill the empty slots\n  nums1.sort((a, b) => a - b);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def merge(nums1, m, nums2, n):\n    nums1[m:] = nums2                    # fill the empty slots\n    nums1.sort()"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "void merge(int[] nums1, int m, int[] nums2, int n) {\n    for (int j = 0; j < n; j++) nums1[m + j] = nums2[j];   // fill the empty slots\n    Arrays.sort(nums1);\n}"
+      "code": "class Solution {\n    public void merge(int[] nums1, int m, int[] nums2, int n) {\n        // Copy nums2 into the empty slots at the end of nums1 ...\n        for (int j = 0; j < n; j++) {\n            nums1[m + j] = nums2[j];\n        }\n\n        // ... then sort the whole thing.\n        Arrays.sort(nums1);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {\n    for (int j = 0; j < n; j++) nums1[m + j] = nums2[j];   // fill the empty slots\n    sort(nums1.begin(), nums1.end());\n}"
+      "code": "class Solution {\npublic:\n    void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {\n        // Copy nums2 into the empty slots at the end of nums1 ...\n        for (int j = 0; j < n; j++) {\n            nums1[m + j] = nums2[j];\n        }\n\n        // ... then sort the whole thing.\n        sort(nums1.begin(), nums1.end());\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def merge(nums1, m, nums2, n):\n    # Copy nums2 into the empty slots at the end of nums1 ...\n    for j in range(n):\n        nums1[m + j] = nums2[j]\n\n    # ... then sort the whole thing.\n    nums1.sort()"
     },
     {
       "type": "paragraph",
@@ -1927,23 +1922,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function merge(nums1, m, nums2, n) {\n  const first = nums1.slice(0, m);                      // save nums1's values before overwriting\n  let i = 0, j = 0, k = 0;\n  while (i < m && j < n) nums1[k++] = first[i] <= nums2[j] ? first[i++] : nums2[j++];\n  while (i < m) nums1[k++] = first[i++];\n  while (j < n) nums1[k++] = nums2[j++];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def merge(nums1, m, nums2, n):\n    first = nums1[:m]                    # save nums1's values before overwriting\n    i = j = k = 0\n    while i < m and j < n:\n        if first[i] <= nums2[j]:\n            nums1[k] = first[i]; i += 1\n        else:\n            nums1[k] = nums2[j]; j += 1\n        k += 1\n    nums1[k:] = first[i:] + nums2[j:]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "void merge(int[] nums1, int m, int[] nums2, int n) {\n    int[] first = Arrays.copyOf(nums1, m);               // save nums1's values before overwriting\n    int i = 0, j = 0, k = 0;\n    while (i < m && j < n) nums1[k++] = first[i] <= nums2[j] ? first[i++] : nums2[j++];\n    while (i < m) nums1[k++] = first[i++];\n    while (j < n) nums1[k++] = nums2[j++];\n}"
+      "code": "class Solution {\n    public void merge(int[] nums1, int m, int[] nums2, int n) {\n        // Save nums1's real values before we overwrite them.\n        int[] first = Arrays.copyOf(nums1, m);\n\n        // i reads first, j reads nums2, k writes into nums1.\n        int i = 0;\n        int j = 0;\n        int k = 0;\n\n        // Take the smaller front value each time.\n        while (i < m && j < n) {\n            if (first[i] <= nums2[j]) {\n                nums1[k] = first[i];\n                i++;\n            } else {\n                nums1[k] = nums2[j];\n                j++;\n            }\n            k++;\n        }\n\n        // One side ran out: copy the rest of the other.\n        while (i < m) {\n            nums1[k] = first[i];\n            i++;\n            k++;\n        }\n        while (j < n) {\n            nums1[k] = nums2[j];\n            j++;\n            k++;\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {\n    vector<int> first(nums1.begin(), nums1.begin() + m);  // save nums1's values before overwriting\n    int i = 0, j = 0, k = 0;\n    while (i < m && j < n) nums1[k++] = first[i] <= nums2[j] ? first[i++] : nums2[j++];\n    while (i < m) nums1[k++] = first[i++];\n    while (j < n) nums1[k++] = nums2[j++];\n}"
+      "code": "class Solution {\npublic:\n    void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {\n        // Save nums1's real values before we overwrite them.\n        vector<int> first(nums1.begin(), nums1.begin() + m);\n\n        // i reads first, j reads nums2, k writes into nums1.\n        int i = 0;\n        int j = 0;\n        int k = 0;\n\n        // Take the smaller front value each time.\n        while (i < m && j < n) {\n            if (first[i] <= nums2[j]) {\n                nums1[k] = first[i];\n                i++;\n            } else {\n                nums1[k] = nums2[j];\n                j++;\n            }\n            k++;\n        }\n\n        // One side ran out: copy the rest of the other.\n        while (i < m) {\n            nums1[k] = first[i];\n            i++;\n            k++;\n        }\n        while (j < n) {\n            nums1[k] = nums2[j];\n            j++;\n            k++;\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def merge(nums1, m, nums2, n):\n    # Save nums1's real values before we overwrite them.\n    first = nums1[:m]\n\n    # i reads first, j reads nums2, k writes into nums1.\n    i = 0\n    j = 0\n    k = 0\n\n    # Take the smaller front value each time.\n    while i < m and j < n:\n        if first[i] <= nums2[j]:\n            nums1[k] = first[i]\n            i += 1\n        else:\n            nums1[k] = nums2[j]\n            j += 1\n        k += 1\n\n    # One side ran out: copy the rest of the other.\n    while i < m:\n        nums1[k] = first[i]\n        i += 1\n        k += 1\n    while j < n:\n        nums1[k] = nums2[j]\n        j += 1\n        k += 1"
     },
     {
       "type": "paragraph",
@@ -1960,23 +1950,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function merge(nums1, m, nums2, n) {\n  let i = m - 1;\n  let j = n - 1;\n  let k = m + n - 1;\n  while (j >= 0) {\n    if (i >= 0 && nums1[i] > nums2[j]) {\n      nums1[k] = nums1[i];\n      i--;\n    } else {\n      nums1[k] = nums2[j];\n      j--;\n    }\n    k--;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def merge(nums1, m, nums2, n):\n    i, j, k = m - 1, n - 1, m + n - 1\n    while j >= 0:\n        if i >= 0 and nums1[i] > nums2[j]:\n            nums1[k] = nums1[i]           # the largest remaining value is in nums1\n            i -= 1\n        else:\n            nums1[k] = nums2[j]           # ...or in nums2\n            j -= 1\n        k -= 1"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "void merge(int[] nums1, int m, int[] nums2, int n) {\n    int i = m - 1, j = n - 1, k = m + n - 1;\n    while (j >= 0) {\n        if (i >= 0 && nums1[i] > nums2[j]) nums1[k--] = nums1[i--];   // the largest remaining is in nums1\n        else nums1[k--] = nums2[j--];                                 // ...or in nums2\n    }\n}"
+      "code": "class Solution {\n    public void merge(int[] nums1, int m, int[] nums2, int n) {\n        // Fill nums1 from the back, so we never overwrite a value we still need.\n        int i = m - 1;        // the last real value of nums1\n        int j = n - 1;        // the last value of nums2\n        int k = m + n - 1;    // the last slot of nums1\n\n        while (j >= 0) {\n            if (i >= 0 && nums1[i] > nums2[j]) {\n                // The largest value left is in nums1.\n                nums1[k] = nums1[i];\n                i--;\n            } else {\n                // The largest value left is in nums2.\n                nums1[k] = nums2[j];\n                j--;\n            }\n            k--;\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {\n    int i = m - 1, j = n - 1, k = m + n - 1;\n    while (j >= 0) {\n        if (i >= 0 && nums1[i] > nums2[j]) nums1[k--] = nums1[i--];   // the largest remaining is in nums1\n        else nums1[k--] = nums2[j--];                                 // ...or in nums2\n    }\n}"
+      "code": "class Solution {\npublic:\n    void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {\n        // Fill nums1 from the back, so we never overwrite a value we still need.\n        int i = m - 1;        // the last real value of nums1\n        int j = n - 1;        // the last value of nums2\n        int k = m + n - 1;    // the last slot of nums1\n\n        while (j >= 0) {\n            if (i >= 0 && nums1[i] > nums2[j]) {\n                // The largest value left is in nums1.\n                nums1[k] = nums1[i];\n                i--;\n            } else {\n                // The largest value left is in nums2.\n                nums1[k] = nums2[j];\n                j--;\n            }\n            k--;\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def merge(nums1, m, nums2, n):\n    # Fill nums1 from the back, so we never overwrite a value we still need.\n    i = m - 1        # the last real value of nums1\n    j = n - 1        # the last value of nums2\n    k = m + n - 1    # the last slot of nums1\n\n    while j >= 0:\n        if i >= 0 and nums1[i] > nums2[j]:\n            # The largest value left is in nums1.\n            nums1[k] = nums1[i]\n            i -= 1\n        else:\n            # The largest value left is in nums2.\n            nums1[k] = nums2[j]\n            j -= 1\n        k -= 1"
     },
     {
       "type": "paragraph",
@@ -2040,5 +2025,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:40:03.576Z"
 }

@@ -1314,23 +1314,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function lowestCommonAncestor(root, p, q) {\n  if (root === null || root === p || root === q) return root;\n  const left = lowestCommonAncestor(root.left, p, q);\n  const right = lowestCommonAncestor(root.right, p, q);\n  if (left !== null && right !== null) return root;   // one on each side\n  return left !== null ? left : right;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def lowest_common_ancestor(root, p, q):\n    if root is None or root is p or root is q:\n        return root\n    left = lowest_common_ancestor(root.left, p, q)\n    right = lowest_common_ancestor(root.right, p, q)\n    if left is not None and right is not None:\n        return root                       # one on each side\n    return left if left is not None else right"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n    if (root == null || root == p || root == q) return root;\n    TreeNode left = lowestCommonAncestor(root.left, p, q);\n    TreeNode right = lowestCommonAncestor(root.right, p, q);\n    if (left != null && right != null) return root;      // one on each side\n    return left != null ? left : right;\n}"
+      "code": "class Solution {\n    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n        // The general binary-tree method: it ignores the BST ordering.\n        if (root == null || root == p || root == q) {\n            return root;\n        }\n\n        TreeNode left = lowestCommonAncestor(root.left, p, q);\n        TreeNode right = lowestCommonAncestor(root.right, p, q);\n\n        // One on each side: they meet here.\n        if (left != null && right != null) {\n            return root;\n        }\n        return left != null ? left : right;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {\n    if (root == nullptr || root == p || root == q) return root;\n    TreeNode* left = lowestCommonAncestor(root->left, p, q);\n    TreeNode* right = lowestCommonAncestor(root->right, p, q);\n    if (left != nullptr && right != nullptr) return root;   // one on each side\n    return left != nullptr ? left : right;\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {\n        // The general binary-tree method: it ignores the BST ordering.\n        if (root == nullptr || root == p || root == q) {\n            return root;\n        }\n\n        TreeNode* left = lowestCommonAncestor(root->left, p, q);\n        TreeNode* right = lowestCommonAncestor(root->right, p, q);\n\n        // One on each side: they meet here.\n        if (left != nullptr && right != nullptr) {\n            return root;\n        }\n        return left != nullptr ? left : right;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def lowest_common_ancestor(root, p, q):\n    # The general binary-tree method: it ignores the BST ordering.\n    if root is None or root is p or root is q:\n        return root\n\n    left = lowest_common_ancestor(root.left, p, q)\n    right = lowest_common_ancestor(root.right, p, q)\n\n    # One on each side: they meet here.\n    if left is not None and right is not None:\n        return root\n    return left if left is not None else right"
     },
     {
       "type": "paragraph",
@@ -1342,23 +1337,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function lowestCommonAncestor(root, p, q) {\n  if (p.val < root.val && q.val < root.val) return lowestCommonAncestor(root.left, p, q);\n  if (p.val > root.val && q.val > root.val) return lowestCommonAncestor(root.right, p, q);\n  return root;                                         // they split here (or one of them is root)\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def lowest_common_ancestor(root, p, q):\n    if p.val < root.val and q.val < root.val:\n        return lowest_common_ancestor(root.left, p, q)\n    if p.val > root.val and q.val > root.val:\n        return lowest_common_ancestor(root.right, p, q)\n    return root                           # they split here (or one of them is root)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n    if (p.val < root.val && q.val < root.val) return lowestCommonAncestor(root.left, p, q);\n    if (p.val > root.val && q.val > root.val) return lowestCommonAncestor(root.right, p, q);\n    return root;                                         // they split here (or one of them is root)\n}"
+      "code": "class Solution {\n    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n        // Both smaller than root: they're both in the left subtree.\n        if (p.val < root.val && q.val < root.val) {\n            return lowestCommonAncestor(root.left, p, q);\n        }\n        // Both bigger: both in the right subtree.\n        if (p.val > root.val && q.val > root.val) {\n            return lowestCommonAncestor(root.right, p, q);\n        }\n        // They split here (or one of them is root): this is the answer.\n        return root;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {\n    if (p->val < root->val && q->val < root->val) return lowestCommonAncestor(root->left, p, q);\n    if (p->val > root->val && q->val > root->val) return lowestCommonAncestor(root->right, p, q);\n    return root;                                         // they split here (or one of them is root)\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {\n        // Both smaller than root: they're both in the left subtree.\n        if (p->val < root->val && q->val < root->val) {\n            return lowestCommonAncestor(root->left, p, q);\n        }\n        // Both bigger: both in the right subtree.\n        if (p->val > root->val && q->val > root->val) {\n            return lowestCommonAncestor(root->right, p, q);\n        }\n        // They split here (or one of them is root): this is the answer.\n        return root;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def lowest_common_ancestor(root, p, q):\n    # Both smaller than root: they're both in the left subtree.\n    if p.val < root.val and q.val < root.val:\n        return lowest_common_ancestor(root.left, p, q)\n    # Both bigger: both in the right subtree.\n    if p.val > root.val and q.val > root.val:\n        return lowest_common_ancestor(root.right, p, q)\n    # They split here (or one of them is root): this is the answer.\n    return root"
     },
     {
       "type": "paragraph",
@@ -1375,23 +1365,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function lowestCommonAncestor(root, p, q) {\n  let node = root;\n  while (node !== null) {\n    if (p.val < node.val && q.val < node.val) node = node.left;        // both on the left\n    else if (p.val > node.val && q.val > node.val) node = node.right;  // both on the right\n    else return node;                                                   // they split here\n  }\n  return null;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def lowest_common_ancestor(root, p, q):\n    node = root\n    while node is not None:\n        if p.val < node.val and q.val < node.val:\n            node = node.left              # both on the left\n        elif p.val > node.val and q.val > node.val:\n            node = node.right             # both on the right\n        else:\n            return node                   # they split here\n    return None"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n    TreeNode node = root;\n    while (node != null) {\n        if (p.val < node.val && q.val < node.val) node = node.left;         // both on the left\n        else if (p.val > node.val && q.val > node.val) node = node.right;   // both on the right\n        else return node;                                                    // they split here\n    }\n    return null;\n}"
+      "code": "class Solution {\n    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n        TreeNode node = root;\n\n        while (node != null) {\n            if (p.val < node.val && q.val < node.val) {\n                // Both on the left.\n                node = node.left;\n            } else if (p.val > node.val && q.val > node.val) {\n                // Both on the right.\n                node = node.right;\n            } else {\n                // They split here.\n                return node;\n            }\n        }\n\n        return null;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {\n    TreeNode* node = root;\n    while (node != nullptr) {\n        if (p->val < node->val && q->val < node->val) node = node->left;         // both on the left\n        else if (p->val > node->val && q->val > node->val) node = node->right;   // both on the right\n        else return node;                                                         // they split here\n    }\n    return nullptr;\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {\n        TreeNode* node = root;\n\n        while (node != nullptr) {\n            if (p->val < node->val && q->val < node->val) {\n                // Both on the left.\n                node = node->left;\n            } else if (p->val > node->val && q->val > node->val) {\n                // Both on the right.\n                node = node->right;\n            } else {\n                // They split here.\n                return node;\n            }\n        }\n\n        return nullptr;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def lowest_common_ancestor(root, p, q):\n    node = root\n\n    while node is not None:\n        if p.val < node.val and q.val < node.val:\n            # Both on the left.\n            node = node.left\n        elif p.val > node.val and q.val > node.val:\n            # Both on the right.\n            node = node.right\n        else:\n            # They split here.\n            return node\n\n    return None"
     },
     {
       "type": "paragraph",
@@ -1455,5 +1440,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T09:00:54.214Z"
 }

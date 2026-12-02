@@ -1855,23 +1855,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function mergeTrees(a, b) {\n  const slots = new Map();                 // position -> merged value\n  function spread(node, i) {\n    if (node === null) return;\n    slots.set(i, (slots.get(i) ?? 0) + node.val);\n    spread(node.left, 2 * i + 1);          // children of slot i: 2i+1 and 2i+2\n    spread(node.right, 2 * i + 2);\n  }\n  spread(a, 0);\n  spread(b, 0);\n  function build(i) {\n    if (!slots.has(i)) return null;\n    return new TreeNode(slots.get(i), build(2 * i + 1), build(2 * i + 2));\n  }\n  return build(0);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def merge_trees(a, b):\n    slots = {}                              # position -> merged value\n    def spread(node, i):\n        if node is None:\n            return\n        slots[i] = slots.get(i, 0) + node.val\n        spread(node.left, 2 * i + 1)        # children of slot i: 2i+1 and 2i+2\n        spread(node.right, 2 * i + 2)\n    spread(a, 0)\n    spread(b, 0)\n    def build(i):\n        if i not in slots:\n            return None\n        return TreeNode(slots[i], build(2 * i + 1), build(2 * i + 2))\n    return build(0)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public TreeNode mergeTrees(TreeNode a, TreeNode b) {\n    Map<Long, Integer> slots = new HashMap<>();   // position -> merged value\n    spread(a, 0, slots);\n    spread(b, 0, slots);\n    return build(0, slots);\n}\n\nvoid spread(TreeNode node, long i, Map<Long, Integer> slots) {\n    if (node == null) return;\n    slots.merge(i, node.val, Integer::sum);\n    spread(node.left, 2 * i + 1, slots);          // children of slot i: 2i+1 and 2i+2\n    spread(node.right, 2 * i + 2, slots);\n}\n\nTreeNode build(long i, Map<Long, Integer> slots) {\n    if (!slots.containsKey(i)) return null;\n    return new TreeNode(slots.get(i), build(2 * i + 1, slots), build(2 * i + 2, slots));\n}"
+      "code": "class Solution {\n    // Position number -> the merged value there.\n    // The root is position 0; the children of position i are 2i + 1 and 2i + 2.\n    Map<Long, Integer> slots;\n\n    public TreeNode mergeTrees(TreeNode a, TreeNode b) {\n        slots = new HashMap<>();\n        spread(a, 0);\n        spread(b, 0);\n        return build(0);\n    }\n\n    // Add every value of a tree into its numbered position.\n    void spread(TreeNode node, long i) {\n        if (node == null) {\n            return;\n        }\n        slots.put(i, slots.getOrDefault(i, 0) + node.val);\n        spread(node.left, 2 * i + 1);\n        spread(node.right, 2 * i + 2);\n    }\n\n    // Build a new tree from the numbered positions.\n    TreeNode build(long i) {\n        if (!slots.containsKey(i)) {\n            return null;\n        }\n        return new TreeNode(slots.get(i), build(2 * i + 1), build(2 * i + 2));\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void spread(TreeNode* node, long long i, unordered_map<long long, int>& slots) {\n    if (node == nullptr) return;\n    slots[i] += node->val;\n    spread(node->left, 2 * i + 1, slots);         // children of slot i: 2i+1 and 2i+2\n    spread(node->right, 2 * i + 2, slots);\n}\n\nTreeNode* build(long long i, unordered_map<long long, int>& slots) {\n    auto it = slots.find(i);\n    if (it == slots.end()) return nullptr;\n    return new TreeNode(it->second, build(2 * i + 1, slots), build(2 * i + 2, slots));\n}\n\nTreeNode* mergeTrees(TreeNode* a, TreeNode* b) {\n    unordered_map<long long, int> slots;          // position -> merged value\n    spread(a, 0, slots);\n    spread(b, 0, slots);\n    return build(0, slots);\n}"
+      "code": "class Solution {\npublic:\n    // Position number -> the merged value there.\n    // The root is position 0; the children of position i are 2i + 1 and 2i + 2.\n    unordered_map<long long, int> slots;\n\n    TreeNode* mergeTrees(TreeNode* a, TreeNode* b) {\n        slots.clear();\n        spread(a, 0);\n        spread(b, 0);\n        return build(0);\n    }\n\n    // Add every value of a tree into its numbered position.\n    void spread(TreeNode* node, long long i) {\n        if (node == nullptr) {\n            return;\n        }\n        slots[i] += node->val;\n        spread(node->left, 2 * i + 1);\n        spread(node->right, 2 * i + 2);\n    }\n\n    // Build a new tree from the numbered positions.\n    TreeNode* build(long long i) {\n        if (!slots.count(i)) {\n            return nullptr;\n        }\n        return new TreeNode(slots[i], build(2 * i + 1), build(2 * i + 2));\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def merge_trees(a, b):\n    # Position number -> the merged value there.\n    # The root is position 0; the children of position i are 2i + 1 and 2i + 2.\n    slots = {}\n\n    # Add every value of a tree into its numbered position.\n    def spread(node, i):\n        if node is None:\n            return\n        slots[i] = slots.get(i, 0) + node.val\n        spread(node.left, 2 * i + 1)\n        spread(node.right, 2 * i + 2)\n\n    # Build a new tree from the numbered positions.\n    def build(i):\n        if i not in slots:\n            return None\n        return TreeNode(slots[i], build(2 * i + 1), build(2 * i + 2))\n\n    spread(a, 0)\n    spread(b, 0)\n    return build(0)"
     },
     {
       "type": "paragraph",
@@ -1887,23 +1882,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function mergeTrees(a, b) {\n  if (a === null && b === null) return null;\n  const node = new TreeNode((a ? a.val : 0) + (b ? b.val : 0));   // a fresh node\n  node.left = mergeTrees(a ? a.left : null, b ? b.left : null);\n  node.right = mergeTrees(a ? a.right : null, b ? b.right : null);\n  return node;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def merge_trees(a, b):\n    if a is None and b is None:\n        return None\n    node = TreeNode((a.val if a else 0) + (b.val if b else 0))    # a fresh node\n    node.left = merge_trees(a.left if a else None, b.left if b else None)\n    node.right = merge_trees(a.right if a else None, b.right if b else None)\n    return node"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public TreeNode mergeTrees(TreeNode a, TreeNode b) {\n    if (a == null && b == null) return null;\n    TreeNode node = new TreeNode((a != null ? a.val : 0) + (b != null ? b.val : 0));   // a fresh node\n    node.left = mergeTrees(a != null ? a.left : null, b != null ? b.left : null);\n    node.right = mergeTrees(a != null ? a.right : null, b != null ? b.right : null);\n    return node;\n}"
+      "code": "class Solution {\n    public TreeNode mergeTrees(TreeNode a, TreeNode b) {\n        // Neither tree has a node here.\n        if (a == null && b == null) {\n            return null;\n        }\n\n        // A fresh node holding the sum (a missing node counts as 0).\n        int aValue = (a != null) ? a.val : 0;\n        int bValue = (b != null) ? b.val : 0;\n        TreeNode node = new TreeNode(aValue + bValue);\n\n        // Merge the left sides, then the right sides.\n        node.left = mergeTrees(a != null ? a.left : null, b != null ? b.left : null);\n        node.right = mergeTrees(a != null ? a.right : null, b != null ? b.right : null);\n\n        return node;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* mergeTrees(TreeNode* a, TreeNode* b) {\n    if (!a && !b) return nullptr;\n    TreeNode* node = new TreeNode((a ? a->val : 0) + (b ? b->val : 0));   // a fresh node\n    node->left = mergeTrees(a ? a->left : nullptr, b ? b->left : nullptr);\n    node->right = mergeTrees(a ? a->right : nullptr, b ? b->right : nullptr);\n    return node;\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* mergeTrees(TreeNode* a, TreeNode* b) {\n        // Neither tree has a node here.\n        if (a == nullptr && b == nullptr) {\n            return nullptr;\n        }\n\n        // A fresh node holding the sum (a missing node counts as 0).\n        int aValue = (a != nullptr) ? a->val : 0;\n        int bValue = (b != nullptr) ? b->val : 0;\n        TreeNode* node = new TreeNode(aValue + bValue);\n\n        // Merge the left sides, then the right sides.\n        node->left = mergeTrees(a ? a->left : nullptr, b ? b->left : nullptr);\n        node->right = mergeTrees(a ? a->right : nullptr, b ? b->right : nullptr);\n\n        return node;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def merge_trees(a, b):\n    # Neither tree has a node here.\n    if a is None and b is None:\n        return None\n\n    # A fresh node holding the sum (a missing node counts as 0).\n    a_value = a.val if a is not None else 0\n    b_value = b.val if b is not None else 0\n    node = TreeNode(a_value + b_value)\n\n    # Merge the left sides, then the right sides.\n    node.left = merge_trees(a.left if a else None, b.left if b else None)\n    node.right = merge_trees(a.right if a else None, b.right if b else None)\n\n    return node"
     },
     {
       "type": "paragraph",
@@ -2676,23 +2666,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function mergeTrees(a, b) {\n  if (a === null) return b;             // only b has a node here: reuse b's subtree\n  if (b === null) return a;             // only a has one: keep a's subtree\n  a.val += b.val;                       // both do: add b into a\n  a.left = mergeTrees(a.left, b.left);\n  a.right = mergeTrees(a.right, b.right);\n  return a;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def merge_trees(a, b):\n    if a is None:\n        return b                        # only b has a node here: reuse b's subtree\n    if b is None:\n        return a                        # only a has one: keep a's subtree\n    a.val += b.val                      # both do: add b into a\n    a.left = merge_trees(a.left, b.left)\n    a.right = merge_trees(a.right, b.right)\n    return a"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public TreeNode mergeTrees(TreeNode a, TreeNode b) {\n    if (a == null) return b;            // only b has a node here: reuse b's subtree\n    if (b == null) return a;            // only a has one: keep a's subtree\n    a.val += b.val;                     // both do: add b into a\n    a.left = mergeTrees(a.left, b.left);\n    a.right = mergeTrees(a.right, b.right);\n    return a;\n}"
+      "code": "class Solution {\n    public TreeNode mergeTrees(TreeNode a, TreeNode b) {\n        // Only b has a node here: reuse b's whole subtree.\n        if (a == null) {\n            return b;\n        }\n        // Only a has one: keep a's subtree.\n        if (b == null) {\n            return a;\n        }\n\n        // Both do: add b's value into a ...\n        a.val += b.val;\n\n        // ... and merge their children the same way.\n        a.left = mergeTrees(a.left, b.left);\n        a.right = mergeTrees(a.right, b.right);\n        return a;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* mergeTrees(TreeNode* a, TreeNode* b) {\n    if (a == nullptr) return b;         // only b has a node here: reuse b's subtree\n    if (b == nullptr) return a;         // only a has one: keep a's subtree\n    a->val += b->val;                   // both do: add b into a\n    a->left = mergeTrees(a->left, b->left);\n    a->right = mergeTrees(a->right, b->right);\n    return a;\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* mergeTrees(TreeNode* a, TreeNode* b) {\n        // Only b has a node here: reuse b's whole subtree.\n        if (a == nullptr) {\n            return b;\n        }\n        // Only a has one: keep a's subtree.\n        if (b == nullptr) {\n            return a;\n        }\n\n        // Both do: add b's value into a ...\n        a->val += b->val;\n\n        // ... and merge their children the same way.\n        a->left = mergeTrees(a->left, b->left);\n        a->right = mergeTrees(a->right, b->right);\n        return a;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def merge_trees(a, b):\n    # Only b has a node here: reuse b's whole subtree.\n    if a is None:\n        return b\n    # Only a has one: keep a's subtree.\n    if b is None:\n        return a\n\n    # Both do: add b's value into a ...\n    a.val += b.val\n\n    # ... and merge their children the same way.\n    a.left = merge_trees(a.left, b.left)\n    a.right = merge_trees(a.right, b.right)\n    return a"
     },
     {
       "type": "paragraph",
@@ -2756,5 +2741,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:56:03.423Z"
 }

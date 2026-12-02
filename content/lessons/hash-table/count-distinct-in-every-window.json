@@ -1334,23 +1334,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function countDistinct(arr, k) {\n  const result = [];\n  for (let s = 0; s + k <= arr.length; s++) {     // every window start\n    let distinct = 0;\n    for (let i = s; i < s + k; i++) {\n      let seenBefore = false;\n      for (let j = s; j < i; j++) {\n        if (arr[j] === arr[i]) { seenBefore = true; break; }   // an earlier copy in this window\n      }\n      if (!seenBefore) distinct++;\n    }\n    result.push(distinct);\n  }\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def count_distinct(arr, k):\n    result = []\n    for s in range(len(arr) - k + 1):             # every window start\n        distinct = 0\n        for i in range(s, s + k):\n            if all(arr[j] != arr[i] for j in range(s, i)):   # no earlier copy in this window\n                distinct += 1\n        result.append(distinct)\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<Integer> countDistinct(int[] arr, int k) {\n    List<Integer> result = new ArrayList<>();\n    for (int s = 0; s + k <= arr.length; s++) {    // every window start\n        int distinct = 0;\n        for (int i = s; i < s + k; i++) {\n            boolean seenBefore = false;\n            for (int j = s; j < i; j++) {\n                if (arr[j] == arr[i]) { seenBefore = true; break; }   // an earlier copy in this window\n            }\n            if (!seenBefore) distinct++;\n        }\n        result.add(distinct);\n    }\n    return result;\n}"
+      "code": "class Solution {\n    public List<Integer> countDistinct(int[] arr, int k) {\n        List<Integer> result = new ArrayList<>();\n\n        // Every window arr[start..start+k-1].\n        for (int start = 0; start + k <= arr.length; start++) {\n            int distinct = 0;\n\n            for (int i = start; i < start + k; i++) {\n                // Count arr[i] only if no earlier copy sits in this window.\n                boolean seenBefore = false;\n                for (int j = start; j < i; j++) {\n                    if (arr[j] == arr[i]) {\n                        seenBefore = true;\n                        break;\n                    }\n                }\n                if (!seenBefore) {\n                    distinct++;\n                }\n            }\n\n            result.add(distinct);\n        }\n\n        return result;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> countDistinct(vector<int>& arr, int k) {\n    vector<int> result;\n    for (int s = 0; s + k <= (int)arr.size(); s++) {   // every window start\n        int distinct = 0;\n        for (int i = s; i < s + k; i++) {\n            bool seenBefore = false;\n            for (int j = s; j < i; j++) {\n                if (arr[j] == arr[i]) { seenBefore = true; break; }   // an earlier copy in this window\n            }\n            if (!seenBefore) distinct++;\n        }\n        result.push_back(distinct);\n    }\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> countDistinct(vector<int>& arr, int k) {\n        int n = arr.size();\n        vector<int> result;\n\n        // Every window arr[start..start+k-1].\n        for (int start = 0; start + k <= n; start++) {\n            int distinct = 0;\n\n            for (int i = start; i < start + k; i++) {\n                // Count arr[i] only if no earlier copy sits in this window.\n                bool seenBefore = false;\n                for (int j = start; j < i; j++) {\n                    if (arr[j] == arr[i]) {\n                        seenBefore = true;\n                        break;\n                    }\n                }\n                if (!seenBefore) {\n                    distinct++;\n                }\n            }\n\n            result.push_back(distinct);\n        }\n\n        return result;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def count_distinct(arr, k):\n    result = []\n\n    # Every window arr[start..start+k-1].\n    for start in range(len(arr) - k + 1):\n        distinct = 0\n\n        for i in range(start, start + k):\n            # Count arr[i] only if no earlier copy sits in this window.\n            seen_before = False\n            for j in range(start, i):\n                if arr[j] == arr[i]:\n                    seen_before = True\n                    break\n            if not seen_before:\n                distinct += 1\n\n        result.append(distinct)\n\n    return result"
     },
     {
       "type": "paragraph",
@@ -1366,23 +1361,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function countDistinct(arr, k) {\n  const result = [];\n  for (let s = 0; s + k <= arr.length; s++) {\n    result.push(new Set(arr.slice(s, s + k)).size);   // rebuild a set for every window\n  }\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def count_distinct(arr, k):\n    return [len(set(arr[s:s + k])) for s in range(len(arr) - k + 1)]   # a new set per window"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<Integer> countDistinct(int[] arr, int k) {\n    List<Integer> result = new ArrayList<>();\n    for (int s = 0; s + k <= arr.length; s++) {\n        Set<Integer> window = new HashSet<>();\n        for (int i = s; i < s + k; i++) window.add(arr[i]);   // rebuild a set for every window\n        result.add(window.size());\n    }\n    return result;\n}"
+      "code": "class Solution {\n    public List<Integer> countDistinct(int[] arr, int k) {\n        List<Integer> result = new ArrayList<>();\n\n        // Every window: build a fresh set of its values.\n        for (int start = 0; start + k <= arr.length; start++) {\n            Set<Integer> window = new HashSet<>();\n            for (int i = start; i < start + k; i++) {\n                window.add(arr[i]);\n            }\n\n            // A set keeps one copy of each value, so its size is the answer.\n            result.add(window.size());\n        }\n\n        return result;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> countDistinct(vector<int>& arr, int k) {\n    vector<int> result;\n    for (int s = 0; s + k <= (int)arr.size(); s++) {\n        unordered_set<int> window(arr.begin() + s, arr.begin() + s + k);   // rebuild a set for every window\n        result.push_back(window.size());\n    }\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> countDistinct(vector<int>& arr, int k) {\n        int n = arr.size();\n        vector<int> result;\n\n        // Every window: build a fresh set of its values.\n        for (int start = 0; start + k <= n; start++) {\n            unordered_set<int> window;\n            for (int i = start; i < start + k; i++) {\n                window.insert(arr[i]);\n            }\n\n            // A set keeps one copy of each value, so its size is the answer.\n            result.push_back(window.size());\n        }\n\n        return result;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def count_distinct(arr, k):\n    result = []\n\n    # Every window: build a fresh set of its values.\n    for start in range(len(arr) - k + 1):\n        window = set()\n        for i in range(start, start + k):\n            window.add(arr[i])\n\n        # A set keeps one copy of each value, so its size is the answer.\n        result.append(len(window))\n\n    return result"
     },
     {
       "type": "paragraph",
@@ -3719,23 +3709,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function countDistinct(arr, k) {\n  const freq = new Map();                             // value -> count inside the window\n  const result = [];\n  for (let i = 0; i < arr.length; i++) {\n    freq.set(arr[i], (freq.get(arr[i]) ?? 0) + 1);    // the new element comes in\n    if (i >= k) {\n      const out = arr[i - k];                         // the element sliding out\n      freq.set(out, freq.get(out) - 1);\n      if (freq.get(out) === 0) freq.delete(out);      // no copies left: drop the key\n    }\n    if (i >= k - 1) result.push(freq.size);           // distinct = number of keys\n  }\n  return result;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import defaultdict\n\ndef count_distinct(arr, k):\n    freq = defaultdict(int)                       # value -> count inside the window\n    result = []\n    for i, x in enumerate(arr):\n        freq[x] += 1                              # the new element comes in\n        if i >= k:\n            out = arr[i - k]                      # the element sliding out\n            freq[out] -= 1\n            if freq[out] == 0:\n                del freq[out]                     # no copies left: drop the key\n        if i >= k - 1:\n            result.append(len(freq))              # distinct = number of keys\n    return result"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<Integer> countDistinct(int[] arr, int k) {\n    Map<Integer, Integer> freq = new HashMap<>();        // value -> count inside the window\n    List<Integer> result = new ArrayList<>();\n    for (int i = 0; i < arr.length; i++) {\n        freq.merge(arr[i], 1, Integer::sum);             // the new element comes in\n        if (i >= k) {\n            int out = arr[i - k];                        // the element sliding out\n            if (freq.merge(out, -1, Integer::sum) == 0) freq.remove(out);   // no copies left: drop the key\n        }\n        if (i >= k - 1) result.add(freq.size());         // distinct = number of keys\n    }\n    return result;\n}"
+      "code": "class Solution {\n    public List<Integer> countDistinct(int[] arr, int k) {\n        // Each value -> how many copies are inside the window.\n        Map<Integer, Integer> freq = new HashMap<>();\n        List<Integer> result = new ArrayList<>();\n\n        for (int i = 0; i < arr.length; i++) {\n            // The new element comes into the window.\n            freq.put(arr[i], freq.getOrDefault(arr[i], 0) + 1);\n\n            // Once the window is too big, the oldest element slides out.\n            if (i >= k) {\n                int out = arr[i - k];\n                freq.put(out, freq.get(out) - 1);\n\n                // No copies left: drop the key, so it isn't counted.\n                if (freq.get(out) == 0) {\n                    freq.remove(out);\n                }\n            }\n\n            // A full window: the number of keys is the number of distinct values.\n            if (i >= k - 1) {\n                result.add(freq.size());\n            }\n        }\n\n        return result;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> countDistinct(vector<int>& arr, int k) {\n    unordered_map<int, int> freq;                    // value -> count inside the window\n    vector<int> result;\n    for (int i = 0; i < (int)arr.size(); i++) {\n        freq[arr[i]]++;                              // the new element comes in\n        if (i >= k) {\n            int out = arr[i - k];                    // the element sliding out\n            if (--freq[out] == 0) freq.erase(out);   // no copies left: drop the key\n        }\n        if (i >= k - 1) result.push_back(freq.size());   // distinct = number of keys\n    }\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<int> countDistinct(vector<int>& arr, int k) {\n        // Each value -> how many copies are inside the window.\n        unordered_map<int, int> freq;\n        vector<int> result;\n\n        for (int i = 0; i < arr.size(); i++) {\n            // The new element comes into the window.\n            freq[arr[i]]++;\n\n            // Once the window is too big, the oldest element slides out.\n            if (i >= k) {\n                int out = arr[i - k];\n                freq[out]--;\n\n                // No copies left: drop the key, so it isn't counted.\n                if (freq[out] == 0) {\n                    freq.erase(out);\n                }\n            }\n\n            // A full window: the number of keys is the number of distinct values.\n            if (i >= k - 1) {\n                result.push_back(freq.size());\n            }\n        }\n\n        return result;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def count_distinct(arr, k):\n    # Each value -> how many copies are inside the window.\n    freq = {}\n    result = []\n\n    for i in range(len(arr)):\n        # The new element comes into the window.\n        freq[arr[i]] = freq.get(arr[i], 0) + 1\n\n        # Once the window is too big, the oldest element slides out.\n        if i >= k:\n            out = arr[i - k]\n            freq[out] -= 1\n\n            # No copies left: drop the key, so it isn't counted.\n            if freq[out] == 0:\n                del freq[out]\n\n        # A full window: the number of keys is the number of distinct values.\n        if i >= k - 1:\n            result.append(len(freq))\n\n    return result"
     },
     {
       "type": "paragraph",
@@ -3801,5 +3786,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:41:18.490Z"
 }

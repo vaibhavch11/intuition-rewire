@@ -851,23 +851,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findKthLargest(nums, k) {\n  nums.sort((a, b) => b - a);                // largest first\n  return nums[k - 1];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def find_kth_largest(nums, k):\n    nums.sort(reverse=True)                  # largest first\n    return nums[k - 1]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findKthLargest(int[] nums, int k) {\n    Arrays.sort(nums);                       // smallest first...\n    return nums[nums.length - k];            // ...so the kth largest is k places from the end\n}"
+      "code": "class Solution {\n    public int findKthLargest(int[] nums, int k) {\n        // Sort smallest first ...\n        Arrays.sort(nums);\n\n        // ... so the kth largest sits k places from the end.\n        return nums[nums.length - k];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int findKthLargest(vector<int>& nums, int k) {\n    sort(nums.begin(), nums.end(), greater<int>());   // largest first\n    return nums[k - 1];\n}"
+      "code": "class Solution {\npublic:\n    int findKthLargest(vector<int>& nums, int k) {\n        // Sort smallest first ...\n        sort(nums.begin(), nums.end());\n\n        // ... so the kth largest sits k places from the end.\n        return nums[nums.size() - k];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def find_kth_largest(nums, k):\n    # Sort smallest first ...\n    nums.sort()\n\n    # ... so the kth largest sits k places from the end.\n    return nums[len(nums) - k]"
     },
     {
       "type": "paragraph",
@@ -2603,23 +2598,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findKthLargest(nums, k) {\n  const heap = Heap.from(nums, (a, b) => b - a);   // a max-heap of all n values, in O(n)\n  for (let i = 1; i < k; i++) heap.pop();          // remove the k - 1 largest\n  return heap.peek();                              // the kth largest is on top\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\n\ndef find_kth_largest(nums, k):\n    heap = [-x for x in nums]                # negate: heapq is a min-heap\n    heapq.heapify(heap)                      # a max-heap of all n values, in O(n)\n    for _ in range(k - 1):\n        heapq.heappop(heap)                  # remove the k - 1 largest\n    return -heap[0]                          # the kth largest is on top"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findKthLargest(int[] nums, int k) {\n    PriorityQueue<Integer> heap = new PriorityQueue<>(Collections.reverseOrder());   // max-heap\n    for (int x : nums) heap.offer(x);\n    for (int i = 1; i < k; i++) heap.poll();     // remove the k - 1 largest\n    return heap.peek();                          // the kth largest is on top\n}"
+      "code": "class Solution {\n    public int findKthLargest(int[] nums, int k) {\n        // A max-heap of every number.\n        PriorityQueue<Integer> heap = new PriorityQueue<>(Collections.reverseOrder());\n        for (int x : nums) {\n            heap.offer(x);\n        }\n\n        // Remove the k - 1 largest ...\n        for (int i = 1; i < k; i++) {\n            heap.poll();\n        }\n\n        // ... and the kth largest is on top.\n        return heap.peek();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int findKthLargest(vector<int>& nums, int k) {\n    priority_queue<int> heap(nums.begin(), nums.end());   // a max-heap of all n values, in O(n)\n    for (int i = 1; i < k; i++) heap.pop();               // remove the k - 1 largest\n    return heap.top();                                    // the kth largest is on top\n}"
+      "code": "class Solution {\npublic:\n    int findKthLargest(vector<int>& nums, int k) {\n        // A max-heap of every number, built in O(n).\n        priority_queue<int> heap(nums.begin(), nums.end());\n\n        // Remove the k - 1 largest ...\n        for (int i = 1; i < k; i++) {\n            heap.pop();\n        }\n\n        // ... and the kth largest is on top.\n        return heap.top();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\ndef find_kth_largest(nums, k):\n    # A max-heap of every number (negated, because heapq is a min-heap).\n    heap = [-x for x in nums]\n    heapq.heapify(heap)\n\n    # Remove the k - 1 largest ...\n    for i in range(k - 1):\n        heapq.heappop(heap)\n\n    # ... and the kth largest is on top.\n    return -heap[0]"
     },
     {
       "type": "paragraph",
@@ -3866,23 +3856,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function findKthLargest(nums, k) {\n  const heap = new Heap();                   // a min-heap of the k largest seen so far\n  for (const x of nums) {\n    heap.push(x);\n    if (heap.size() > k) heap.pop();         // drop the smallest: it can't be in the top k\n  }\n  return heap.peek();                        // the smallest of the k largest\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\n\ndef find_kth_largest(nums, k):\n    heap = []                                # a min-heap of the k largest seen so far\n    for x in nums:\n        heapq.heappush(heap, x)\n        if len(heap) > k:\n            heapq.heappop(heap)              # drop the smallest: it can't be in the top k\n    return heap[0]                           # the smallest of the k largest"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int findKthLargest(int[] nums, int k) {\n    PriorityQueue<Integer> heap = new PriorityQueue<>();   // a min-heap of the k largest so far\n    for (int x : nums) {\n        heap.offer(x);\n        if (heap.size() > k) heap.poll();    // drop the smallest: it can't be in the top k\n    }\n    return heap.peek();                      // the smallest of the k largest\n}"
+      "code": "class Solution {\n    public int findKthLargest(int[] nums, int k) {\n        // A min-heap holding the k largest numbers seen so far.\n        PriorityQueue<Integer> heap = new PriorityQueue<>();\n\n        for (int x : nums) {\n            heap.offer(x);\n\n            // More than k? Drop the smallest: it can't be in the top k.\n            if (heap.size() > k) {\n                heap.poll();\n            }\n        }\n\n        // The smallest of the k largest is the kth largest.\n        return heap.peek();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int findKthLargest(vector<int>& nums, int k) {\n    priority_queue<int, vector<int>, greater<int>> heap;   // a min-heap of the k largest so far\n    for (int x : nums) {\n        heap.push(x);\n        if ((int)heap.size() > k) heap.pop();   // drop the smallest: it can't be in the top k\n    }\n    return heap.top();                          // the smallest of the k largest\n}"
+      "code": "class Solution {\npublic:\n    int findKthLargest(vector<int>& nums, int k) {\n        // A min-heap holding the k largest numbers seen so far.\n        // (greater<int> turns C++'s max-heap into a min-heap.)\n        priority_queue<int, vector<int>, greater<int>> heap;\n\n        for (int x : nums) {\n            heap.push(x);\n\n            // More than k? Drop the smallest: it can't be in the top k.\n            if (heap.size() > k) {\n                heap.pop();\n            }\n        }\n\n        // The smallest of the k largest is the kth largest.\n        return heap.top();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\ndef find_kth_largest(nums, k):\n    # A min-heap holding the k largest numbers seen so far.\n    heap = []\n\n    for x in nums:\n        heapq.heappush(heap, x)\n\n        # More than k? Drop the smallest: it can't be in the top k.\n        if len(heap) > k:\n            heapq.heappop(heap)\n\n    # The smallest of the k largest is the kth largest.\n    return heap[0]"
     },
     {
       "type": "paragraph",
@@ -3951,5 +3936,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:44:49.151Z"
 }

@@ -1,0 +1,71 @@
+{
+  "search-in-a-bst": {
+    "describe": "Return the node holding val (its whole subtree is printed), or null if it isn't in the tree.",
+    "fn": "searchBST",
+    "params": [["root", "TreeNode"], ["val", "int"]],
+    "returns": "TreeNode",
+    "examples": [
+      [[4, 2, 7, 1, 3], 2, [2, 1, 3]],
+      [[4, 2, 7, 1, 3], 5, []],
+      [[4, 2, 7, 1, 3], 4, [4, 2, 7, 1, 3]]
+    ]
+  },
+  "validate-binary-search-tree": {
+    "describe": "Return true if every node is bigger than everything on its left and smaller than everything on its right.",
+    "fn": "isValidBST",
+    "params": [["root", "TreeNode"]],
+    "returns": "bool",
+    "examples": [
+      [[2, 1, 3], true],
+      [[5, 1, 4, null, null, 3, 6], false],
+      [[5, 1, 6, null, null, 3, 7], false],
+      [[2, 2, 2], false]
+    ]
+  },
+  "lowest-common-ancestor-of-a-bst": {
+    "describe": "Return the lowest node that has both p and q below it (a node counts as below itself).",
+    "fn": "lowestCommonAncestor",
+    "params": [["root", "TreeNode"], ["p", "TreeRef", "root"], ["q", "TreeRef", "root"]],
+    "returns": "TreeRef",
+    "examples": [
+      [[6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], 2, 8, 6],
+      [[6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], 2, 4, 2],
+      [[6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], 3, 5, 4],
+      [[6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], 7, 9, 8]
+    ]
+  },
+  "kth-smallest-element-in-a-bst": {
+    "describe": "Return the kth smallest value in the BST (k starts at 1).",
+    "fn": "kthSmallest",
+    "params": [["root", "TreeNode"], ["k", "int"]],
+    "returns": "int",
+    "examples": [
+      [[3, 1, 4, null, 2], 1, 1],
+      [[5, 3, 6, 2, 4, null, null, 1], 3, 3],
+      [[5, 3, 6, 2, 4, null, null, 1], 6, 6]
+    ]
+  },
+  "convert-sorted-array-to-bst": {
+    "describe": "Build a height-balanced BST from the sorted array.\nUse the middle value (rounding down) as each root, so the answer matches the expected tree.",
+    "fn": "sortedArrayToBST",
+    "params": [["nums", "int[]"]],
+    "returns": "TreeNode",
+    "examples": [
+      [[-10, -3, 0, 5, 9], [0, -10, 5, null, -3, null, 9]],
+      [[1, 3], [1, null, 3]],
+      [[1, 2, 3, 4, 5, 6, 7], [4, 2, 6, 1, 3, 5, 7]]
+    ]
+  },
+  "delete-node-in-a-bst": {
+    "describe": "Delete the node holding key (if any) and return the root of a valid BST.\nThe test prints the tree's values in order, since more than one shape is correct.",
+    "fn": "deleteNode",
+    "params": [["root", "TreeNode"], ["key", "int"]],
+    "returns": "TreeInorder",
+    "examples": [
+      [[5, 3, 6, 2, 4, null, 7], 3, [2, 4, 5, 6, 7]],
+      [[5, 3, 6, 2, 4, null, 7], 0, [2, 3, 4, 5, 6, 7]],
+      [[], 0, []],
+      [[5, 3, 6, 2, 4, null, 7], 5, [2, 3, 4, 6, 7]]
+    ]
+  }
+}

@@ -821,23 +821,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function searchBST(root, val) {\n  if (root === null) return null;\n  if (root.val === val) return root;\n  return searchBST(root.left, val) ?? searchBST(root.right, val);   // ignores the ordering: tries both sides\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def search_bst(root, val):\n    if root is None:\n        return None\n    if root.val == val:\n        return root\n    found = search_bst(root.left, val)    # ignores the ordering: tries both sides\n    return found if found is not None else search_bst(root.right, val)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "TreeNode searchBST(TreeNode root, int val) {\n    if (root == null) return null;\n    if (root.val == val) return root;\n    TreeNode found = searchBST(root.left, val);  // ignores the ordering: tries both sides\n    return found != null ? found : searchBST(root.right, val);\n}"
+      "code": "class Solution {\n    public TreeNode searchBST(TreeNode root, int val) {\n        if (root == null) {\n            return null;\n        }\n        if (root.val == val) {\n            return root;\n        }\n\n        // Ignore the ordering: look on the left, and if it isn't there, on the right.\n        TreeNode found = searchBST(root.left, val);\n        if (found != null) {\n            return found;\n        }\n        return searchBST(root.right, val);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* searchBST(TreeNode* root, int val) {\n    if (root == nullptr) return nullptr;\n    if (root->val == val) return root;\n    TreeNode* found = searchBST(root->left, val);   // ignores the ordering: tries both sides\n    return found != nullptr ? found : searchBST(root->right, val);\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* searchBST(TreeNode* root, int val) {\n        if (root == nullptr) {\n            return nullptr;\n        }\n        if (root->val == val) {\n            return root;\n        }\n\n        // Ignore the ordering: look on the left, and if it isn't there, on the right.\n        TreeNode* found = searchBST(root->left, val);\n        if (found != nullptr) {\n            return found;\n        }\n        return searchBST(root->right, val);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def search_bst(root, val):\n    if root is None:\n        return None\n    if root.val == val:\n        return root\n\n    # Ignore the ordering: look on the left, and if it isn't there, on the right.\n    found = search_bst(root.left, val)\n    if found is not None:\n        return found\n    return search_bst(root.right, val)"
     },
     {
       "type": "paragraph",
@@ -854,23 +849,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function searchBST(root, val) {\n  if (root === null || root.val === val) return root;      // not there, or found\n  return val < root.val ? searchBST(root.left, val) : searchBST(root.right, val);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def search_bst(root, val):\n    if root is None or root.val == val:\n        return root                       # not there, or found\n    return search_bst(root.left, val) if val < root.val else search_bst(root.right, val)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "TreeNode searchBST(TreeNode root, int val) {\n    if (root == null || root.val == val) return root;     // not there, or found\n    return val < root.val ? searchBST(root.left, val) : searchBST(root.right, val);\n}"
+      "code": "class Solution {\n    public TreeNode searchBST(TreeNode root, int val) {\n        // Not in the tree, or found it.\n        if (root == null || root.val == val) {\n            return root;\n        }\n\n        // Smaller values live on the left, bigger ones on the right.\n        if (val < root.val) {\n            return searchBST(root.left, val);\n        } else {\n            return searchBST(root.right, val);\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* searchBST(TreeNode* root, int val) {\n    if (root == nullptr || root->val == val) return root;   // not there, or found\n    return val < root->val ? searchBST(root->left, val) : searchBST(root->right, val);\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* searchBST(TreeNode* root, int val) {\n        // Not in the tree, or found it.\n        if (root == nullptr || root->val == val) {\n            return root;\n        }\n\n        // Smaller values live on the left, bigger ones on the right.\n        if (val < root->val) {\n            return searchBST(root->left, val);\n        } else {\n            return searchBST(root->right, val);\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def search_bst(root, val):\n    # Not in the tree, or found it.\n    if root is None or root.val == val:\n        return root\n\n    # Smaller values live on the left, bigger ones on the right.\n    if val < root.val:\n        return search_bst(root.left, val)\n    else:\n        return search_bst(root.right, val)"
     },
     {
       "type": "paragraph",
@@ -886,23 +876,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function searchBST(root, val) {\n  let node = root;\n  while (node !== null && node.val !== val) {\n    node = val < node.val ? node.left : node.right;\n  }\n  return node;                                             // the match, or null\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def search_bst(root, val):\n    node = root\n    while node is not None and node.val != val:\n        node = node.left if val < node.val else node.right\n    return node                           # the match, or None"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "TreeNode searchBST(TreeNode root, int val) {\n    TreeNode node = root;\n    while (node != null && node.val != val) {\n        node = val < node.val ? node.left : node.right;\n    }\n    return node;                                          // the match, or null\n}"
+      "code": "class Solution {\n    public TreeNode searchBST(TreeNode root, int val) {\n        TreeNode node = root;\n\n        // Walk down: left for smaller values, right for bigger ones.\n        while (node != null && node.val != val) {\n            if (val < node.val) {\n                node = node.left;\n            } else {\n                node = node.right;\n            }\n        }\n\n        // The match, or null if we fell off the tree.\n        return node;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* searchBST(TreeNode* root, int val) {\n    TreeNode* node = root;\n    while (node != nullptr && node->val != val) {\n        node = val < node->val ? node->left : node->right;\n    }\n    return node;                                            // the match, or nullptr\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* searchBST(TreeNode* root, int val) {\n        TreeNode* node = root;\n\n        // Walk down: left for smaller values, right for bigger ones.\n        while (node != nullptr && node->val != val) {\n            if (val < node->val) {\n                node = node->left;\n            } else {\n                node = node->right;\n            }\n        }\n\n        // The match, or nullptr if we fell off the tree.\n        return node;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def search_bst(root, val):\n    node = root\n\n    # Walk down: left for smaller values, right for bigger ones.\n    while node is not None and node.val != val:\n        if val < node.val:\n            node = node.left\n        else:\n            node = node.right\n\n    # The match, or None if we fell off the tree.\n    return node"
     },
     {
       "type": "paragraph",
@@ -966,5 +951,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T09:00:54.187Z"
 }

@@ -1,0 +1,70 @@
+{
+  "two-sum": {
+    "describe": "Return the indices of the two numbers that add up to target.",
+    "fn": "twoSum",
+    "params": [["nums", "int[]"], ["target", "int"]],
+    "returns": "int[]",
+    "examples": [
+      [[2, 7, 11, 15], 9, [0, 1]],
+      [[3, 2, 4], 6, [1, 2]],
+      [[3, 3], 6, [0, 1]],
+      [[-3, 4, 3, 90], 0, [0, 2]]
+    ]
+  },
+  "sa-buy-sell-stock": {
+    "describe": "Return the most profit from one buy and one later sell (0 if none).",
+    "fn": "maxProfit",
+    "params": [["prices", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[7, 1, 5, 3, 6, 4], 5],
+      [[7, 6, 4, 3, 1], 0],
+      [[2, 4, 1], 2]
+    ]
+  },
+  "sa-maximum-subarray": {
+    "describe": "Return the largest sum of any non-empty run of neighbouring numbers.",
+    "fn": "maxSubArray",
+    "params": [["nums", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[-2, 1, -3, 4, -1, 2, 1, -5, 4], 6],
+      [[1], 1],
+      [[5, 4, -1, 7, 8], 23],
+      [[-3, -1, -2], -1]
+    ]
+  },
+  "tp-three-sum": {
+    "describe": "Return every distinct triplet [a, b, c] from nums with a + b + c == 0.",
+    "fn": "threeSum",
+    "params": [["nums", "int[]"]],
+    "returns": "List<List<int>>",
+    "order": "any-deep",
+    "examples": [
+      [[-1, 0, 1, 2, -1, -4], [[-1, -1, 2], [-1, 0, 1]]],
+      [[0, 1, 1], []],
+      [[0, 0, 0], [[0, 0, 0]]]
+    ]
+  },
+  "sa-product-except-self": {
+    "describe": "Return answer where answer[i] is the product of every number except nums[i] (no division).",
+    "fn": "productExceptSelf",
+    "params": [["nums", "int[]"]],
+    "returns": "int[]",
+    "examples": [
+      [[1, 2, 3, 4], [24, 12, 8, 6]],
+      [[-1, 1, 0, -3, 3], [0, 0, 9, 0, 0]]
+    ]
+  },
+  "ls-merge-intervals": {
+    "describe": "Merge every overlapping pair of intervals and return the result sorted by start.",
+    "fn": "merge",
+    "params": [["intervals", "int[][]"]],
+    "returns": "int[][]",
+    "examples": [
+      [[[1, 3], [2, 6], [8, 10], [15, 18]], [[1, 6], [8, 10], [15, 18]]],
+      [[[1, 4], [4, 5]], [[1, 5]]],
+      [[[1, 4], [0, 4]], [[0, 4]]]
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "valid-parentheses": {
+    "describe": "Return true if every bracket in s is closed by the same type, in the right order.",
+    "fn": "isValid",
+    "params": [["s", "string"]],
+    "returns": "bool",
+    "examples": [
+      ["()[]{}", true],
+      ["(]", false],
+      ["([)]", false],
+      ["{[]}", true],
+      ["((", false]
+    ]
+  },
+  "next-greater-element": {
+    "describe": "For each number of nums1, return the first bigger number to its right in nums2 (-1 if none).",
+    "fn": "nextGreaterElement",
+    "params": [["nums1", "int[]"], ["nums2", "int[]"]],
+    "returns": "int[]",
+    "examples": [
+      [[4, 1, 2], [1, 3, 4, 2], [-1, 3, -1]],
+      [[2, 4], [1, 2, 3, 4], [3, -1]]
+    ]
+  },
+  "min-max-stack": {
+    "describe": "A stack that also returns its smallest and largest value in O(1).",
+    "design": "MinMaxStack",
+    "ctor": [],
+    "methods": {
+      "push": [[["x", "int"]], "void"],
+      "pop": [[], "void"],
+      "top": [[], "int"],
+      "getMin": [[], "int"],
+      "getMax": [[], "int"]
+    },
+    "examples": [
+      {
+        "calls": [
+          ["push", [5]], ["push", [2]], ["push", [8]], ["push", [1]],
+          ["getMin", [], 1], ["getMax", [], 8],
+          ["pop"],
+          ["getMin", [], 2], ["top", [], 8]
+        ]
+      },
+      {
+        "calls": [
+          ["push", [3]], ["push", [3]], ["pop"],
+          ["getMin", [], 3], ["getMax", [], 3]
+        ]
+      }
+    ]
+  },
+  "decode-string": {
+    "describe": "Expand every k[text] in s into text repeated k times.",
+    "fn": "decodeString",
+    "params": [["s", "string"]],
+    "returns": "string",
+    "examples": [
+      ["3[a]2[bc]", "aaabcbc"],
+      ["3[a2[c]]", "accaccacc"],
+      ["2[abc]3[cd]ef", "abcabccdcdcdef"],
+      ["10[x]", "xxxxxxxxxx"]
+    ]
+  },
+  "trapping-rain-water": {
+    "describe": "Return how much rain water is trapped between the bars.",
+    "fn": "trap",
+    "params": [["height", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1], 6],
+      [[4, 2, 0, 3, 2, 5], 9],
+      [[3, 2, 1], 0]
+    ]
+  },
+  "largest-rectangle-in-histogram": {
+    "describe": "Return the area of the largest rectangle that fits inside the bars.",
+    "fn": "largestRectangleArea",
+    "params": [["heights", "int[]"]],
+    "returns": "int",
+    "examples": [
+      [[2, 1, 5, 6, 2, 3], 10],
+      [[2, 4], 4],
+      [[6, 2, 5, 4, 5, 1, 6], 12]
+    ]
+  }
+}

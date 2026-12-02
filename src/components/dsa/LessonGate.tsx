@@ -4,7 +4,7 @@ import type { LessonPreview } from "@/lib/dsa/preview";
 
 const plural = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
 
-const PERKS = ["Every lesson in every course", "Step-by-step dry runs and simulators", "Progress saved across devices"];
+const PERKS = ["Every lesson in every course", "Save your practice and bookmark problems", "Track your learning across devices"];
 
 /**
  * Where a locked lesson's public opening ends: what the rest holds, and a
@@ -24,8 +24,8 @@ export default function LessonGate({
         rest.sections.length > 0 ? plural(rest.sections.length, "more section") : null,
         rest.drawings > 0 ? plural(rest.drawings, "drawing") : null,
         rest.simulators > 0 ? (rest.simulators === 1 ? "a dry-run simulator" : `${rest.simulators} dry-run simulators`) : null,
-        rest.languages === 4
-          ? "code in JavaScript, Python, Java and C++"
+        rest.languages === 3
+          ? "code in Java, C++ and Python"
           : rest.languages > 0
             ? `code in ${plural(rest.languages, "language")}`
             : null,

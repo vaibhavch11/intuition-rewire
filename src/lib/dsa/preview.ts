@@ -1,3 +1,4 @@
+import { isShownLanguage } from "./languages";
 import { plainText } from "@/lib/seo";
 import type { LessonBlock } from "./types";
 
@@ -26,7 +27,7 @@ export function lessonPreview(blocks: LessonBlock[]): LessonPreview {
   end = Math.max(1, end);
 
   const hidden = blocks.slice(end);
-  const languages = new Set(hidden.flatMap((b) => (b.type === "code" && b.language !== "text" ? [b.language] : [])));
+  const languages = new Set(hidden.flatMap((b) => (b.type === "code" && isShownLanguage(b.language) ? [b.language] : [])));
   return {
     shown: blocks.slice(0, end),
     rest: {

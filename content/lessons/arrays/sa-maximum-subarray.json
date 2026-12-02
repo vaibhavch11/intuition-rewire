@@ -1294,23 +1294,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxSubArray(nums) {\n  let maxSum = -Infinity;\n  for (let i = 0; i < nums.length; i++) {\n    for (let j = i; j < nums.length; j++) {\n      let sum = 0;\n      for (let k = i; k <= j; k++) sum += nums[k];   // nums[i..j], from scratch\n      maxSum = Math.max(maxSum, sum);\n    }\n  }\n  return maxSum;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_sub_array(nums):\n    max_sum = float(\"-inf\")\n    for i in range(len(nums)):\n        for j in range(i, len(nums)):\n            total = sum(nums[i:j + 1])   # nums[i..j], from scratch\n            max_sum = max(max_sum, total)\n    return max_sum"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int maxSubArray(int[] nums) {\n        int maxSum = Integer.MIN_VALUE;\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = i; j < nums.length; j++) {\n                int sum = 0;\n                for (int k = i; k <= j; k++) sum += nums[k];   // nums[i..j], from scratch\n                maxSum = Math.max(maxSum, sum);\n            }\n        }\n        return maxSum;\n    }\n}"
+      "code": "class Solution {\n    public int maxSubArray(int[] nums) {\n        int maxSum = Integer.MIN_VALUE;\n\n        // Every subarray nums[i..j]: pick a start i and an end j.\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = i; j < nums.length; j++) {\n\n                // Add up nums[i..j] from scratch.\n                int sum = 0;\n                for (int k = i; k <= j; k++) {\n                    sum += nums[k];\n                }\n\n                maxSum = Math.max(maxSum, sum);\n            }\n        }\n\n        return maxSum;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    int maxSubArray(vector<int>& nums) {\n        int n = nums.size(), maxSum = INT_MIN;\n        for (int i = 0; i < n; i++) {\n            for (int j = i; j < n; j++) {\n                int sum = 0;\n                for (int k = i; k <= j; k++) sum += nums[k];   // nums[i..j], from scratch\n                maxSum = max(maxSum, sum);\n            }\n        }\n        return maxSum;\n    }\n};"
+      "code": "class Solution {\npublic:\n    int maxSubArray(vector<int>& nums) {\n        int n = nums.size();\n        int maxSum = INT_MIN;\n\n        // Every subarray nums[i..j]: pick a start i and an end j.\n        for (int i = 0; i < n; i++) {\n            for (int j = i; j < n; j++) {\n\n                // Add up nums[i..j] from scratch.\n                int sum = 0;\n                for (int k = i; k <= j; k++) {\n                    sum += nums[k];\n                }\n\n                maxSum = max(maxSum, sum);\n            }\n        }\n\n        return maxSum;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_sub_array(nums):\n    max_sum = float(\"-inf\")\n\n    # Every subarray nums[i..j]: pick a start i and an end j.\n    for i in range(len(nums)):\n        for j in range(i, len(nums)):\n\n            # Add up nums[i..j] from scratch.\n            total = 0\n            for k in range(i, j + 1):\n                total += nums[k]\n\n            max_sum = max(max_sum, total)\n\n    return max_sum"
     },
     {
       "type": "paragraph",
@@ -1326,23 +1321,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxSubArray(nums) {\n  let maxSum = -Infinity;\n  for (let i = 0; i < nums.length; i++) {\n    let currSum = 0;\n    for (let j = i; j < nums.length; j++) {\n      currSum += nums[j];   // sum of nums[i..j]\n      maxSum = Math.max(maxSum, currSum);\n    }\n  }\n  return maxSum;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_sub_array(nums):\n    max_sum = float(\"-inf\")\n    for i in range(len(nums)):\n        curr_sum = 0\n        for j in range(i, len(nums)):\n            curr_sum += nums[j]   # sum of nums[i..j]\n            max_sum = max(max_sum, curr_sum)\n    return max_sum"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int maxSubArray(int[] nums) {\n        int maxSum = Integer.MIN_VALUE;\n        for (int i = 0; i < nums.length; i++) {\n            int currSum = 0;\n            for (int j = i; j < nums.length; j++) {\n                currSum += nums[j];   // sum of nums[i..j]\n                maxSum = Math.max(maxSum, currSum);\n            }\n        }\n        return maxSum;\n    }\n}"
+      "code": "class Solution {\n    public int maxSubArray(int[] nums) {\n        int maxSum = Integer.MIN_VALUE;\n\n        for (int i = 0; i < nums.length; i++) {\n            // The sum of nums[i..j], grown one number at a time.\n            int currSum = 0;\n\n            for (int j = i; j < nums.length; j++) {\n                currSum += nums[j];\n                maxSum = Math.max(maxSum, currSum);\n            }\n        }\n\n        return maxSum;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    int maxSubArray(vector<int>& nums) {\n        int n = nums.size(), maxSum = INT_MIN;\n        for (int i = 0; i < n; i++) {\n            int currSum = 0;\n            for (int j = i; j < n; j++) {\n                currSum += nums[j];   // sum of nums[i..j]\n                maxSum = max(maxSum, currSum);\n            }\n        }\n        return maxSum;\n    }\n};"
+      "code": "class Solution {\npublic:\n    int maxSubArray(vector<int>& nums) {\n        int n = nums.size();\n        int maxSum = INT_MIN;\n\n        for (int i = 0; i < n; i++) {\n            // The sum of nums[i..j], grown one number at a time.\n            int currSum = 0;\n\n            for (int j = i; j < n; j++) {\n                currSum += nums[j];\n                maxSum = max(maxSum, currSum);\n            }\n        }\n\n        return maxSum;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_sub_array(nums):\n    max_sum = float(\"-inf\")\n\n    for i in range(len(nums)):\n        # The sum of nums[i..j], grown one number at a time.\n        curr_sum = 0\n\n        for j in range(i, len(nums)):\n            curr_sum += nums[j]\n            max_sum = max(max_sum, curr_sum)\n\n    return max_sum"
     },
     {
       "type": "paragraph",
@@ -3155,23 +3145,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxSubArray(nums) {\n  let currSum = nums[0];\n  let maxSum = nums[0];\n  for (let i = 1; i < nums.length; i++) {\n    // Extend the current run, or start a new one here.\n    currSum = Math.max(nums[i], currSum + nums[i]);\n    maxSum = Math.max(maxSum, currSum);\n  }\n  return maxSum;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_sub_array(nums):\n    curr_sum = max_sum = nums[0]\n    for x in nums[1:]:\n        # Extend the current run, or start a new one here.\n        curr_sum = max(x, curr_sum + x)\n        max_sum = max(max_sum, curr_sum)\n    return max_sum"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int maxSubArray(int[] nums) {\n        int currSum = nums[0];\n        int maxSum = nums[0];\n        for (int i = 1; i < nums.length; i++) {\n            // Extend the current run, or start a new one here.\n            currSum = Math.max(nums[i], currSum + nums[i]);\n            maxSum = Math.max(maxSum, currSum);\n        }\n        return maxSum;\n    }\n}"
+      "code": "class Solution {\n    public int maxSubArray(int[] nums) {\n        // currSum: the best sum of a run that ends at the current number.\n        // maxSum:  the best sum seen anywhere so far.\n        int currSum = nums[0];\n        int maxSum = nums[0];\n\n        for (int i = 1; i < nums.length; i++) {\n            // Extend the current run, or start a new run here?\n            currSum = Math.max(nums[i], currSum + nums[i]);\n\n            // Remember the best run seen so far.\n            maxSum = Math.max(maxSum, currSum);\n        }\n\n        return maxSum;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    int maxSubArray(vector<int>& nums) {\n        int currSum = nums[0];\n        int maxSum = nums[0];\n        for (int i = 1; i < (int)nums.size(); i++) {\n            // Extend the current run, or start a new one here.\n            currSum = max(nums[i], currSum + nums[i]);\n            maxSum = max(maxSum, currSum);\n        }\n        return maxSum;\n    }\n};"
+      "code": "class Solution {\npublic:\n    int maxSubArray(vector<int>& nums) {\n        // currSum: the best sum of a run that ends at the current number.\n        // maxSum:  the best sum seen anywhere so far.\n        int currSum = nums[0];\n        int maxSum = nums[0];\n\n        for (int i = 1; i < nums.size(); i++) {\n            // Extend the current run, or start a new run here?\n            currSum = max(nums[i], currSum + nums[i]);\n\n            // Remember the best run seen so far.\n            maxSum = max(maxSum, currSum);\n        }\n\n        return maxSum;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_sub_array(nums):\n    # curr_sum: the best sum of a run that ends at the current number.\n    # max_sum:  the best sum seen anywhere so far.\n    curr_sum = nums[0]\n    max_sum = nums[0]\n\n    for i in range(1, len(nums)):\n        # Extend the current run, or start a new run here?\n        curr_sum = max(nums[i], curr_sum + nums[i])\n\n        # Remember the best run seen so far.\n        max_sum = max(max_sum, curr_sum)\n\n    return max_sum"
     },
     {
       "type": "paragraph",
@@ -3226,5 +3211,5 @@
       "text": "\"What is the best answer that **ends here**?\" is a tiny piece of dynamic programming, and it unlocks a family of problems: the maximum **product** subarray (track the smallest product too, because two negatives make a positive), the maximum **circular** subarray, and the best time to buy and sell a stock, which is Kadane's algorithm applied to day-to-day price changes."
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:19:49.208Z"
 }

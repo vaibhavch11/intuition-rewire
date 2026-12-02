@@ -970,23 +970,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function reverseWords(s) {\n  return s.trim().split(/\\s+/).reverse().join(\" \");   // split on runs of spaces\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def reverse_words(s):\n    return \" \".join(reversed(s.split()))  # split() with no argument drops all extra spaces"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "String reverseWords(String s) {\n    String[] words = s.trim().split(\"\\\\s+\");     // split on runs of spaces\n    Collections.reverse(Arrays.asList(words));   // reverse the order of the words\n    return String.join(\" \", words);\n}"
+      "code": "class Solution {\n    public String reverseWords(String s) {\n        // trim() removes spaces at both ends; \"\\\\s+\" splits on any run of spaces.\n        String[] words = s.trim().split(\"\\\\s+\");\n\n        // Reverse the order of the words, then glue them back with single spaces.\n        Collections.reverse(Arrays.asList(words));\n        return String.join(\" \", words);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "string reverseWords(string s) {\n    stringstream in(s);\n    vector<string> words;\n    string w;\n    while (in >> w) words.push_back(w);          // >> skips any number of spaces\n    reverse(words.begin(), words.end());\n    string out;\n    for (size_t i = 0; i < words.size(); i++) {\n        if (i > 0) out += ' ';\n        out += words[i];\n    }\n    return out;\n}"
+      "code": "class Solution {\npublic:\n    string reverseWords(string s) {\n        // Read the words one by one: >> skips any number of spaces.\n        stringstream in(s);\n        vector<string> words;\n        string word;\n        while (in >> word) {\n            words.push_back(word);\n        }\n\n        // Reverse the order of the words.\n        reverse(words.begin(), words.end());\n\n        // Glue them back together with single spaces.\n        string out = \"\";\n        for (int i = 0; i < words.size(); i++) {\n            if (i > 0) {\n                out += \" \";\n            }\n            out += words[i];\n        }\n        return out;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def reverse_words(s):\n    # split() with no argument splits on any run of spaces\n    # and drops the spaces at both ends.\n    words = s.split()\n\n    # Reverse the order of the words, then glue them back with single spaces.\n    words.reverse()\n    return \" \".join(words)"
     },
     {
       "type": "paragraph",
@@ -1007,23 +1002,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function reverseWords(s) {\n  const words = [];\n  let i = s.length - 1;\n  while (i >= 0) {\n    while (i >= 0 && s[i] === \" \") i--;      // skip spaces\n    if (i < 0) break;\n    const end = i;                            // the last letter of a word\n    while (i >= 0 && s[i] !== \" \") i--;      // walk back to the space before it\n    words.push(s.slice(i + 1, end + 1));      // the word is s[i+1..end]\n  }\n  return words.join(\" \");\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def reverse_words(s):\n    words = []\n    i = len(s) - 1\n    while i >= 0:\n        while i >= 0 and s[i] == \" \":\n            i -= 1                        # skip spaces\n        if i < 0:\n            break\n        end = i                           # the last letter of a word\n        while i >= 0 and s[i] != \" \":\n            i -= 1                        # walk back to the space before it\n        words.append(s[i + 1:end + 1])    # the word is s[i+1..end]\n    return \" \".join(words)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "String reverseWords(String s) {\n    StringBuilder out = new StringBuilder();\n    int i = s.length() - 1;\n    while (i >= 0) {\n        while (i >= 0 && s.charAt(i) == ' ') i--;    // skip spaces\n        if (i < 0) break;\n        int end = i;                                 // the last letter of a word\n        while (i >= 0 && s.charAt(i) != ' ') i--;    // walk back to the space before it\n        if (out.length() > 0) out.append(' ');\n        out.append(s, i + 1, end + 1);               // the word is s[i+1..end]\n    }\n    return out.toString();\n}"
+      "code": "class Solution {\n    public String reverseWords(String s) {\n        StringBuilder out = new StringBuilder();\n\n        // Walk backwards from the last character.\n        int i = s.length() - 1;\n\n        while (i >= 0) {\n            // Skip spaces.\n            while (i >= 0 && s.charAt(i) == ' ') {\n                i--;\n            }\n            if (i < 0) {\n                break;\n            }\n\n            // i is now on the last letter of a word.\n            int end = i;\n\n            // Walk back to the space before the word.\n            while (i >= 0 && s.charAt(i) != ' ') {\n                i--;\n            }\n\n            // The word is s[i+1..end]: add it to the answer.\n            if (out.length() > 0) {\n                out.append(' ');\n            }\n            out.append(s.substring(i + 1, end + 1));\n        }\n\n        return out.toString();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "string reverseWords(string s) {\n    string out;\n    int i = (int)s.size() - 1;\n    while (i >= 0) {\n        while (i >= 0 && s[i] == ' ') i--;           // skip spaces\n        if (i < 0) break;\n        int end = i;                                 // the last letter of a word\n        while (i >= 0 && s[i] != ' ') i--;           // walk back to the space before it\n        if (!out.empty()) out += ' ';\n        out += s.substr(i + 1, end - i);             // the word is s[i+1..end]\n    }\n    return out;\n}"
+      "code": "class Solution {\npublic:\n    string reverseWords(string s) {\n        string out = \"\";\n\n        // Walk backwards from the last character.\n        int i = s.size() - 1;\n\n        while (i >= 0) {\n            // Skip spaces.\n            while (i >= 0 && s[i] == ' ') {\n                i--;\n            }\n            if (i < 0) {\n                break;\n            }\n\n            // i is now on the last letter of a word.\n            int end = i;\n\n            // Walk back to the space before the word.\n            while (i >= 0 && s[i] != ' ') {\n                i--;\n            }\n\n            // The word is s[i+1..end]: add it to the answer.\n            if (!out.empty()) {\n                out += ' ';\n            }\n            out += s.substr(i + 1, end - i);\n        }\n\n        return out;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def reverse_words(s):\n    words = []\n\n    # Walk backwards from the last character.\n    i = len(s) - 1\n\n    while i >= 0:\n        # Skip spaces.\n        while i >= 0 and s[i] == \" \":\n            i -= 1\n        if i < 0:\n            break\n\n        # i is now on the last letter of a word.\n        end = i\n\n        # Walk back to the space before the word.\n        while i >= 0 and s[i] != \" \":\n            i -= 1\n\n        # The word is s[i+1..end]: add it to the answer.\n        words.append(s[i + 1:end + 1])\n\n    return \" \".join(words)"
     },
     {
       "type": "paragraph",
@@ -1084,5 +1074,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:23:59.269Z"
 }

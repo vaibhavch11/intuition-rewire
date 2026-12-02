@@ -1428,23 +1428,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function deleteNode(root, key) {\n  const values = [];\n  const walk = (node) => {\n    if (node === null) return;\n    walk(node.left);\n    if (node.val !== key) values.push(node.val);     // keep everything but the key, in order\n    walk(node.right);\n  };\n  walk(root);\n  const build = (lo, hi) => {\n    if (lo > hi) return null;\n    const mid = (lo + hi) >> 1;                       // the middle value becomes the root\n    return new TreeNode(values[mid], build(lo, mid - 1), build(mid + 1, hi));\n  };\n  return build(0, values.length - 1);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def delete_node(root, key):\n    values = []\n\n    def walk(node):\n        if node is None:\n            return\n        walk(node.left)\n        if node.val != key:\n            values.append(node.val)       # keep everything but the key, in order\n        walk(node.right)\n\n    def build(lo, hi):\n        if lo > hi:\n            return None\n        mid = (lo + hi) // 2              # the middle value becomes the root\n        return TreeNode(values[mid], build(lo, mid - 1), build(mid + 1, hi))\n\n    walk(root)\n    return build(0, len(values) - 1)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<Integer> values = new ArrayList<>();\n\nTreeNode deleteNode(TreeNode root, int key) {\n    values.clear();\n    walk(root, key);\n    return build(0, values.size() - 1);\n}\n\nvoid walk(TreeNode node, int key) {\n    if (node == null) return;\n    walk(node.left, key);\n    if (node.val != key) values.add(node.val);       // keep everything but the key, in order\n    walk(node.right, key);\n}\n\nTreeNode build(int lo, int hi) {\n    if (lo > hi) return null;\n    int mid = (lo + hi) >>> 1;                       // the middle value becomes the root\n    return new TreeNode(values.get(mid), build(lo, mid - 1), build(mid + 1, hi));\n}"
+      "code": "class Solution {\n    // Every value except the key, in sorted order.\n    List<Integer> values;\n\n    public TreeNode deleteNode(TreeNode root, int key) {\n        values = new ArrayList<>();\n        walk(root, key);\n        // Build a brand-new balanced tree from them.\n        return build(0, values.size() - 1);\n    }\n\n    // An in-order walk, keeping every value but the key.\n    void walk(TreeNode node, int key) {\n        if (node == null) {\n            return;\n        }\n        walk(node.left, key);\n        if (node.val != key) {\n            values.add(node.val);\n        }\n        walk(node.right, key);\n    }\n\n    // The middle value becomes the root; the halves build each side.\n    TreeNode build(int lo, int hi) {\n        if (lo > hi) {\n            return null;\n        }\n        int mid = (lo + hi) / 2;\n        return new TreeNode(values.get(mid), build(lo, mid - 1), build(mid + 1, hi));\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void walk(TreeNode* node, int key, vector<int>& values) {\n    if (node == nullptr) return;\n    walk(node->left, key, values);\n    if (node->val != key) values.push_back(node->val);   // keep everything but the key, in order\n    walk(node->right, key, values);\n}\n\nTreeNode* build(vector<int>& values, int lo, int hi) {\n    if (lo > hi) return nullptr;\n    int mid = (lo + hi) / 2;                         // the middle value becomes the root\n    return new TreeNode(values[mid], build(values, lo, mid - 1), build(values, mid + 1, hi));\n}\n\nTreeNode* deleteNode(TreeNode* root, int key) {\n    vector<int> values;\n    walk(root, key, values);\n    return build(values, 0, values.size() - 1);\n}"
+      "code": "class Solution {\npublic:\n    // Every value except the key, in sorted order.\n    vector<int> values;\n\n    TreeNode* deleteNode(TreeNode* root, int key) {\n        values.clear();\n        walk(root, key);\n        // Build a brand-new balanced tree from them.\n        return build(0, values.size() - 1);\n    }\n\n    // An in-order walk, keeping every value but the key.\n    void walk(TreeNode* node, int key) {\n        if (node == nullptr) {\n            return;\n        }\n        walk(node->left, key);\n        if (node->val != key) {\n            values.push_back(node->val);\n        }\n        walk(node->right, key);\n    }\n\n    // The middle value becomes the root; the halves build each side.\n    TreeNode* build(int lo, int hi) {\n        if (lo > hi) {\n            return nullptr;\n        }\n        int mid = (lo + hi) / 2;\n        return new TreeNode(values[mid], build(lo, mid - 1), build(mid + 1, hi));\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def delete_node(root, key):\n    # Every value except the key, in sorted order.\n    values = []\n\n    # An in-order walk, keeping every value but the key.\n    def walk(node):\n        if node is None:\n            return\n        walk(node.left)\n        if node.val != key:\n            values.append(node.val)\n        walk(node.right)\n\n    # The middle value becomes the root; the halves build each side.\n    def build(lo, hi):\n        if lo > hi:\n            return None\n        mid = (lo + hi) // 2\n        return TreeNode(values[mid], build(lo, mid - 1), build(mid + 1, hi))\n\n    walk(root)\n    # Build a brand-new balanced tree from them.\n    return build(0, len(values) - 1)"
     },
     {
       "type": "paragraph",
@@ -1461,23 +1456,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function deleteNode(node, key) {\n  if (node === null) return null;                         // key isn't in the tree\n  if (key < node.val) node.left = deleteNode(node.left, key);\n  else if (key > node.val) node.right = deleteNode(node.right, key);\n  else {\n    if (node.left === null) return node.right;            // no left child: the right takes its place\n    if (node.right === null) return node.left;            // no right child: the left takes its place\n    let next = node.right;                                // two children: the successor is the\n    while (next.left !== null) next = next.left;          // smallest value in the right subtree\n    node.val = next.val;                                  // copy it here...\n    node.right = deleteNode(node.right, next.val);        // ...and delete it from the right\n  }\n  return node;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def delete_node(node, key):\n    if node is None:\n        return None                       # key isn't in the tree\n    if key < node.val:\n        node.left = delete_node(node.left, key)\n    elif key > node.val:\n        node.right = delete_node(node.right, key)\n    else:\n        if node.left is None:\n            return node.right             # no left child: the right takes its place\n        if node.right is None:\n            return node.left              # no right child: the left takes its place\n        nxt = node.right                  # two children: the successor is the\n        while nxt.left is not None:       # smallest value in the right subtree\n            nxt = nxt.left\n        node.val = nxt.val                # copy it here...\n        node.right = delete_node(node.right, nxt.val)   # ...and delete it from the right\n    return node"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "TreeNode deleteNode(TreeNode node, int key) {\n    if (node == null) return null;                        // key isn't in the tree\n    if (key < node.val) node.left = deleteNode(node.left, key);\n    else if (key > node.val) node.right = deleteNode(node.right, key);\n    else {\n        if (node.left == null) return node.right;         // no left child: the right takes its place\n        if (node.right == null) return node.left;         // no right child: the left takes its place\n        TreeNode next = node.right;                       // two children: the successor is the\n        while (next.left != null) next = next.left;       // smallest value in the right subtree\n        node.val = next.val;                              // copy it here...\n        node.right = deleteNode(node.right, next.val);    // ...and delete it from the right\n    }\n    return node;\n}"
+      "code": "class Solution {\n    public TreeNode deleteNode(TreeNode node, int key) {\n        // The key isn't in the tree.\n        if (node == null) {\n            return null;\n        }\n\n        if (key < node.val) {\n            // The key is on the left.\n            node.left = deleteNode(node.left, key);\n        } else if (key > node.val) {\n            // The key is on the right.\n            node.right = deleteNode(node.right, key);\n        } else {\n            // This is the node to delete.\n\n            // No left child: the right child takes its place.\n            if (node.left == null) {\n                return node.right;\n            }\n            // No right child: the left child takes its place.\n            if (node.right == null) {\n                return node.left;\n            }\n\n            // Two children: find the successor, the smallest value in the right subtree.\n            TreeNode next = node.right;\n            while (next.left != null) {\n                next = next.left;\n            }\n\n            // Copy it here, then delete it from the right subtree.\n            node.val = next.val;\n            node.right = deleteNode(node.right, next.val);\n        }\n\n        return node;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* deleteNode(TreeNode* node, int key) {\n    if (node == nullptr) return nullptr;                  // key isn't in the tree\n    if (key < node->val) node->left = deleteNode(node->left, key);\n    else if (key > node->val) node->right = deleteNode(node->right, key);\n    else {\n        if (node->left == nullptr) return node->right;    // no left child: the right takes its place\n        if (node->right == nullptr) return node->left;    // no right child: the left takes its place\n        TreeNode* next = node->right;                     // two children: the successor is the\n        while (next->left != nullptr) next = next->left;  // smallest value in the right subtree\n        node->val = next->val;                            // copy it here...\n        node->right = deleteNode(node->right, next->val); // ...and delete it from the right\n    }\n    return node;\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* deleteNode(TreeNode* node, int key) {\n        // The key isn't in the tree.\n        if (node == nullptr) {\n            return nullptr;\n        }\n\n        if (key < node->val) {\n            // The key is on the left.\n            node->left = deleteNode(node->left, key);\n        } else if (key > node->val) {\n            // The key is on the right.\n            node->right = deleteNode(node->right, key);\n        } else {\n            // This is the node to delete.\n\n            // No left child: the right child takes its place.\n            if (node->left == nullptr) {\n                return node->right;\n            }\n            // No right child: the left child takes its place.\n            if (node->right == nullptr) {\n                return node->left;\n            }\n\n            // Two children: find the successor, the smallest value in the right subtree.\n            TreeNode* next = node->right;\n            while (next->left != nullptr) {\n                next = next->left;\n            }\n\n            // Copy it here, then delete it from the right subtree.\n            node->val = next->val;\n            node->right = deleteNode(node->right, next->val);\n        }\n\n        return node;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def delete_node(node, key):\n    # The key isn't in the tree.\n    if node is None:\n        return None\n\n    if key < node.val:\n        # The key is on the left.\n        node.left = delete_node(node.left, key)\n    elif key > node.val:\n        # The key is on the right.\n        node.right = delete_node(node.right, key)\n    else:\n        # This is the node to delete.\n\n        # No left child: the right child takes its place.\n        if node.left is None:\n            return node.right\n        # No right child: the left child takes its place.\n        if node.right is None:\n            return node.left\n\n        # Two children: find the successor, the smallest value in the right subtree.\n        nxt = node.right\n        while nxt.left is not None:\n            nxt = nxt.left\n\n        # Copy it here, then delete it from the right subtree.\n        node.val = nxt.val\n        node.right = delete_node(node.right, nxt.val)\n\n    return node"
     },
     {
       "type": "paragraph",
@@ -1534,5 +1524,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T09:00:54.222Z"
 }

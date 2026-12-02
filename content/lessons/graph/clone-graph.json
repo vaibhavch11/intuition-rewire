@@ -1178,23 +1178,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function cloneGraph(node) {\n  if (node === null) return null;\n  const copies = new Map();               // original node -> its copy\n  const clone = (orig) => {\n    if (copies.has(orig)) return copies.get(orig);   // met before (maybe round a cycle): reuse it\n    const copy = new Node(orig.val);\n    copies.set(orig, copy);               // record it BEFORE the neighbours, so cycles stop here\n    for (const nb of orig.neighbors) copy.neighbors.push(clone(nb));\n    return copy;\n  };\n  return clone(node);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def clone_graph(node):\n    if node is None:\n        return None\n    copies = {}                           # original node -> its copy\n\n    def clone(orig):\n        if orig in copies:\n            return copies[orig]           # met before (maybe round a cycle): reuse it\n        copy = Node(orig.val)\n        copies[orig] = copy               # record it BEFORE the neighbours, so cycles stop here\n        for nb in orig.neighbors:\n            copy.neighbors.append(clone(nb))\n        return copy\n\n    return clone(node)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Map<Node, Node> copies = new HashMap<>();   // original node -> its copy\n\nNode cloneGraph(Node node) {\n    if (node == null) return null;\n    if (copies.containsKey(node)) return copies.get(node);   // met before: reuse it\n    Node copy = new Node(node.val);\n    copies.put(node, copy);               // record it BEFORE the neighbours, so cycles stop here\n    for (Node nb : node.neighbors) copy.neighbors.add(cloneGraph(nb));\n    return copy;\n}"
+      "code": "class Solution {\n    // Each original node -> its copy.\n    Map<Node, Node> copies;\n\n    public Node cloneGraph(Node node) {\n        copies = new HashMap<>();\n        return clone(node);\n    }\n\n    Node clone(Node original) {\n        if (original == null) {\n            return null;\n        }\n\n        // Met this node before (maybe by going round a cycle): reuse its copy.\n        if (copies.containsKey(original)) {\n            return copies.get(original);\n        }\n\n        // Record the copy BEFORE visiting the neighbours, so a cycle stops here.\n        Node copy = new Node(original.val);\n        copies.put(original, copy);\n\n        for (Node neighbor : original.neighbors) {\n            copy.neighbors.add(clone(neighbor));\n        }\n        return copy;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "unordered_map<Node*, Node*> copies;       // original node -> its copy\n\nNode* cloneGraph(Node* node) {\n    if (node == nullptr) return nullptr;\n    if (copies.count(node)) return copies[node];   // met before: reuse it\n    Node* copy = new Node(node->val);\n    copies[node] = copy;                  // record it BEFORE the neighbours, so cycles stop here\n    for (Node* nb : node->neighbors) copy->neighbors.push_back(cloneGraph(nb));\n    return copy;\n}"
+      "code": "class Solution {\npublic:\n    // Each original node -> its copy.\n    unordered_map<Node*, Node*> copies;\n\n    Node* cloneGraph(Node* node) {\n        copies.clear();\n        return clone(node);\n    }\n\n    Node* clone(Node* original) {\n        if (original == nullptr) {\n            return nullptr;\n        }\n\n        // Met this node before (maybe by going round a cycle): reuse its copy.\n        if (copies.count(original)) {\n            return copies[original];\n        }\n\n        // Record the copy BEFORE visiting the neighbours, so a cycle stops here.\n        Node* copy = new Node(original->val);\n        copies[original] = copy;\n\n        for (Node* neighbor : original->neighbors) {\n            copy->neighbors.push_back(clone(neighbor));\n        }\n        return copy;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def clone_graph(node):\n    # Each original node -> its copy.\n    copies = {}\n\n    def clone(original):\n        if original is None:\n            return None\n\n        # Met this node before (maybe by going round a cycle): reuse its copy.\n        if original in copies:\n            return copies[original]\n\n        # Record the copy BEFORE visiting the neighbours, so a cycle stops here.\n        copy = Node(original.val)\n        copies[original] = copy\n\n        for neighbor in original.neighbors:\n            copy.neighbors.append(clone(neighbor))\n        return copy\n\n    return clone(node)"
     },
     {
       "type": "paragraph",
@@ -1215,23 +1210,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function cloneGraph(node) {\n  if (node === null) return null;\n  const copies = new Map([[node, new Node(node.val)]]);   // original -> copy\n  const queue = [node];\n  let head = 0;\n  while (head < queue.length) {\n    const orig = queue[head++];\n    for (const nb of orig.neighbors) {\n      if (!copies.has(nb)) {\n        copies.set(nb, new Node(nb.val)); // first time we see nb: make its copy\n        queue.push(nb);\n      }\n      copies.get(orig).neighbors.push(copies.get(nb));   // wire the copied edge\n    }\n  }\n  return copies.get(node);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import deque\n\ndef clone_graph(node):\n    if node is None:\n        return None\n    copies = {node: Node(node.val)}       # original -> copy\n    queue = deque([node])\n    while queue:\n        orig = queue.popleft()\n        for nb in orig.neighbors:\n            if nb not in copies:\n                copies[nb] = Node(nb.val) # first time we see nb: make its copy\n                queue.append(nb)\n            copies[orig].neighbors.append(copies[nb])   # wire the copied edge\n    return copies[node]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Node cloneGraph(Node node) {\n    if (node == null) return null;\n    Map<Node, Node> copies = new HashMap<>();\n    copies.put(node, new Node(node.val)); // original -> copy\n    ArrayDeque<Node> queue = new ArrayDeque<>();\n    queue.add(node);\n    while (!queue.isEmpty()) {\n        Node orig = queue.poll();\n        for (Node nb : orig.neighbors) {\n            if (!copies.containsKey(nb)) {\n                copies.put(nb, new Node(nb.val));   // first time we see nb: make its copy\n                queue.add(nb);\n            }\n            copies.get(orig).neighbors.add(copies.get(nb));   // wire the copied edge\n        }\n    }\n    return copies.get(node);\n}"
+      "code": "class Solution {\n    public Node cloneGraph(Node node) {\n        if (node == null) {\n            return null;\n        }\n\n        // Each original node -> its copy.\n        Map<Node, Node> copies = new HashMap<>();\n        copies.put(node, new Node(node.val));\n\n        // Breadth-first: visit every original node once.\n        Queue<Node> queue = new ArrayDeque<>();\n        queue.add(node);\n\n        while (!queue.isEmpty()) {\n            Node original = queue.poll();\n\n            for (Node neighbor : original.neighbors) {\n                // First time we see this neighbour: make its copy, and visit it later.\n                if (!copies.containsKey(neighbor)) {\n                    copies.put(neighbor, new Node(neighbor.val));\n                    queue.add(neighbor);\n                }\n\n                // Copy the edge between the two copies.\n                copies.get(original).neighbors.add(copies.get(neighbor));\n            }\n        }\n\n        return copies.get(node);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "Node* cloneGraph(Node* node) {\n    if (node == nullptr) return nullptr;\n    unordered_map<Node*, Node*> copies;\n    copies[node] = new Node(node->val);   // original -> copy\n    queue<Node*> q;\n    q.push(node);\n    while (!q.empty()) {\n        Node* orig = q.front(); q.pop();\n        for (Node* nb : orig->neighbors) {\n            if (!copies.count(nb)) {\n                copies[nb] = new Node(nb->val);   // first time we see nb: make its copy\n                q.push(nb);\n            }\n            copies[orig]->neighbors.push_back(copies[nb]);   // wire the copied edge\n        }\n    }\n    return copies[node];\n}"
+      "code": "class Solution {\npublic:\n    Node* cloneGraph(Node* node) {\n        if (node == nullptr) {\n            return nullptr;\n        }\n\n        // Each original node -> its copy.\n        unordered_map<Node*, Node*> copies;\n        copies[node] = new Node(node->val);\n\n        // Breadth-first: visit every original node once.\n        queue<Node*> pending;\n        pending.push(node);\n\n        while (!pending.empty()) {\n            Node* original = pending.front();\n            pending.pop();\n\n            for (Node* neighbor : original->neighbors) {\n                // First time we see this neighbour: make its copy, and visit it later.\n                if (!copies.count(neighbor)) {\n                    copies[neighbor] = new Node(neighbor->val);\n                    pending.push(neighbor);\n                }\n\n                // Copy the edge between the two copies.\n                copies[original]->neighbors.push_back(copies[neighbor]);\n            }\n        }\n\n        return copies[node];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from collections import deque\n\ndef clone_graph(node):\n    if node is None:\n        return None\n\n    # Each original node -> its copy.\n    copies = {node: Node(node.val)}\n\n    # Breadth-first: visit every original node once.\n    queue = deque([node])\n\n    while queue:\n        original = queue.popleft()\n\n        for neighbor in original.neighbors:\n            # First time we see this neighbour: make its copy, and visit it later.\n            if neighbor not in copies:\n                copies[neighbor] = Node(neighbor.val)\n                queue.append(neighbor)\n\n            # Copy the edge between the two copies.\n            copies[original].neighbors.append(copies[neighbor])\n\n    return copies[node]"
     },
     {
       "type": "paragraph",
@@ -1288,5 +1278,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T09:12:25.083Z"
 }

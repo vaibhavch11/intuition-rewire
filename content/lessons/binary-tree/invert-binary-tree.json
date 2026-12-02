@@ -1685,23 +1685,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function invertTree(root) {\n  if (root === null) return null;\n  const copy = new TreeNode(root.val);     // a brand-new node for every old one\n  copy.left = invertTree(root.right);      // the mirror of the right subtree goes left\n  copy.right = invertTree(root.left);\n  return copy;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def invert_tree(root):\n    if root is None:\n        return None\n    copy = TreeNode(root.val)               # a brand-new node for every old one\n    copy.left = invert_tree(root.right)     # the mirror of the right subtree goes left\n    copy.right = invert_tree(root.left)\n    return copy"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public TreeNode invertTree(TreeNode root) {\n    if (root == null) return null;\n    TreeNode copy = new TreeNode(root.val); // a brand-new node for every old one\n    copy.left = invertTree(root.right);     // the mirror of the right subtree goes left\n    copy.right = invertTree(root.left);\n    return copy;\n}"
+      "code": "class Solution {\n    public TreeNode invertTree(TreeNode root) {\n        if (root == null) {\n            return null;\n        }\n\n        // A brand-new node for every old one ...\n        TreeNode copy = new TreeNode(root.val);\n\n        // ... with the mirror of the right side on the left, and vice versa.\n        copy.left = invertTree(root.right);\n        copy.right = invertTree(root.left);\n\n        return copy;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* invertTree(TreeNode* root) {\n    if (root == nullptr) return nullptr;\n    TreeNode* copy = new TreeNode(root->val);   // a brand-new node for every old one\n    copy->left = invertTree(root->right);       // the mirror of the right subtree goes left\n    copy->right = invertTree(root->left);\n    return copy;\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* invertTree(TreeNode* root) {\n        if (root == nullptr) {\n            return nullptr;\n        }\n\n        // A brand-new node for every old one ...\n        TreeNode* copy = new TreeNode(root->val);\n\n        // ... with the mirror of the right side on the left, and vice versa.\n        copy->left = invertTree(root->right);\n        copy->right = invertTree(root->left);\n\n        return copy;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def invert_tree(root):\n    if root is None:\n        return None\n\n    # A brand-new node for every old one ...\n    copy = TreeNode(root.val)\n\n    # ... with the mirror of the right side on the left, and vice versa.\n    copy.left = invert_tree(root.right)\n    copy.right = invert_tree(root.left)\n\n    return copy"
     },
     {
       "type": "paragraph",
@@ -1717,23 +1712,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function invertTree(root) {\n  if (root === null) return null;\n  const queue = [root];\n  while (queue.length > 0) {\n    const node = queue.shift();\n    [node.left, node.right] = [node.right, node.left];   // swap this node's children\n    if (node.left) queue.push(node.left);\n    if (node.right) queue.push(node.right);\n  }\n  return root;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import deque\n\ndef invert_tree(root):\n    if root is None:\n        return None\n    queue = deque([root])\n    while queue:\n        node = queue.popleft()\n        node.left, node.right = node.right, node.left   # swap this node's children\n        if node.left:\n            queue.append(node.left)\n        if node.right:\n            queue.append(node.right)\n    return root"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public TreeNode invertTree(TreeNode root) {\n    if (root == null) return null;\n    Queue<TreeNode> queue = new ArrayDeque<>();\n    queue.offer(root);\n    while (!queue.isEmpty()) {\n        TreeNode node = queue.poll();\n        TreeNode tmp = node.left;           // swap this node's children\n        node.left = node.right;\n        node.right = tmp;\n        if (node.left != null) queue.offer(node.left);\n        if (node.right != null) queue.offer(node.right);\n    }\n    return root;\n}"
+      "code": "class Solution {\n    public TreeNode invertTree(TreeNode root) {\n        if (root == null) {\n            return null;\n        }\n\n        // Visit every node, level by level.\n        Queue<TreeNode> queue = new ArrayDeque<>();\n        queue.offer(root);\n\n        while (!queue.isEmpty()) {\n            TreeNode node = queue.poll();\n\n            // Swap this node's two children.\n            TreeNode temp = node.left;\n            node.left = node.right;\n            node.right = temp;\n\n            if (node.left != null) {\n                queue.offer(node.left);\n            }\n            if (node.right != null) {\n                queue.offer(node.right);\n            }\n        }\n\n        return root;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* invertTree(TreeNode* root) {\n    if (root == nullptr) return nullptr;\n    queue<TreeNode*> q;\n    q.push(root);\n    while (!q.empty()) {\n        TreeNode* node = q.front();\n        q.pop();\n        swap(node->left, node->right);      // swap this node's children\n        if (node->left) q.push(node->left);\n        if (node->right) q.push(node->right);\n    }\n    return root;\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* invertTree(TreeNode* root) {\n        if (root == nullptr) {\n            return nullptr;\n        }\n\n        // Visit every node, level by level.\n        queue<TreeNode*> pending;\n        pending.push(root);\n\n        while (!pending.empty()) {\n            TreeNode* node = pending.front();\n            pending.pop();\n\n            // Swap this node's two children.\n            swap(node->left, node->right);\n\n            if (node->left != nullptr) {\n                pending.push(node->left);\n            }\n            if (node->right != nullptr) {\n                pending.push(node->right);\n            }\n        }\n\n        return root;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from collections import deque\n\ndef invert_tree(root):\n    if root is None:\n        return None\n\n    # Visit every node, level by level.\n    queue = deque([root])\n\n    while queue:\n        node = queue.popleft()\n\n        # Swap this node's two children.\n        node.left, node.right = node.right, node.left\n\n        if node.left is not None:\n            queue.append(node.left)\n        if node.right is not None:\n            queue.append(node.right)\n\n    return root"
     },
     {
       "type": "paragraph",
@@ -2476,23 +2466,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function invertTree(node) {\n  if (node === null) return null;\n  [node.left, node.right] = [node.right, node.left];   // swap the two children\n  invertTree(node.left);\n  invertTree(node.right);\n  return node;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def invert_tree(node):\n    if node is None:\n        return None\n    node.left, node.right = node.right, node.left        # swap the two children\n    invert_tree(node.left)\n    invert_tree(node.right)\n    return node"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public TreeNode invertTree(TreeNode node) {\n    if (node == null) return null;\n    TreeNode tmp = node.left;               // swap the two children\n    node.left = node.right;\n    node.right = tmp;\n    invertTree(node.left);\n    invertTree(node.right);\n    return node;\n}"
+      "code": "class Solution {\n    public TreeNode invertTree(TreeNode node) {\n        if (node == null) {\n            return null;\n        }\n\n        // Swap the two children ...\n        TreeNode temp = node.left;\n        node.left = node.right;\n        node.right = temp;\n\n        // ... then invert each side the same way.\n        invertTree(node.left);\n        invertTree(node.right);\n\n        return node;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "TreeNode* invertTree(TreeNode* node) {\n    if (node == nullptr) return nullptr;\n    swap(node->left, node->right);          // swap the two children\n    invertTree(node->left);\n    invertTree(node->right);\n    return node;\n}"
+      "code": "class Solution {\npublic:\n    TreeNode* invertTree(TreeNode* node) {\n        if (node == nullptr) {\n            return nullptr;\n        }\n\n        // Swap the two children ...\n        swap(node->left, node->right);\n\n        // ... then invert each side the same way.\n        invertTree(node->left);\n        invertTree(node->right);\n\n        return node;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def invert_tree(node):\n    if node is None:\n        return None\n\n    # Swap the two children ...\n    node.left, node.right = node.right, node.left\n\n    # ... then invert each side the same way.\n    invert_tree(node.left)\n    invert_tree(node.right)\n\n    return node"
     },
     {
       "type": "paragraph",
@@ -2555,5 +2540,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:56:03.409Z"
 }

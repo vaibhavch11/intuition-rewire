@@ -16,6 +16,7 @@ import CodeLines from "@/components/dsa/CodeLines";
 import { DOTS, LANGUAGE_KEY, LanguageName, languageLabel } from "@/components/dsa/CodeTabs";
 import { useStoredString, writeStored } from "@/lib/browserStore";
 import { trustedLineMap } from "@/lib/dsa/lineMap";
+import { pickVersion, shownVersions } from "@/lib/dsa/languages";
 import RichText from "@/components/dsa/RichText";
 import { CELL_TONES, PointerTags } from "@/components/dsa/simulator/visuals";
 import { isPracticeProgram, PRACTICE_PROGRAMS } from "@/lib/dsa/practicePrograms";
@@ -521,20 +522,19 @@ export default function PracticeSimulator({
     return () => clearTimeout(timer);
   }, [playing, step, last, speed]);
 
-  // The JavaScript the simulator runs, then the same solution in each other
-  // language, each with its lines matched to the JavaScript's.
+  // The simulator runs JavaScript behind the scenes; readers see the same
+  // solution in Java, C++ and Python, each with its lines matched to the
+  // JavaScript's so the running line lights up. A simulator with no other
+  // language shows its JavaScript rather than nothing.
   const versions = useMemo(() => {
     if (!program) return [];
-    const others = solutions.filter((s) => s.language.toLowerCase() !== "javascript" && s.language !== "text");
-    return [
-      { language: "javascript", code: program.code, lines: null as number[] | null, exact: true },
-      ...others.map((s) => {
-        const lines = trustedLineMap(program.code, s.code);
-        return { language: s.language, code: s.code, lines, exact: lines !== null };
-      }),
-    ];
+    const shown = shownVersions(solutions).map((s) => {
+      const lines = trustedLineMap(program.code, s.code);
+      return { language: s.language, code: s.code, lines, exact: lines !== null };
+    });
+    return shown.length ? shown : [{ language: "javascript", code: program.code, lines: null as number[] | null, exact: true }];
   }, [program, solutions]);
-  const version = versions.find((v) => v.language === storedLanguage) ?? versions[0];
+  const version = pickVersion(versions, storedLanguage);
 
   // Keep the executing line in view inside the code panel (never scrolls the page).
   const codeBox = useRef<HTMLDivElement>(null);
@@ -808,19 +808,19 @@ export default function PracticeSimulator({
               ) : (
                 <span className="min-w-0 flex-1 py-space-sm font-label-md text-label-md font-semibold text-on-surface-variant">
                   <span className="sm:hidden">The code · </span>
-                  <span className="font-normal">JavaScript</span>
+                  <span className="font-normal">{languageLabel(version?.language ?? "javascript")}</span>
                 </span>
               )}
               {/* A fixed-width status, so "line 8", "line 12" or the note never move the buttons beside it. */}
               <span
                 title={
                   version && !version.exact
-                    ? `The ${languageLabel(version.language)} version is written a little differently, so the JavaScript tab shows the run line by line.`
+                    ? `The ${languageLabel(version.language)} version is written a little differently, so its lines aren't highlighted. The notes above still follow every step.`
                     : undefined
                 }
                 className="hidden w-[132px] shrink-0 truncate text-right font-label-md text-[12px] tabular-nums text-on-surface-variant md:inline"
               >
-                {version && !version.exact ? "follow JavaScript for lines" : activeLine ? `line ${activeLine}` : ""}
+                {version && !version.exact ? "no line highlight" : activeLine ? `line ${activeLine}` : ""}
               </span>
               <button
                 type="button"
@@ -877,7 +877,7 @@ export default function PracticeSimulator({
               {/* On phones the toolbar has no room for the note, so it floats over the code instead of adding a row. */}
               {!version.exact && (
                 <p className="pointer-events-none absolute right-space-sm top-space-sm rounded-full bg-black/60 px-space-sm py-0.5 font-label-md text-[11px] text-white backdrop-blur-sm md:hidden">
-                  Follow JavaScript for lines
+                  No line highlight
                 </p>
               )}
               </div>

@@ -747,23 +747,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxDepth(root) {\n  if (root === null) return 0;\n  const paths = [];\n  function collect(node, path) {\n    const next = [...path, node.val];      // copy the path at every node\n    if (node.left === null && node.right === null) {\n      paths.push(next);\n      return;\n    }\n    if (node.left) collect(node.left, next);\n    if (node.right) collect(node.right, next);\n  }\n  collect(root, []);\n  return Math.max(...paths.map((p) => p.length));\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_depth(root):\n    if root is None:\n        return 0\n    paths = []\n    def collect(node, path):\n        nxt = path + [node.val]             # copy the path at every node\n        if node.left is None and node.right is None:\n            paths.append(nxt)\n            return\n        if node.left:\n            collect(node.left, nxt)\n        if node.right:\n            collect(node.right, nxt)\n    collect(root, [])\n    return max(len(p) for p in paths)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int maxDepth(TreeNode root) {\n    if (root == null) return 0;\n    List<List<Integer>> paths = new ArrayList<>();\n    collect(root, new ArrayList<>(), paths);\n    int best = 0;\n    for (List<Integer> p : paths) best = Math.max(best, p.size());\n    return best;\n}\n\nvoid collect(TreeNode node, List<Integer> path, List<List<Integer>> paths) {\n    List<Integer> next = new ArrayList<>(path);   // copy the path at every node\n    next.add(node.val);\n    if (node.left == null && node.right == null) {\n        paths.add(next);\n        return;\n    }\n    if (node.left != null) collect(node.left, next, paths);\n    if (node.right != null) collect(node.right, next, paths);\n}"
+      "code": "class Solution {\n    // Every root-to-leaf path in the tree.\n    List<List<Integer>> paths;\n\n    public int maxDepth(TreeNode root) {\n        if (root == null) {\n            return 0;\n        }\n\n        paths = new ArrayList<>();\n        collect(root, new ArrayList<>());\n\n        // The depth is the length of the longest path.\n        int best = 0;\n        for (List<Integer> path : paths) {\n            best = Math.max(best, path.size());\n        }\n        return best;\n    }\n\n    void collect(TreeNode node, List<Integer> path) {\n        // Copy the path so far, and add this node.\n        List<Integer> next = new ArrayList<>(path);\n        next.add(node.val);\n\n        // A leaf: one complete path.\n        if (node.left == null && node.right == null) {\n            paths.add(next);\n            return;\n        }\n\n        if (node.left != null) {\n            collect(node.left, next);\n        }\n        if (node.right != null) {\n            collect(node.right, next);\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void collect(TreeNode* node, vector<int> path, vector<vector<int>>& paths) {\n    path.push_back(node->val);              // path is a copy: copied at every node\n    if (!node->left && !node->right) {\n        paths.push_back(path);\n        return;\n    }\n    if (node->left) collect(node->left, path, paths);\n    if (node->right) collect(node->right, path, paths);\n}\n\nint maxDepth(TreeNode* root) {\n    if (root == nullptr) return 0;\n    vector<vector<int>> paths;\n    collect(root, {}, paths);\n    size_t best = 0;\n    for (const auto& p : paths) best = max(best, p.size());\n    return best;\n}"
+      "code": "class Solution {\npublic:\n    // Every root-to-leaf path in the tree.\n    vector<vector<int>> paths;\n\n    int maxDepth(TreeNode* root) {\n        if (root == nullptr) {\n            return 0;\n        }\n\n        paths.clear();\n        collect(root, {});\n\n        // The depth is the length of the longest path.\n        int best = 0;\n        for (vector<int>& path : paths) {\n            best = max(best, (int)path.size());\n        }\n        return best;\n    }\n\n    // path is passed by value, so each call works on its own copy.\n    void collect(TreeNode* node, vector<int> path) {\n        path.push_back(node->val);\n\n        // A leaf: one complete path.\n        if (node->left == nullptr && node->right == nullptr) {\n            paths.push_back(path);\n            return;\n        }\n\n        if (node->left != nullptr) {\n            collect(node->left, path);\n        }\n        if (node->right != nullptr) {\n            collect(node->right, path);\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_depth(root):\n    if root is None:\n        return 0\n\n    # Every root-to-leaf path in the tree.\n    paths = []\n\n    def collect(node, path):\n        # Copy the path so far, and add this node.\n        next_path = path + [node.val]\n\n        # A leaf: one complete path.\n        if node.left is None and node.right is None:\n            paths.append(next_path)\n            return\n\n        if node.left is not None:\n            collect(node.left, next_path)\n        if node.right is not None:\n            collect(node.right, next_path)\n\n    collect(root, [])\n\n    # The depth is the length of the longest path.\n    best = 0\n    for path in paths:\n        best = max(best, len(path))\n    return best"
     },
     {
       "type": "paragraph",
@@ -779,23 +774,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxDepth(root) {\n  if (root === null) return 0;\n  let depth = 0;\n  const queue = [root];\n  while (queue.length > 0) {\n    depth++;                               // one more level\n    for (let size = queue.length; size > 0; size--) {\n      const node = queue.shift();\n      if (node.left) queue.push(node.left);\n      if (node.right) queue.push(node.right);\n    }\n  }\n  return depth;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import deque\n\ndef max_depth(root):\n    if root is None:\n        return 0\n    depth = 0\n    queue = deque([root])\n    while queue:\n        depth += 1                          # one more level\n        for _ in range(len(queue)):\n            node = queue.popleft()\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n    return depth"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int maxDepth(TreeNode root) {\n    if (root == null) return 0;\n    int depth = 0;\n    Queue<TreeNode> queue = new ArrayDeque<>();\n    queue.offer(root);\n    while (!queue.isEmpty()) {\n        depth++;                            // one more level\n        for (int size = queue.size(); size > 0; size--) {\n            TreeNode node = queue.poll();\n            if (node.left != null) queue.offer(node.left);\n            if (node.right != null) queue.offer(node.right);\n        }\n    }\n    return depth;\n}"
+      "code": "class Solution {\n    public int maxDepth(TreeNode root) {\n        if (root == null) {\n            return 0;\n        }\n\n        // Breadth-first search: count how many levels we go through.\n        int depth = 0;\n        Queue<TreeNode> queue = new ArrayDeque<>();\n        queue.offer(root);\n\n        while (!queue.isEmpty()) {\n            // One more level.\n            depth++;\n\n            // Take out this whole level, and queue up the next one.\n            int size = queue.size();\n            for (int i = 0; i < size; i++) {\n                TreeNode node = queue.poll();\n                if (node.left != null) {\n                    queue.offer(node.left);\n                }\n                if (node.right != null) {\n                    queue.offer(node.right);\n                }\n            }\n        }\n\n        return depth;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int maxDepth(TreeNode* root) {\n    if (root == nullptr) return 0;\n    int depth = 0;\n    queue<TreeNode*> q;\n    q.push(root);\n    while (!q.empty()) {\n        depth++;                            // one more level\n        for (int size = q.size(); size > 0; size--) {\n            TreeNode* node = q.front();\n            q.pop();\n            if (node->left) q.push(node->left);\n            if (node->right) q.push(node->right);\n        }\n    }\n    return depth;\n}"
+      "code": "class Solution {\npublic:\n    int maxDepth(TreeNode* root) {\n        if (root == nullptr) {\n            return 0;\n        }\n\n        // Breadth-first search: count how many levels we go through.\n        int depth = 0;\n        queue<TreeNode*> pending;\n        pending.push(root);\n\n        while (!pending.empty()) {\n            // One more level.\n            depth++;\n\n            // Take out this whole level, and queue up the next one.\n            int size = pending.size();\n            for (int i = 0; i < size; i++) {\n                TreeNode* node = pending.front();\n                pending.pop();\n                if (node->left != nullptr) {\n                    pending.push(node->left);\n                }\n                if (node->right != nullptr) {\n                    pending.push(node->right);\n                }\n            }\n        }\n\n        return depth;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from collections import deque\n\ndef max_depth(root):\n    if root is None:\n        return 0\n\n    # Breadth-first search: count how many levels we go through.\n    depth = 0\n    queue = deque([root])\n\n    while queue:\n        # One more level.\n        depth += 1\n\n        # Take out this whole level, and queue up the next one.\n        for i in range(len(queue)):\n            node = queue.popleft()\n            if node.left is not None:\n                queue.append(node.left)\n            if node.right is not None:\n                queue.append(node.right)\n\n    return depth"
     },
     {
       "type": "paragraph",
@@ -1698,23 +1688,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxDepth(node) {\n  if (node === null) return 0;            // an empty tree has no levels\n  const left = maxDepth(node.left);\n  const right = maxDepth(node.right);\n  return 1 + Math.max(left, right);       // this node, plus the deeper side\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_depth(node):\n    if node is None:\n        return 0                            # an empty tree has no levels\n    left = max_depth(node.left)\n    right = max_depth(node.right)\n    return 1 + max(left, right)             # this node, plus the deeper side"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int maxDepth(TreeNode node) {\n    if (node == null) return 0;             // an empty tree has no levels\n    int left = maxDepth(node.left);\n    int right = maxDepth(node.right);\n    return 1 + Math.max(left, right);       // this node, plus the deeper side\n}"
+      "code": "class Solution {\n    public int maxDepth(TreeNode node) {\n        // An empty tree has no levels.\n        if (node == null) {\n            return 0;\n        }\n\n        // Ask each child how deep its side goes ...\n        int left = maxDepth(node.left);\n        int right = maxDepth(node.right);\n\n        // ... then count this node, plus the deeper side.\n        return 1 + Math.max(left, right);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int maxDepth(TreeNode* node) {\n    if (node == nullptr) return 0;          // an empty tree has no levels\n    int left = maxDepth(node->left);\n    int right = maxDepth(node->right);\n    return 1 + max(left, right);            // this node, plus the deeper side\n}"
+      "code": "class Solution {\npublic:\n    int maxDepth(TreeNode* node) {\n        // An empty tree has no levels.\n        if (node == nullptr) {\n            return 0;\n        }\n\n        // Ask each child how deep its side goes ...\n        int left = maxDepth(node->left);\n        int right = maxDepth(node->right);\n\n        // ... then count this node, plus the deeper side.\n        return 1 + max(left, right);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_depth(node):\n    # An empty tree has no levels.\n    if node is None:\n        return 0\n\n    # Ask each child how deep its side goes ...\n    left = max_depth(node.left)\n    right = max_depth(node.right)\n\n    # ... then count this node, plus the deeper side.\n    return 1 + max(left, right)"
     },
     {
       "type": "paragraph",
@@ -1779,5 +1764,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:56:03.404Z"
 }

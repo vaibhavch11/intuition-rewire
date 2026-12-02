@@ -1260,23 +1260,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxProfit(prices) {\n  let best = 0;\n  for (let buy = 0; buy < prices.length; buy++) {\n    for (let sell = buy + 1; sell < prices.length; sell++) {\n      best = Math.max(best, prices[sell] - prices[buy]);\n    }\n  }\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_profit(prices):\n    best = 0\n    for buy in range(len(prices)):\n        for sell in range(buy + 1, len(prices)):\n            best = max(best, prices[sell] - prices[buy])\n    return best"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int maxProfit(int[] prices) {\n        int best = 0;\n        for (int buy = 0; buy < prices.length; buy++) {\n            for (int sell = buy + 1; sell < prices.length; sell++) {\n                best = Math.max(best, prices[sell] - prices[buy]);\n            }\n        }\n        return best;\n    }\n}"
+      "code": "class Solution {\n    public int maxProfit(int[] prices) {\n        int best = 0;\n\n        // Try every buy day, and every later sell day.\n        for (int buy = 0; buy < prices.length; buy++) {\n            for (int sell = buy + 1; sell < prices.length; sell++) {\n                int profit = prices[sell] - prices[buy];\n                best = Math.max(best, profit);\n            }\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    int maxProfit(vector<int>& prices) {\n        int best = 0;\n        for (int buy = 0; buy < (int)prices.size(); buy++) {\n            for (int sell = buy + 1; sell < (int)prices.size(); sell++) {\n                best = max(best, prices[sell] - prices[buy]);\n            }\n        }\n        return best;\n    }\n};"
+      "code": "class Solution {\npublic:\n    int maxProfit(vector<int>& prices) {\n        int n = prices.size();\n        int best = 0;\n\n        // Try every buy day, and every later sell day.\n        for (int buy = 0; buy < n; buy++) {\n            for (int sell = buy + 1; sell < n; sell++) {\n                int profit = prices[sell] - prices[buy];\n                best = max(best, profit);\n            }\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_profit(prices):\n    best = 0\n\n    # Try every buy day, and every later sell day.\n    for buy in range(len(prices)):\n        for sell in range(buy + 1, len(prices)):\n            profit = prices[sell] - prices[buy]\n            best = max(best, profit)\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -3015,23 +3010,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxProfit(prices) {\n  const n = prices.length;\n  const maxAfter = new Array(n);   // highest price from day i to the end\n  maxAfter[n - 1] = prices[n - 1];\n  for (let i = n - 2; i >= 0; i--) maxAfter[i] = Math.max(prices[i], maxAfter[i + 1]);\n\n  let best = 0;\n  for (let i = 0; i < n; i++) best = Math.max(best, maxAfter[i] - prices[i]);\n  return best;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_profit(prices):\n    n = len(prices)\n    max_after = [0] * n   # highest price from day i to the end\n    max_after[-1] = prices[-1]\n    for i in range(n - 2, -1, -1):\n        max_after[i] = max(prices[i], max_after[i + 1])\n\n    return max(max_after[i] - prices[i] for i in range(n))"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int maxProfit(int[] prices) {\n        int n = prices.length;\n        int[] maxAfter = new int[n];   // highest price from day i to the end\n        maxAfter[n - 1] = prices[n - 1];\n        for (int i = n - 2; i >= 0; i--) maxAfter[i] = Math.max(prices[i], maxAfter[i + 1]);\n\n        int best = 0;\n        for (int i = 0; i < n; i++) best = Math.max(best, maxAfter[i] - prices[i]);\n        return best;\n    }\n}"
+      "code": "class Solution {\n    public int maxProfit(int[] prices) {\n        int n = prices.length;\n\n        // maxAfter[i] = the highest price from day i to the last day.\n        int[] maxAfter = new int[n];\n        maxAfter[n - 1] = prices[n - 1];\n        for (int i = n - 2; i >= 0; i--) {\n            maxAfter[i] = Math.max(prices[i], maxAfter[i + 1]);\n        }\n\n        // Buy on day i, sell at the best price from then on.\n        int best = 0;\n        for (int i = 0; i < n; i++) {\n            best = Math.max(best, maxAfter[i] - prices[i]);\n        }\n\n        return best;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    int maxProfit(vector<int>& prices) {\n        int n = prices.size();\n        vector<int> maxAfter(n);   // highest price from day i to the end\n        maxAfter[n - 1] = prices[n - 1];\n        for (int i = n - 2; i >= 0; i--) maxAfter[i] = max(prices[i], maxAfter[i + 1]);\n\n        int best = 0;\n        for (int i = 0; i < n; i++) best = max(best, maxAfter[i] - prices[i]);\n        return best;\n    }\n};"
+      "code": "class Solution {\npublic:\n    int maxProfit(vector<int>& prices) {\n        int n = prices.size();\n\n        // maxAfter[i] = the highest price from day i to the last day.\n        vector<int> maxAfter(n);\n        maxAfter[n - 1] = prices[n - 1];\n        for (int i = n - 2; i >= 0; i--) {\n            maxAfter[i] = max(prices[i], maxAfter[i + 1]);\n        }\n\n        // Buy on day i, sell at the best price from then on.\n        int best = 0;\n        for (int i = 0; i < n; i++) {\n            best = max(best, maxAfter[i] - prices[i]);\n        }\n\n        return best;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_profit(prices):\n    n = len(prices)\n\n    # max_after[i] = the highest price from day i to the last day.\n    max_after = [0] * n\n    max_after[n - 1] = prices[n - 1]\n    for i in range(n - 2, -1, -1):\n        max_after[i] = max(prices[i], max_after[i + 1])\n\n    # Buy on day i, sell at the best price from then on.\n    best = 0\n    for i in range(n):\n        best = max(best, max_after[i] - prices[i])\n\n    return best"
     },
     {
       "type": "paragraph",
@@ -5233,23 +5223,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function maxProfit(prices) {\n  let minPrice = Infinity;   // cheapest day to buy, so far\n  let maxProfit = 0;\n  for (const price of prices) {\n    if (price < minPrice) {\n      minPrice = price;\n    } else if (price - minPrice > maxProfit) {\n      maxProfit = price - minPrice;\n    }\n  }\n  return maxProfit;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def max_profit(prices):\n    min_price = float(\"inf\")   # cheapest day to buy, so far\n    max_profit = 0\n    for price in prices:\n        if price < min_price:\n            min_price = price\n        elif price - min_price > max_profit:\n            max_profit = price - min_price\n    return max_profit"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int maxProfit(int[] prices) {\n        int minPrice = Integer.MAX_VALUE;   // cheapest day to buy, so far\n        int maxProfit = 0;\n        for (int price : prices) {\n            if (price < minPrice) {\n                minPrice = price;\n            } else if (price - minPrice > maxProfit) {\n                maxProfit = price - minPrice;\n            }\n        }\n        return maxProfit;\n    }\n}"
+      "code": "class Solution {\n    public int maxProfit(int[] prices) {\n        // The cheapest price seen so far: the best day to have bought.\n        int minPrice = Integer.MAX_VALUE;\n        int maxProfit = 0;\n\n        for (int price : prices) {\n            if (price < minPrice) {\n                // A new cheapest day to buy.\n                minPrice = price;\n            } else if (price - minPrice > maxProfit) {\n                // Selling today beats every profit so far.\n                maxProfit = price - minPrice;\n            }\n        }\n\n        return maxProfit;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    int maxProfit(vector<int>& prices) {\n        int minPrice = INT_MAX;   // cheapest day to buy, so far\n        int maxProfit = 0;\n        for (int price : prices) {\n            if (price < minPrice) {\n                minPrice = price;\n            } else if (price - minPrice > maxProfit) {\n                maxProfit = price - minPrice;\n            }\n        }\n        return maxProfit;\n    }\n};"
+      "code": "class Solution {\npublic:\n    int maxProfit(vector<int>& prices) {\n        // The cheapest price seen so far: the best day to have bought.\n        int minPrice = INT_MAX;\n        int maxProfit = 0;\n\n        for (int price : prices) {\n            if (price < minPrice) {\n                // A new cheapest day to buy.\n                minPrice = price;\n            } else if (price - minPrice > maxProfit) {\n                // Selling today beats every profit so far.\n                maxProfit = price - minPrice;\n            }\n        }\n\n        return maxProfit;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def max_profit(prices):\n    # The cheapest price seen so far: the best day to have bought.\n    min_price = float(\"inf\")\n    max_profit = 0\n\n    for i in range(len(prices)):\n        if prices[i] < min_price:\n            # A new cheapest day to buy.\n            min_price = prices[i]\n        elif prices[i] - min_price > max_profit:\n            # Selling today beats every profit so far.\n            max_profit = prices[i] - min_price\n\n    return max_profit"
     },
     {
       "type": "paragraph",
@@ -5304,5 +5289,5 @@
       "text": "This is Kadane's algorithm in disguise: a trade's profit is the sum of the day-to-day price changes between buying and selling, so the best trade is the maximum subarray of those changes."
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:19:49.201Z"
 }

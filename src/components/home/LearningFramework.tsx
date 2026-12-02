@@ -64,7 +64,7 @@ const STEPS: { icon: () => ReactNode; title: string; body: string }[] = [
   {
     icon: WalkthroughIcon,
     title: "Step-by-step dry runs",
-    body: "Run the real solution line by line in JavaScript, Python, Java or C++. Watch the tree, the call stack and every variable change, on your own input.",
+    body: "Run the real solution line by line in Java, C++ or Python. Watch the tree, the call stack and every variable change, on your own input.",
   },
   {
     icon: ComplexityIcon,
@@ -155,8 +155,8 @@ function DryRunView({ playing }: { playing: boolean }) {
   // The two extra ticks hold the answer before the loop restarts.
   const at = Math.min(tick, TRACE.length - 1);
   const s = TRACE[at];
-  const LANGS = ["JavaScript", "Python", "Java", "C++"];
-  const DOT = ["#eab308", "#3b82f6", "#f97316", "#60a5fa"];
+  const LANGS = ["Java", "C++", "Python"];
+  const DOT = ["#f97316", "#60a5fa", "#3b82f6"];
 
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant/60 bg-surface-container-lowest">

@@ -1128,23 +1128,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function frequencySort(s) {\n  const count = new Map();\n  for (const ch of s) count.set(ch, (count.get(ch) ?? 0) + 1);\n  const chars = [...count.keys()].sort((a, b) => count.get(b) - count.get(a));   // most frequent first\n  return chars.map((ch) => ch.repeat(count.get(ch))).join(\"\");\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import Counter\n\ndef frequency_sort(s):\n    count = Counter(s)\n    chars = sorted(count, key=lambda ch: -count[ch])   # most frequent first\n    return \"\".join(ch * count[ch] for ch in chars)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "String frequencySort(String s) {\n    Map<Character, Integer> count = new HashMap<>();\n    for (char ch : s.toCharArray()) count.merge(ch, 1, Integer::sum);\n    List<Character> chars = new ArrayList<>(count.keySet());\n    chars.sort((a, b) -> count.get(b) - count.get(a));          // most frequent first\n    StringBuilder out = new StringBuilder();\n    for (char ch : chars) out.append(String.valueOf(ch).repeat(count.get(ch)));\n    return out.toString();\n}"
+      "code": "class Solution {\n    public String frequencySort(String s) {\n        // Count how many times each character appears.\n        Map<Character, Integer> count = new HashMap<>();\n        for (char ch : s.toCharArray()) {\n            count.put(ch, count.getOrDefault(ch, 0) + 1);\n        }\n\n        // Sort the distinct characters, most frequent first.\n        List<Character> chars = new ArrayList<>(count.keySet());\n        chars.sort((a, b) -> count.get(b) - count.get(a));\n\n        // Write each character as many times as it appeared.\n        StringBuilder out = new StringBuilder();\n        for (char ch : chars) {\n            for (int i = 0; i < count.get(ch); i++) {\n                out.append(ch);\n            }\n        }\n        return out.toString();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "string frequencySort(string s) {\n    unordered_map<char, int> count;\n    for (char ch : s) count[ch]++;\n    vector<char> chars;\n    for (auto& [ch, c] : count) chars.push_back(ch);\n    sort(chars.begin(), chars.end(), [&](char a, char b) { return count[a] > count[b]; });   // most frequent first\n    string out;\n    for (char ch : chars) out += string(count[ch], ch);\n    return out;\n}"
+      "code": "class Solution {\npublic:\n    string frequencySort(string s) {\n        // Count how many times each character appears.\n        unordered_map<char, int> count;\n        for (char ch : s) {\n            count[ch]++;\n        }\n\n        // Sort the distinct characters, most frequent first.\n        vector<char> chars;\n        for (auto& entry : count) {\n            chars.push_back(entry.first);\n        }\n        sort(chars.begin(), chars.end(), [&](char a, char b) {\n            return count[a] > count[b];\n        });\n\n        // Write each character as many times as it appeared.\n        string out = \"\";\n        for (char ch : chars) {\n            out += string(count[ch], ch);\n        }\n        return out;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def frequency_sort(s):\n    # Count how many times each character appears.\n    count = {}\n    for ch in s:\n        count[ch] = count.get(ch, 0) + 1\n\n    # Sort the distinct characters, most frequent first.\n    chars = sorted(count, key=lambda ch: count[ch], reverse=True)\n\n    # Write each character as many times as it appeared.\n    out = \"\"\n    for ch in chars:\n        out += ch * count[ch]\n    return out"
     },
     {
       "type": "paragraph",
@@ -1156,23 +1151,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function frequencySort(s) {\n  const count = new Map();\n  for (const ch of s) count.set(ch, (count.get(ch) ?? 0) + 1);\n  const buckets = Array.from({ length: s.length + 1 }, () => []);   // buckets[f]: characters seen f times\n  for (const [ch, f] of count) buckets[f].push(ch);\n  let out = \"\";\n  for (let f = s.length; f > 0; f--) for (const ch of buckets[f]) out += ch.repeat(f);\n  return out;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from collections import Counter\n\ndef frequency_sort(s):\n    buckets = [[] for _ in range(len(s) + 1)]   # buckets[f]: characters seen f times\n    for ch, f in Counter(s).items():\n        buckets[f].append(ch)\n    return \"\".join(ch * f for f in range(len(s), 0, -1) for ch in buckets[f])"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "String frequencySort(String s) {\n    Map<Character, Integer> count = new HashMap<>();\n    for (char ch : s.toCharArray()) count.merge(ch, 1, Integer::sum);\n    List<List<Character>> buckets = new ArrayList<>();\n    for (int f = 0; f <= s.length(); f++) buckets.add(new ArrayList<>());   // buckets[f]: characters seen f times\n    for (var e : count.entrySet()) buckets.get(e.getValue()).add(e.getKey());\n    StringBuilder out = new StringBuilder();\n    for (int f = s.length(); f > 0; f--)\n        for (char ch : buckets.get(f)) out.append(String.valueOf(ch).repeat(f));\n    return out.toString();\n}"
+      "code": "class Solution {\n    public String frequencySort(String s) {\n        // Count how many times each character appears.\n        Map<Character, Integer> count = new HashMap<>();\n        for (char ch : s.toCharArray()) {\n            count.put(ch, count.getOrDefault(ch, 0) + 1);\n        }\n\n        // buckets.get(f): the characters that appear exactly f times.\n        List<List<Character>> buckets = new ArrayList<>();\n        for (int f = 0; f <= s.length(); f++) {\n            buckets.add(new ArrayList<>());\n        }\n        for (char ch : count.keySet()) {\n            buckets.get(count.get(ch)).add(ch);\n        }\n\n        // Read the buckets from the highest count down.\n        StringBuilder out = new StringBuilder();\n        for (int f = s.length(); f > 0; f--) {\n            for (char ch : buckets.get(f)) {\n                for (int i = 0; i < f; i++) {\n                    out.append(ch);\n                }\n            }\n        }\n        return out.toString();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "string frequencySort(string s) {\n    unordered_map<char, int> count;\n    for (char ch : s) count[ch]++;\n    vector<vector<char>> buckets(s.size() + 1);       // buckets[f]: characters seen f times\n    for (auto& [ch, f] : count) buckets[f].push_back(ch);\n    string out;\n    for (int f = s.size(); f > 0; f--)\n        for (char ch : buckets[f]) out += string(f, ch);\n    return out;\n}"
+      "code": "class Solution {\npublic:\n    string frequencySort(string s) {\n        // Count how many times each character appears.\n        unordered_map<char, int> count;\n        for (char ch : s) {\n            count[ch]++;\n        }\n\n        // buckets[f]: the characters that appear exactly f times.\n        vector<vector<char>> buckets(s.size() + 1);\n        for (auto& entry : count) {\n            buckets[entry.second].push_back(entry.first);\n        }\n\n        // Read the buckets from the highest count down.\n        string out = \"\";\n        for (int f = s.size(); f > 0; f--) {\n            for (char ch : buckets[f]) {\n                out += string(f, ch);\n            }\n        }\n        return out;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def frequency_sort(s):\n    # Count how many times each character appears.\n    count = {}\n    for ch in s:\n        count[ch] = count.get(ch, 0) + 1\n\n    # buckets[f]: the characters that appear exactly f times.\n    buckets = [[] for _ in range(len(s) + 1)]\n    for ch in count:\n        buckets[count[ch]].append(ch)\n\n    # Read the buckets from the highest count down.\n    out = \"\"\n    for f in range(len(s), 0, -1):\n        for ch in buckets[f]:\n            out += ch * f\n    return out"
     },
     {
       "type": "paragraph",
@@ -1233,5 +1223,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:40:03.586Z"
 }

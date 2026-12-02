@@ -12,7 +12,7 @@ export const graphSection: Section = {
   outcomes: [
     "What a graph is — vertices, edges, directed, weighted — and why maps, networks and dependencies are all graphs",
     "How to store a graph as an adjacency list or matrix, and how a grid is a graph in disguise",
-    "BFS and DFS, the two ways to walk any graph, in JavaScript, Python, Java and C++",
+    "BFS and DFS, the two ways to walk any graph, in Java, C++ and Python",
     "How to spot a graph problem and pick the right pattern from its wording",
     "12 patterns from easiest to hardest: flood fill, multi-source BFS, cycles, topological sort, union-find, Dijkstra, Bellman-Ford, MST, Floyd-Warshall and bridges",
     "The graph questions interviews ask most, each with a dry-run simulator",

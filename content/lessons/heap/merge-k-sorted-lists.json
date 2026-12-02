@@ -1839,23 +1839,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function mergeKLists(lists) {\n  const values = [];\n  for (let node of lists) for (; node; node = node.next) values.push(node.val);   // collect every value\n  values.sort((a, b) => a - b);\n  const dummy = new ListNode(0);\n  let tail = dummy;\n  for (const v of values) tail = tail.next = new ListNode(v);   // rebuild one sorted list\n  return dummy.next;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def merge_k_lists(lists):\n    values = []\n    for node in lists:\n        while node:                          # collect every value\n            values.append(node.val)\n            node = node.next\n    dummy = tail = ListNode(0)\n    for v in sorted(values):                 # rebuild one sorted list\n        tail.next = ListNode(v)\n        tail = tail.next\n    return dummy.next"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "ListNode mergeKLists(ListNode[] lists) {\n    List<Integer> values = new ArrayList<>();\n    for (ListNode node : lists)\n        for (; node != null; node = node.next) values.add(node.val);   // collect every value\n    Collections.sort(values);\n    ListNode dummy = new ListNode(0), tail = dummy;\n    for (int v : values) tail = tail.next = new ListNode(v);          // rebuild one sorted list\n    return dummy.next;\n}"
+      "code": "class Solution {\n    public ListNode mergeKLists(ListNode[] lists) {\n        // Collect every value from every list.\n        List<Integer> values = new ArrayList<>();\n        for (ListNode node : lists) {\n            while (node != null) {\n                values.add(node.val);\n                node = node.next;\n            }\n        }\n\n        // Sort them all.\n        Collections.sort(values);\n\n        // Rebuild one sorted list. The dummy node saves a special case for the head.\n        ListNode dummy = new ListNode(0);\n        ListNode tail = dummy;\n        for (int value : values) {\n            tail.next = new ListNode(value);\n            tail = tail.next;\n        }\n        return dummy.next;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "ListNode* mergeKLists(vector<ListNode*>& lists) {\n    vector<int> values;\n    for (ListNode* node : lists)\n        for (; node; node = node->next) values.push_back(node->val);   // collect every value\n    sort(values.begin(), values.end());\n    ListNode dummy(0);\n    ListNode* tail = &dummy;\n    for (int v : values) tail = tail->next = new ListNode(v);         // rebuild one sorted list\n    return dummy.next;\n}"
+      "code": "class Solution {\npublic:\n    ListNode* mergeKLists(vector<ListNode*>& lists) {\n        // Collect every value from every list.\n        vector<int> values;\n        for (ListNode* node : lists) {\n            while (node != nullptr) {\n                values.push_back(node->val);\n                node = node->next;\n            }\n        }\n\n        // Sort them all.\n        sort(values.begin(), values.end());\n\n        // Rebuild one sorted list. The dummy node saves a special case for the head.\n        ListNode dummy(0);\n        ListNode* tail = &dummy;\n        for (int value : values) {\n            tail->next = new ListNode(value);\n            tail = tail->next;\n        }\n        return dummy.next;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def merge_k_lists(lists):\n    # Collect every value from every list.\n    values = []\n    for node in lists:\n        while node is not None:\n            values.append(node.val)\n            node = node.next\n\n    # Sort them all.\n    values.sort()\n\n    # Rebuild one sorted list. The dummy node saves a special case for the head.\n    dummy = ListNode(0)\n    tail = dummy\n    for value in values:\n        tail.next = ListNode(value)\n        tail = tail.next\n    return dummy.next"
     },
     {
       "type": "paragraph",
@@ -1871,23 +1866,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function mergeKLists(lists) {\n  let merged = null;\n  for (const list of lists) merged = mergeTwo(merged, list);   // fold the lists in one by one\n  return merged;\n}\n\nfunction mergeTwo(a, b) {\n  const dummy = new ListNode(0);\n  let tail = dummy;\n  while (a && b) {\n    if (a.val <= b.val) { tail.next = a; a = a.next; }         // take the smaller head\n    else { tail.next = b; b = b.next; }\n    tail = tail.next;\n  }\n  tail.next = a ?? b;                                          // one list may have nodes left\n  return dummy.next;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def merge_k_lists(lists):\n    merged = None\n    for lst in lists:\n        merged = merge_two(merged, lst)      # fold the lists in one by one\n    return merged\n\ndef merge_two(a, b):\n    dummy = tail = ListNode(0)\n    while a and b:\n        if a.val <= b.val:                   # take the smaller head\n            tail.next, a = a, a.next\n        else:\n            tail.next, b = b, b.next\n        tail = tail.next\n    tail.next = a or b                       # one list may have nodes left\n    return dummy.next"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "ListNode mergeKLists(ListNode[] lists) {\n    ListNode merged = null;\n    for (ListNode list : lists) merged = mergeTwo(merged, list);   // fold the lists in one by one\n    return merged;\n}\n\nListNode mergeTwo(ListNode a, ListNode b) {\n    ListNode dummy = new ListNode(0), tail = dummy;\n    while (a != null && b != null) {\n        if (a.val <= b.val) { tail.next = a; a = a.next; }         // take the smaller head\n        else { tail.next = b; b = b.next; }\n        tail = tail.next;\n    }\n    tail.next = a != null ? a : b;                                 // one list may have nodes left\n    return dummy.next;\n}"
+      "code": "class Solution {\n    public ListNode mergeKLists(ListNode[] lists) {\n        // Fold the lists in one by one: merged = merged + next list.\n        ListNode merged = null;\n        for (ListNode list : lists) {\n            merged = mergeTwo(merged, list);\n        }\n        return merged;\n    }\n\n    // Merge two sorted lists into one.\n    ListNode mergeTwo(ListNode a, ListNode b) {\n        ListNode dummy = new ListNode(0);\n        ListNode tail = dummy;\n\n        // Take the smaller head each time.\n        while (a != null && b != null) {\n            if (a.val <= b.val) {\n                tail.next = a;\n                a = a.next;\n            } else {\n                tail.next = b;\n                b = b.next;\n            }\n            tail = tail.next;\n        }\n\n        // One list may still have nodes left: attach them.\n        if (a != null) {\n            tail.next = a;\n        } else {\n            tail.next = b;\n        }\n        return dummy.next;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "ListNode* mergeTwo(ListNode* a, ListNode* b) {\n    ListNode dummy(0);\n    ListNode* tail = &dummy;\n    while (a && b) {\n        if (a->val <= b->val) { tail->next = a; a = a->next; }     // take the smaller head\n        else { tail->next = b; b = b->next; }\n        tail = tail->next;\n    }\n    tail->next = a ? a : b;                                        // one list may have nodes left\n    return dummy.next;\n}\n\nListNode* mergeKLists(vector<ListNode*>& lists) {\n    ListNode* merged = nullptr;\n    for (ListNode* list : lists) merged = mergeTwo(merged, list);  // fold the lists in one by one\n    return merged;\n}"
+      "code": "class Solution {\npublic:\n    ListNode* mergeKLists(vector<ListNode*>& lists) {\n        // Fold the lists in one by one: merged = merged + next list.\n        ListNode* merged = nullptr;\n        for (ListNode* list : lists) {\n            merged = mergeTwo(merged, list);\n        }\n        return merged;\n    }\n\n    // Merge two sorted lists into one.\n    ListNode* mergeTwo(ListNode* a, ListNode* b) {\n        ListNode dummy(0);\n        ListNode* tail = &dummy;\n\n        // Take the smaller head each time.\n        while (a != nullptr && b != nullptr) {\n            if (a->val <= b->val) {\n                tail->next = a;\n                a = a->next;\n            } else {\n                tail->next = b;\n                b = b->next;\n            }\n            tail = tail->next;\n        }\n\n        // One list may still have nodes left: attach them.\n        if (a != nullptr) {\n            tail->next = a;\n        } else {\n            tail->next = b;\n        }\n        return dummy.next;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "# Merge two sorted lists into one.\ndef merge_two(a, b):\n    dummy = ListNode(0)\n    tail = dummy\n\n    # Take the smaller head each time.\n    while a is not None and b is not None:\n        if a.val <= b.val:\n            tail.next = a\n            a = a.next\n        else:\n            tail.next = b\n            b = b.next\n        tail = tail.next\n\n    # One list may still have nodes left: attach them.\n    if a is not None:\n        tail.next = a\n    else:\n        tail.next = b\n    return dummy.next\n\n\ndef merge_k_lists(lists):\n    # Fold the lists in one by one: merged = merged + next list.\n    merged = None\n    for lst in lists:\n        merged = merge_two(merged, lst)\n    return merged"
     },
     {
       "type": "paragraph",
@@ -4138,23 +4128,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function mergeKLists(lists) {\n  const heap = new Heap((a, b) => a.val - b.val);   // the current head of each list\n  for (const head of lists) if (head) heap.push(head);\n  const dummy = new ListNode(0);\n  let tail = dummy;\n  while (heap.size() > 0) {\n    const node = heap.pop();                // the smallest head of all\n    tail.next = node;\n    tail = node;\n    if (node.next) heap.push(node.next);    // its list moves forward\n  }\n  return dummy.next;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\n\ndef merge_k_lists(lists):\n    # (value, list number, node): the list number breaks ties, so nodes are never compared\n    heap = [(node.val, i, node) for i, node in enumerate(lists) if node]\n    heapq.heapify(heap)\n    dummy = tail = ListNode(0)\n    while heap:\n        _, i, node = heapq.heappop(heap)     # the smallest head of all\n        tail.next = node\n        tail = node\n        if node.next:\n            heapq.heappush(heap, (node.next.val, i, node.next))   # its list moves forward\n    return dummy.next"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "ListNode mergeKLists(ListNode[] lists) {\n    PriorityQueue<ListNode> heap = new PriorityQueue<>((a, b) -> Integer.compare(a.val, b.val));   // current heads\n    for (ListNode head : lists) if (head != null) heap.offer(head);\n    ListNode dummy = new ListNode(0), tail = dummy;\n    while (!heap.isEmpty()) {\n        ListNode node = heap.poll();         // the smallest head of all\n        tail.next = node;\n        tail = node;\n        if (node.next != null) heap.offer(node.next);   // its list moves forward\n    }\n    return dummy.next;\n}"
+      "code": "class Solution {\n    public ListNode mergeKLists(ListNode[] lists) {\n        // A min-heap of the current head of each list, ordered by value.\n        PriorityQueue<ListNode> heap = new PriorityQueue<>((a, b) -> a.val - b.val);\n        for (ListNode head : lists) {\n            if (head != null) {\n                heap.offer(head);\n            }\n        }\n\n        ListNode dummy = new ListNode(0);\n        ListNode tail = dummy;\n\n        while (!heap.isEmpty()) {\n            // The smallest head of all comes next in the answer.\n            ListNode node = heap.poll();\n            tail.next = node;\n            tail = node;\n\n            // Its list moves forward: the next node joins the heap.\n            if (node.next != null) {\n                heap.offer(node.next);\n            }\n        }\n\n        return dummy.next;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "ListNode* mergeKLists(vector<ListNode*>& lists) {\n    auto later = [](ListNode* a, ListNode* b) { return a->val > b->val; };   // a min-heap by value\n    priority_queue<ListNode*, vector<ListNode*>, decltype(later)> heap(later);\n    for (ListNode* head : lists) if (head) heap.push(head);\n    ListNode dummy(0);\n    ListNode* tail = &dummy;\n    while (!heap.empty()) {\n        ListNode* node = heap.top();         // the smallest head of all\n        heap.pop();\n        tail->next = node;\n        tail = node;\n        if (node->next) heap.push(node->next);   // its list moves forward\n    }\n    return dummy.next;\n}"
+      "code": "class Solution {\npublic:\n    ListNode* mergeKLists(vector<ListNode*>& lists) {\n        // A min-heap of the current head of each list, ordered by value.\n        // C++'s heap puts the \"largest\" on top, so \"a comes after b\" means a->val > b->val.\n        auto comesAfter = [](ListNode* a, ListNode* b) {\n            return a->val > b->val;\n        };\n        priority_queue<ListNode*, vector<ListNode*>, decltype(comesAfter)> heap(comesAfter);\n        for (ListNode* head : lists) {\n            if (head != nullptr) {\n                heap.push(head);\n            }\n        }\n\n        ListNode dummy(0);\n        ListNode* tail = &dummy;\n\n        while (!heap.empty()) {\n            // The smallest head of all comes next in the answer.\n            ListNode* node = heap.top();\n            heap.pop();\n            tail->next = node;\n            tail = node;\n\n            // Its list moves forward: the next node joins the heap.\n            if (node->next != nullptr) {\n                heap.push(node->next);\n            }\n        }\n\n        return dummy.next;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\ndef merge_k_lists(lists):\n    # A min-heap of the current head of each list.\n    # Entries are (value, list number, node): the list number breaks ties,\n    # so Python never has to compare two nodes.\n    heap = []\n    for i in range(len(lists)):\n        if lists[i] is not None:\n            heapq.heappush(heap, (lists[i].val, i, lists[i]))\n\n    dummy = ListNode(0)\n    tail = dummy\n\n    while heap:\n        # The smallest head of all comes next in the answer.\n        value, i, node = heapq.heappop(heap)\n        tail.next = node\n        tail = node\n\n        # Its list moves forward: the next node joins the heap.\n        if node.next is not None:\n            heapq.heappush(heap, (node.next.val, i, node.next))\n\n    return dummy.next"
     },
     {
       "type": "paragraph",
@@ -4219,5 +4204,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:44:49.169Z"
 }

@@ -13,7 +13,7 @@ export const queueSection: Section = {
     "What a queue is: a line where the first to arrive is the first served",
     "The four kinds — simple, circular, deque and priority queue — and when each one fits",
     "When a problem wants a queue: arrival order, breadth-first search, time windows and round robin",
-    "How to use the built-in queue in JavaScript, Python, Java and C++, and the traps in each",
+    "How to use the built-in queue in Java, C++ and Python, and the traps in each",
     "How to build a queue on a circular array and on a linked list",
     "Stacks from queues and queues from stacks, including what “amortized O(1)” really means",
     "Brute force, optimal and best solutions for 5 interview questions, each with a dry-run simulator",

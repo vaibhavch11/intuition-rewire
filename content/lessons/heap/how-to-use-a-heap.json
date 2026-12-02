@@ -2,7 +2,7 @@
   "blocks": [
     {
       "type": "paragraph",
-      "text": "You'll rarely write sift up and sift down yourself. Python, Java and C++ each ship a heap — and JavaScript doesn't, so this course writes one small class once and reuses it everywhere. Here's each language's heap, how to make it order things your way, and the traps that cost people marks."
+      "text": "You'll rarely write sift up and sift down yourself: Python, Java and C++ each ship a heap. Here's each language's heap, how to make it order things your way, and the traps that cost people marks."
     },
     {
       "type": "heading",
@@ -10,27 +10,22 @@
     },
     {
       "type": "paragraph",
-      "text": "The same small job in all four: put some numbers in a min-heap, then take them all out. They come out smallest first."
-    },
-    {
-      "type": "code",
-      "language": "javascript",
-      "code": "function popInOrder(nums) {\n  const heap = new Heap();                 // a min-heap: the class in the next section\n  for (const x of nums) heap.push(x);      // O(log n) each\n  const out = [];\n  while (heap.size() > 0) out.push(heap.pop());   // smallest first\n  return out;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\n\ndef pop_in_order(nums):\n    heap = []                              # heapq works on a plain list\n    for x in nums:\n        heapq.heappush(heap, x)            # O(log n) each\n    out = []\n    while heap:\n        out.append(heapq.heappop(heap))    # smallest first\n    return out"
+      "text": "The same small job in all three: put some numbers in a min-heap, then take them all out. They come out smallest first."
     },
     {
       "type": "code",
       "language": "java",
-      "code": "List<Integer> popInOrder(int[] nums) {\n    PriorityQueue<Integer> heap = new PriorityQueue<>();   // a min-heap\n    for (int x : nums) heap.offer(x);                      // O(log n) each\n    List<Integer> out = new ArrayList<>();\n    while (!heap.isEmpty()) out.add(heap.poll());          // smallest first\n    return out;\n}"
+      "code": "// Put every number in a min-heap, then take them out: smallest first.\nList<Integer> popInOrder(int[] nums) {\n    // PriorityQueue is Java's heap. By default it's a min-heap.\n    PriorityQueue<Integer> heap = new PriorityQueue<>();\n\n    // offer() adds a number: O(log n) each.\n    for (int x : nums) {\n        heap.offer(x);\n    }\n\n    // poll() removes and returns the smallest.\n    List<Integer> out = new ArrayList<>();\n    while (!heap.isEmpty()) {\n        out.add(heap.poll());\n    }\n    return out;\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> popInOrder(const vector<int>& nums) {\n    priority_queue<int, vector<int>, greater<int>> heap;   // greater<int>: a min-heap\n    for (int x : nums) heap.push(x);                       // O(log n) each\n    vector<int> out;\n    while (!heap.empty()) {\n        out.push_back(heap.top());                         // smallest first...\n        heap.pop();                                        // ...then remove it\n    }\n    return out;\n}"
+      "code": "// Put every number in a min-heap, then take them out: smallest first.\nvector<int> popInOrder(vector<int>& nums) {\n    // priority_queue is C++'s heap. It's a max-heap by default;\n    // greater<int> turns it into a min-heap.\n    priority_queue<int, vector<int>, greater<int>> heap;\n\n    // push() adds a number: O(log n) each.\n    for (int x : nums) {\n        heap.push(x);\n    }\n\n    // top() reads the smallest; pop() removes it (it returns nothing).\n    vector<int> out;\n    while (!heap.empty()) {\n        out.push_back(heap.top());\n        heap.pop();\n    }\n    return out;\n}"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\n# Put every number in a min-heap, then take them out: smallest first.\ndef pop_in_order(nums):\n    # heapq turns a plain list into a min-heap.\n    heap = []\n\n    # heappush adds a number: O(log n) each.\n    for x in nums:\n        heapq.heappush(heap, x)\n\n    # heappop removes and returns the smallest.\n    out = []\n    while heap:\n        out.append(heapq.heappop(heap))\n    return out"
     },
     {
       "type": "paragraph",
@@ -39,28 +34,11 @@
     {
       "type": "code",
       "language": "text",
-      "code": "               push              remove the top   look at the top   size           build from n values\nJavaScript     heap.push(x)      heap.pop()       heap.peek()       heap.size()    Heap.from(nums)\nPython heapq   heappush(h, x)    heappop(h)       h[0]              len(h)         heapify(h)  (in place)\nJava           offer(x)          poll()           peek()            size()         new PriorityQueue<>(list)\nC++            push(x)           pop()  (void!)   top()             size()         priority_queue<int>(v.begin(), v.end())"
+      "code": "               push              remove the top   look at the top   size           build from n values\nPython heapq   heappush(h, x)    heappop(h)       h[0]              len(h)         heapify(h)  (in place)\nJava           offer(x)          poll()           peek()            size()         new PriorityQueue<>(list)\nC++            push(x)           pop()  (void!)   top()             size()         priority_queue<int>(v.begin(), v.end())"
     },
     {
       "type": "paragraph",
-      "text": "Building from n values at once is **O(n)** in all four — faster than n pushes. Java's constructor does it when given a collection, and C++'s when given a range."
-    },
-    {
-      "type": "heading",
-      "text": "JavaScript: one small Heap class"
-    },
-    {
-      "type": "paragraph",
-      "text": "JavaScript has no heap. So write one once, with a **compare** function like the one `Array.prototype.sort` takes: it returns a negative number when `a` should come out **before** `b`. The default `(a, b) => a - b` makes a min-heap; `(a, b) => b - a` makes a max-heap. **Every JavaScript solution in the rest of this course uses this class.**"
-    },
-    {
-      "type": "code",
-      "language": "javascript",
-      "code": "class Heap {\n  constructor(compare = (a, b) => a - b) {   // a - b: min-heap,  b - a: max-heap\n    this.items = [];\n    this.compare = compare;                   // negative when a should come out before b\n  }\n  static from(values, compare) {              // heapify a whole array in O(n)\n    const heap = new Heap(compare);\n    heap.items = [...values];\n    for (let i = Math.floor(values.length / 2) - 1; i >= 0; i--) heap.siftDown(i);\n    return heap;\n  }\n  size() {\n    return this.items.length;\n  }\n  peek() {\n    return this.items[0];                     // the top; undefined when empty\n  }\n  push(x) {\n    this.items.push(x);                       // add at the end...\n    this.siftUp(this.items.length - 1);       // ...and let it rise\n  }\n  pop() {\n    const a = this.items;\n    if (a.length === 0) return undefined;\n    const top = a[0];\n    const last = a.pop();\n    if (a.length > 0) {\n      a[0] = last;                            // move the last item to the top...\n      this.siftDown(0);                       // ...and let it sink\n    }\n    return top;\n  }\n  siftUp(i) {\n    const a = this.items;\n    while (i > 0) {\n      const parent = Math.floor((i - 1) / 2);\n      if (this.compare(a[parent], a[i]) <= 0) break;   // parent comes first: done\n      [a[parent], a[i]] = [a[i], a[parent]];\n      i = parent;\n    }\n  }\n  siftDown(i) {\n    const a = this.items;\n    while (true) {\n      const left = 2 * i + 1, right = left + 1;\n      let first = i;\n      if (left < a.length && this.compare(a[left], a[first]) < 0) first = left;\n      if (right < a.length && this.compare(a[right], a[first]) < 0) first = right;\n      if (first === i) return;                // both children come later: done\n      [a[i], a[first]] = [a[first], a[i]];\n      i = first;\n    }\n  }\n}"
-    },
-    {
-      "type": "paragraph",
-      "text": "It's the min-heap from the last lesson with each `<` replaced by a call to `compare`. `Heap.from(values, compare)` builds a heap from a whole array in O(n), like Python's `heapify`."
+      "text": "Building from n values at once is **O(n)** in all three — faster than n pushes. Java's constructor does it when given a collection, and C++'s when given a range."
     },
     {
       "type": "heading",
@@ -74,7 +52,6 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**JavaScript** — pass a compare function: `(a, b) => b - a` for a max-heap, `(a, b) => a.dist - b.dist` to order objects by a field.",
         "**Python** — `heapq` is a **min-heap only**. For a max-heap, push `-x` and negate what comes out. To order by a key, push **tuples** like `(priority, item)`: tuples compare element by element, so the priority decides first.",
         "**Java** — give `PriorityQueue` a comparator: `Collections.reverseOrder()` for a max-heap, or a lambda like `(a, b) -> Integer.compare(a[0], b[0])`.",
         "**C++** — `priority_queue` is a **max-heap** by default; `greater<int>` makes it a min-heap. A custom comparator answers “should `a` sit **below** `b`?” — the opposite of what most people expect."
@@ -82,7 +59,7 @@
     },
     {
       "type": "paragraph",
-      "text": "One example in all four. Patients arrive with a **severity** from 1 to 9. Treat the most severe first, and break ties by **arrival order**. That's a max-heap on one field and a min-heap on the other — exactly where comparators get tricky."
+      "text": "One example in all three. Patients arrive with a **severity** from 1 to 9. Treat the most severe first, and break ties by **arrival order**. That's a max-heap on one field and a min-heap on the other — exactly where comparators get tricky."
     },
     {
       "type": "drawing",
@@ -1411,27 +1388,22 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function treatmentOrder(severity) {\n  // [severity, arrival]: higher severity first; on a tie, whoever arrived first\n  const heap = new Heap((a, b) => b[0] - a[0] || a[1] - b[1]);\n  severity.forEach((s, i) => heap.push([s, i]));\n  const order = [];\n  while (heap.size() > 0) order.push(heap.pop()[1]);   // arrival numbers, in treatment order\n  return order;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\n\ndef treatment_order(severity):\n    # (-severity, arrival): heapq is a min-heap, so negate to put the most severe first;\n    # on a tie the tuples compare arrival next, so whoever came first wins\n    heap = []\n    for i, s in enumerate(severity):\n        heapq.heappush(heap, (-s, i))\n    order = []\n    while heap:\n        order.append(heapq.heappop(heap)[1])   # arrival numbers, in treatment order\n    return order"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<Integer> treatmentOrder(int[] severity) {\n    // {severity, arrival}: higher severity first; on a tie, whoever arrived first\n    PriorityQueue<int[]> heap = new PriorityQueue<>(\n        (a, b) -> a[0] != b[0] ? Integer.compare(b[0], a[0]) : Integer.compare(a[1], b[1]));\n    for (int i = 0; i < severity.length; i++) heap.offer(new int[]{severity[i], i});\n    List<Integer> order = new ArrayList<>();\n    while (!heap.isEmpty()) order.add(heap.poll()[1]);    // arrival numbers, in treatment order\n    return order;\n}"
+      "code": "List<Integer> treatmentOrder(int[] severity) {\n    // Each patient is {severity, arrival}.\n    // Higher severity first; on a tie, whoever arrived first.\n    PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> {\n        if (a[0] != b[0]) {\n            return b[0] - a[0];\n        }\n        return a[1] - b[1];\n    });\n    for (int i = 0; i < severity.length; i++) {\n        heap.offer(new int[]{severity[i], i});\n    }\n\n    // Take patients off the heap: their arrival numbers, in treatment order.\n    List<Integer> order = new ArrayList<>();\n    while (!heap.isEmpty()) {\n        order.add(heap.poll()[1]);\n    }\n    return order;\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> treatmentOrder(const vector<int>& severity) {\n    // pair(severity, -arrival): the default max-heap puts the highest severity on top,\n    // and on a tie the larger -arrival, which is whoever arrived first\n    priority_queue<pair<int, int>> heap;\n    for (int i = 0; i < (int)severity.size(); i++) heap.push({severity[i], -i});\n    vector<int> order;\n    while (!heap.empty()) {\n        order.push_back(-heap.top().second);           // arrival numbers, in treatment order\n        heap.pop();\n    }\n    return order;\n}"
+      "code": "vector<int> treatmentOrder(vector<int>& severity) {\n    // Each patient is the pair (severity, -arrival).\n    // The default max-heap puts the highest severity on top, and on a tie\n    // the larger -arrival - that is, whoever arrived first.\n    priority_queue<pair<int, int>> heap;\n    for (int i = 0; i < severity.size(); i++) {\n        heap.push({severity[i], -i});\n    }\n\n    // Take patients off the heap: their arrival numbers, in treatment order.\n    vector<int> order;\n    while (!heap.empty()) {\n        order.push_back(-heap.top().second);\n        heap.pop();\n    }\n    return order;\n}"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\ndef treatment_order(severity):\n    # Each patient is the tuple (-severity, arrival).\n    # heapq is a min-heap, so negating puts the most severe first;\n    # on a tie, tuples compare arrival next, so whoever came first wins.\n    heap = []\n    for i in range(len(severity)):\n        heapq.heappush(heap, (-severity[i], i))\n\n    # Take patients off the heap: their arrival numbers, in treatment order.\n    order = []\n    while heap:\n        order.append(heapq.heappop(heap)[1])\n    return order"
     },
     {
       "type": "paragraph",
-      "text": "**Time O(n log n), space O(n).** Four languages, four ways to say the same order: a compare function, negated tuples, a comparator, and a pair with a negated field."
+      "text": "**Time O(n log n), space O(n).** Three languages, three ways to say the same order: negated tuples, a comparator, and a pair with a negated field."
     },
     {
       "type": "heading",
@@ -1459,12 +1431,12 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Python `heapq` (min-only, on a list), Java `PriorityQueue` (min by default), C++ `priority_queue` (**max** by default). JavaScript: the small `Heap` class above.",
-        "Change the order with a compare function, negation, tuples or a comparator.",
+        "Python `heapq` (min-only, on a list), Java `PriorityQueue` (min by default), C++ `priority_queue` (**max** by default).",
+        "Change the order with negation, tuples or a comparator.",
         "push and pop are **O(log n)**; peek is **O(1)**; building from n values at once is **O(n)**.",
         "Ties and comparator direction are where heap bugs hide — test them."
       ]
     }
   ],
-  "updatedAt": "2026-10-10T18:28:05.640Z"
+  "updatedAt": "2026-12-02T08:48:19.000Z"
 }

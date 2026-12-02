@@ -2136,23 +2136,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function trap(height) {\n  let water = 0;\n  for (let i = 0; i < height.length; i++) {\n    let leftMax = 0;\n    let rightMax = 0;\n    for (let j = 0; j <= i; j++) leftMax = Math.max(leftMax, height[j]);              // tallest at or left of i\n    for (let j = i; j < height.length; j++) rightMax = Math.max(rightMax, height[j]); // tallest at or right of i\n    water += Math.min(leftMax, rightMax) - height[i];\n  }\n  return water;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def trap(height):\n    water = 0\n    for i in range(len(height)):\n        left_max = max(height[:i + 1])       # tallest at or left of i\n        right_max = max(height[i:])          # tallest at or right of i\n        water += min(left_max, right_max) - height[i]\n    return water"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int trap(int[] height) {\n    int water = 0;\n    for (int i = 0; i < height.length; i++) {\n        int leftMax = 0, rightMax = 0;\n        for (int j = 0; j <= i; j++) leftMax = Math.max(leftMax, height[j]);              // tallest at or left of i\n        for (int j = i; j < height.length; j++) rightMax = Math.max(rightMax, height[j]); // tallest at or right of i\n        water += Math.min(leftMax, rightMax) - height[i];\n    }\n    return water;\n}"
+      "code": "class Solution {\n    public int trap(int[] height) {\n        int water = 0;\n\n        for (int i = 0; i < height.length; i++) {\n            // The tallest bar at or left of i.\n            int leftMax = 0;\n            for (int j = 0; j <= i; j++) {\n                leftMax = Math.max(leftMax, height[j]);\n            }\n\n            // The tallest bar at or right of i.\n            int rightMax = 0;\n            for (int j = i; j < height.length; j++) {\n                rightMax = Math.max(rightMax, height[j]);\n            }\n\n            // Water rises to the lower of the two walls.\n            water += Math.min(leftMax, rightMax) - height[i];\n        }\n\n        return water;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int trap(vector<int>& height) {\n    int water = 0;\n    int n = height.size();\n    for (int i = 0; i < n; i++) {\n        int leftMax = 0, rightMax = 0;\n        for (int j = 0; j <= i; j++) leftMax = max(leftMax, height[j]);   // tallest at or left of i\n        for (int j = i; j < n; j++) rightMax = max(rightMax, height[j]);  // tallest at or right of i\n        water += min(leftMax, rightMax) - height[i];\n    }\n    return water;\n}"
+      "code": "class Solution {\npublic:\n    int trap(vector<int>& height) {\n        int n = height.size();\n        int water = 0;\n\n        for (int i = 0; i < n; i++) {\n            // The tallest bar at or left of i.\n            int leftMax = 0;\n            for (int j = 0; j <= i; j++) {\n                leftMax = max(leftMax, height[j]);\n            }\n\n            // The tallest bar at or right of i.\n            int rightMax = 0;\n            for (int j = i; j < n; j++) {\n                rightMax = max(rightMax, height[j]);\n            }\n\n            // Water rises to the lower of the two walls.\n            water += min(leftMax, rightMax) - height[i];\n        }\n\n        return water;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def trap(height):\n    water = 0\n\n    for i in range(len(height)):\n        # The tallest bar at or left of i.\n        left_max = 0\n        for j in range(0, i + 1):\n            left_max = max(left_max, height[j])\n\n        # The tallest bar at or right of i.\n        right_max = 0\n        for j in range(i, len(height)):\n            right_max = max(right_max, height[j])\n\n        # Water rises to the lower of the two walls.\n        water += min(left_max, right_max) - height[i]\n\n    return water"
     },
     {
       "type": "paragraph",
@@ -3372,23 +3367,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function trap(height) {\n  const stack = [];                // indexes of walls; heights decrease upward\n  let water = 0;\n  for (let i = 0; i < height.length; i++) {\n    while (stack.length > 0 && height[i] > height[stack[stack.length - 1]]) {\n      const bottom = stack.pop();\n      if (stack.length === 0) break;              // no wall on the left\n      const left = stack[stack.length - 1];\n      const width = i - left - 1;\n      const depth = Math.min(height[left], height[i]) - height[bottom];\n      water += width * depth;                      // one horizontal layer\n    }\n    stack.push(i);\n  }\n  return water;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def trap(height):\n    stack = []                       # indexes of walls; heights decrease upward\n    water = 0\n    for i, h in enumerate(height):\n        while stack and h > height[stack[-1]]:\n            bottom = stack.pop()\n            if not stack:\n                break                # no wall on the left\n            left = stack[-1]\n            width = i - left - 1\n            depth = min(height[left], h) - height[bottom]\n            water += width * depth   # one horizontal layer\n        stack.append(i)\n    return water"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int trap(int[] height) {\n    Deque<Integer> stack = new ArrayDeque<>();   // indexes of walls; heights decrease upward\n    int water = 0;\n    for (int i = 0; i < height.length; i++) {\n        while (!stack.isEmpty() && height[i] > height[stack.peek()]) {\n            int bottom = stack.pop();\n            if (stack.isEmpty()) break;          // no wall on the left\n            int left = stack.peek();\n            int width = i - left - 1;\n            int depth = Math.min(height[left], height[i]) - height[bottom];\n            water += width * depth;              // one horizontal layer\n        }\n        stack.push(i);\n    }\n    return water;\n}"
+      "code": "class Solution {\n    public int trap(int[] height) {\n        // Indexes of walls; their heights get smaller towards the top.\n        Deque<Integer> stack = new ArrayDeque<>();\n        int water = 0;\n\n        for (int i = 0; i < height.length; i++) {\n            // A taller bar: it closes a dip on its left.\n            while (!stack.isEmpty() && height[i] > height[stack.peek()]) {\n                int bottom = stack.pop();\n\n                // No wall on the left: the water would run off.\n                if (stack.isEmpty()) {\n                    break;\n                }\n\n                // Fill one horizontal layer between the left wall and bar i.\n                int left = stack.peek();\n                int width = i - left - 1;\n                int depth = Math.min(height[left], height[i]) - height[bottom];\n                water += width * depth;\n            }\n            stack.push(i);\n        }\n\n        return water;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int trap(vector<int>& height) {\n    stack<int> st;                       // indexes of walls; heights decrease upward\n    int water = 0;\n    for (int i = 0; i < (int)height.size(); i++) {\n        while (!st.empty() && height[i] > height[st.top()]) {\n            int bottom = st.top();\n            st.pop();\n            if (st.empty()) break;           // no wall on the left\n            int left = st.top();\n            int width = i - left - 1;\n            int depth = min(height[left], height[i]) - height[bottom];\n            water += width * depth;          // one horizontal layer\n        }\n        st.push(i);\n    }\n    return water;\n}"
+      "code": "class Solution {\npublic:\n    int trap(vector<int>& height) {\n        // Indexes of walls; their heights get smaller towards the top.\n        stack<int> walls;\n        int water = 0;\n\n        for (int i = 0; i < height.size(); i++) {\n            // A taller bar: it closes a dip on its left.\n            while (!walls.empty() && height[i] > height[walls.top()]) {\n                int bottom = walls.top();\n                walls.pop();\n\n                // No wall on the left: the water would run off.\n                if (walls.empty()) {\n                    break;\n                }\n\n                // Fill one horizontal layer between the left wall and bar i.\n                int left = walls.top();\n                int width = i - left - 1;\n                int depth = min(height[left], height[i]) - height[bottom];\n                water += width * depth;\n            }\n            walls.push(i);\n        }\n\n        return water;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def trap(height):\n    # Indexes of walls; their heights get smaller towards the top.\n    stack = []\n    water = 0\n\n    for i in range(len(height)):\n        # A taller bar: it closes a dip on its left.\n        while stack and height[i] > height[stack[-1]]:\n            bottom = stack.pop()\n\n            # No wall on the left: the water would run off.\n            if not stack:\n                break\n\n            # Fill one horizontal layer between the left wall and bar i.\n            left = stack[-1]\n            width = i - left - 1\n            depth = min(height[left], height[i]) - height[bottom]\n            water += width * depth\n        stack.append(i)\n\n    return water"
     },
     {
       "type": "paragraph",
@@ -4289,23 +4279,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function trap(height) {\n  let left = 0, right = height.length - 1;\n  let leftMax = 0, rightMax = 0;\n  let water = 0;\n  while (left < right) {\n    if (height[left] < height[right]) {\n      leftMax = Math.max(leftMax, height[left]);\n      water += leftMax - height[left];      // the right side is surely taller\n      left++;\n    } else {\n      rightMax = Math.max(rightMax, height[right]);\n      water += rightMax - height[right];    // the left side is surely taller\n      right--;\n    }\n  }\n  return water;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def trap(height):\n    left, right = 0, len(height) - 1\n    left_max = right_max = 0\n    water = 0\n    while left < right:\n        if height[left] < height[right]:\n            left_max = max(left_max, height[left])\n            water += left_max - height[left]      # the right side is surely taller\n            left += 1\n        else:\n            right_max = max(right_max, height[right])\n            water += right_max - height[right]    # the left side is surely taller\n            right -= 1\n    return water"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "public int trap(int[] height) {\n    int left = 0, right = height.length - 1;\n    int leftMax = 0, rightMax = 0;\n    int water = 0;\n    while (left < right) {\n        if (height[left] < height[right]) {\n            leftMax = Math.max(leftMax, height[left]);\n            water += leftMax - height[left];      // the right side is surely taller\n            left++;\n        } else {\n            rightMax = Math.max(rightMax, height[right]);\n            water += rightMax - height[right];    // the left side is surely taller\n            right--;\n        }\n    }\n    return water;\n}"
+      "code": "class Solution {\n    public int trap(int[] height) {\n        // One pointer at each end.\n        int left = 0;\n        int right = height.length - 1;\n\n        // The tallest bar seen so far from each side.\n        int leftMax = 0;\n        int rightMax = 0;\n\n        int water = 0;\n\n        while (left < right) {\n            if (height[left] < height[right]) {\n                // The right side is surely taller, so the left wall decides.\n                leftMax = Math.max(leftMax, height[left]);\n                water += leftMax - height[left];\n                left++;\n            } else {\n                // The left side is surely taller, so the right wall decides.\n                rightMax = Math.max(rightMax, height[right]);\n                water += rightMax - height[right];\n                right--;\n            }\n        }\n\n        return water;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int trap(vector<int>& height) {\n    int left = 0, right = (int)height.size() - 1;\n    int leftMax = 0, rightMax = 0;\n    int water = 0;\n    while (left < right) {\n        if (height[left] < height[right]) {\n            leftMax = max(leftMax, height[left]);\n            water += leftMax - height[left];      // the right side is surely taller\n            left++;\n        } else {\n            rightMax = max(rightMax, height[right]);\n            water += rightMax - height[right];    // the left side is surely taller\n            right--;\n        }\n    }\n    return water;\n}"
+      "code": "class Solution {\npublic:\n    int trap(vector<int>& height) {\n        // One pointer at each end.\n        int left = 0;\n        int right = height.size() - 1;\n\n        // The tallest bar seen so far from each side.\n        int leftMax = 0;\n        int rightMax = 0;\n\n        int water = 0;\n\n        while (left < right) {\n            if (height[left] < height[right]) {\n                // The right side is surely taller, so the left wall decides.\n                leftMax = max(leftMax, height[left]);\n                water += leftMax - height[left];\n                left++;\n            } else {\n                // The left side is surely taller, so the right wall decides.\n                rightMax = max(rightMax, height[right]);\n                water += rightMax - height[right];\n                right--;\n            }\n        }\n\n        return water;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def trap(height):\n    # One pointer at each end.\n    left = 0\n    right = len(height) - 1\n\n    # The tallest bar seen so far from each side.\n    left_max = 0\n    right_max = 0\n\n    water = 0\n\n    while left < right:\n        if height[left] < height[right]:\n            # The right side is surely taller, so the left wall decides.\n            left_max = max(left_max, height[left])\n            water += left_max - height[left]\n            left += 1\n        else:\n            # The left side is surely taller, so the right wall decides.\n            right_max = max(right_max, height[right])\n            water += right_max - height[right]\n            right -= 1\n\n    return water"
     },
     {
       "type": "paragraph",
@@ -4357,5 +4342,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:27:02.593Z"
 }

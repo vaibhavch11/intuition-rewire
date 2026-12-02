@@ -1422,23 +1422,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function rob(nums) {\n  const best = (i) => {                          // the most from houses 0..i\n    if (i < 0) return 0;                         // no houses left\n    return Math.max(best(i - 1), best(i - 2) + nums[i]);   // skip house i, or rob it\n  };\n  return best(nums.length - 1);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def rob(nums):\n    def best(i):                          # the most from houses 0..i\n        if i < 0:\n            return 0                      # no houses left\n        return max(best(i - 1), best(i - 2) + nums[i])   # skip house i, or rob it\n    return best(len(nums) - 1)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int rob(int[] nums) {\n    return best(nums, nums.length - 1);\n}\n\nint best(int[] nums, int i) {                    // the most from houses 0..i\n    if (i < 0) return 0;                         // no houses left\n    return Math.max(best(nums, i - 1), best(nums, i - 2) + nums[i]);   // skip house i, or rob it\n}"
+      "code": "class Solution {\n    public int rob(int[] nums) {\n        return best(nums, nums.length - 1);\n    }\n\n    // The most money from houses 0..i.\n    int best(int[] nums, int i) {\n        // No houses left.\n        if (i < 0) {\n            return 0;\n        }\n\n        // Skip house i, or rob it (and then house i - 1 must be skipped).\n        int skip = best(nums, i - 1);\n        int take = best(nums, i - 2) + nums[i];\n        return Math.max(skip, take);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int best(vector<int>& nums, int i) {             // the most from houses 0..i\n    if (i < 0) return 0;                         // no houses left\n    return max(best(nums, i - 1), best(nums, i - 2) + nums[i]);   // skip house i, or rob it\n}\n\nint rob(vector<int>& nums) {\n    return best(nums, nums.size() - 1);\n}"
+      "code": "class Solution {\npublic:\n    int rob(vector<int>& nums) {\n        return best(nums, nums.size() - 1);\n    }\n\n    // The most money from houses 0..i.\n    int best(vector<int>& nums, int i) {\n        // No houses left.\n        if (i < 0) {\n            return 0;\n        }\n\n        // Skip house i, or rob it (and then house i - 1 must be skipped).\n        int skip = best(nums, i - 1);\n        int take = best(nums, i - 2) + nums[i];\n        return max(skip, take);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def rob(nums):\n    # The most money from houses 0..i.\n    def best(i):\n        # No houses left.\n        if i < 0:\n            return 0\n\n        # Skip house i, or rob it (and then house i - 1 must be skipped).\n        skip = best(i - 1)\n        take = best(i - 2) + nums[i]\n        return max(skip, take)\n\n    return best(len(nums) - 1)"
     },
     {
       "type": "paragraph",
@@ -1455,23 +1450,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function rob(nums) {\n  const n = nums.length;\n  const best = new Array(n).fill(0);             // best[i]: the most from houses 0..i\n  for (let i = 0; i < n; i++) {\n    const skip = i >= 1 ? best[i - 1] : 0;       // leave house i alone\n    const take = nums[i] + (i >= 2 ? best[i - 2] : 0);   // rob it: house i - 1 must be skipped\n    best[i] = Math.max(skip, take);\n  }\n  return best[n - 1];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def rob(nums):\n    n = len(nums)\n    best = [0] * n                        # best[i]: the most from houses 0..i\n    for i in range(n):\n        skip = best[i - 1] if i >= 1 else 0          # leave house i alone\n        take = nums[i] + (best[i - 2] if i >= 2 else 0)   # rob it: house i - 1 must be skipped\n        best[i] = max(skip, take)\n    return best[n - 1]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int rob(int[] nums) {\n    int n = nums.length;\n    int[] best = new int[n];                     // best[i]: the most from houses 0..i\n    for (int i = 0; i < n; i++) {\n        int skip = i >= 1 ? best[i - 1] : 0;     // leave house i alone\n        int take = nums[i] + (i >= 2 ? best[i - 2] : 0);   // rob it: house i - 1 must be skipped\n        best[i] = Math.max(skip, take);\n    }\n    return best[n - 1];\n}"
+      "code": "class Solution {\n    public int rob(int[] nums) {\n        int n = nums.length;\n\n        // best[i]: the most money from houses 0..i.\n        int[] best = new int[n];\n\n        for (int i = 0; i < n; i++) {\n            // Leave house i alone: keep the best from 0..i-1.\n            int skip = (i >= 1) ? best[i - 1] : 0;\n\n            // Rob house i: then house i - 1 must be skipped.\n            int take = nums[i] + ((i >= 2) ? best[i - 2] : 0);\n\n            best[i] = Math.max(skip, take);\n        }\n\n        return best[n - 1];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int rob(vector<int>& nums) {\n    int n = nums.size();\n    vector<int> best(n, 0);                      // best[i]: the most from houses 0..i\n    for (int i = 0; i < n; i++) {\n        int skip = i >= 1 ? best[i - 1] : 0;     // leave house i alone\n        int take = nums[i] + (i >= 2 ? best[i - 2] : 0);   // rob it: house i - 1 must be skipped\n        best[i] = max(skip, take);\n    }\n    return best[n - 1];\n}"
+      "code": "class Solution {\npublic:\n    int rob(vector<int>& nums) {\n        int n = nums.size();\n\n        // best[i]: the most money from houses 0..i.\n        vector<int> best(n, 0);\n\n        for (int i = 0; i < n; i++) {\n            // Leave house i alone: keep the best from 0..i-1.\n            int skip = (i >= 1) ? best[i - 1] : 0;\n\n            // Rob house i: then house i - 1 must be skipped.\n            int take = nums[i] + ((i >= 2) ? best[i - 2] : 0);\n\n            best[i] = max(skip, take);\n        }\n\n        return best[n - 1];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def rob(nums):\n    n = len(nums)\n\n    # best[i]: the most money from houses 0..i.\n    best = [0] * n\n\n    for i in range(n):\n        # Leave house i alone: keep the best from 0..i-1.\n        skip = best[i - 1] if i >= 1 else 0\n\n        # Rob house i: then house i - 1 must be skipped.\n        take = nums[i] + (best[i - 2] if i >= 2 else 0)\n\n        best[i] = max(skip, take)\n\n    return best[n - 1]"
     },
     {
       "type": "paragraph",
@@ -1483,23 +1473,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function rob(nums) {\n  let twoBack = 0, oneBack = 0;                  // best[i - 2], best[i - 1]\n  for (const money of nums) {\n    [twoBack, oneBack] = [oneBack, Math.max(oneBack, twoBack + money)];\n  }\n  return oneBack;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def rob(nums):\n    two_back, one_back = 0, 0             # best[i - 2], best[i - 1]\n    for money in nums:\n        two_back, one_back = one_back, max(one_back, two_back + money)\n    return one_back"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int rob(int[] nums) {\n    int twoBack = 0, oneBack = 0;                // best[i - 2], best[i - 1]\n    for (int money : nums) {\n        int cur = Math.max(oneBack, twoBack + money);\n        twoBack = oneBack;\n        oneBack = cur;\n    }\n    return oneBack;\n}"
+      "code": "class Solution {\n    public int rob(int[] nums) {\n        // Only the last two answers matter: best[i - 2] and best[i - 1].\n        int twoBack = 0;\n        int oneBack = 0;\n\n        for (int money : nums) {\n            // Skip this house (oneBack), or rob it (twoBack + money).\n            int current = Math.max(oneBack, twoBack + money);\n\n            // Slide both one house forward.\n            twoBack = oneBack;\n            oneBack = current;\n        }\n\n        return oneBack;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int rob(vector<int>& nums) {\n    int twoBack = 0, oneBack = 0;                // best[i - 2], best[i - 1]\n    for (int money : nums) {\n        int cur = max(oneBack, twoBack + money);\n        twoBack = oneBack;\n        oneBack = cur;\n    }\n    return oneBack;\n}"
+      "code": "class Solution {\npublic:\n    int rob(vector<int>& nums) {\n        // Only the last two answers matter: best[i - 2] and best[i - 1].\n        int twoBack = 0;\n        int oneBack = 0;\n\n        for (int money : nums) {\n            // Skip this house (oneBack), or rob it (twoBack + money).\n            int current = max(oneBack, twoBack + money);\n\n            // Slide both one house forward.\n            twoBack = oneBack;\n            oneBack = current;\n        }\n\n        return oneBack;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def rob(nums):\n    # Only the last two answers matter: best[i - 2] and best[i - 1].\n    two_back = 0\n    one_back = 0\n\n    for money in nums:\n        # Skip this house (one_back), or rob it (two_back + money).\n        current = max(one_back, two_back + money)\n\n        # Slide both one house forward.\n        two_back = one_back\n        one_back = current\n\n    return one_back"
     },
     {
       "type": "paragraph",
@@ -1563,5 +1548,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T09:04:54.318Z"
 }

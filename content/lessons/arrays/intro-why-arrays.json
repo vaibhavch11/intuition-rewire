@@ -14,8 +14,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "let mark1 = 72;\nlet mark2 = 85;\nlet mark3 = 64;\nlet mark4 = 91;\nlet mark5 = 58;\n\nconst average = (mark1 + mark2 + mark3 + mark4 + mark5) / 5;"
+      "language": "java",
+      "code": "// One variable per student.\nint mark1 = 72;\nint mark2 = 85;\nint mark3 = 64;\nint mark4 = 91;\nint mark5 = 58;\n\ndouble average = (mark1 + mark2 + mark3 + mark4 + mark5) / 5.0;"
+    },
+    {
+      "type": "code",
+      "language": "cpp",
+      "code": "// One variable per student.\nint mark1 = 72;\nint mark2 = 85;\nint mark3 = 64;\nint mark4 = 91;\nint mark5 = 58;\n\ndouble average = (mark1 + mark2 + mark3 + mark4 + mark5) / 5.0;"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "# One variable per student.\nmark1 = 72\nmark2 = 85\nmark3 = 64\nmark4 = 91\nmark5 = 58\n\naverage = (mark1 + mark2 + mark3 + mark4 + mark5) / 5"
     },
     {
       "type": "paragraph",
@@ -1513,5 +1523,5 @@
       "text": "The rest of this chapter opens the box: how an array actually sits in your computer's memory, why that makes `marks[i]` so fast, and why inserting in the middle is slow. Then **Using arrays in code** shows the everyday syntax in four languages, and **Solving problems with arrays** teaches you when to reach for one."
     }
   ],
-  "updatedAt": "2026-09-29T16:34:55.950Z"
+  "updatedAt": "2026-12-02T08:19:49.232Z"
 }

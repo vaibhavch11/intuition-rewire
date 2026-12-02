@@ -870,7 +870,7 @@
     },
     {
       "type": "paragraph",
-      "text": "In JavaScript a plain array is a perfect stack — `push` and `pop` both work at the end in O(1) — so there's no hidden cost here."
+      "text": "Each language has a stack whose push and pop are O(1) — Java's `ArrayDeque`, C++'s `std::stack`, a Python list used at its end — so there's no hidden cost here."
     },
     {
       "type": "heading",
@@ -2364,23 +2364,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class MyQueue {\n  constructor() {\n    this.s1 = [];            // the items, oldest on top\n    this.s2 = [];            // helper\n  }\n  push(x) {\n    while (this.s1.length > 0) this.s2.push(this.s1.pop());   // pour everything out...\n    this.s1.push(x);                                          // ...x goes to the bottom...\n    while (this.s2.length > 0) this.s1.push(this.s2.pop());   // ...and everything comes back on top\n  }\n  pop() {\n    return this.s1.pop();    // the oldest item is on top\n  }\n  peek() {\n    return this.s1[this.s1.length - 1];\n  }\n  empty() {\n    return this.s1.length === 0;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "class MyQueue:\n    def __init__(self):\n        self.s1 = []                         # the items, oldest on top\n        self.s2 = []                         # helper\n\n    def push(self, x: int) -> None:\n        while self.s1:\n            self.s2.append(self.s1.pop())    # pour everything out...\n        self.s1.append(x)                    # ...x goes to the bottom...\n        while self.s2:\n            self.s1.append(self.s2.pop())    # ...and everything comes back on top\n\n    def pop(self) -> int:\n        return self.s1.pop()                 # the oldest item is on top\n\n    def peek(self) -> int:\n        return self.s1[-1]\n\n    def empty(self) -> bool:\n        return not self.s1"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class MyQueue {\n    private final Deque<Integer> s1 = new ArrayDeque<>();   // the items, oldest on top\n    private final Deque<Integer> s2 = new ArrayDeque<>();   // helper\n\n    public void push(int x) {\n        while (!s1.isEmpty()) s2.push(s1.pop());   // pour everything out...\n        s1.push(x);                                // ...x goes to the bottom...\n        while (!s2.isEmpty()) s1.push(s2.pop());   // ...and everything comes back on top\n    }\n\n    public int pop() {\n        return s1.pop();                           // the oldest item is on top\n    }\n\n    public int peek() {\n        return s1.peek();\n    }\n\n    public boolean empty() {\n        return s1.isEmpty();\n    }\n}"
+      "code": "class MyQueue {\n    // s1 holds the items, oldest on top. s2 is a helper.\n    private Deque<Integer> s1 = new ArrayDeque<>();\n    private Deque<Integer> s2 = new ArrayDeque<>();\n\n    public void push(int x) {\n        // Pour everything out of s1 ...\n        while (!s1.isEmpty()) {\n            s2.push(s1.pop());\n        }\n\n        // ... x goes to the bottom ...\n        s1.push(x);\n\n        // ... and everything comes back on top of it.\n        while (!s2.isEmpty()) {\n            s1.push(s2.pop());\n        }\n    }\n\n    public int pop() {\n        // The oldest item is on top.\n        return s1.pop();\n    }\n\n    public int peek() {\n        return s1.peek();\n    }\n\n    public boolean empty() {\n        return s1.isEmpty();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class MyQueue {\n    stack<int> s1, s2;           // s1 holds the items, oldest on top; s2 helps\n\npublic:\n    void push(int x) {\n        while (!s1.empty()) { s2.push(s1.top()); s1.pop(); }   // pour everything out...\n        s1.push(x);                                            // ...x goes to the bottom...\n        while (!s2.empty()) { s1.push(s2.top()); s2.pop(); }   // ...and everything comes back on top\n    }\n\n    int pop() {\n        int x = s1.top();        // the oldest item is on top\n        s1.pop();\n        return x;\n    }\n\n    int peek() {\n        return s1.top();\n    }\n\n    bool empty() {\n        return s1.empty();\n    }\n};"
+      "code": "class MyQueue {\n    // s1 holds the items, oldest on top. s2 is a helper.\n    stack<int> s1;\n    stack<int> s2;\n\npublic:\n    void push(int x) {\n        // Pour everything out of s1 ...\n        while (!s1.empty()) {\n            s2.push(s1.top());\n            s1.pop();\n        }\n\n        // ... x goes to the bottom ...\n        s1.push(x);\n\n        // ... and everything comes back on top of it.\n        while (!s2.empty()) {\n            s1.push(s2.top());\n            s2.pop();\n        }\n    }\n\n    int pop() {\n        // The oldest item is on top.\n        int x = s1.top();\n        s1.pop();\n        return x;\n    }\n\n    int peek() {\n        return s1.top();\n    }\n\n    bool empty() {\n        return s1.empty();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "class MyQueue:\n    def __init__(self):\n        # s1 holds the items, oldest on top. s2 is a helper.\n        self.s1 = []\n        self.s2 = []\n\n    def push(self, x):\n        # Pour everything out of s1 ...\n        while self.s1:\n            self.s2.append(self.s1.pop())\n\n        # ... x goes to the bottom ...\n        self.s1.append(x)\n\n        # ... and everything comes back on top of it.\n        while self.s2:\n            self.s1.append(self.s2.pop())\n\n    def pop(self):\n        # The oldest item is on top.\n        return self.s1.pop()\n\n    def peek(self):\n        return self.s1[-1]\n\n    def empty(self):\n        return len(self.s1) == 0"
     },
     {
       "type": "paragraph",
@@ -3170,23 +3165,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class MyQueue {\n  constructor() {\n    this.inbox = [];         // new items are pushed here\n    this.outbox = [];        // items leave from here: oldest on top\n  }\n  push(x) {\n    this.inbox.push(x);      // O(1): just drop it on the inbox\n  }\n  pop() {\n    this.peek();             // makes sure the oldest item is on top of outbox\n    return this.outbox.pop();\n  }\n  peek() {\n    if (this.outbox.length === 0) {\n      while (this.inbox.length > 0) this.outbox.push(this.inbox.pop());   // pour: the order flips\n    }\n    return this.outbox[this.outbox.length - 1];\n  }\n  empty() {\n    return this.inbox.length === 0 && this.outbox.length === 0;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "class MyQueue:\n    def __init__(self):\n        self.inbox = []                      # new items are pushed here\n        self.outbox = []                     # items leave from here: oldest on top\n\n    def push(self, x: int) -> None:\n        self.inbox.append(x)                 # O(1): just drop it on the inbox\n\n    def pop(self) -> int:\n        self.peek()                          # makes sure the oldest item is on top of outbox\n        return self.outbox.pop()\n\n    def peek(self) -> int:\n        if not self.outbox:\n            while self.inbox:\n                self.outbox.append(self.inbox.pop())   # pour: the order flips\n        return self.outbox[-1]\n\n    def empty(self) -> bool:\n        return not self.inbox and not self.outbox"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class MyQueue {\n    private final Deque<Integer> inbox = new ArrayDeque<>();    // new items are pushed here\n    private final Deque<Integer> outbox = new ArrayDeque<>();   // items leave from here: oldest on top\n\n    public void push(int x) {\n        inbox.push(x);                                          // O(1): just drop it on the inbox\n    }\n\n    public int pop() {\n        peek();                                                 // makes sure the oldest item is on top of outbox\n        return outbox.pop();\n    }\n\n    public int peek() {\n        if (outbox.isEmpty()) {\n            while (!inbox.isEmpty()) outbox.push(inbox.pop());  // pour: the order flips\n        }\n        return outbox.peek();\n    }\n\n    public boolean empty() {\n        return inbox.isEmpty() && outbox.isEmpty();\n    }\n}"
+      "code": "class MyQueue {\n    // New items are pushed onto the inbox.\n    private Deque<Integer> inbox = new ArrayDeque<>();\n    // Items leave from the outbox, oldest on top.\n    private Deque<Integer> outbox = new ArrayDeque<>();\n\n    public void push(int x) {\n        // O(1): just drop it on the inbox.\n        inbox.push(x);\n    }\n\n    public int pop() {\n        // peek() makes sure the oldest item is on top of the outbox.\n        peek();\n        return outbox.pop();\n    }\n\n    public int peek() {\n        // Outbox empty: pour the inbox into it, which flips the order.\n        if (outbox.isEmpty()) {\n            while (!inbox.isEmpty()) {\n                outbox.push(inbox.pop());\n            }\n        }\n        return outbox.peek();\n    }\n\n    public boolean empty() {\n        return inbox.isEmpty() && outbox.isEmpty();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class MyQueue {\n    stack<int> inbox;            // new items are pushed here\n    stack<int> outbox;           // items leave from here: oldest on top\n\npublic:\n    void push(int x) {\n        inbox.push(x);           // O(1): just drop it on the inbox\n    }\n\n    int pop() {\n        peek();                  // makes sure the oldest item is on top of outbox\n        int x = outbox.top();\n        outbox.pop();\n        return x;\n    }\n\n    int peek() {\n        if (outbox.empty()) {\n            while (!inbox.empty()) {         // pour: the order flips\n                outbox.push(inbox.top());\n                inbox.pop();\n            }\n        }\n        return outbox.top();\n    }\n\n    bool empty() {\n        return inbox.empty() && outbox.empty();\n    }\n};"
+      "code": "class MyQueue {\n    // New items are pushed onto the inbox.\n    stack<int> inbox;\n    // Items leave from the outbox, oldest on top.\n    stack<int> outbox;\n\npublic:\n    void push(int x) {\n        // O(1): just drop it on the inbox.\n        inbox.push(x);\n    }\n\n    int pop() {\n        // peek() makes sure the oldest item is on top of the outbox.\n        peek();\n        int x = outbox.top();\n        outbox.pop();\n        return x;\n    }\n\n    int peek() {\n        // Outbox empty: pour the inbox into it, which flips the order.\n        if (outbox.empty()) {\n            while (!inbox.empty()) {\n                outbox.push(inbox.top());\n                inbox.pop();\n            }\n        }\n        return outbox.top();\n    }\n\n    bool empty() {\n        return inbox.empty() && outbox.empty();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "class MyQueue:\n    def __init__(self):\n        # New items are pushed onto the inbox.\n        self.inbox = []\n        # Items leave from the outbox, oldest on top.\n        self.outbox = []\n\n    def push(self, x):\n        # O(1): just drop it on the inbox.\n        self.inbox.append(x)\n\n    def pop(self):\n        # peek() makes sure the oldest item is on top of the outbox.\n        self.peek()\n        return self.outbox.pop()\n\n    def peek(self):\n        # Outbox empty: pour the inbox into it, which flips the order.\n        if not self.outbox:\n            while self.inbox:\n                self.outbox.append(self.inbox.pop())\n        return self.outbox[-1]\n\n    def empty(self):\n        return not self.inbox and not self.outbox"
     },
     {
       "type": "heading",
@@ -3775,23 +3765,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "class MyQueue {\n  constructor() {\n    this.inbox = [];         // new items are pushed here\n    this.outbox = [];        // items leave from here: oldest on top\n    this.front = null;       // the oldest item in the inbox\n  }\n  push(x) {\n    if (this.inbox.length === 0) this.front = x;   // the first item into an empty inbox is its oldest\n    this.inbox.push(x);\n  }\n  pop() {\n    if (this.outbox.length === 0) {\n      while (this.inbox.length > 0) this.outbox.push(this.inbox.pop());   // pour: the order flips\n    }\n    return this.outbox.pop();\n  }\n  peek() {\n    // anything on the outbox is older than everything in the inbox\n    return this.outbox.length > 0 ? this.outbox[this.outbox.length - 1] : this.front;\n  }\n  empty() {\n    return this.inbox.length === 0 && this.outbox.length === 0;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "class MyQueue:\n    def __init__(self):\n        self.inbox = []                      # new items are pushed here\n        self.outbox = []                     # items leave from here: oldest on top\n        self.front = None                    # the oldest item in the inbox\n\n    def push(self, x: int) -> None:\n        if not self.inbox:\n            self.front = x                   # the first item into an empty inbox is its oldest\n        self.inbox.append(x)\n\n    def pop(self) -> int:\n        if not self.outbox:\n            while self.inbox:\n                self.outbox.append(self.inbox.pop())   # pour: the order flips\n        return self.outbox.pop()\n\n    def peek(self) -> int:\n        # anything on the outbox is older than everything in the inbox\n        return self.outbox[-1] if self.outbox else self.front\n\n    def empty(self) -> bool:\n        return not self.inbox and not self.outbox"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class MyQueue {\n    private final Deque<Integer> inbox = new ArrayDeque<>();    // new items are pushed here\n    private final Deque<Integer> outbox = new ArrayDeque<>();   // items leave from here: oldest on top\n    private int front;                                          // the oldest item in the inbox\n\n    public void push(int x) {\n        if (inbox.isEmpty()) front = x;          // the first item into an empty inbox is its oldest\n        inbox.push(x);\n    }\n\n    public int pop() {\n        if (outbox.isEmpty()) {\n            while (!inbox.isEmpty()) outbox.push(inbox.pop());  // pour: the order flips\n        }\n        return outbox.pop();\n    }\n\n    public int peek() {\n        // anything on the outbox is older than everything in the inbox\n        return outbox.isEmpty() ? front : outbox.peek();\n    }\n\n    public boolean empty() {\n        return inbox.isEmpty() && outbox.isEmpty();\n    }\n}"
+      "code": "class MyQueue {\n    private Deque<Integer> inbox = new ArrayDeque<>();\n    private Deque<Integer> outbox = new ArrayDeque<>();\n    // The oldest item in the inbox, so peek() never has to pour.\n    private int front;\n\n    public void push(int x) {\n        // The first item into an empty inbox is its oldest.\n        if (inbox.isEmpty()) {\n            front = x;\n        }\n        inbox.push(x);\n    }\n\n    public int pop() {\n        // Outbox empty: pour the inbox into it, which flips the order.\n        if (outbox.isEmpty()) {\n            while (!inbox.isEmpty()) {\n                outbox.push(inbox.pop());\n            }\n        }\n        return outbox.pop();\n    }\n\n    public int peek() {\n        // Anything on the outbox is older than everything in the inbox.\n        if (!outbox.isEmpty()) {\n            return outbox.peek();\n        }\n        return front;\n    }\n\n    public boolean empty() {\n        return inbox.isEmpty() && outbox.isEmpty();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class MyQueue {\n    stack<int> inbox;            // new items are pushed here\n    stack<int> outbox;           // items leave from here: oldest on top\n    int front = 0;               // the oldest item in the inbox\n\npublic:\n    void push(int x) {\n        if (inbox.empty()) front = x;        // the first item into an empty inbox is its oldest\n        inbox.push(x);\n    }\n\n    int pop() {\n        if (outbox.empty()) {\n            while (!inbox.empty()) {         // pour: the order flips\n                outbox.push(inbox.top());\n                inbox.pop();\n            }\n        }\n        int x = outbox.top();\n        outbox.pop();\n        return x;\n    }\n\n    int peek() {\n        // anything on the outbox is older than everything in the inbox\n        return outbox.empty() ? front : outbox.top();\n    }\n\n    bool empty() {\n        return inbox.empty() && outbox.empty();\n    }\n};"
+      "code": "class MyQueue {\n    stack<int> inbox;\n    stack<int> outbox;\n    // The oldest item in the inbox, so peek() never has to pour.\n    int front = 0;\n\npublic:\n    void push(int x) {\n        // The first item into an empty inbox is its oldest.\n        if (inbox.empty()) {\n            front = x;\n        }\n        inbox.push(x);\n    }\n\n    int pop() {\n        // Outbox empty: pour the inbox into it, which flips the order.\n        if (outbox.empty()) {\n            while (!inbox.empty()) {\n                outbox.push(inbox.top());\n                inbox.pop();\n            }\n        }\n        int x = outbox.top();\n        outbox.pop();\n        return x;\n    }\n\n    int peek() {\n        // Anything on the outbox is older than everything in the inbox.\n        if (!outbox.empty()) {\n            return outbox.top();\n        }\n        return front;\n    }\n\n    bool empty() {\n        return inbox.empty() && outbox.empty();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "class MyQueue:\n    def __init__(self):\n        self.inbox = []\n        self.outbox = []\n        # The oldest item in the inbox, so peek() never has to pour.\n        self.front = None\n\n    def push(self, x):\n        # The first item into an empty inbox is its oldest.\n        if not self.inbox:\n            self.front = x\n        self.inbox.append(x)\n\n    def pop(self):\n        # Outbox empty: pour the inbox into it, which flips the order.\n        if not self.outbox:\n            while self.inbox:\n                self.outbox.append(self.inbox.pop())\n        return self.outbox.pop()\n\n    def peek(self):\n        # Anything on the outbox is older than everything in the inbox.\n        if self.outbox:\n            return self.outbox[-1]\n        return self.front\n\n    def empty(self):\n        return not self.inbox and not self.outbox"
     },
     {
       "type": "paragraph",
@@ -3856,5 +3841,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T09:14:32.332Z"
 }

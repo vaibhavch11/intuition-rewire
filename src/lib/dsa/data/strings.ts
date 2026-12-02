@@ -13,7 +13,7 @@ export const stringsSection: Section = {
   outcomes: [
     "What a string is, how characters become bytes, and why length means different things in different languages",
     "Why strings are immutable in most languages, what s += c in a loop really costs, and how to build strings fast",
-    "The everyday string operations in JavaScript, Python, Java and C++, and the time each one takes",
+    "The everyday string operations in Java, C++ and Python, and the time each one takes",
     "How to read a string question and pick the pattern that solves it",
     "9 patterns from easiest to hardest: two pointers, frequency counting, scan and build, stack, sliding window, expand around the centre, backtracking, string matching and dynamic programming",
     "The string questions interviews ask most, each with a dry-run simulator",

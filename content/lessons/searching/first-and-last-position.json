@@ -1107,23 +1107,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function searchRange(nums, target) {\n  let first = 0;\n  while (first < nums.length && nums[first] !== target) first++;\n  if (first === nums.length) return [-1, -1];   // not there\n  let last = nums.length - 1;\n  while (nums[last] !== target) last--;\n  return [first, last];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def search_range(nums, target):\n    if target not in nums:\n        return [-1, -1]\n    first = nums.index(target)\n    last = len(nums) - 1 - nums[::-1].index(target)   # the first match from the right\n    return [first, last]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] searchRange(int[] nums, int target) {\n    int first = 0;\n    while (first < nums.length && nums[first] != target) first++;\n    if (first == nums.length) return new int[]{-1, -1};   // not there\n    int last = nums.length - 1;\n    while (nums[last] != target) last--;\n    return new int[]{first, last};\n}"
+      "code": "class Solution {\n    public int[] searchRange(int[] nums, int target) {\n        // Walk from the left to the first copy of target.\n        int first = 0;\n        while (first < nums.length && nums[first] != target) {\n            first++;\n        }\n\n        // Walked off the end: target isn't there.\n        if (first == nums.length) {\n            return new int[]{-1, -1};\n        }\n\n        // Walk from the right to the last copy.\n        int last = nums.length - 1;\n        while (nums[last] != target) {\n            last--;\n        }\n\n        return new int[]{first, last};\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> searchRange(vector<int>& nums, int target) {\n    int first = 0;\n    while (first < (int)nums.size() && nums[first] != target) first++;\n    if (first == (int)nums.size()) return {-1, -1};   // not there\n    int last = nums.size() - 1;\n    while (nums[last] != target) last--;\n    return {first, last};\n}"
+      "code": "class Solution {\npublic:\n    vector<int> searchRange(vector<int>& nums, int target) {\n        int n = nums.size();\n\n        // Walk from the left to the first copy of target.\n        int first = 0;\n        while (first < n && nums[first] != target) {\n            first++;\n        }\n\n        // Walked off the end: target isn't there.\n        if (first == n) {\n            return {-1, -1};\n        }\n\n        // Walk from the right to the last copy.\n        int last = n - 1;\n        while (nums[last] != target) {\n            last--;\n        }\n\n        return {first, last};\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def search_range(nums, target):\n    n = len(nums)\n\n    # Walk from the left to the first copy of target.\n    first = 0\n    while first < n and nums[first] != target:\n        first += 1\n\n    # Walked off the end: target isn't there.\n    if first == n:\n        return [-1, -1]\n\n    # Walk from the right to the last copy.\n    last = n - 1\n    while nums[last] != target:\n        last -= 1\n\n    return [first, last]"
     },
     {
       "type": "paragraph",
@@ -1140,23 +1135,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function searchRange(nums, target) {\n  const lowerBound = (t) => {               // the first index with nums[i] >= t\n    let low = 0, high = nums.length;\n    while (low < high) {\n      const mid = low + Math.floor((high - low) / 2);\n      if (nums[mid] < t) low = mid + 1;\n      else high = mid;\n    }\n    return low;\n  };\n  const first = lowerBound(target);\n  if (first === nums.length || nums[first] !== target) return [-1, -1];   // not there\n  const last = lowerBound(target + 1) - 1;  // just before the first value bigger than target\n  return [first, last];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def search_range(nums, target):\n    def lower_bound(t):                   # the first index with nums[i] >= t\n        low, high = 0, len(nums)\n        while low < high:\n            mid = (low + high) // 2\n            if nums[mid] < t:\n                low = mid + 1\n            else:\n                high = mid\n        return low\n\n    first = lower_bound(target)\n    if first == len(nums) or nums[first] != target:\n        return [-1, -1]                   # not there\n    return [first, lower_bound(target + 1) - 1]   # just before the first value bigger than target"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int[] searchRange(int[] nums, int target) {\n    int first = lowerBound(nums, target);\n    if (first == nums.length || nums[first] != target) return new int[]{-1, -1};   // not there\n    int last = lowerBound(nums, target + 1) - 1;   // just before the first value bigger than target\n    return new int[]{first, last};\n}\n\nint lowerBound(int[] nums, int t) {       // the first index with nums[i] >= t\n    int low = 0, high = nums.length;\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (nums[mid] < t) low = mid + 1;\n        else high = mid;\n    }\n    return low;\n}"
+      "code": "class Solution {\n    public int[] searchRange(int[] nums, int target) {\n        // The first index whose value is >= target.\n        int first = lowerBound(nums, target);\n\n        // Not there: no value equal to target.\n        if (first == nums.length || nums[first] != target) {\n            return new int[]{-1, -1};\n        }\n\n        // The last copy sits just before the first value bigger than target.\n        int last = lowerBound(nums, target + 1) - 1;\n\n        return new int[]{first, last};\n    }\n\n    // The first index i with nums[i] >= t (nums.length if there is none).\n    int lowerBound(int[] nums, int t) {\n        int low = 0;\n        int high = nums.length;\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (nums[mid] < t) {\n                low = mid + 1;\n            } else {\n                high = mid;\n            }\n        }\n\n        return low;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<int> searchRange(vector<int>& nums, int target) {\n    auto first = lower_bound(nums.begin(), nums.end(), target);\n    if (first == nums.end() || *first != target) return {-1, -1};   // not there\n    auto past = upper_bound(nums.begin(), nums.end(), target);      // the first value bigger than target\n    return {(int)(first - nums.begin()), (int)(past - nums.begin()) - 1};\n}"
+      "code": "class Solution {\npublic:\n    vector<int> searchRange(vector<int>& nums, int target) {\n        // The first index whose value is >= target.\n        int first = lowerBound(nums, target);\n\n        // Not there: no value equal to target.\n        if (first == nums.size() || nums[first] != target) {\n            return {-1, -1};\n        }\n\n        // The last copy sits just before the first value bigger than target.\n        int last = lowerBound(nums, target + 1) - 1;\n\n        return {first, last};\n    }\n\n    // The first index i with nums[i] >= t (nums.size() if there is none).\n    // C++'s built-in lower_bound does the same.\n    int lowerBound(vector<int>& nums, int t) {\n        int low = 0;\n        int high = nums.size();\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n            if (nums[mid] < t) {\n                low = mid + 1;\n            } else {\n                high = mid;\n            }\n        }\n\n        return low;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def search_range(nums, target):\n    # The first index i with nums[i] >= t (len(nums) if there is none).\n    def lower_bound(t):\n        low = 0\n        high = len(nums)\n\n        while low < high:\n            mid = (low + high) // 2\n            if nums[mid] < t:\n                low = mid + 1\n            else:\n                high = mid\n\n        return low\n\n    # The first index whose value is >= target.\n    first = lower_bound(target)\n\n    # Not there: no value equal to target.\n    if first == len(nums) or nums[first] != target:\n        return [-1, -1]\n\n    # The last copy sits just before the first value bigger than target.\n    last = lower_bound(target + 1) - 1\n\n    return [first, last]"
     },
     {
       "type": "paragraph",
@@ -1213,5 +1203,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:30:33.586Z"
 }

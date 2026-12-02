@@ -13,7 +13,7 @@ export const stackSection: Section = {
     "What a stack is, why only the top is ever touched, and what underflow and overflow mean",
     "Why stacks exist, from the call stack and recursion to undo, brackets and backtracking",
     "When a problem is secretly a stack problem: matching, cancelling, undoing and \"the nearest bigger\"",
-    "How to use the built-in stack in JavaScript, Python, Java and C++, and build your own on a linked list",
+    "How to use the built-in stack in Java, C++ and Python, and build your own on a linked list",
     "Infix, prefix and postfix notation, and the monotonic stack pattern behind the hardest questions",
     "Brute force, optimal and best solutions for 13 interview questions, each with a dry-run simulator",
   ],

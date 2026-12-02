@@ -1163,23 +1163,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function productExceptSelf(nums) {\n  const answer = [];\n  for (let i = 0; i < nums.length; i++) {\n    let product = 1;\n    for (let j = 0; j < nums.length; j++) {\n      if (j !== i) product *= nums[j];\n    }\n    answer.push(product);\n  }\n  return answer;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def product_except_self(nums):\n    answer = []\n    for i in range(len(nums)):\n        product = 1\n        for j in range(len(nums)):\n            if j != i:\n                product *= nums[j]\n        answer.append(product)\n    return answer"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int[] productExceptSelf(int[] nums) {\n        int n = nums.length;\n        int[] answer = new int[n];\n        for (int i = 0; i < n; i++) {\n            int product = 1;\n            for (int j = 0; j < n; j++) {\n                if (j != i) product *= nums[j];\n            }\n            answer[i] = product;\n        }\n        return answer;\n    }\n}"
+      "code": "class Solution {\n    public int[] productExceptSelf(int[] nums) {\n        int n = nums.length;\n        int[] answer = new int[n];\n\n        for (int i = 0; i < n; i++) {\n            // Multiply every number except the one at i.\n            int product = 1;\n            for (int j = 0; j < n; j++) {\n                if (j != i) {\n                    product *= nums[j];\n                }\n            }\n            answer[i] = product;\n        }\n\n        return answer;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    vector<int> productExceptSelf(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> answer(n);\n        for (int i = 0; i < n; i++) {\n            int product = 1;\n            for (int j = 0; j < n; j++) {\n                if (j != i) product *= nums[j];\n            }\n            answer[i] = product;\n        }\n        return answer;\n    }\n};"
+      "code": "class Solution {\npublic:\n    vector<int> productExceptSelf(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> answer(n);\n\n        for (int i = 0; i < n; i++) {\n            // Multiply every number except the one at i.\n            int product = 1;\n            for (int j = 0; j < n; j++) {\n                if (j != i) {\n                    product *= nums[j];\n                }\n            }\n            answer[i] = product;\n        }\n\n        return answer;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def product_except_self(nums):\n    n = len(nums)\n    answer = []\n\n    for i in range(n):\n        # Multiply every number except the one at i.\n        product = 1\n        for j in range(n):\n            if j != i:\n                product *= nums[j]\n        answer.append(product)\n\n    return answer"
     },
     {
       "type": "paragraph",
@@ -2771,23 +2766,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function productExceptSelf(nums) {\n  const n = nums.length;\n  const left = new Array(n).fill(1);    // product of everything left of i\n  const right = new Array(n).fill(1);   // product of everything right of i\n  for (let i = 1; i < n; i++) left[i] = left[i - 1] * nums[i - 1];\n  for (let i = n - 2; i >= 0; i--) right[i] = right[i + 1] * nums[i + 1];\n  return nums.map((_, i) => left[i] * right[i]);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def product_except_self(nums):\n    n = len(nums)\n    left = [1] * n    # product of everything left of i\n    right = [1] * n   # product of everything right of i\n    for i in range(1, n):\n        left[i] = left[i - 1] * nums[i - 1]\n    for i in range(n - 2, -1, -1):\n        right[i] = right[i + 1] * nums[i + 1]\n    return [left[i] * right[i] for i in range(n)]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int[] productExceptSelf(int[] nums) {\n        int n = nums.length;\n        int[] left = new int[n], right = new int[n], answer = new int[n];\n        left[0] = 1;        // nothing to the left of index 0\n        for (int i = 1; i < n; i++) left[i] = left[i - 1] * nums[i - 1];\n        right[n - 1] = 1;   // nothing to the right of the last index\n        for (int i = n - 2; i >= 0; i--) right[i] = right[i + 1] * nums[i + 1];\n        for (int i = 0; i < n; i++) answer[i] = left[i] * right[i];\n        return answer;\n    }\n}"
+      "code": "class Solution {\n    public int[] productExceptSelf(int[] nums) {\n        int n = nums.length;\n\n        // left[i] = product of everything to the left of i.\n        int[] left = new int[n];\n        left[0] = 1;\n        for (int i = 1; i < n; i++) {\n            left[i] = left[i - 1] * nums[i - 1];\n        }\n\n        // right[i] = product of everything to the right of i.\n        int[] right = new int[n];\n        right[n - 1] = 1;\n        for (int i = n - 2; i >= 0; i--) {\n            right[i] = right[i + 1] * nums[i + 1];\n        }\n\n        // Everything except i = (left of i) x (right of i).\n        int[] answer = new int[n];\n        for (int i = 0; i < n; i++) {\n            answer[i] = left[i] * right[i];\n        }\n\n        return answer;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    vector<int> productExceptSelf(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> left(n, 1), right(n, 1), answer(n);   // products left / right of i\n        for (int i = 1; i < n; i++) left[i] = left[i - 1] * nums[i - 1];\n        for (int i = n - 2; i >= 0; i--) right[i] = right[i + 1] * nums[i + 1];\n        for (int i = 0; i < n; i++) answer[i] = left[i] * right[i];\n        return answer;\n    }\n};"
+      "code": "class Solution {\npublic:\n    vector<int> productExceptSelf(vector<int>& nums) {\n        int n = nums.size();\n\n        // left[i] = product of everything to the left of i.\n        vector<int> left(n, 1);\n        for (int i = 1; i < n; i++) {\n            left[i] = left[i - 1] * nums[i - 1];\n        }\n\n        // right[i] = product of everything to the right of i.\n        vector<int> right(n, 1);\n        for (int i = n - 2; i >= 0; i--) {\n            right[i] = right[i + 1] * nums[i + 1];\n        }\n\n        // Everything except i = (left of i) x (right of i).\n        vector<int> answer(n);\n        for (int i = 0; i < n; i++) {\n            answer[i] = left[i] * right[i];\n        }\n\n        return answer;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def product_except_self(nums):\n    n = len(nums)\n\n    # left[i] = product of everything to the left of i.\n    left = [1] * n\n    for i in range(1, n):\n        left[i] = left[i - 1] * nums[i - 1]\n\n    # right[i] = product of everything to the right of i.\n    right = [1] * n\n    for i in range(n - 2, -1, -1):\n        right[i] = right[i + 1] * nums[i + 1]\n\n    # Everything except i = (left of i) x (right of i).\n    answer = [0] * n\n    for i in range(n):\n        answer[i] = left[i] * right[i]\n\n    return answer"
     },
     {
       "type": "paragraph",
@@ -3693,23 +3683,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function productExceptSelf(nums) {\n  const n = nums.length;\n  const answer = new Array(n).fill(1);\n  let prefix = 1;\n  for (let i = 0; i < n; i++) {        // answer[i] = product left of i\n    answer[i] = prefix;\n    prefix *= nums[i];\n  }\n  let suffix = 1;\n  for (let i = n - 1; i >= 0; i--) {   // times product right of i\n    answer[i] *= suffix;\n    suffix *= nums[i];\n  }\n  return answer;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def product_except_self(nums):\n    n = len(nums)\n    answer = [1] * n\n    prefix = 1\n    for i in range(n):                 # answer[i] = product left of i\n        answer[i] = prefix\n        prefix *= nums[i]\n    suffix = 1\n    for i in range(n - 1, -1, -1):     # times product right of i\n        answer[i] *= suffix\n        suffix *= nums[i]\n    return answer"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "class Solution {\n    public int[] productExceptSelf(int[] nums) {\n        int n = nums.length;\n        int[] answer = new int[n];\n        int prefix = 1;\n        for (int i = 0; i < n; i++) {        // answer[i] = product left of i\n            answer[i] = prefix;\n            prefix *= nums[i];\n        }\n        int suffix = 1;\n        for (int i = n - 1; i >= 0; i--) {   // times product right of i\n            answer[i] *= suffix;\n            suffix *= nums[i];\n        }\n        return answer;\n    }\n}"
+      "code": "class Solution {\n    public int[] productExceptSelf(int[] nums) {\n        int n = nums.length;\n        int[] answer = new int[n];\n\n        // Pass 1, left to right: answer[i] = product of everything left of i.\n        int prefix = 1;\n        for (int i = 0; i < n; i++) {\n            answer[i] = prefix;\n            prefix *= nums[i];\n        }\n\n        // Pass 2, right to left: multiply in everything right of i.\n        int suffix = 1;\n        for (int i = n - 1; i >= 0; i--) {\n            answer[i] *= suffix;\n            suffix *= nums[i];\n        }\n\n        return answer;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "class Solution {\npublic:\n    vector<int> productExceptSelf(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> answer(n, 1);\n        int prefix = 1;\n        for (int i = 0; i < n; i++) {        // answer[i] = product left of i\n            answer[i] = prefix;\n            prefix *= nums[i];\n        }\n        int suffix = 1;\n        for (int i = n - 1; i >= 0; i--) {   // times product right of i\n            answer[i] *= suffix;\n            suffix *= nums[i];\n        }\n        return answer;\n    }\n};"
+      "code": "class Solution {\npublic:\n    vector<int> productExceptSelf(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> answer(n, 1);\n\n        // Pass 1, left to right: answer[i] = product of everything left of i.\n        int prefix = 1;\n        for (int i = 0; i < n; i++) {\n            answer[i] = prefix;\n            prefix *= nums[i];\n        }\n\n        // Pass 2, right to left: multiply in everything right of i.\n        int suffix = 1;\n        for (int i = n - 1; i >= 0; i--) {\n            answer[i] *= suffix;\n            suffix *= nums[i];\n        }\n\n        return answer;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def product_except_self(nums):\n    n = len(nums)\n    answer = [1] * n\n\n    # Pass 1, left to right: answer[i] = product of everything left of i.\n    prefix = 1\n    for i in range(n):\n        answer[i] = prefix\n        prefix *= nums[i]\n\n    # Pass 2, right to left: multiply in everything right of i.\n    suffix = 1\n    for i in range(n - 1, -1, -1):\n        answer[i] *= suffix\n        suffix *= nums[i]\n\n    return answer"
     },
     {
       "type": "paragraph",
@@ -3768,5 +3753,5 @@
       "text": "Prefix and suffix products answer \"what does everything to my left (or right) look like?\" in O(1) per position. The same trick solves **Trapping rain water** (the tallest bar on each side) and, with sums instead of products, **Subarray sum equals k** later in this chapter."
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:19:49.218Z"
 }

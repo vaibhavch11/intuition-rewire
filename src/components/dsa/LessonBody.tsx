@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { LessonBlock } from "@/lib/dsa/types";
 import PracticeSimulator from "./practice/PracticeSimulator";
 import CodeTabs from "./CodeTabs";
+import { isShownLanguage } from "@/lib/dsa/languages";
 import ComplexityCard from "./ComplexityCard";
 import LessonFigure from "./LessonFigure";
 import RichText from "./RichText";
@@ -122,7 +123,7 @@ export default function LessonBody({ blocks }: { blocks: LessonBlock[] }) {
     // in each, so the solution isn't shown a second time below it.
     if (block.type === "simulator") {
       const run = codeRun(blocks, i + 1);
-      const solved = run.length > 1 && run.some((b) => b.language === "javascript");
+      const solved = run.some((b) => isShownLanguage(b.language));
       out.push(
         <PracticeSimulator key={i} program={block.program} caption={block.caption} solutions={solved ? run : undefined} />
       );

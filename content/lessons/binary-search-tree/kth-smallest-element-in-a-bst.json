@@ -1011,23 +1011,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function kthSmallest(root, k) {\n  const values = [];\n  const inorder = (node) => {\n    if (node === null) return;\n    inorder(node.left);\n    values.push(node.val);\n    inorder(node.right);\n  };\n  inorder(root);\n  return values[k - 1];                    // the list is sorted\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def kth_smallest(root, k):\n    values = []\n\n    def inorder(node):\n        if node is None:\n            return\n        inorder(node.left)\n        values.append(node.val)\n        inorder(node.right)\n\n    inorder(root)\n    return values[k - 1]                  # the list is sorted"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int kthSmallest(TreeNode root, int k) {\n    List<Integer> values = new ArrayList<>();\n    inorder(root, values);\n    return values.get(k - 1);                        // the list is sorted\n}\n\nvoid inorder(TreeNode node, List<Integer> values) {\n    if (node == null) return;\n    inorder(node.left, values);\n    values.add(node.val);\n    inorder(node.right, values);\n}"
+      "code": "class Solution {\n    public int kthSmallest(TreeNode root, int k) {\n        // An in-order walk lists a BST's values in sorted order.\n        List<Integer> values = new ArrayList<>();\n        inorder(root, values);\n\n        // So the kth smallest is at index k - 1.\n        return values.get(k - 1);\n    }\n\n    // Left subtree, then this node, then the right subtree.\n    void inorder(TreeNode node, List<Integer> values) {\n        if (node == null) {\n            return;\n        }\n        inorder(node.left, values);\n        values.add(node.val);\n        inorder(node.right, values);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "void inorder(TreeNode* node, vector<int>& values) {\n    if (node == nullptr) return;\n    inorder(node->left, values);\n    values.push_back(node->val);\n    inorder(node->right, values);\n}\n\nint kthSmallest(TreeNode* root, int k) {\n    vector<int> values;\n    inorder(root, values);\n    return values[k - 1];                            // the list is sorted\n}"
+      "code": "class Solution {\npublic:\n    int kthSmallest(TreeNode* root, int k) {\n        // An in-order walk lists a BST's values in sorted order.\n        vector<int> values;\n        inorder(root, values);\n\n        // So the kth smallest is at index k - 1.\n        return values[k - 1];\n    }\n\n    // Left subtree, then this node, then the right subtree.\n    void inorder(TreeNode* node, vector<int>& values) {\n        if (node == nullptr) {\n            return;\n        }\n        inorder(node->left, values);\n        values.push_back(node->val);\n        inorder(node->right, values);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def kth_smallest(root, k):\n    values = []\n\n    # Left subtree, then this node, then the right subtree.\n    def inorder(node):\n        if node is None:\n            return\n        inorder(node.left)\n        values.append(node.val)\n        inorder(node.right)\n\n    # An in-order walk lists a BST's values in sorted order,\n    # so the kth smallest is at index k - 1.\n    inorder(root)\n    return values[k - 1]"
     },
     {
       "type": "paragraph",
@@ -1044,23 +1039,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function kthSmallest(root, k) {\n  const stack = [];\n  let node = root;\n  while (true) {\n    while (node !== null) {                // go as far left as possible\n      stack.push(node);\n      node = node.left;\n    }\n    node = stack.pop();                    // the next smallest value\n    k--;\n    if (k === 0) return node.val;\n    node = node.right;\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def kth_smallest(root, k):\n    stack = []\n    node = root\n    while True:\n        while node is not None:           # go as far left as possible\n            stack.append(node)\n            node = node.left\n        node = stack.pop()                # the next smallest value\n        k -= 1\n        if k == 0:\n            return node.val\n        node = node.right"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int kthSmallest(TreeNode root, int k) {\n    Deque<TreeNode> stack = new ArrayDeque<>();\n    TreeNode node = root;\n    while (true) {\n        while (node != null) {                       // go as far left as possible\n            stack.push(node);\n            node = node.left;\n        }\n        node = stack.pop();                          // the next smallest value\n        if (--k == 0) return node.val;\n        node = node.right;\n    }\n}"
+      "code": "class Solution {\n    public int kthSmallest(TreeNode root, int k) {\n        // The nodes we've gone left past, still to be visited.\n        Deque<TreeNode> stack = new ArrayDeque<>();\n        TreeNode node = root;\n\n        while (true) {\n            // Go as far left as possible.\n            while (node != null) {\n                stack.push(node);\n                node = node.left;\n            }\n\n            // The next smallest value.\n            node = stack.pop();\n            k--;\n            if (k == 0) {\n                return node.val;\n            }\n\n            // Then everything to its right, in order.\n            node = node.right;\n        }\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int kthSmallest(TreeNode* root, int k) {\n    stack<TreeNode*> st;\n    TreeNode* node = root;\n    while (true) {\n        while (node != nullptr) {                    // go as far left as possible\n            st.push(node);\n            node = node->left;\n        }\n        node = st.top();                             // the next smallest value\n        st.pop();\n        if (--k == 0) return node->val;\n        node = node->right;\n    }\n}"
+      "code": "class Solution {\npublic:\n    int kthSmallest(TreeNode* root, int k) {\n        // The nodes we've gone left past, still to be visited.\n        stack<TreeNode*> pending;\n        TreeNode* node = root;\n\n        while (true) {\n            // Go as far left as possible.\n            while (node != nullptr) {\n                pending.push(node);\n                node = node->left;\n            }\n\n            // The next smallest value.\n            node = pending.top();\n            pending.pop();\n            k--;\n            if (k == 0) {\n                return node->val;\n            }\n\n            // Then everything to its right, in order.\n            node = node->right;\n        }\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def kth_smallest(root, k):\n    # The nodes we've gone left past, still to be visited.\n    stack = []\n    node = root\n\n    while True:\n        # Go as far left as possible.\n        while node is not None:\n            stack.append(node)\n            node = node.left\n\n        # The next smallest value.\n        node = stack.pop()\n        k -= 1\n        if k == 0:\n            return node.val\n\n        # Then everything to its right, in order.\n        node = node.right"
     },
     {
       "type": "paragraph",
@@ -1076,23 +1066,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function kthSmallest(root, k) {\n  const size = (node) => (node === null ? 0 : 1 + size(node.left) + size(node.right));\n  let node = root;\n  while (true) {\n    const left = size(node.left);\n    if (k <= left) node = node.left;\n    else if (k === left + 1) return node.val;\n    else {\n      k -= left + 1;                       // skip the left side and this node\n      node = node.right;\n    }\n  }\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def kth_smallest(root, k):\n    def size(node):\n        return 0 if node is None else 1 + size(node.left) + size(node.right)\n\n    node = root\n    while True:\n        left = size(node.left)\n        if k <= left:\n            node = node.left\n        elif k == left + 1:\n            return node.val\n        else:\n            k -= left + 1                 # skip the left side and this node\n            node = node.right"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int kthSmallest(TreeNode root, int k) {\n    TreeNode node = root;\n    while (true) {\n        int left = size(node.left);\n        if (k <= left) node = node.left;\n        else if (k == left + 1) return node.val;\n        else {\n            k -= left + 1;                           // skip the left side and this node\n            node = node.right;\n        }\n    }\n}\n\nint size(TreeNode node) {\n    return node == null ? 0 : 1 + size(node.left) + size(node.right);\n}"
+      "code": "class Solution {\n    public int kthSmallest(TreeNode root, int k) {\n        TreeNode node = root;\n\n        while (true) {\n            // How many values are smaller than this node (its left subtree).\n            int left = size(node.left);\n\n            if (k <= left) {\n                // The answer is among the smaller values.\n                node = node.left;\n            } else if (k == left + 1) {\n                // Exactly left values are smaller: this node is the kth.\n                return node.val;\n            } else {\n                // Skip the left side and this node, and look on the right.\n                k -= left + 1;\n                node = node.right;\n            }\n        }\n    }\n\n    // How many nodes a subtree has.\n    int size(TreeNode node) {\n        if (node == null) {\n            return 0;\n        }\n        return 1 + size(node.left) + size(node.right);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int size(TreeNode* node) {\n    return node == nullptr ? 0 : 1 + size(node->left) + size(node->right);\n}\n\nint kthSmallest(TreeNode* root, int k) {\n    TreeNode* node = root;\n    while (true) {\n        int left = size(node->left);\n        if (k <= left) node = node->left;\n        else if (k == left + 1) return node->val;\n        else {\n            k -= left + 1;                           // skip the left side and this node\n            node = node->right;\n        }\n    }\n}"
+      "code": "class Solution {\npublic:\n    int kthSmallest(TreeNode* root, int k) {\n        TreeNode* node = root;\n\n        while (true) {\n            // How many values are smaller than this node (its left subtree).\n            int left = size(node->left);\n\n            if (k <= left) {\n                // The answer is among the smaller values.\n                node = node->left;\n            } else if (k == left + 1) {\n                // Exactly left values are smaller: this node is the kth.\n                return node->val;\n            } else {\n                // Skip the left side and this node, and look on the right.\n                k -= left + 1;\n                node = node->right;\n            }\n        }\n    }\n\n    // How many nodes a subtree has.\n    int size(TreeNode* node) {\n        if (node == nullptr) {\n            return 0;\n        }\n        return 1 + size(node->left) + size(node->right);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def kth_smallest(root, k):\n    # How many nodes a subtree has.\n    def size(node):\n        if node is None:\n            return 0\n        return 1 + size(node.left) + size(node.right)\n\n    node = root\n    while True:\n        # How many values are smaller than this node (its left subtree).\n        left = size(node.left)\n\n        if k <= left:\n            # The answer is among the smaller values.\n            node = node.left\n        elif k == left + 1:\n            # Exactly left values are smaller: this node is the kth.\n            return node.val\n        else:\n            # Skip the left side and this node, and look on the right.\n            k -= left + 1\n            node = node.right"
     },
     {
       "type": "paragraph",
@@ -1155,5 +1140,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T09:00:54.217Z"
 }

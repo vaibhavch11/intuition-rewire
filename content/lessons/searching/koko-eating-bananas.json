@@ -2037,23 +2037,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minEatingSpeed(piles, h) {\n  const hours = (k) => piles.reduce((sum, p) => sum + Math.ceil(p / k), 0);\n  let k = 1;\n  while (hours(k) > h) k++;                    // speed up until she finishes in time\n  return k;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def min_eating_speed(piles, h):\n    def hours(k):\n        return sum((p + k - 1) // k for p in piles)   # p / k rounded up\n    k = 1\n    while hours(k) > h:                   # speed up until she finishes in time\n        k += 1\n    return k"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int minEatingSpeed(int[] piles, int h) {\n    int k = 1;\n    while (hours(piles, k) > h) k++;       // speed up until she finishes in time\n    return k;\n}\n\nlong hours(int[] piles, int k) {\n    long total = 0;\n    for (int p : piles) total += (p + (long) k - 1) / k;   // p / k rounded up\n    return total;\n}"
+      "code": "class Solution {\n    public int minEatingSpeed(int[] piles, int h) {\n        // Start at 1 banana an hour and speed up until she finishes in time.\n        int k = 1;\n        while (hoursNeeded(piles, k) > h) {\n            k++;\n        }\n        return k;\n    }\n\n    // How many hours all the piles take at k bananas an hour.\n    long hoursNeeded(int[] piles, int k) {\n        long total = 0;\n        for (int pile : piles) {\n            // pile / k, rounded up: a part-eaten pile still takes a whole hour.\n            total += (pile + k - 1) / k;\n        }\n        return total;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long hours(vector<int>& piles, int k) {\n    long long total = 0;\n    for (int p : piles) total += (p + (long long)k - 1) / k;   // p / k rounded up\n    return total;\n}\n\nint minEatingSpeed(vector<int>& piles, int h) {\n    int k = 1;\n    while (hours(piles, k) > h) k++;       // speed up until she finishes in time\n    return k;\n}"
+      "code": "class Solution {\npublic:\n    int minEatingSpeed(vector<int>& piles, int h) {\n        // Start at 1 banana an hour and speed up until she finishes in time.\n        int k = 1;\n        while (hoursNeeded(piles, k) > h) {\n            k++;\n        }\n        return k;\n    }\n\n    // How many hours all the piles take at k bananas an hour.\n    long long hoursNeeded(vector<int>& piles, int k) {\n        long long total = 0;\n        for (int pile : piles) {\n            // pile / k, rounded up: a part-eaten pile still takes a whole hour.\n            total += (pile + (long long)k - 1) / k;\n        }\n        return total;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def min_eating_speed(piles, h):\n    # How many hours all the piles take at k bananas an hour.\n    def hours_needed(k):\n        total = 0\n        for pile in piles:\n            # pile / k, rounded up: a part-eaten pile still takes a whole hour.\n            total += (pile + k - 1) // k\n        return total\n\n    # Start at 1 banana an hour and speed up until she finishes in time.\n    k = 1\n    while hours_needed(k) > h:\n        k += 1\n    return k"
     },
     {
       "type": "paragraph",
@@ -2070,23 +2065,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function minEatingSpeed(piles, h) {\n  const hours = (k) => piles.reduce((sum, p) => sum + Math.ceil(p / k), 0);\n  let low = 1;\n  let high = Math.max(...piles);               // at this speed every pile takes one hour\n  while (low < high) {\n    const mid = low + Math.floor((high - low) / 2);\n    if (hours(mid) <= h) high = mid;           // fast enough: the answer is mid or slower\n    else low = mid + 1;                        // too slow: the answer is faster\n  }\n  return low;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def min_eating_speed(piles, h):\n    def hours(k):\n        return sum((p + k - 1) // k for p in piles)   # p / k rounded up\n    low, high = 1, max(piles)             # at this speed every pile takes one hour\n    while low < high:\n        mid = (low + high) // 2\n        if hours(mid) <= h:\n            high = mid                    # fast enough: the answer is mid or slower\n        else:\n            low = mid + 1                 # too slow: the answer is faster\n    return low"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int minEatingSpeed(int[] piles, int h) {\n    int low = 1, high = 0;\n    for (int p : piles) high = Math.max(high, p);   // at this speed every pile takes one hour\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (hours(piles, mid) <= h) high = mid;     // fast enough: the answer is mid or slower\n        else low = mid + 1;                         // too slow: the answer is faster\n    }\n    return low;\n}\n\nlong hours(int[] piles, int k) {\n    long total = 0;                                 // up to 10^4 piles of 10^9: needs 64 bits\n    for (int p : piles) total += (p + (long) k - 1) / k;\n    return total;\n}"
+      "code": "class Solution {\n    public int minEatingSpeed(int[] piles, int h) {\n        // The answer is between 1 and the biggest pile\n        // (at that speed every pile takes exactly one hour).\n        int low = 1;\n        int high = 0;\n        for (int pile : piles) {\n            high = Math.max(high, pile);\n        }\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n\n            if (hoursNeeded(piles, mid) <= h) {\n                // Fast enough: the answer is mid, or slower.\n                high = mid;\n            } else {\n                // Too slow: the answer is faster than mid.\n                low = mid + 1;\n            }\n        }\n\n        return low;\n    }\n\n    // How many hours all the piles take at k bananas an hour.\n    // A long, because the total can pass the int limit.\n    long hoursNeeded(int[] piles, int k) {\n        long total = 0;\n        for (int pile : piles) {\n            total += (pile + k - 1) / k;\n        }\n        return total;\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "long long hours(vector<int>& piles, int k) {\n    long long total = 0;                            // up to 10^4 piles of 10^9: needs 64 bits\n    for (int p : piles) total += (p + (long long)k - 1) / k;\n    return total;\n}\n\nint minEatingSpeed(vector<int>& piles, int h) {\n    int low = 1, high = *max_element(piles.begin(), piles.end());   // every pile in one hour\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (hours(piles, mid) <= h) high = mid;     // fast enough: the answer is mid or slower\n        else low = mid + 1;                         // too slow: the answer is faster\n    }\n    return low;\n}"
+      "code": "class Solution {\npublic:\n    int minEatingSpeed(vector<int>& piles, int h) {\n        // The answer is between 1 and the biggest pile\n        // (at that speed every pile takes exactly one hour).\n        int low = 1;\n        int high = 0;\n        for (int pile : piles) {\n            high = max(high, pile);\n        }\n\n        while (low < high) {\n            int mid = low + (high - low) / 2;\n\n            if (hoursNeeded(piles, mid) <= h) {\n                // Fast enough: the answer is mid, or slower.\n                high = mid;\n            } else {\n                // Too slow: the answer is faster than mid.\n                low = mid + 1;\n            }\n        }\n\n        return low;\n    }\n\n    // How many hours all the piles take at k bananas an hour.\n    // A long long, because the total can pass the int limit.\n    long long hoursNeeded(vector<int>& piles, int k) {\n        long long total = 0;\n        for (int pile : piles) {\n            total += (pile + (long long)k - 1) / k;\n        }\n        return total;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def min_eating_speed(piles, h):\n    # How many hours all the piles take at k bananas an hour.\n    def hours_needed(k):\n        total = 0\n        for pile in piles:\n            total += (pile + k - 1) // k\n        return total\n\n    # The answer is between 1 and the biggest pile\n    # (at that speed every pile takes exactly one hour).\n    low = 1\n    high = max(piles)\n\n    while low < high:\n        mid = (low + high) // 2\n\n        if hours_needed(mid) <= h:\n            # Fast enough: the answer is mid, or slower.\n            high = mid\n        else:\n            # Too slow: the answer is faster than mid.\n            low = mid + 1\n\n    return low"
     },
     {
       "type": "paragraph",
@@ -2143,5 +2133,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:30:33.596Z"
 }

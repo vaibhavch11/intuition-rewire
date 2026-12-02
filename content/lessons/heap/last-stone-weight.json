@@ -1667,23 +1667,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function lastStoneWeight(stones) {\n  const s = [...stones];\n  while (s.length > 1) {\n    s.sort((a, b) => a - b);                 // re-sort every turn: O(n log n)\n    const y = s.pop(), x = s.pop();          // the two heaviest are at the end\n    if (y !== x) s.push(y - x);              // the difference survives\n  }\n  return s.length ? s[0] : 0;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def last_stone_weight(stones):\n    s = list(stones)\n    while len(s) > 1:\n        s.sort()                             # re-sort every turn: O(n log n)\n        y, x = s.pop(), s.pop()              # the two heaviest are at the end\n        if y != x:\n            s.append(y - x)                  # the difference survives\n    return s[0] if s else 0"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int lastStoneWeight(int[] stones) {\n    List<Integer> s = new ArrayList<>();\n    for (int x : stones) s.add(x);\n    while (s.size() > 1) {\n        Collections.sort(s);                       // re-sort every turn: O(n log n)\n        int y = s.remove(s.size() - 1);            // the two heaviest are at the end\n        int x = s.remove(s.size() - 1);\n        if (y != x) s.add(y - x);                  // the difference survives\n    }\n    return s.isEmpty() ? 0 : s.get(0);\n}"
+      "code": "class Solution {\n    public int lastStoneWeight(int[] stones) {\n        List<Integer> pile = new ArrayList<>();\n        for (int stone : stones) {\n            pile.add(stone);\n        }\n\n        while (pile.size() > 1) {\n            // Re-sort every turn (O(n log n)), so the two heaviest are at the end.\n            Collections.sort(pile);\n            int y = pile.remove(pile.size() - 1);\n            int x = pile.remove(pile.size() - 1);\n\n            // Smash them: if they differ, the difference survives.\n            if (y != x) {\n                pile.add(y - x);\n            }\n        }\n\n        return pile.isEmpty() ? 0 : pile.get(0);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int lastStoneWeight(vector<int>& stones) {\n    vector<int> s = stones;\n    while (s.size() > 1) {\n        sort(s.begin(), s.end());                  // re-sort every turn: O(n log n)\n        int y = s.back(); s.pop_back();            // the two heaviest are at the end\n        int x = s.back(); s.pop_back();\n        if (y != x) s.push_back(y - x);            // the difference survives\n    }\n    return s.empty() ? 0 : s[0];\n}"
+      "code": "class Solution {\npublic:\n    int lastStoneWeight(vector<int>& stones) {\n        vector<int> pile = stones;\n\n        while (pile.size() > 1) {\n            // Re-sort every turn (O(n log n)), so the two heaviest are at the end.\n            sort(pile.begin(), pile.end());\n            int y = pile.back();\n            pile.pop_back();\n            int x = pile.back();\n            pile.pop_back();\n\n            // Smash them: if they differ, the difference survives.\n            if (y != x) {\n                pile.push_back(y - x);\n            }\n        }\n\n        return pile.empty() ? 0 : pile[0];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def last_stone_weight(stones):\n    pile = list(stones)\n\n    while len(pile) > 1:\n        # Re-sort every turn (O(n log n)), so the two heaviest are at the end.\n        pile.sort()\n        y = pile.pop()\n        x = pile.pop()\n\n        # Smash them: if they differ, the difference survives.\n        if y != x:\n            pile.append(y - x)\n\n    return pile[0] if pile else 0"
     },
     {
       "type": "paragraph",
@@ -1699,23 +1694,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function lastStoneWeight(stones) {\n  const s = [...stones].sort((a, b) => a - b);   // sort once, lightest first\n  while (s.length > 1) {\n    const y = s.pop(), x = s.pop();              // the two heaviest are at the end\n    if (y === x) continue;\n    const d = y - x;\n    let lo = 0, hi = s.length;                   // binary search for where d belongs\n    while (lo < hi) {\n      const mid = (lo + hi) >> 1;\n      if (s[mid] < d) lo = mid + 1; else hi = mid;\n    }\n    s.splice(lo, 0, d);                          // insert it there: shifts up to n stones\n  }\n  return s.length ? s[0] : 0;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import bisect\n\ndef last_stone_weight(stones):\n    s = sorted(stones)                           # sort once, lightest first\n    while len(s) > 1:\n        y, x = s.pop(), s.pop()                  # the two heaviest are at the end\n        if y != x:\n            bisect.insort(s, y - x)              # binary search + insert: shifts up to n stones\n    return s[0] if s else 0"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int lastStoneWeight(int[] stones) {\n    List<Integer> s = new ArrayList<>();\n    for (int x : stones) s.add(x);\n    Collections.sort(s);                               // sort once, lightest first\n    while (s.size() > 1) {\n        int y = s.remove(s.size() - 1);                // the two heaviest are at the end\n        int x = s.remove(s.size() - 1);\n        if (y == x) continue;\n        int d = y - x;\n        int lo = 0, hi = s.size();                     // binary search for where d belongs\n        while (lo < hi) {\n            int mid = (lo + hi) >>> 1;\n            if (s.get(mid) < d) lo = mid + 1; else hi = mid;\n        }\n        s.add(lo, d);                                  // insert it there: shifts up to n stones\n    }\n    return s.isEmpty() ? 0 : s.get(0);\n}"
+      "code": "class Solution {\n    public int lastStoneWeight(int[] stones) {\n        // Sort once, lightest first. We keep it sorted from now on.\n        List<Integer> pile = new ArrayList<>();\n        for (int stone : stones) {\n            pile.add(stone);\n        }\n        Collections.sort(pile);\n\n        while (pile.size() > 1) {\n            // The two heaviest are at the end.\n            int y = pile.remove(pile.size() - 1);\n            int x = pile.remove(pile.size() - 1);\n            if (y == x) {\n                continue;\n            }\n\n            // Binary search for where the difference belongs ...\n            int d = y - x;\n            int low = 0;\n            int high = pile.size();\n            while (low < high) {\n                int mid = (low + high) / 2;\n                if (pile.get(mid) < d) {\n                    low = mid + 1;\n                } else {\n                    high = mid;\n                }\n            }\n\n            // ... and insert it there (this shifts up to n stones).\n            pile.add(low, d);\n        }\n\n        return pile.isEmpty() ? 0 : pile.get(0);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int lastStoneWeight(vector<int>& stones) {\n    vector<int> s = stones;\n    sort(s.begin(), s.end());                          // sort once, lightest first\n    while (s.size() > 1) {\n        int y = s.back(); s.pop_back();                // the two heaviest are at the end\n        int x = s.back(); s.pop_back();\n        if (y != x) {\n            int d = y - x;\n            s.insert(lower_bound(s.begin(), s.end(), d), d);   // shifts up to n stones\n        }\n    }\n    return s.empty() ? 0 : s[0];\n}"
+      "code": "class Solution {\npublic:\n    int lastStoneWeight(vector<int>& stones) {\n        // Sort once, lightest first. We keep it sorted from now on.\n        vector<int> pile = stones;\n        sort(pile.begin(), pile.end());\n\n        while (pile.size() > 1) {\n            // The two heaviest are at the end.\n            int y = pile.back();\n            pile.pop_back();\n            int x = pile.back();\n            pile.pop_back();\n\n            if (y != x) {\n                // Insert the difference where it belongs (this shifts up to n stones).\n                // lower_bound finds that place with a binary search.\n                int d = y - x;\n                pile.insert(lower_bound(pile.begin(), pile.end(), d), d);\n            }\n        }\n\n        return pile.empty() ? 0 : pile[0];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import bisect\n\ndef last_stone_weight(stones):\n    # Sort once, lightest first. We keep it sorted from now on.\n    pile = sorted(stones)\n\n    while len(pile) > 1:\n        # The two heaviest are at the end.\n        y = pile.pop()\n        x = pile.pop()\n\n        if y != x:\n            # Insert the difference where it belongs (this shifts up to n stones).\n            # bisect.insort finds that place with a binary search.\n            bisect.insort(pile, y - x)\n\n    return pile[0] if pile else 0"
     },
     {
       "type": "paragraph",
@@ -2734,23 +2724,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function lastStoneWeight(stones) {\n  const heap = Heap.from(stones, (a, b) => b - a);   // a max-heap of the stones, built in O(n)\n  while (heap.size() > 1) {\n    const y = heap.pop();                    // the heaviest\n    const x = heap.pop();                    // the second heaviest\n    if (y !== x) heap.push(y - x);           // the difference survives\n  }\n  return heap.size() ? heap.peek() : 0;\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "import heapq\n\ndef last_stone_weight(stones):\n    heap = [-s for s in stones]              # negate: heapq is a min-heap\n    heapq.heapify(heap)                      # O(n)\n    while len(heap) > 1:\n        y = -heapq.heappop(heap)             # the heaviest\n        x = -heapq.heappop(heap)             # the second heaviest\n        if y != x:\n            heapq.heappush(heap, -(y - x))   # the difference survives\n    return -heap[0] if heap else 0"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "int lastStoneWeight(int[] stones) {\n    PriorityQueue<Integer> heap = new PriorityQueue<>(Collections.reverseOrder());   // max-heap\n    for (int s : stones) heap.offer(s);\n    while (heap.size() > 1) {\n        int y = heap.poll();                 // the heaviest\n        int x = heap.poll();                 // the second heaviest\n        if (y != x) heap.offer(y - x);       // the difference survives\n    }\n    return heap.isEmpty() ? 0 : heap.peek();\n}"
+      "code": "class Solution {\n    public int lastStoneWeight(int[] stones) {\n        // A max-heap: poll() always gives the heaviest stone.\n        PriorityQueue<Integer> heap = new PriorityQueue<>(Collections.reverseOrder());\n        for (int stone : stones) {\n            heap.offer(stone);\n        }\n\n        while (heap.size() > 1) {\n            // The heaviest, then the second heaviest.\n            int y = heap.poll();\n            int x = heap.poll();\n\n            // The difference survives.\n            if (y != x) {\n                heap.offer(y - x);\n            }\n        }\n\n        return heap.isEmpty() ? 0 : heap.peek();\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "int lastStoneWeight(vector<int>& stones) {\n    priority_queue<int> heap(stones.begin(), stones.end());   // a max-heap, built in O(n)\n    while (heap.size() > 1) {\n        int y = heap.top(); heap.pop();      // the heaviest\n        int x = heap.top(); heap.pop();      // the second heaviest\n        if (y != x) heap.push(y - x);        // the difference survives\n    }\n    return heap.empty() ? 0 : heap.top();\n}"
+      "code": "class Solution {\npublic:\n    int lastStoneWeight(vector<int>& stones) {\n        // A max-heap of the stones: top() is always the heaviest.\n        priority_queue<int> heap(stones.begin(), stones.end());\n\n        while (heap.size() > 1) {\n            // The heaviest, then the second heaviest.\n            int y = heap.top();\n            heap.pop();\n            int x = heap.top();\n            heap.pop();\n\n            // The difference survives.\n            if (y != x) {\n                heap.push(y - x);\n            }\n        }\n\n        return heap.empty() ? 0 : heap.top();\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import heapq\n\ndef last_stone_weight(stones):\n    # heapq is a min-heap, so store negative weights:\n    # the smallest negative is the heaviest stone.\n    heap = [-stone for stone in stones]\n    heapq.heapify(heap)\n\n    while len(heap) > 1:\n        # The heaviest, then the second heaviest.\n        y = -heapq.heappop(heap)\n        x = -heapq.heappop(heap)\n\n        # The difference survives.\n        if y != x:\n            heapq.heappush(heap, -(y - x))\n\n    return -heap[0] if heap else 0"
     },
     {
       "type": "paragraph",
@@ -2814,5 +2799,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:44:49.114Z"
 }

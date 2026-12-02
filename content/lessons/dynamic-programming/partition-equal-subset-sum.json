@@ -3400,23 +3400,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function canPartition(nums) {\n  const total = nums.reduce((a, b) => a + b, 0);\n  if (total % 2 === 1) return false;             // an odd total can't split evenly\n  const reach = (i, left) => {                   // can nums[i..] make exactly left?\n    if (left === 0) return true;\n    if (i === nums.length || left < 0) return false;\n    return reach(i + 1, left - nums[i]) || reach(i + 1, left);   // take nums[i], or skip it\n  };\n  return reach(0, total / 2);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def can_partition(nums):\n    total = sum(nums)\n    if total % 2 == 1:\n        return False                      # an odd total can't split evenly\n\n    def reach(i, left):                   # can nums[i:] make exactly left?\n        if left == 0:\n            return True\n        if i == len(nums) or left < 0:\n            return False\n        return reach(i + 1, left - nums[i]) or reach(i + 1, left)   # take nums[i], or skip it\n\n    return reach(0, total // 2)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean canPartition(int[] nums) {\n    int total = 0;\n    for (int x : nums) total += x;\n    if (total % 2 == 1) return false;            // an odd total can't split evenly\n    return reach(nums, 0, total / 2);\n}\n\nboolean reach(int[] nums, int i, int left) {     // can nums[i..] make exactly left?\n    if (left == 0) return true;\n    if (i == nums.length || left < 0) return false;\n    return reach(nums, i + 1, left - nums[i]) || reach(nums, i + 1, left);   // take nums[i], or skip it\n}"
+      "code": "class Solution {\n    public boolean canPartition(int[] nums) {\n        int total = 0;\n        for (int x : nums) {\n            total += x;\n        }\n\n        // An odd total can't split into two equal halves.\n        if (total % 2 == 1) {\n            return false;\n        }\n\n        // Can some of the numbers make exactly half?\n        return reach(nums, 0, total / 2);\n    }\n\n    // Can nums[i..] make exactly left?\n    boolean reach(int[] nums, int i, int left) {\n        if (left == 0) {\n            return true;\n        }\n        if (i == nums.length || left < 0) {\n            return false;\n        }\n\n        // Take nums[i], or skip it.\n        return reach(nums, i + 1, left - nums[i]) || reach(nums, i + 1, left);\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool reach(vector<int>& nums, int i, int left) { // can nums[i..] make exactly left?\n    if (left == 0) return true;\n    if (i == (int)nums.size() || left < 0) return false;\n    return reach(nums, i + 1, left - nums[i]) || reach(nums, i + 1, left);   // take nums[i], or skip it\n}\n\nbool canPartition(vector<int>& nums) {\n    int total = accumulate(nums.begin(), nums.end(), 0);\n    if (total % 2 == 1) return false;            // an odd total can't split evenly\n    return reach(nums, 0, total / 2);\n}"
+      "code": "class Solution {\npublic:\n    bool canPartition(vector<int>& nums) {\n        int total = 0;\n        for (int x : nums) {\n            total += x;\n        }\n\n        // An odd total can't split into two equal halves.\n        if (total % 2 == 1) {\n            return false;\n        }\n\n        // Can some of the numbers make exactly half?\n        return reach(nums, 0, total / 2);\n    }\n\n    // Can nums[i..] make exactly left?\n    bool reach(vector<int>& nums, int i, int left) {\n        if (left == 0) {\n            return true;\n        }\n        if (i == nums.size() || left < 0) {\n            return false;\n        }\n\n        // Take nums[i], or skip it.\n        return reach(nums, i + 1, left - nums[i]) || reach(nums, i + 1, left);\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def can_partition(nums):\n    total = sum(nums)\n\n    # An odd total can't split into two equal halves.\n    if total % 2 == 1:\n        return False\n\n    # Can nums[i:] make exactly left?\n    def reach(i, left):\n        if left == 0:\n            return True\n        if i == len(nums) or left < 0:\n            return False\n\n        # Take nums[i], or skip it.\n        return reach(i + 1, left - nums[i]) or reach(i + 1, left)\n\n    # Can some of the numbers make exactly half?\n    return reach(0, total // 2)"
     },
     {
       "type": "paragraph",
@@ -3428,23 +3423,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function canPartition(nums) {\n  const total = nums.reduce((a, b) => a + b, 0);\n  if (total % 2 === 1) return false;\n  const memo = new Map();                        // \"i,left\" -> answer\n  const reach = (i, left) => {\n    if (left === 0) return true;\n    if (i === nums.length || left < 0) return false;\n    const key = i + \",\" + left;\n    if (!memo.has(key)) memo.set(key, reach(i + 1, left - nums[i]) || reach(i + 1, left));\n    return memo.get(key);\n  };\n  return reach(0, total / 2);\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "from functools import cache\n\ndef can_partition(nums):\n    total = sum(nums)\n    if total % 2 == 1:\n        return False\n\n    @cache\n    def reach(i, left):                   # can nums[i:] make exactly left?\n        if left == 0:\n            return True\n        if i == len(nums) or left < 0:\n            return False\n        return reach(i + 1, left - nums[i]) or reach(i + 1, left)\n\n    return reach(0, total // 2)"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "Boolean[][] memo;\n\nboolean canPartition(int[] nums) {\n    int total = 0;\n    for (int x : nums) total += x;\n    if (total % 2 == 1) return false;\n    memo = new Boolean[nums.length][total / 2 + 1];\n    return reach(nums, 0, total / 2);\n}\n\nboolean reach(int[] nums, int i, int left) {     // can nums[i..] make exactly left?\n    if (left == 0) return true;\n    if (i == nums.length || left < 0) return false;\n    if (memo[i][left] == null) memo[i][left] = reach(nums, i + 1, left - nums[i]) || reach(nums, i + 1, left);\n    return memo[i][left];\n}"
+      "code": "class Solution {\n    // memo[i][left]: the answer to reach(i, left), or null if not worked out yet.\n    Boolean[][] memo;\n\n    public boolean canPartition(int[] nums) {\n        int total = 0;\n        for (int x : nums) {\n            total += x;\n        }\n        if (total % 2 == 1) {\n            return false;\n        }\n\n        memo = new Boolean[nums.length][total / 2 + 1];\n        return reach(nums, 0, total / 2);\n    }\n\n    // Can nums[i..] make exactly left?\n    boolean reach(int[] nums, int i, int left) {\n        if (left == 0) {\n            return true;\n        }\n        if (i == nums.length || left < 0) {\n            return false;\n        }\n\n        // Work each (i, left) out only once.\n        if (memo[i][left] == null) {\n            memo[i][left] = reach(nums, i + 1, left - nums[i]) || reach(nums, i + 1, left);\n        }\n        return memo[i][left];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<vector<int>> memo;                        // -1 unknown, 0 false, 1 true\n\nbool reach(vector<int>& nums, int i, int left) { // can nums[i..] make exactly left?\n    if (left == 0) return true;\n    if (i == (int)nums.size() || left < 0) return false;\n    if (memo[i][left] == -1) memo[i][left] = reach(nums, i + 1, left - nums[i]) || reach(nums, i + 1, left);\n    return memo[i][left];\n}\n\nbool canPartition(vector<int>& nums) {\n    int total = accumulate(nums.begin(), nums.end(), 0);\n    if (total % 2 == 1) return false;\n    memo.assign(nums.size(), vector<int>(total / 2 + 1, -1));\n    return reach(nums, 0, total / 2);\n}"
+      "code": "class Solution {\npublic:\n    // memo[i][left]: -1 = not worked out yet, 0 = false, 1 = true.\n    vector<vector<int>> memo;\n\n    bool canPartition(vector<int>& nums) {\n        int total = 0;\n        for (int x : nums) {\n            total += x;\n        }\n        if (total % 2 == 1) {\n            return false;\n        }\n\n        memo.assign(nums.size(), vector<int>(total / 2 + 1, -1));\n        return reach(nums, 0, total / 2);\n    }\n\n    // Can nums[i..] make exactly left?\n    bool reach(vector<int>& nums, int i, int left) {\n        if (left == 0) {\n            return true;\n        }\n        if (i == nums.size() || left < 0) {\n            return false;\n        }\n\n        // Work each (i, left) out only once.\n        if (memo[i][left] == -1) {\n            memo[i][left] = reach(nums, i + 1, left - nums[i]) || reach(nums, i + 1, left);\n        }\n        return memo[i][left] == 1;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def can_partition(nums):\n    total = sum(nums)\n    if total % 2 == 1:\n        return False\n\n    # memo[(i, left)]: the answer to reach(i, left).\n    memo = {}\n\n    # Can nums[i:] make exactly left?\n    def reach(i, left):\n        if left == 0:\n            return True\n        if i == len(nums) or left < 0:\n            return False\n\n        # Work each (i, left) out only once.\n        if (i, left) not in memo:\n            memo[(i, left)] = reach(i + 1, left - nums[i]) or reach(i + 1, left)\n        return memo[(i, left)]\n\n    return reach(0, total // 2)"
     },
     {
       "type": "paragraph",
@@ -3461,23 +3451,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function canPartition(nums) {\n  const total = nums.reduce((a, b) => a + b, 0);\n  if (total % 2 === 1) return false;\n  const target = total / 2;\n  const can = new Array(target + 1).fill(false); // can[s]: some subset so far sums to s\n  can[0] = true;                                 // the empty subset\n  for (const x of nums) {\n    for (let s = target; s >= x; s--) {          // backwards: each number is used once\n      if (can[s - x]) can[s] = true;\n    }\n  }\n  return can[target];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def can_partition(nums):\n    total = sum(nums)\n    if total % 2 == 1:\n        return False\n    target = total // 2\n    can = [False] * (target + 1)          # can[s]: some subset so far sums to s\n    can[0] = True                         # the empty subset\n    for x in nums:\n        for s in range(target, x - 1, -1):   # backwards: each number is used once\n            if can[s - x]:\n                can[s] = True\n    return can[target]"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "boolean canPartition(int[] nums) {\n    int total = 0;\n    for (int x : nums) total += x;\n    if (total % 2 == 1) return false;\n    int target = total / 2;\n    boolean[] can = new boolean[target + 1];     // can[s]: some subset so far sums to s\n    can[0] = true;                               // the empty subset\n    for (int x : nums) {\n        for (int s = target; s >= x; s--) {      // backwards: each number is used once\n            if (can[s - x]) can[s] = true;\n        }\n    }\n    return can[target];\n}"
+      "code": "class Solution {\n    public boolean canPartition(int[] nums) {\n        int total = 0;\n        for (int x : nums) {\n            total += x;\n        }\n        if (total % 2 == 1) {\n            return false;\n        }\n        int target = total / 2;\n\n        // can[s]: some of the numbers seen so far add up to exactly s.\n        boolean[] can = new boolean[target + 1];\n        // The empty subset makes 0.\n        can[0] = true;\n\n        for (int x : nums) {\n            // Go backwards, so each number is used at most once.\n            for (int s = target; s >= x; s--) {\n                if (can[s - x]) {\n                    can[s] = true;\n                }\n            }\n        }\n\n        return can[target];\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "bool canPartition(vector<int>& nums) {\n    int total = accumulate(nums.begin(), nums.end(), 0);\n    if (total % 2 == 1) return false;\n    int target = total / 2;\n    vector<bool> can(target + 1, false);         // can[s]: some subset so far sums to s\n    can[0] = true;                               // the empty subset\n    for (int x : nums) {\n        for (int s = target; s >= x; s--) {      // backwards: each number is used once\n            if (can[s - x]) can[s] = true;\n        }\n    }\n    return can[target];\n}"
+      "code": "class Solution {\npublic:\n    bool canPartition(vector<int>& nums) {\n        int total = 0;\n        for (int x : nums) {\n            total += x;\n        }\n        if (total % 2 == 1) {\n            return false;\n        }\n        int target = total / 2;\n\n        // can[s]: some of the numbers seen so far add up to exactly s.\n        vector<bool> can(target + 1, false);\n        // The empty subset makes 0.\n        can[0] = true;\n\n        for (int x : nums) {\n            // Go backwards, so each number is used at most once.\n            for (int s = target; s >= x; s--) {\n                if (can[s - x]) {\n                    can[s] = true;\n                }\n            }\n        }\n\n        return can[target];\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def can_partition(nums):\n    total = sum(nums)\n    if total % 2 == 1:\n        return False\n    target = total // 2\n\n    # can[s]: some of the numbers seen so far add up to exactly s.\n    can = [False] * (target + 1)\n    # The empty subset makes 0.\n    can[0] = True\n\n    for x in nums:\n        # Go backwards, so each number is used at most once.\n        for s in range(target, x - 1, -1):\n            if can[s - x]:\n                can[s] = True\n\n    return can[target]"
     },
     {
       "type": "paragraph",
@@ -3546,5 +3531,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T09:04:54.390Z"
 }

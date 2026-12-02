@@ -1185,23 +1185,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function groupAnagrams(strs) {\n  const groups = new Map();                   // sorted letters -> the words with them\n  for (const word of strs) {\n    const key = [...word].sort().join(\"\");    // anagrams sort to the same string\n    if (!groups.has(key)) groups.set(key, []);\n    groups.get(key).push(word);\n  }\n  return [...groups.values()];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def group_anagrams(strs):\n    groups = {}                           # sorted letters -> the words with them\n    for word in strs:\n        key = \"\".join(sorted(word))       # anagrams sort to the same string\n        groups.setdefault(key, []).append(word)\n    return list(groups.values())"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<List<String>> groupAnagrams(String[] strs) {\n    Map<String, List<String>> groups = new HashMap<>();   // sorted letters -> the words with them\n    for (String word : strs) {\n        char[] letters = word.toCharArray();\n        Arrays.sort(letters);\n        String key = new String(letters);                 // anagrams sort to the same string\n        groups.computeIfAbsent(key, x -> new ArrayList<>()).add(word);\n    }\n    return new ArrayList<>(groups.values());\n}"
+      "code": "class Solution {\n    public List<List<String>> groupAnagrams(String[] strs) {\n        // Key: a word's letters in sorted order. Value: the words with those letters.\n        Map<String, List<String>> groups = new HashMap<>();\n\n        for (String word : strs) {\n            // Anagrams sort to the same string, e.g. \"eat\" and \"tea\" -> \"aet\".\n            char[] letters = word.toCharArray();\n            Arrays.sort(letters);\n            String key = new String(letters);\n\n            // Start a new group the first time we see this key.\n            if (!groups.containsKey(key)) {\n                groups.put(key, new ArrayList<>());\n            }\n            groups.get(key).add(word);\n        }\n\n        return new ArrayList<>(groups.values());\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<vector<string>> groupAnagrams(vector<string>& strs) {\n    unordered_map<string, vector<string>> groups;        // sorted letters -> the words with them\n    for (const string& word : strs) {\n        string key = word;\n        sort(key.begin(), key.end());                    // anagrams sort to the same string\n        groups[key].push_back(word);\n    }\n    vector<vector<string>> result;\n    for (auto& entry : groups) result.push_back(entry.second);\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<string>> groupAnagrams(vector<string>& strs) {\n        // Key: a word's letters in sorted order. Value: the words with those letters.\n        unordered_map<string, vector<string>> groups;\n\n        for (string word : strs) {\n            // Anagrams sort to the same string, e.g. \"eat\" and \"tea\" -> \"aet\".\n            string key = word;\n            sort(key.begin(), key.end());\n\n            groups[key].push_back(word);\n        }\n\n        // Collect the groups into the answer.\n        vector<vector<string>> result;\n        for (auto& entry : groups) {\n            result.push_back(entry.second);\n        }\n        return result;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def group_anagrams(strs):\n    # Key: a word's letters in sorted order. Value: the words with those letters.\n    groups = {}\n\n    for word in strs:\n        # Anagrams sort to the same string, e.g. \"eat\" and \"tea\" -> \"aet\".\n        key = \"\".join(sorted(word))\n\n        # Start a new group the first time we see this key.\n        if key not in groups:\n            groups[key] = []\n        groups[key].append(word)\n\n    return list(groups.values())"
     },
     {
       "type": "paragraph",
@@ -1222,23 +1217,18 @@
     },
     {
       "type": "code",
-      "language": "javascript",
-      "code": "function groupAnagrams(strs) {\n  const groups = new Map();                   // signature -> the words that share it\n  for (const word of strs) {\n    const count = new Array(26).fill(0);\n    for (const ch of word) count[ch.charCodeAt(0) - 97]++;\n    let key = \"\";                             // e.g. \"eat\" -> \"a1e1t1\"\n    for (let k = 0; k < 26; k++) {\n      if (count[k] > 0) key += String.fromCharCode(97 + k) + count[k];\n    }\n    if (!groups.has(key)) groups.set(key, []);\n    groups.get(key).push(word);\n  }\n  return [...groups.values()];\n}"
-    },
-    {
-      "type": "code",
-      "language": "python",
-      "code": "def group_anagrams(strs):\n    groups = {}                           # letter counts -> the words with them\n    for word in strs:\n        count = [0] * 26\n        for ch in word:\n            count[ord(ch) - ord(\"a\")] += 1\n        groups.setdefault(tuple(count), []).append(word)   # a tuple can be a dict key\n    return list(groups.values())"
-    },
-    {
-      "type": "code",
       "language": "java",
-      "code": "List<List<String>> groupAnagrams(String[] strs) {\n    Map<String, List<String>> groups = new HashMap<>();   // signature -> the words that share it\n    for (String word : strs) {\n        int[] count = new int[26];\n        for (int i = 0; i < word.length(); i++) count[word.charAt(i) - 'a']++;\n        StringBuilder key = new StringBuilder();          // e.g. \"eat\" -> \"a1e1t1\"\n        for (int k = 0; k < 26; k++) {\n            if (count[k] > 0) key.append((char) ('a' + k)).append(count[k]);\n        }\n        groups.computeIfAbsent(key.toString(), x -> new ArrayList<>()).add(word);\n    }\n    return new ArrayList<>(groups.values());\n}"
+      "code": "class Solution {\n    public List<List<String>> groupAnagrams(String[] strs) {\n        // Key: a word's letter counts. Value: the words that share them.\n        Map<String, List<String>> groups = new HashMap<>();\n\n        for (String word : strs) {\n            // Count each letter of the word.\n            int[] count = new int[26];\n            for (char ch : word.toCharArray()) {\n                count[ch - 'a']++;\n            }\n\n            // Write the counts as a key, e.g. \"eat\" -> \"a1e1t1\".\n            StringBuilder key = new StringBuilder();\n            for (int k = 0; k < 26; k++) {\n                if (count[k] > 0) {\n                    key.append((char) ('a' + k)).append(count[k]);\n                }\n            }\n\n            // Start a new group the first time we see this key.\n            if (!groups.containsKey(key.toString())) {\n                groups.put(key.toString(), new ArrayList<>());\n            }\n            groups.get(key.toString()).add(word);\n        }\n\n        return new ArrayList<>(groups.values());\n    }\n}"
     },
     {
       "type": "code",
       "language": "cpp",
-      "code": "vector<vector<string>> groupAnagrams(vector<string>& strs) {\n    unordered_map<string, vector<string>> groups;        // signature -> the words that share it\n    for (const string& word : strs) {\n        int count[26] = {0};\n        for (char ch : word) count[ch - 'a']++;\n        string key;                                      // e.g. \"eat\" -> \"a1e1t1\"\n        for (int k = 0; k < 26; k++) {\n            if (count[k] > 0) key += char('a' + k) + to_string(count[k]);\n        }\n        groups[key].push_back(word);\n    }\n    vector<vector<string>> result;\n    for (auto& entry : groups) result.push_back(entry.second);\n    return result;\n}"
+      "code": "class Solution {\npublic:\n    vector<vector<string>> groupAnagrams(vector<string>& strs) {\n        // Key: a word's letter counts. Value: the words that share them.\n        unordered_map<string, vector<string>> groups;\n\n        for (string word : strs) {\n            // Count each letter of the word.\n            vector<int> count(26, 0);\n            for (char ch : word) {\n                count[ch - 'a']++;\n            }\n\n            // Write the counts as a key, e.g. \"eat\" -> \"a1e1t1\".\n            string key = \"\";\n            for (int k = 0; k < 26; k++) {\n                if (count[k] > 0) {\n                    key += char('a' + k) + to_string(count[k]);\n                }\n            }\n\n            groups[key].push_back(word);\n        }\n\n        // Collect the groups into the answer.\n        vector<vector<string>> result;\n        for (auto& entry : groups) {\n            result.push_back(entry.second);\n        }\n        return result;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "def group_anagrams(strs):\n    # Key: a word's letter counts. Value: the words that share them.\n    groups = {}\n\n    for word in strs:\n        # Count each letter of the word.\n        count = [0] * 26\n        for ch in word:\n            count[ord(ch) - ord(\"a\")] += 1\n\n        # Write the counts as a key, e.g. \"eat\" -> \"a1e1t1\".\n        key = \"\"\n        for k in range(26):\n            if count[k] > 0:\n                key += chr(ord(\"a\") + k) + str(count[k])\n\n        # Start a new group the first time we see this key.\n        if key not in groups:\n            groups[key] = []\n        groups[key].append(word)\n\n    return list(groups.values())"
     },
     {
       "type": "paragraph",
@@ -1299,5 +1289,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-19T08:09:51.478Z"
+  "updatedAt": "2026-12-02T08:23:59.264Z"
 }
