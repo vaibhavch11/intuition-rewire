@@ -28,9 +28,11 @@ interface ProgressState {
   status: ProgressStatus;
   userId: string | null;
   done: Map<string, Set<string>>;
+  /** When each finished lesson was marked done, keyed "section/topic" (ISO time). */
+  when: Map<string, string>;
 }
 
-const SERVER_STATE: ProgressState = { status: "loading", userId: null, done: new Map() };
+const SERVER_STATE: ProgressState = { status: "loading", userId: null, done: new Map(), when: new Map() };
 let state: ProgressState = SERVER_STATE;
 const listeners = new Set<() => void>();
 let started = false;
@@ -50,11 +52,11 @@ function start() {
   createClient().auth.onAuthStateChange((_event, session) => {
     const userId = session?.user.id ?? null;
     if (!userId) {
-      update({ status: "signed-out", userId: null, done: new Map() });
+      update({ status: "signed-out", userId: null, done: new Map(), when: new Map() });
       return;
     }
     if (userId === state.userId && state.status !== "signed-out") return;
-    update({ status: "loading", userId, done: new Map() });
+    update({ status: "loading", userId, done: new Map(), when: new Map() });
     // Supabase calls made inside this callback can deadlock it, so load after.
     setTimeout(() => void load(userId), 0);
   });
@@ -63,18 +65,20 @@ function start() {
 async function load(userId: string) {
   const supabase = createClient();
   await importLegacy(userId);
-  const { data, error } = await supabase.from(TABLE).select("section, topic");
+  const { data, error } = await supabase.from(TABLE).select("section, topic, completed_at");
   if (state.userId !== userId) return; // signed out or switched meanwhile
   if (error || !data) {
     update({ status: "unavailable" });
     return;
   }
   const done = new Map<string, Set<string>>();
-  for (const row of data as { section: string; topic: string }[]) {
+  const when = new Map<string, string>();
+  for (const row of data as { section: string; topic: string; completed_at: string }[]) {
     if (!done.has(row.section)) done.set(row.section, new Set());
     done.get(row.section)!.add(row.topic);
+    when.set(`${row.section}/${row.topic}`, row.completed_at);
   }
-  update({ status: "ready", done });
+  update({ status: "ready", done, when });
 }
 
 /** Moves progress saved in this browser by the old tracking into the account, once. */
@@ -109,18 +113,27 @@ function withTopic(done: Map<string, Set<string>>, section: string, topic: strin
   return next;
 }
 
+function withTime(when: Map<string, string>, section: string, topic: string, complete: boolean) {
+  const next = new Map(when);
+  if (complete) next.set(`${section}/${topic}`, new Date().toISOString());
+  else next.delete(`${section}/${topic}`);
+  return next;
+}
+
 /** Marks a lesson complete or not. Shown straight away, saved to the account behind it. */
 export async function setTopicComplete(section: string, topic: string, complete: boolean) {
   const userId = state.userId;
   if (state.status !== "ready" || !userId) return;
-  update({ done: withTopic(state.done, section, topic, complete) });
+  update({ done: withTopic(state.done, section, topic, complete), when: withTime(state.when, section, topic, complete) });
   const table = createClient().from(TABLE);
   const row = { user_id: userId, section, topic };
   const { error } = complete
     ? await table.upsert(row, { onConflict: "user_id,section,topic", ignoreDuplicates: true })
     : await table.delete().match(row);
   // Not saved: put this one lesson back as it was, leaving any other changes.
-  if (error && state.userId === userId) update({ done: withTopic(state.done, section, topic, !complete) });
+  if (error && state.userId === userId) {
+    update({ done: withTopic(state.done, section, topic, !complete), when: withTime(state.when, section, topic, !complete) });
+  }
 }
 
 function subscribe(listener: () => void) {
@@ -137,4 +150,10 @@ const NONE = new Set<string>();
 export function useProgress(section: string): { status: ProgressStatus; done: Set<string> } {
   const current = useSyncExternalStore(subscribe, () => state, () => SERVER_STATE);
   return { status: current.status, done: current.done.get(section) ?? NONE };
+}
+
+/** Every course's progress at once, plus completion times: for the profile, menu and welcome popup. */
+export function useAllProgress(): { status: ProgressStatus; done: Map<string, Set<string>>; when: Map<string, string> } {
+  const current = useSyncExternalStore(subscribe, () => state, () => SERVER_STATE);
+  return { status: current.status, done: current.done, when: current.when };
 }

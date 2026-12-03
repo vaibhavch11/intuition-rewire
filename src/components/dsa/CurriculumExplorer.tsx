@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowRight, ChevronDown, ChevronRight, Lock } from "lucide-react";
+import { ArrowRight, ChevronDown, Lock } from "lucide-react";
+import CourseProgressBar from "@/components/dsa/CourseProgressBar";
+import { useAllProgress } from "@/lib/progress";
 import Link from "@/components/Link";
 import TopicIcon from "@/components/home/TopicIcons";
 import { useLessonsLocked } from "@/lib/auth/useUser";
@@ -58,6 +60,8 @@ export default function CurriculumExplorer({ stages }: { stages: CurriculumStage
   const [selected, setSelected] = useState(rows[0]?.course.slug ?? "");
   const panelRef = useRef<HTMLDivElement>(null);
   const locked = useLessonsLocked();
+  const progress = useAllProgress();
+  const tracking = progress.status === "ready";
 
   const current = rows.find((r) => r.course.slug === selected) ?? rows[0];
   if (!current) return null;
@@ -85,16 +89,6 @@ export default function CurriculumExplorer({ stages }: { stages: CurriculumStage
         <div className="grid lg:grid-cols-3 lg:divide-x lg:divide-outline-variant/50">
           {stages.map((stage, si) => (
             <div key={stage.level} className="relative border-b border-outline-variant/40 pb-space-md last:border-b-0 lg:border-b-0">
-              {/* Desktop: an arrow on the divider points to the next step. */}
-              {si < stages.length - 1 && (
-                <span
-                  aria-hidden
-                  className="absolute -right-3 top-[26px] z-10 hidden h-6 w-6 items-center justify-center rounded-full border border-outline-variant/60 bg-surface-container-lowest text-on-surface-variant lg:flex"
-                >
-                  <ChevronRight size={14} />
-                </span>
-              )}
-
               <div className="flex items-center gap-space-md px-space-base pb-space-sm pt-space-md sm:px-space-lg">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-fixed text-[14px] font-bold text-primary">
                   {si + 1}
@@ -123,9 +117,7 @@ export default function CurriculumExplorer({ stages }: { stages: CurriculumStage
                         <span className={`min-w-0 flex-1 text-[15px] font-semibold ${active ? "text-primary" : "text-on-surface"}`}>
                           {row.course.title}
                         </span>
-                        <span className="shrink-0 text-[12.5px] tabular-nums text-on-surface-variant">
-                          {row.course.lessons + row.course.problems} lessons
-                        </span>
+                        <CourseCount course={row.course} done={tracking ? (progress.done.get(row.course.slug) ?? null) : undefined} />
                       </button>
                     </li>
                   );
@@ -153,7 +145,14 @@ export default function CurriculumExplorer({ stages }: { stages: CurriculumStage
                   <span aria-hidden className={`h-2 w-2 rounded-full ${LEVEL_DOT[current.level]}`} />
                   {pad(current.n)} · {current.level}
                 </p>
-                <h3 className="mt-0.5 text-[22px] font-bold leading-tight tracking-tight text-on-surface sm:text-[26px]">{course.title}</h3>
+                <div className="mt-0.5 flex flex-wrap items-center gap-x-space-lg gap-y-space-xs">
+                  <h3 className="text-[22px] font-bold leading-tight tracking-tight text-on-surface sm:text-[26px]">{course.title}</h3>
+                  <CourseProgressBar
+                    sectionSlug={course.slug}
+                    topicSlugs={course.chapters.flatMap((c) => c.topics.map((t) => t.slug))}
+                    className="w-full max-w-xs sm:w-64"
+                  />
+                </div>
                 <p className="mt-1 max-w-2xl text-[14.5px] leading-relaxed text-on-surface-variant">{course.description}</p>
                 <p className="mt-space-sm font-code-sm text-[12px] text-on-surface-variant">
                   {course.chapters.length} chapters · {course.lessons} lessons
@@ -205,5 +204,28 @@ export default function CurriculumExplorer({ stages }: { stages: CurriculumStage
         </section>
       </div>
     </>
+  );
+}
+
+/**
+ * A course's size on the board: "28 lessons", or once the reader is signed
+ * in, how many of them they've finished, like "5/28".
+ */
+function CourseCount({ course, done }: { course: CurriculumCourse; done: Set<string> | null | undefined }) {
+  const total = course.lessons + course.problems;
+  if (done === undefined) {
+    return <span className="shrink-0 text-[12.5px] tabular-nums text-on-surface-variant">{total} lessons</span>;
+  }
+  const finished = done ? course.chapters.reduce((n, c) => n + c.topics.filter((t) => done.has(t.slug)).length, 0) : 0;
+  const complete = finished === total && total > 0;
+  return (
+    <span
+      title={`${finished} of ${total} complete`}
+      className={`shrink-0 rounded-full px-2 py-0.5 text-[12px] font-semibold tabular-nums ${
+        complete ? "bg-[#dcfce7] text-[#15803d]" : finished > 0 ? "bg-primary-fixed text-primary" : "text-on-surface-variant"
+      }`}
+    >
+      {finished}/{total}
+    </span>
   );
 }

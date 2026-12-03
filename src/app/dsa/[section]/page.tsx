@@ -19,6 +19,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import RelatedCourses from "@/components/dsa/RelatedCourses";
 import type { Difficulty, Topic } from "@/lib/dsa/types";
 import ChapterProgress from "@/components/dsa/ChapterProgress";
+import CourseProgressBar from "@/components/dsa/CourseProgressBar";
 import CourseProgressInvite from "@/components/dsa/CourseProgressInvite";
 import RichText from "@/components/dsa/RichText";
 import FreeRibbon from "@/components/dsa/FreeRibbon";
@@ -263,9 +264,16 @@ export default async function SectionPage(props: PageProps<"/dsa/[section]">) {
         )}
 
         <section className="mt-space-xl">
-          <h2 className="font-headline-md text-headline-md text-on-surface">
-            Course Contents
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-x-space-lg gap-y-space-sm">
+            <h2 className="font-headline-md text-headline-md text-on-surface">
+              Course Contents
+            </h2>
+            <CourseProgressBar
+              sectionSlug={section.slug}
+              topicSlugs={chapters.flatMap((c) => c.topics.map((t) => t.slug))}
+              className="w-full sm:w-72"
+            />
+          </div>
           <CourseProgressInvite free={free} />
 
           {chapters.length === 0 && (

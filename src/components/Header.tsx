@@ -12,7 +12,6 @@ import LogoMark, { Wordmark } from "@/components/LogoMark";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const NAV_LINKS = [
-  { href: "/#learning-path", label: "Roadmap" },
   { href: "/blog", label: "Blog" },
   { href: "/pricing", label: "Pricing" },
 ];
@@ -131,11 +130,11 @@ export default function Header() {
 
           <div className="flex shrink-0 items-center gap-space-sm pl-space-xs">
             <ThemeToggle className="hidden sm:inline-flex" />
-            {/* Same destination as the "Roadmap" link, so only shown when there's room. */}
+            {/* The way to the learning path on desktop; the phone menu has its own link. */}
             {signedIn && (
             <HashLink
               href={LEARNING_PATH}
-              className={`hidden xl:inline-flex items-center gap-space-xs h-9 whitespace-nowrap rounded-lg px-space-md font-label-md text-label-md font-semibold text-primary transition-colors ${
+              className={`hidden lg:inline-flex items-center gap-space-xs h-9 whitespace-nowrap rounded-lg px-space-md font-label-md text-label-md font-semibold text-primary transition-colors ${
                 current === LEARNING_PATH
                   ? "bg-primary-fixed ring-1 ring-inset ring-primary/40"
                   : "bg-primary-fixed/60 hover:bg-primary-fixed"

@@ -4,7 +4,7 @@ import Link from "@/components/Link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
-import { LogOut } from "lucide-react";
+import AccountPanel from "@/components/auth/AccountPanel";
 import { useUser } from "@/lib/auth/useUser";
 import { createClient } from "@/lib/supabase/browser";
 
@@ -94,33 +94,7 @@ export default function UserMenu() {
         {name.charAt(0).toUpperCase()}
       </button>
 
-      {open && (
-        <div
-          role="menu"
-          className="absolute right-0 top-10 w-64 origin-top-right rounded-xl bg-surface-container-lowest p-space-sm shadow-lg ring-1 ring-outline-variant/60 motion-safe:animate-pop-in"
-        >
-          <div className="px-space-sm py-space-xs">
-            <p className="font-label-md text-label-md truncate font-semibold text-on-surface">
-              {name}
-            </p>
-            {user.email && user.email !== name && (
-              <p className="font-body-sm text-body-sm truncate text-on-surface-variant">
-                {user.email}
-              </p>
-            )}
-          </div>
-          <div className="my-space-xs h-px bg-outline-variant/60" />
-          <button
-            type="button"
-            role="menuitem"
-            onClick={signOut}
-            className="font-label-md text-label-md flex w-full items-center gap-space-sm rounded-lg px-space-sm py-space-xs text-on-surface hover:bg-surface-container"
-          >
-            <LogOut size={16} className="text-on-surface-variant" />
-            Sign out
-          </button>
-        </div>
-      )}
+      {open && <AccountPanel name={name} email={user.email ?? null} onClose={() => setOpen(false)} onSignOut={signOut} />}
     </div>
   );
 }
