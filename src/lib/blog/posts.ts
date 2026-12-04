@@ -48,6 +48,265 @@ export const coverUrl = (post: BlogPost) => `/blog/${post.slug}.svg`;
 
 const POSTS: BlogPost[] = [
   {
+    slug: "how-uber-works",
+    title: "How Uber Works: From Tapping “Request” to a Driver at Your Door",
+    description:
+      "What happens inside Uber when you book a ride: live driver locations, hexagon maps, matching, surge pricing and live tracking, explained simply with diagrams.",
+    tag: "Concepts & Architecture",
+    coverAlt:
+      "Diagram: a phone with pickup City Mall, drop Airport and a Request button points to a hexagon map, where the nearest free car, 2 minutes away, is matched to the rider's pin.",
+    published: "2026-12-04",
+    tldr:
+      "Every driver's phone sends its location to Uber every few seconds. When you request a ride, Uber looks in the map cells around you for free drivers, ranks them by travel time on real roads, and offers the ride to the best one. Pricing, live tracking and payment are separate services that all share one stream of events.",
+    blocks: [
+      { type: "h2", text: "A few words first" },
+      {
+        type: "list",
+        items: [
+          "**Rider**: you, the person booking the ride. **Driver**: the person with the car.",
+          "**GPS**: how a phone knows where it is, as two numbers called latitude and longitude.",
+          "**ETA** (estimated time of arrival): how many minutes away something is.",
+          "**Service**: a small program on Uber's computers that does one job, such as working out prices.",
+        ],
+      },
+      {
+        type: "p",
+        text: "This is a simplified picture. Uber's real system has many more parts, but these are the core ideas.",
+      },
+
+      { type: "h2", text: "The six stages of a ride" },
+      { type: "p", text: "Every ride goes through the same six stages. The rest of this post takes them one at a time." },
+      {
+        type: "figure",
+        src: "/blog/how-uber-works/stages.svg",
+        alt: "Six stages in order: 1 drivers share their location, 2 you request a ride, 3 find drivers near you, 4 pick the best driver, 5 driver comes and you watch live, 6 trip ends and you pay and rate.",
+        caption: "Each stage has its own colour, used in every diagram below.",
+        width: 720,
+        height: 300,
+      },
+
+      { type: "h2", text: "1. Drivers share their location" },
+      {
+        type: "p",
+        text: "Uber can't match you with a driver unless it knows where the drivers are. So while a driver is online, their app sends the phone's GPS position to Uber about every 4 seconds.",
+      },
+      {
+        type: "figure",
+        src: "/blog/how-uber-works/location-pings.svg",
+        alt: "Three drivers' phones send latitude and longitude to a location service, which keeps a table of each driver's latest position and status: driver 17 free, driver 42 on trip, driver 88 free. Only the newest point is kept there; old points are saved separately for analysis.",
+        width: 720,
+        height: 320,
+      },
+      {
+        type: "list",
+        items: [
+          "A **location service** receives these updates and keeps only the **latest position** of each driver, plus whether they are free or already on a trip.",
+          "It keeps this in memory rather than on disk, because it changes every few seconds and has to be read instantly.",
+          "Older positions are saved elsewhere. Uber uses them later to improve its maps, ETAs and forecasts.",
+        ],
+      },
+
+      { type: "h2", text: "2. The map is cut into hexagons" },
+      {
+        type: "p",
+        text: "Measuring the distance to every driver in the city, for every request, would be far too slow. Instead, Uber divides the whole map into small **hexagon cells**, using a system it built and later made public called **H3**. Every cell has an ID, and each driver is filed under the cell they are in.",
+      },
+      {
+        type: "figure",
+        src: "/blog/how-uber-works/hexagons.svg",
+        alt: "Left: a 3 by 3 square grid where side neighbours are 1 step away and corner neighbours 1.4 steps away. Right: a hexagon with six neighbours, all the same distance away. Each cell has an ID like 8928308280fffff.",
+        width: 720,
+        height: 330,
+      },
+      {
+        type: "p",
+        text: "Why hexagons and not squares? In a square grid, the cells touching your corners are farther away than the cells touching your sides. In a hexagon grid, all six neighbours are the same distance from the centre, which makes “nearby” much simpler to work out.",
+      },
+
+      { type: "h2", text: "3. You request a ride" },
+      {
+        type: "p",
+        text: "When you enter a pickup and a drop and tap **Request**, the app sends both places to Uber. Before you even confirm, Uber has already used them to show you a price and how soon a car could reach you. Once you confirm, a new trip is created in the **requested** state.",
+      },
+
+      { type: "h2", text: "4. Finding drivers near you" },
+      {
+        type: "p",
+        text: "Uber finds the cell your pickup point is in and looks for free drivers there. If there aren't enough, it adds the ring of cells around it, then the next ring, until it has a handful of candidates.",
+      },
+      {
+        type: "figure",
+        src: "/blog/how-uber-works/search-rings.svg",
+        alt: "A hexagon map with the rider's pin in the centre cell. The centre cell, the first ring and the second ring are shaded; free cars inside them are marked as found, cars farther out are not checked yet.",
+        width: 720,
+        height: 340,
+      },
+      {
+        type: "p",
+        text: "Because every cell has an ID, “which drivers are in this cell?” is a quick lookup, like turning to the right page of a dictionary, instead of a search through the whole city.",
+      },
+
+      { type: "h2", text: "5. Picking the best driver" },
+      {
+        type: "p",
+        text: "Close on the map doesn't always mean close by road. A driver just across a river may need 12 minutes to reach the only bridge. So Uber estimates each candidate's **ETA** using real roads, current traffic and past trips, then ranks drivers by time, not by distance.",
+      },
+      {
+        type: "figure",
+        src: "/blog/how-uber-works/road-eta.svg",
+        alt: "Driver A is 0.5 km from the rider but across a river; by road, via the only bridge, it takes 12 minutes. Driver B is farther away on the same side and takes 4 minutes. Uber picks B because it ranks drivers by travel time.",
+        width: 720,
+        height: 320,
+      },
+      {
+        type: "p",
+        text: "Uber also doesn't have to match riders one at a time. It can gather the requests from a few seconds and match them together, so the total waiting time for everyone is as small as possible.",
+      },
+      {
+        type: "figure",
+        src: "/blog/how-uber-works/batch-matching.svg",
+        alt: "Two riders and two drivers. Left: rider 1 takes the closest driver (2 min), leaving rider 2 with a 9 minute wait, 11 minutes in total. Right: matching both together gives 4 and 3 minutes, 7 minutes in total.",
+        width: 720,
+        height: 350,
+      },
+      {
+        type: "p",
+        text: "On the left, rider 1 grabs the closest driver, and rider 2 is stuck waiting 9 minutes. On the right, rider 1 waits 2 minutes more, but rider 2 waits 6 minutes less. Overall, people wait less.",
+      },
+
+      { type: "h2", text: "6. The offer" },
+      {
+        type: "p",
+        text: "The ride is offered to the chosen driver, who gets a short time, usually about 15 seconds, to accept. If they decline or don't answer, it goes to the next best driver.",
+      },
+      {
+        type: "figure",
+        src: "/blog/how-uber-works/offer.svg",
+        alt: "The matching service offers the ride to the best driver, 2 minutes away, with 15 seconds to accept. They decline or don't answer, so it goes to the next best driver, 4 minutes away, who accepts. The rider sees: Ravi is on the way, 4 min.",
+        width: 720,
+        height: 300,
+      },
+      {
+        type: "p",
+        text: "Once a driver accepts, the trip becomes **matched**, and you see the driver's name, car and ETA.",
+      },
+
+      { type: "h2", text: "7. Live tracking" },
+      {
+        type: "figure",
+        src: "/blog/how-uber-works/live-tracking.svg",
+        alt: "The driver app sends its location every 4 seconds to the location service, which passes it to the trip service, which pushes it to the rider app showing 3 min away.",
+        width: 720,
+        height: 230,
+      },
+      {
+        type: "p",
+        text: "The driver's app keeps sending its location. The trip service passes each update on to your app through a connection that stays open, so the car moves on your map without your app having to keep asking. The same updates keep your ETA up to date.",
+      },
+
+      { type: "h2", text: "8. Every ride follows the same states" },
+      {
+        type: "figure",
+        src: "/blog/how-uber-works/trip-states.svg",
+        alt: "Trip states in order: requested, matched, driver arriving, on trip, completed, paid. From requested, matched or driver arriving, a trip can also become cancelled.",
+        width: 720,
+        height: 250,
+      },
+      {
+        type: "p",
+        text: "A trip is always in exactly one **state**, and it can only move forward along these arrows, or be cancelled before the ride starts. This makes questions like “can the rider still cancel for free?” easy to answer, and keeps both apps showing the same thing.",
+      },
+
+      { type: "h2", text: "9. Pricing and surge" },
+      {
+        type: "figure",
+        src: "/blog/how-uber-works/surge.svg",
+        alt: "A hexagon map of the city where each cell shows a price multiplier: most cells 1.0x, some 1.3x, two busy cells 1.8x. A cell with 9 drivers and 5 requests has normal price; a cell with 3 drivers and 14 requests is 1.8x. Normal fare is base plus per km plus per minute; price is normal fare times surge.",
+        width: 720,
+        height: 340,
+      },
+      {
+        type: "list",
+        items: [
+          "The **normal fare** is a base amount plus a charge for each kilometre and each minute.",
+          "Uber compares ride requests with free drivers in every cell. Where riders far outnumber drivers, it multiplies the price. This is **surge**.",
+          "A higher price does two things: some riders decide to wait, and drivers nearby head to the busy area. Both bring the two sides back into balance.",
+        ],
+      },
+
+      { type: "h2", text: "10. How Uber learns the city's patterns" },
+      {
+        type: "p",
+        text: "Ride requests follow a rhythm: a rush in the morning, another in the evening, and a spike when a concert ends or it starts to rain.",
+      },
+      {
+        type: "figure",
+        src: "/blog/how-uber-works/demand-pattern.svg",
+        alt: "A line chart of ride requests over a weekday: quiet at night, a peak around 9am labelled office rush, a smaller bump at lunch, and the biggest peak around 7pm labelled home and going out. Past rides, weather and events give a forecast for each cell.",
+        width: 720,
+        height: 350,
+      },
+      {
+        type: "p",
+        text: "Uber keeps a record of every trip, so it can learn these patterns for each cell and each hour. It uses them to **forecast** how many riders will appear in the next few minutes and hours, to show drivers where they are likely to be needed, and to make its ETAs more accurate. The more rides it handles, the better these predictions get.",
+      },
+
+      { type: "h2", text: "Behind the apps" },
+      {
+        type: "figure",
+        src: "/blog/how-uber-works/architecture.svg",
+        alt: "The rider app and driver app talk to an API gateway, which routes to six services: location, matching, maps and ETA, pricing, trips and payments. All of them read and write an event stream (Kafka) with events like ride requested, driver moved and trip ended, which also feeds data and machine learning for forecasts, ETA models and surge.",
+        width: 720,
+        height: 430,
+      },
+      {
+        type: "p",
+        text: "Uber isn't one big program. It's many small **services**, each with one job. Instead of calling each other for everything, they publish **events** such as “ride requested” or “driver moved” to a shared stream (Uber uses **Apache Kafka** for this), and any service that needs an event reads it. That lets each part grow, change or restart without stopping the others.",
+      },
+
+      { type: "h2", text: "The whole ride in one picture" },
+      {
+        type: "p",
+        text: "Here is everything together: drivers sharing their location, your request, the search rings, picking the best driver, the pickup and the trip.",
+      },
+      {
+        type: "figure",
+        src: "/blog/how-uber-works/overview.gif",
+        alt: "Animation on a hexagon map. Cars send location pings, a rider's pin drops, rings of cells light up around it to find free cars, three candidates are shown with 4, 2 and 5 minutes, the 2 minute driver is picked and accepts, drives to the rider, then carries them along a route to the destination flag: trip done, paid and rated.",
+        caption: "Simplified: a real city has thousands of drivers, and matching takes a few seconds.",
+        width: 720,
+        height: 420,
+      },
+      {
+        type: "figure",
+        src: "/blog/how-uber-works/recap.svg",
+        alt: "Recap. 1 share: drivers send GPS every 4 seconds. 2 request: pickup, drop, price shown. 3 search: hexagon rings around you. 4 match: fastest by road, batched. 5 offer: one driver, about 15 seconds each. 6 track: live dot, pushed to you. 7 pay: fare times surge, then rate.",
+        width: 720,
+        height: 420,
+      },
+
+      { type: "h2", text: "The DSA underneath" },
+      {
+        type: "list",
+        items: [
+          "**Hash map**: cell ID to the drivers in that cell, and driver ID to their latest location. Both are O(1) lookups.",
+          "**Graph and shortest path**: the road network is a graph, and an ETA is a shortest-path search over it, the idea behind Dijkstra's algorithm.",
+          "**Heap**: keeping the few best candidates while scanning many drivers is a top-k problem.",
+          "**Bipartite matching**: riders on one side, drivers on the other, paired so the total wait is as small as possible.",
+          "**Queue**: the event stream hands events to each service in the order they happened.",
+        ],
+      },
+    ],
+    takeaway:
+      "Know where every driver is, search the hexagons around the rider, rank drivers by real travel time, offer the ride to the best one, then track, price and pay. The rest is making those steps fast for a whole city.",
+    related: [
+      { href: "/dsa/hash-table/what-is-a-hash-map", label: "What is a hash map" },
+      { href: "/dsa/graph/what-is-a-graph", label: "What is a graph" },
+      { href: "/dsa/heap/k-closest-points", label: "K closest points to origin" },
+      { href: "/dsa/graph/is-graph-bipartite", label: "Is graph bipartite?" },
+    ],
+  },
+  {
     slug: "how-a-website-works",
     title: "How a Website Works: What Happens After You Press Enter",
     description:
